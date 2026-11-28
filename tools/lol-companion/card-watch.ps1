@@ -65,14 +65,15 @@ public static class JinbaoCardWatch {
 # 三张卡的矩形：与 OCR 裁剪同一套系数，完全由窗口尺寸推导。
 # 2026-11-21：原来只截到名字条（高 0.11h），卡片美术与选中描边全在框外，三张卡的差分
 # 只剩文字发光（比值 1.2 左右），判不出选中。改成覆盖整张卡：高 0.30h、上移到 0.20h。
-function Get-JinbaoCardRects([int]$width,[int]$height){
- $w=[int]($height*0.302);$h=[int]($height*0.36);$y=[int]($height*0.14)
- $rects=New-Object System.Collections.ArrayList
- for($slot=0;$slot -lt 3;$slot++){
-  $x=[int]($width/2+$height*(-0.4713+0.3413*$slot))
-  [void]$rects.Add([pscustomobject]@{slot=$slot;x=$x;y=$y;width=$w;height=$h})
- }
- return ,$rects.ToArray()
+function Get-JinbaoCardRects([int]$width,[int]$height,[int]$count=3){
+$w=[int]($height*0.302);$h=[int]($height*0.36);$y=[int]($height*0.14)
+$offsetX=if($count -eq 4){-0.661}else{-0.4713}
+$rects=New-Object System.Collections.ArrayList
+for($slot=0;$slot -lt $count;$slot++){
+$x=[int]($width/2+$height*($offsetX+0.3413*$slot))
+[void]$rects.Add([pscustomobject]@{slot=$slot;x=$x;y=$y;width=$w;height=$h})
+}
+return ,$rects.ToArray()
 }
 
 
@@ -126,7 +127,7 @@ function Get-JinbaoWindowBitmap([IntPtr]$hwnd,[int]$width,[int]$height){
 # 从整窗位图裁出三张卡
 function Get-JinbaoCroppedFrame($source,[int]$width,[int]$height){
  $frame=New-Object System.Collections.ArrayList
- foreach($rect in (Get-JinbaoCardRects $width $height)){
+ foreach($rect in (Get-JinbaoCardRects $width $height $CardCount)){
   $bmp=New-Object Drawing.Bitmap $rect.width,$rect.height
   $g=[Drawing.Graphics]::FromImage($bmp)
   try{$src=New-Object Drawing.Rectangle $rect.x,$rect.y,$rect.width,$rect.height
@@ -138,12 +139,12 @@ function Get-JinbaoCroppedFrame($source,[int]$width,[int]$height){
 }
 # 抓一帧的三张卡片。$Copy 可注入（测试用），默认直接 CopyFromScreen。
 function Get-JinbaoCardFrame {
- param([int]$width,[int]$height,[int]$originX,[int]$originY,[scriptblock]$Copy,[IntPtr]$Hwnd,[object]$OverlayRect)
+ param([int]$width,[int]$height,[int]$originX,[int]$originY,[scriptblock]$Copy,[IntPtr]$Hwnd,[object]$OverlayRect,[int]$CardCount=3)
  # 悬浮窗压住卡面时，屏幕抓取会把我们自己的界面文字读进去（实测读到过「角色与语音」）。
  # 这时改用 PrintWindow 抓游戏窗口自身内容再裁剪；不相交时仍走快速的屏幕抓取。
  if($Hwnd -and $Hwnd -ne [IntPtr]::Zero){
   $hit=$false
-  foreach($r in (Get-JinbaoCardRects $width $height)){
+  foreach($r in (Get-JinbaoCardRects $width $height $CardCount)){
    $screen=[pscustomobject]@{x=$originX+$r.x;y=$originY+$r.y;width=$r.width;height=$r.height}
    if(Test-JinbaoRectOverlap $screen $OverlayRect){$hit=$true;break}
   }
@@ -153,7 +154,7 @@ function Get-JinbaoCardFrame {
   }
  }
  $frame=New-Object System.Collections.ArrayList
- foreach($rect in (Get-JinbaoCardRects $width $height)){
+ foreach($rect in (Get-JinbaoCardRects $width $height $CardCount)){
   $bmp=[Drawing.Bitmap]::new($rect.width,$rect.height)
   if($Copy){ & $Copy $bmp ($originX+$rect.x) ($originY+$rect.y) }
   else{
@@ -174,7 +175,7 @@ function Save-JinbaoCardFrames {
  New-Item -ItemType Directory -Force -Path $Directory | Out-Null
  $saved=@()
  foreach($pair in @(@('baseline',$Result.baselineFrames),@('last',$Result.lastFrames))){
-  $frames=$pair[1];if(-not $frames -or $frames.Count -lt 3){ continue }
+  $frames=$pair[1];if(-not $frames -or $frames.Count -lt 2){ continue }
   $width=0;foreach($bmp in $frames){ $width+=$bmp.Width*2 }
   $height=$frames[0].Height*2
   $strip=[Drawing.Bitmap]::new($width,$height)
@@ -189,19 +190,20 @@ function Save-JinbaoCardFrames {
  }
  return $saved
 }
-function Get-JinbaoClickSlot([string]$Path,[long]$Since,[long]$Now){
+function Get-JinbaoClickSlot([string]$Path,[long]$Since,[long]$Now,[int]$count=3){
  try{
   Add-Type -AssemblyName System.Windows.Forms -ErrorAction SilentlyContinue
   $bounds=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
   $H=[double]$bounds.Height
+  $offsetX=if($count -eq 4){-0.661}else{-0.4713}
   $lines=@(Get-Content -LiteralPath $Path -Tail 200 -ErrorAction SilentlyContinue)
   $hits=@()
   foreach($line in $lines){
    try{$click=$line | ConvertFrom-Json}catch{continue}
    if($click.at -lt $Since -or $click.at -gt $Now){continue}
-   for($slot=0;$slot -lt 3;$slot++){
-    $centerX=$bounds.Width/2+$H*(-0.4713+0.3413*$slot)
-    if([Math]::Abs([double]$click.x-$centerX) -le $H*0.16 -and [double]$click.y -ge $H*0.28 -and [double]$click.y -le $H*0.56){$hits+=$slot}
+   for($slot=0;$slot -lt $count;$slot++){
+    $centerX=$bounds.Width/2+$H*($offsetX+0.3413*$slot)+($H*0.302)/2
+    if([Math]::Abs([double]$click.x-$centerX) -le $H*0.151 -and [double]$click.y -ge $H*0.14 -and [double]$click.y -le $H*0.50){$hits+=$slot}
    }
   }
   $unique=@($hits | Select-Object -Unique)
@@ -210,12 +212,13 @@ function Get-JinbaoClickSlot([string]$Path,[long]$Since,[long]$Now){
  return $null
 }
 
-function Get-JinbaoCardSlotAt([int]$x,[int]$y){
+function Get-JinbaoCardSlotAt([int]$x,[int]$y,[int]$count=3){
   try{
     $bounds=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $H=[double]$bounds.Height
-    for($slot=0;$slot -lt 3;$slot++){
-      $left=$bounds.Width/2+$H*(-0.4713+0.3413*$slot)
+    $offsetX=if($count -eq 4){-0.661}else{-0.4713}
+    for($slot=0;$slot -lt $count;$slot++){
+      $left=$bounds.Width/2+$H*($offsetX+0.3413*$slot)
       $centerX=$left+($H*0.302)/2
       if([Math]::Abs([double]$x-$centerX) -le $H*0.151 -and [double]$y -ge $H*0.14 -and [double]$y -le $H*0.50){return $slot}
     }
@@ -225,6 +228,7 @@ function Get-JinbaoCardSlotAt([int]$x,[int]$y){
 function Invoke-JinbaoCardWatch {
  param(
   [Parameter(Mandatory=$true)][scriptblock]$Capture,
+  [int]$CardCount=3,
   [int]$TimeoutMs=20000,
   [double]$Threshold=8.0,
   [string]$ClickLog='',
@@ -233,8 +237,9 @@ function Invoke-JinbaoCardWatch {
   [scriptblock]$Sleep={ param($ms) Start-Sleep -Milliseconds $ms },
   [switch]$KeepFrames
 )
+ $count=[Math]::Max(2,[Math]::Min(4,$CardCount))
  $baseline=$null;$previous=$null;$picked=$null;$candidate=$null;$streak=0;$frames=0;$baselineFrames=$null;$lastFrames=$null;$baselineAt=0;$closedStreak=0;$hoverPicked=$null;$hoverLost=0;$clickedSlot=$null;$mouseDown=$false
- $peak=@(0.0,0.0,0.0)
+ $peak=@(0.0)*$count
  $startedAt=& $Clock
  $reason='undecided'
 
@@ -242,7 +247,7 @@ function Invoke-JinbaoCardWatch {
   $frame=$null
   try{
    $frame=& $Capture
-   if(-not $frame -or @($frame).Count -lt 3){ $reason='no-frame'; break }
+   if(-not $frame -or @($frame).Count -lt 2){ $reason='no-frame'; break }
    $frames++
   # 游戏点击不会写入 overlay-clicks；直接轮询鼠标左键，按卡片位置映射到 slot。
   if($ClickLog -and $null -eq $clickedSlot){
@@ -250,7 +255,7 @@ function Invoke-JinbaoCardWatch {
       $down=(([JinbaoCardWatch]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0)
       if($down -and -not $mouseDown){
         $pos=[System.Windows.Forms.Cursor]::Position
-        $slot=Get-JinbaoCardSlotAt $pos.X $pos.Y
+        $slot=Get-JinbaoCardSlotAt $pos.X $pos.Y $count
         if($null -ne $slot){ $clickedSlot=$slot }
       }
       $mouseDown=$down
@@ -258,13 +263,13 @@ function Invoke-JinbaoCardWatch {
     if($null -ne $clickedSlot){ $picked=$clickedSlot;$reason='mouse-click';break }
   }
    $signatures=@()
-   for($i=0;$i -lt 3;$i++){ $signatures+=,[JinbaoCardWatch]::Signature($frame[$i]) }
+   for($i=0;$i -lt $count;$i++){ $signatures+=,[JinbaoCardWatch]::Signature($frame[$i]) }
 
    if(-not $baseline){
     # 基线必须取自静止的面板：连续两帧差异都很小才认，避免在动画中间取基线。
     if($previous){
      $settled=$true
-     for($i=0;$i -lt 3;$i++){ if([JinbaoCardWatch]::Difference($signatures[$i],$previous[$i]) -gt 2.0){ $settled=$false } }
+     for($i=0;$i -lt $count;$i++){ if([JinbaoCardWatch]::Difference($signatures[$i],$previous[$i]) -gt 2.0){ $settled=$false } }
      if($settled){
     $baseline=$signatures
     if($KeepFrames -and -not $baselineFrames){ $baselineFrames=@(); foreach($bmp in $frame){ $baselineFrames+=,$bmp.Clone() } }
@@ -274,19 +279,19 @@ function Invoke-JinbaoCardWatch {
     continue
    }
 
-   $diff=@(0.0,0.0,0.0)
-   for($i=0;$i -lt 3;$i++){
+   $diff=@(0.0)*$count
+   for($i=0;$i -lt $count;$i++){
     $diff[$i]=[JinbaoCardWatch]::Difference($signatures[$i],$baseline[$i])
     if($diff[$i] -gt $peak[$i]){ $peak[$i]=$diff[$i] }
    }
    $max=0.0;$argmax=0
-   for($i=0;$i -lt 3;$i++){ if($diff[$i] -gt $max){ $max=$diff[$i];$argmax=$i } }
+   for($i=0;$i -lt $count;$i++){ if($diff[$i] -gt $max){ $max=$diff[$i];$argmax=$i } }
    $quiet=0
-   for($i=0;$i -lt 3;$i++){ if($i -ne $argmax -and $diff[$i] -lt ($max/3)){ $quiet++ } }
+   for($i=0;$i -lt $count;$i++){ if($i -ne $argmax -and $diff[$i] -lt ($max/3)){ $quiet++ } }
    # 第二名与绝对下限：真实面板里一次选择常让多张卡同时变化，旧的"其它卡必须小于最大值/3"
    # 太严，实测明明有明显赢家（76.1 比 28.4）也判不出。改为"领先次大值 1.6 倍且高于 12"。
    $second=0.0
-   for($i=0;$i -lt 3;$i++){ if($i -ne $argmax -and $diff[$i] -gt $second){ $second=$diff[$i] } }
+   for($i=0;$i -lt $count;$i++){ if($i -ne $argmax -and $diff[$i] -gt $second){ $second=$diff[$i] } }
    # 区域改成整张卡后，选中卡与次高卡常只差十几点（实测比值 1.2），只看比值太严：
  # 「比值达标」或「绝对领先 8 点」任一满足即可。
  $uniqueHover=($max -ge $Threshold -and $max -ge 12.0 -and (($max - $second) -ge 8.0 -or $max -ge ($second*1.6)))
@@ -324,11 +329,11 @@ function Invoke-JinbaoCardWatch {
 
  if($picked -eq $null -and $ClickLog){
   $clickSince=[long][Math]::Max([double]($startedAt-1500),[double]$baselineAt)
-  $clickSlot=Get-JinbaoClickSlot $ClickLog $clickSince ([long](& $Clock))
+  $clickSlot=Get-JinbaoClickSlot $ClickLog $clickSince ([long](& $Clock)) $count
   if($clickSlot -ne $null){ $picked=$clickSlot; $reason='click' }
  }
  if($picked -ne $null){ if($reason -ne 'click'){ $reason='sole-deviation' } } elseif($reason -eq 'undecided'){ $reason='timeout' }
- $best=0;for($i=1;$i -lt 3;$i++){ if($peak[$i] -gt $peak[$best]){ $best=$i } }
+ $best=0;for($i=1;$i -lt $count;$i++){ if($peak[$i] -gt $peak[$best]){ $best=$i } }
  return [pscustomobject]@{picked=$picked;reason=$reason;frames=$frames;peak=$peak;guess=$best;ms=((& $Clock)-$startedAt);baselineFrames=$baselineFrames;lastFrames=$lastFrames}
 }
 
@@ -384,6 +389,15 @@ function Invoke-JinbaoCardWatchSelfTest {
  }
  $results.staticUndecided=($null -eq $static.picked)
  $results.staticReason=$static.reason
+ # 城邦四选一：四张卡时槽位和判定仍必须工作
+ $script:selfTestFour=0
+ $four=Invoke-JinbaoCardWatch -CardCount 4 -TimeoutMs 5000 -SleepMs 0 -Sleep $quiet -Capture {
+ $script:selfTestFour++
+ $mark=($script:selfTestFour -ge 3 -and $script:selfTestFour -le 8)
+ ,@((New-JinbaoTestCard 90 $false),(New-JinbaoTestCard 90 $false),(New-JinbaoTestCard 90 $mark),(New-JinbaoTestCard 90 $false))
+ }
+ $results.fourCardPicked=$four.picked
+ $results.fourCard=($four.picked -eq 2)
  return [pscustomobject]$results
 }
 
@@ -400,6 +414,7 @@ if($MyInvocation.InvocationName -ne '.'){
   for($i=0;$i -lt $args.Count;$i++){
    if($args[$i] -eq '-TimeoutMs' -and $i+1 -lt $args.Count){ [int]::TryParse([string]$args[$i+1],[ref]$timeoutMs) | Out-Null }
    if($args[$i] -eq '-Threshold' -and $i+1 -lt $args.Count){ [double]::TryParse([string]$args[$i+1],[ref]$threshold) | Out-Null }
+if($args[$i] -eq '-CardCount' -and $i+1 -lt $args.Count){ [int]::TryParse([string]$args[$i+1],[ref]$cardCount) | Out-Null }
   }
   $payload=[ordered]@{picked=$null;reason='unavailable';frames=0;ms=0}
   try{
@@ -432,8 +447,8 @@ if($MyInvocation.InvocationName -ne '.'){
       $payload.reason='bounds_too_small'
      }else{
       $overlayRect=Get-JinbaoOverlayRect
-      $result=Invoke-JinbaoCardWatch -TimeoutMs $timeoutMs -Threshold $threshold -SleepMs 50 -KeepFrames -Capture {
-       Get-JinbaoCardFrame -width $width -height $height -originX $origin.X -originY $origin.Y -Hwnd $handle -OverlayRect $overlayRect
+      $result=Invoke-JinbaoCardWatch -TimeoutMs $timeoutMs -Threshold $threshold -SleepMs 50 -KeepFrames -CardCount $cardCount -Capture {
+       Get-JinbaoCardFrame -width $width -height $height -originX $origin.X -originY $origin.Y -Hwnd $handle -OverlayRect $overlayRect -CardCount $cardCount
       }
       $payload=[ordered]@{picked=$result.picked;reason=$result.reason;frames=$result.frames;ms=$result.ms;peak=$result.peak;guess=$result.guess}
       # Undecided rounds are always kept because the tie-break needs the frames. Setting

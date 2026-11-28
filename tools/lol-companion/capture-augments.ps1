@@ -166,6 +166,37 @@ public static class JinbaoChatSignature {
   return @{width=$width;height=$height;lines=$lines}
  }finally{if($software){$software.Dispose()};$stream.Dispose()}
  }
+function Read-JinbaoCardTitles([Drawing.Bitmap]$bitmap,[int]$count){
+  $w=[int]($bitmap.Height*0.32);$h=[int]($bitmap.Height*0.12);$gutter=36;$stride=$h*$count+$gutter
+  $offsetX=if($count -eq 4){-0.661}else{-0.4803}
+  $strip=[Drawing.Bitmap]::new($w*$count,$stride*$count)
+  $graphics=[Drawing.Graphics]::FromImage($strip)
+  $bytes=[IO.MemoryStream]::new()
+  try{
+    $graphics.Clear([Drawing.Color]::Black)
+    for($slot=0;$slot -lt $count;$slot++){
+      $crop=$null;$enlarged=$null
+      try{
+        $x=[int]($bitmap.Width/2+$bitmap.Height*($offsetX+0.3413*$slot));$y=[int]($bitmap.Height*0.342)
+        $rect=[Drawing.Rectangle]::new($x,$y,$w,$h)
+        $crop=$bitmap.Clone($rect,$bitmap.PixelFormat)
+        $enlarged=[Drawing.Bitmap]::new($crop,[Drawing.Size]::new($w*3,$h*3))
+        $graphics.DrawImage($enlarged,0,$slot*$stride)
+      }finally{if($crop){$crop.Dispose()};if($enlarged){$enlarged.Dispose()}}
+    }
+    $strip.Save($bytes,[Drawing.Imaging.ImageFormat]::Bmp)
+    $local=Read-OcrImage $bytes.ToArray()
+    $lines=@()
+    foreach($line in $local.lines){
+      $slot=[int][Math]::Floor($line.y/$stride)
+      if($slot -ge 0 -and $slot -lt $count -and ($line.y-$slot*$stride) -lt $h*3){
+        $x=[int]($bitmap.Width/2+$bitmap.Height*($offsetX+0.3413*$slot));$y=[int]($bitmap.Height*0.342)
+        $lines+=@{text=$line.text;x=($x+$line.x/3);y=($y+($line.y-$slot*$stride)/3);slot=$slot}
+      }
+    }
+    return $lines
+  }finally{$bytes.Dispose();$graphics.Dispose();$strip.Dispose()}
+}
 function Save-JinbaoAugmentFrames($bitmap,$lines){
  try{
   if($env:JINBAO_AUGMENT_FRAMES -eq '0'){return}
@@ -177,7 +208,7 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
   $global:JinbaoAugmentFrameTimes=@($global:JinbaoAugmentFrameTimes|Where-Object{($now-$_) -lt 60000})
   if($global:JinbaoAugmentFrameTimes.Count -ge 8){return}
   # 只保留看起来像卡名的行（含中文、2–12 字），否则会把 HUD 噪声也存下来。
-  $valid=@($lines | Where-Object { $_.text -match '[\u4e00-\u9fff]' -and ([string]$_.text).Length -ge 2 -and ([string]$_.text).Length -le 12 -and [int]$_.slot -ge 0 -and [int]$_.slot -le 2 })
+  $valid=@($lines | Where-Object { $_.text -match '[\u4e00-\u9fff]' -and ([string]$_.text).Length -ge 2 -and ([string]$_.text).Length -le 12 -and [int]$_.slot -ge 0 -and [int]$_.slot -le 3 })
   if($valid.Count -lt 2){return}
   if(@($valid | ForEach-Object {[int]$_.slot} | Select-Object -Unique).Count -lt 2){return}
   $global:JinbaoAugmentFrameTimes+=$now
@@ -187,7 +218,7 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
   $H=[double]$bitmap.Height
   foreach($line in @($valid)){
    $slot=[int]$line.slot
-   if($slot -lt 0 -or $slot -gt 2){continue}
+   if($slot -lt 0 -or $slot -gt 3){continue}
    $x=[int]([double]$line.x-$H*0.05);$y=[int]([double]$line.y-$H*0.03)
    Save-JinbaoVisionJpeg $bitmap $x $y ([int]($H*0.36)) ([int]($H*0.16)) (Join-Path $dir ('slot'+$slot+'.jpg'))
   }
@@ -261,7 +292,20 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
     }
    }finally{$stripBytes.Dispose()}
   }finally{$stripGraphics.Dispose();$strip.Dispose()}
-  if($titleLines.Count -ge 2){Save-JinbaoAugmentFrames $inputBitmap $titleLines}
+  # 城邦事件会出现 4 选 1：三卡条只切到前三张，补一次四卡条 OCR。
+$slotCount=@($titleLines|ForEach-Object{[int]$_.slot}|Select-Object -Unique).Count
+$cardCount=3
+if($slotCount -ge 3){
+  $cache=$global:JinbaoFourCardCache
+  if($cache -and $cache.sig -eq $titleSig){$four=@($cache.lines)}
+  else{
+    $four=@(Read-JinbaoCardTitles $inputBitmap 4)
+    $global:JinbaoFourCardCache=@{sig=$titleSig;lines=$four}
+  }
+  $fourSlots=@($four|ForEach-Object{[int]$_.slot}|Select-Object -Unique).Count
+  if($fourSlots -ge 4){$titleLines=$four;$slotCount=$fourSlots;$cardCount=4}
+}
+if($titleLines.Count -ge 2){Save-JinbaoAugmentFrames $inputBitmap $titleLines}
   # Chat text is small and low contrast, and whole-frame OCR mangles CJK there
   # ("已终结了" -> "已 终 了", "无人能挡" -> "无人能了"). Crop the chat box and
   # enlarge it exactly like the card titles, then map the boxes back so the
@@ -391,7 +435,7 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
   }
   $chatMs=$captureWatch.ElapsedMilliseconds-$chatStart
  }finally{if($inputBitmap){$inputBitmap.Dispose()};$inputStream.Dispose()}
- @{available=$true;ocrAvailable=$true;foreground=$true;capturedAt=$capturedAt;allyHud=$allyHud;focus=$Focus;captureBackend=$captureBackend;chatLines=@($chatLines).Count;chatOnly=@($chatLines);timings=@{captureMs=$pixelMs;hudMs=$hudMs;ocrMs=$captureWatch.ElapsedMilliseconds-$pixelMs-$hudMs;chatMs=$chatMs;totalMs=$captureWatch.ElapsedMilliseconds};width=$frame.width;height=$frame.height;lines=$frame.lines;chatLineCount=@($chatLines).Count;chatError=$chatError;chatDebug=$chatDebug;chatReuse=$chatReuse;chatSigMs=$chatSigMs;chatMergeMs=$chatMergeMs;titleReuse=$titleReuse;titleSigMs=$titleSigMs;titleLines=$titleLines;method=$(if($Focus -eq 'titles'){'card-strip-fast'}else{'full-and-card-strip+chat'});cardLayout='stacked-title-regions'} | ConvertTo-Json -Depth 6 -Compress
+ @{available=$true;ocrAvailable=$true;foreground=$true;capturedAt=$capturedAt;allyHud=$allyHud;focus=$Focus;cardCount=$cardCount;captureBackend=$captureBackend;chatLines=@($chatLines).Count;chatOnly=@($chatLines);timings=@{captureMs=$pixelMs;hudMs=$hudMs;ocrMs=$captureWatch.ElapsedMilliseconds-$pixelMs-$hudMs;chatMs=$chatMs;totalMs=$captureWatch.ElapsedMilliseconds};width=$frame.width;height=$frame.height;lines=$frame.lines;chatLineCount=@($chatLines).Count;chatError=$chatError;chatDebug=$chatDebug;chatReuse=$chatReuse;chatSigMs=$chatSigMs;chatMergeMs=$chatMergeMs;titleReuse=$titleReuse;titleSigMs=$titleSigMs;titleLines=$titleLines;method=$(if($Focus -eq 'titles'){'card-strip-fast'}else{'full-and-card-strip+chat'});cardLayout='stacked-title-regions'} | ConvertTo-Json -Depth 6 -Compress
 
 }catch{
  if($engineReady){Write-Output '{"available":true,"foreground":false,"reason":"capture_failed"}'}

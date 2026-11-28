@@ -40,8 +40,11 @@ export function createAugmentObserver(names, emit, {now=Date.now,maxFrameAgeMs=4
     }
     return hit?{name:hit,exact:false}:null;
   };
-  let current=[null,null,null],history=[],round=0,misses=0,slots=[[],[],[]],anchors=null;
-  let pending=[null,null,null],suspended=null;
+  let cardCount=3;
+  const blank=()=>Array.from({length:cardCount},()=>null);
+  const blankSlots=()=>Array.from({length:cardCount},()=>[]);
+  let current=blank(),history=[],round=0,misses=0,slots=blankSlots(),anchors=null;
+  let pending=blank(),suspended=null;
   let zeroStreak=0;
   let firstPartialAt=null;
   let ignoreUntil=0;
@@ -51,7 +54,7 @@ let prePickNames=[];
 // Catalog gaps are reported once per match so the shipped list can be extended.
 const unknownNames=new Set();
   let lastValidAt=null,lastCapturedAt=null;
-  const clearPanel=()=>{current=[null,null,null];history=[];slots=[[],[],[]];anchors=null;pending=[null,null,null];misses=0;firstPartialAt=null;};
+  const clearPanel=()=>{current=blank();history=[];slots=blankSlots();anchors=null;pending=blank();misses=0;firstPartialAt=null;};
   const suspendPanel=at=>{suspended={current:[...current],history:[...history],round,slots:slots.map(s=>[...s]),anchors,at};clearPanel();};
   let diagnostic={recognized:0,method:'none'};
   return {
@@ -61,12 +64,17 @@ const unknownNames=new Set();
     // 否则残留文字会被当成同一轮的 reroll，污染排名与推荐。
     markPicked(){
       prePickNames=[...current].filter(Boolean);
-      suspended=null;current=[null,null,null];history=[];slots=[[],[],[]];anchors=null;
-      pending=[null,null,null];misses=0;firstPartialAt=null;ignoreUntil=now()+6000;
+      suspended=null;current=blank();history=[];slots=blankSlots();anchors=null;
+      pending=blank();misses=0;firstPartialAt=null;ignoreUntil=now()+6000;
       postPick=true;panelGap=false;
     },
     observe(frame){
-      if(!frame?.foreground || !frame.available || frame.panelOccluded===true){pending=[null,null,null];diagnostic={recognized:0,method:frame?.method??'none',...(frame?.panelOccluded?{reason:'scoreboard_visible'}:{})};return;}
+      if(!frame?.foreground || !frame.available || frame.panelOccluded===true){pending=blank();diagnostic={recognized:0,method:frame?.method??'none',...(frame?.panelOccluded?{reason:'scoreboard_visible'}:{})};return;}
+      const frameSlots=[...new Set((frame.titleLines??[]).filter(line=>Number.isInteger(line.slot)&&line.slot>=0&&line.slot<=3).map(line=>line.slot))];
+      const detectedCount=Number.isInteger(frame.cardCount)&&[3,4].includes(frame.cardCount)?frame.cardCount:(frameSlots.includes(3)?4:3);
+      if(detectedCount!==cardCount&&!current.some(Boolean)){
+        cardCount=detectedCount;current=blank();history=[];slots=blankSlots();pending=blank();anchors=null;misses=0;firstPartialAt=null;
+      }
       const at=now();
       // 选完后必须看到面板真正消失（标题不足 2 行）才允许下一轮，否则同一面板
       // 会在 6 秒后又被当成新的一轮（实测连出两次“捐赠”）。
@@ -79,12 +87,12 @@ const unknownNames=new Set();
         if(earlyNames.length>=3&&fresh.length>=2){postPick=false;panelGap=false;ignoreUntil=0;}
         else{
           if(((frame.titleLines??[]).length)<2)panelGap=true;
-          if(!panelGap||at<ignoreUntil){pending=[null,null,null];diagnostic={recognized:0,method:frame?.method??'none',reason:'post_pick_cooldown'};return;}
+          if(!panelGap||at<ignoreUntil){pending=blank();diagnostic={recognized:0,method:frame?.method??'none',reason:'post_pick_cooldown'};return;}
           postPick=false;
         }
       }
       if(frame.capturedAt!==undefined){
-        if(!Number.isFinite(frame.capturedAt)||at-frame.capturedAt>maxFrameAgeMs||frame.capturedAt>at+500){pending=[null,null,null];diagnostic={recognized:0,knownSlots:current.filter(Boolean).length,method:frame.method??'none',reason:'capture_stale'};return;}
+        if(!Number.isFinite(frame.capturedAt)||at-frame.capturedAt>maxFrameAgeMs||frame.capturedAt>at+500){pending=blank();diagnostic={recognized:0,knownSlots:current.filter(Boolean).length,method:frame.method??'none',reason:'capture_stale'};return;}
         if(lastCapturedAt!==null&&frame.capturedAt<=lastCapturedAt){diagnostic={...diagnostic,reason:'duplicate_capture'};return;}
         lastCapturedAt=frame.capturedAt;
       }
@@ -108,7 +116,7 @@ const unknownNames=new Set();
       // Once established, a missing neighbour cannot block a stable slot update.
       if(!anchors)for(const seed of found.filter(line=>line.source==='full')){
         const band=found.filter(line=>line.source==='full'&&Math.abs(line.y-seed.y)<frame.height*0.07).sort((a,b)=>a.x-b.x).filter((line,i,all)=>!all.slice(0,i).some(old=>old.name===line.name&&Math.abs(old.x-line.x)<frame.width*0.07));
-        if(band.length===3&&new Set(band.map(line=>line.name)).size===3&&band[1].x-band[0].x>frame.width*0.12&&band[2].x-band[1].x>frame.width*0.12){anchors=band.map(line=>({x:line.x/frame.width,y:line.y/frame.height}));break;}
+        if(band.length===cardCount&&new Set(band.map(line=>line.name)).size===cardCount&&band.every((line,i)=>i===0||line.x-band[i-1].x>frame.width*0.12)){anchors=band.map(line=>({x:line.x/frame.width,y:line.y/frame.height}));break;}
       }
       // The catalog is hand-maintained, so an augment it has not learned yet used to vanish
       // from the panel: 屹立不倒 was on a real panel and missing from the list, which showed up
@@ -168,7 +176,7 @@ function isLabelMerge(text){
       // 实测一局里冒出 85 个「未收录卡名」：面板带里还夹着界面文字，兜底太宽松会把它们
       // 当成卡名（「装备」就是这样混进三选一的）。只有在同帧至少已认出两张真卡的缺口上，
       // 才允许用未收录文字补那一个空槽。
-      const verifiedCount=found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<3).length;
+      const verifiedCount=found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<cardCount).length;
       const allowUnverified=verifiedCount>=2;
       const unverifiedAccepted=allowUnverified?unverified:[];
       for(const row of unverifiedAccepted){
@@ -176,8 +184,8 @@ function isLabelMerge(text){
        unknownNames.add(row.name);
        emit({kind:'augment_name_unknown',t:at,name:row.name,slot:row.slot,method:frame.method??'full'});
       }
-      const titles=[...found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<3),...unverifiedAccepted];
-      const candidates=[0,1,2].map(slot=>{
+      const titles=[...found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<cardCount),...unverifiedAccepted];
+      const candidates=Array.from({length:cardCount},(_,slot)=>slot).map(slot=>{
         // A catalogue name always wins over an unverified guess: a merged label such as
         // "速度功能" used to sit next to the real name in the same slot, which made the slot
         // ambiguous and the whole panel unrecognisable. Unverified text only fills empty slots.
@@ -195,7 +203,7 @@ function isLabelMerge(text){
       if(!current.some(Boolean)&&suspended&&at-suspended.at<90000&&candidates.filter((name,i)=>name&&name===suspended.current[i]).length>=2
           && candidates.every((name,i)=>!name||name===suspended.current[i]||suspended.slots[i].length<2)){
         ({current,history,round,slots,anchors}=suspended);suspended=null;misses=0;
-        emit({kind:'augment_offer',roll:round,reopened:true,options:current.map((name,slot)=>name?{name,slot,rerollsUsed:slots[slot].length-1}:null).filter(Boolean),seen:history});
+        emit({kind:'augment_offer',roll:round,cardCount,reopened:true,options:current.map((name,slot)=>name?{name,slot,rerollsUsed:slots[slot].length-1}:null).filter(Boolean),seen:history});
       }
       diagnostic={recognized,method:frame.method??'full',knownSlots:current.filter(Boolean).length};
       // A panel that never resolves into cards is the one failure the status line cannot
@@ -214,22 +222,22 @@ function isLabelMerge(text){
       // A new, stable title in an exhausted slot cannot be another reroll of
       // that old round. Require a second observation before reacquiring it.
       const exhaustedChanges=candidates.map((name,i)=>name&&current[i]&&name!==current[i]&&slots[i].length>=2?i:null).filter(i=>i!==null);
-      if(recognized===3&&new Set(candidates).size===3&&exhaustedChanges.length&&exhaustedChanges.every(i=>pending[i]?.name===candidates[i]&&pending[i].count>=1))suspendPanel(at);
+      if(recognized===cardCount&&new Set(candidates).size===cardCount&&exhaustedChanges.length&&exhaustedChanges.every(i=>pending[i]?.name===candidates[i]&&pending[i].count>=1))suspendPanel(at);
       // A single tooltip elsewhere in the game can contain an augment name.
       // Establish a panel from at least two distinct card slots, then track
       // each slot independently while the other cards are obscured.
       const distinctCount=new Set(candidates.filter(Boolean)).size;
-      if(!current.some(Boolean)&&distinctCount<2){pending=[null,null,null];return;}
+      if(!current.some(Boolean)&&distinctCount<2){pending=blank();return;}
       if(!recognized&&!titles.length){
-        pending=[null,null,null];
+        pending=blank();
         if(++misses>=5&&current.some(Boolean)){emit({kind:'augment_offer_closed',roll:round});suspendPanel(at);}
         return;
       }
       misses=0;
       const next=[...current],changed=[];
-      const titleSlots=new Set((frame.titleLines??[]).filter(line=>Number.isInteger(line.slot)&&line.slot>=0&&line.slot<=2).map(line=>line.slot));
+      const titleSlots=new Set((frame.titleLines??[]).filter(line=>Number.isInteger(line.slot)&&line.slot>=0&&line.slot<cardCount).map(line=>line.slot));
   // 精确命中（非形近字纠正）的标题槽位；卡条 OCR 的槽位归属可靠，可首帧直接认。
-  const exactTitleSlots=new Set(found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<=2&&!line.fuzzy).map(line=>line.slot));
+  const exactTitleSlots=new Set(found.filter(line=>line.source==='title'&&Number.isInteger(line.slot)&&line.slot>=0&&line.slot<cardCount&&!line.fuzzy).map(line=>line.slot));
   const strongFirstFrame=String(frame.method??'').includes('card-strip')&&exactTitleSlots.size>=2
    &&candidates.every((name,slot)=>!name||exactTitleSlots.has(slot));
   // 开局三选一常常只出现 1–2 帧就被点掉；2~3 张卡都精确命中时首帧直接发布。
@@ -239,7 +247,7 @@ function isLabelMerge(text){
       // and both unchanged neighbours are still visible. Otherwise require the
       // normal consecutive-frame confirmation.
       const changedSlots=candidates.map((name,slot)=>name&&current[slot]&&name!==current[slot]?slot:null).filter(slot=>slot!==null);
-      const corroborated=frame.cardLayout==='stacked-title-regions'&&recognized===3&&new Set(candidates).size===3&&changedSlots.length===1&&current.every(Boolean)
+      const corroborated=frame.cardLayout==='stacked-title-regions'&&recognized===cardCount&&new Set(candidates).size===cardCount&&changedSlots.length===1&&current.every(Boolean)
         ? changedSlots.filter(slot=>titles.some(title=>title.slot===slot&&title.name===candidates[slot]&&found.some(full=>full.source==='full'&&full.name===title.name&&Math.abs(full.x-title.x)<frame.width*.07&&Math.abs(full.y-title.y)<frame.height*.05))) : [];
       candidates.forEach((name,slot)=>{
         if(!name||name===current[slot]){pending[slot]=null;return;}
@@ -253,7 +261,7 @@ function isLabelMerge(text){
       if(!current.some(Boolean))round++;
       for(const slot of accepted){current[slot]=next[slot];slots[slot].push(next[slot]);pending[slot]=null;}
       history=[...new Set([...history,...current.filter(Boolean)])].slice(0,6);
-      emit({kind:'augment_offer',roll:round,reroll,options:current.map((name,slot)=>name?{name,slot,rerollsUsed:slots[slot].length-1}:null).filter(Boolean),seen:history,missingSlots:current.map((name,slot)=>name?null:slot).filter(slot=>slot!==null)});
+      emit({kind:'augment_offer',roll:round,cardCount,reroll,options:current.map((name,slot)=>name?{name,slot,rerollsUsed:slots[slot].length-1}:null).filter(Boolean),seen:history,missingSlots:current.map((name,slot)=>name?null:slot).filter(slot=>slot!==null)});
     },
   };
 }

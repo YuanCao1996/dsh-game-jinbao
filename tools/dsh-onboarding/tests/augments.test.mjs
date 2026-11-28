@@ -442,3 +442,16 @@ test('a new augment offer clears the previous round picked notice',()=>{
   assert.equal((s.notices??[]).some(n=>String(n.key).startsWith('aug-picked:')),false,'新面板出现后不能继续显示上一轮已选');
 });
 
+test('a four-card city-state panel keeps all four augment slots',()=>{
+  const names=['渴血','狂热者','重量级打击手','坚不可破','第五','第六'];
+  const output=[],observer=createAugmentObserver(names,e=>output.push(e));
+  const frame={available:true,foreground:true,width:1920,height:1080,cardCount:4,cardLayout:'stacked-title-regions',
+    titleLines:names.slice(0,4).map((text,slot)=>({text,slot,x:300+slot*350,y:430})),lines:[]};
+  observer.observe(frame);observer.observe(frame);
+  assert.deepEqual(output.at(-1).options.map(o=>o.name),names.slice(0,4));
+  assert.equal(output.at(-1).cardCount,4);
+  const s=initialOverlayState();s.game='lol';s.me.champion='安妮';
+  applyOverlayEvent(s,{game:'lol',kind:'augment_offer',roll:1,options:names.slice(0,4).map((name,slot)=>({name,slot}))},'game');
+  assert.equal(s.offers.length,4);
+  assert.match(overlayView(s).augmentOfferText,/四选一/);
+});

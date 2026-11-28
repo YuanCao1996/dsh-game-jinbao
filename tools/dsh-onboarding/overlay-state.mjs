@@ -345,7 +345,7 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
     }
     if((event.roll!=null&&event.roll!==state.offerRound)||!state.offers.length)state.offerHistory=[];
     state.offerRound=event.roll??state.offerRound;
-    state.offers=list(event.options??event.cards??event.augments).slice(0,3);
+    state.offers=list(event.options??event.cards??event.augments).slice(0,4);
     const previousRoll=state.augmentRecommendation?.roll;
     if(event.roll!=null&&previousRoll!=null&&String(event.roll)!==String(previousRoll))state.augmentRecommendation=null;
     state.offerWasReroll=event.reroll===true;
@@ -880,7 +880,7 @@ const playerRows = players.map(p => {
       // 三个候选按游戏面板的「左/中/右」排位输出：玩家一眼能对上说的是哪张卡，
       // 重掷时只有对应位置的内容变化，消息仍是同一条（按轮次 upsert，不新增）。
       const slotLabels=['左','中','右'];
-      const slots=(state.offers??[]).slice(0,3).map((offer,index)=>{
+      const slots=(state.offers??[]).slice(0,4).map((offer,index)=>{
         const raw=offer?.name??offerNames([offer])[0]??'';
         const row=rankOf.get(raw)??null;
         return {
@@ -919,15 +919,16 @@ const playerRows = players.map(p => {
       // 窄条一行放不下 30 个字：标题只给推荐，三张卡按 2+1 拆成短行。
       const slotLine = entry => entry.slot + '·' + (entry.name || '待识别') + ' ' + entry.rank;
       const recommend = bestSlot ? bestSlot.entry.name + ' ' + bestSlot.entry.rank : '建议刷新';
-      state.augmentOfferText = [
-        '海克斯三选一 · 推荐 ' + recommend,
-        slots.slice(0, 2).map(slotLine).join(' / '),
-        slots.length > 2 ? slotLine(slots[2]) : '',
-      ].filter(Boolean).join('\n');
+      const slotRows=[];
+for(let i=0;i<slots.length;i+=2)slotRows.push(slots.slice(i,i+2).map(slotLine).join(' / '));
+state.augmentOfferText = [
+'海克斯'+(slots.length===4?'四选一':'三选一')+' · 推荐 ' + recommend,
+...slotRows,
+].filter(Boolean).join('\n');
       noticeUpsert(state,roundKey,{
         at:Date.now(),stage:'augment',dimension:'augment',
         slots,
-        text:'海克斯三选一 · '+champName+'排名',
+        text:'海克斯'+(slots.length===4?'四选一':'三选一')+' · '+champName+'排名',
         brief:offerBrief.slice(0,90),
       });
     }
@@ -1466,7 +1467,7 @@ async function performRefresh() {
     // 此时 errors 为空并不代表恢复，不能把「检索失败」悄悄清掉（测试与实际都会看到闪烁）。
     const previousFailure={failed:knowledge.failed===true,message:knowledge.message??''};
     try {
-      const offered = offerNames(state.offers).slice(0,3);
+      const offered = offerNames(state.offers).slice(0,4);
       const base = async () => {
         if(selecting||!champion||(!force&&(cache.baseLoaded||Date.now()<(cache.baseRetryAt??0))))return;
         // 选完英雄后首次查询常常落空（名字还没解析好），15 秒的重试间隔让页面空着很久。
@@ -1508,7 +1509,7 @@ async function performRefresh() {
       // 无条件补查会让首次查询多打请求（既有用例断言了检索次数）。
       const rerolled=(state.offers??[]).some(offer=>offer&&(offer.reroll===true||Number(offer.rerollsUsed??0)>0));
       if(game==='lol'&&champion&&rerolled){
-        const offered=offerNames(state.offers).slice(0,3);
+        const offered=offerNames(state.offers).slice(0,4);
         const known=new Set(cache.rows.map(row=>row?.name).filter(Boolean));
         const need=offered.filter(name=>!known.has(name)&&!cache.optionRanked?.has(name));
         await Promise.all(need.map(async name=>{
