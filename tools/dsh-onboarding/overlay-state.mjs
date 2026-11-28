@@ -336,6 +336,8 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
   }
   if (event.kind === 'player_stats') state.playerStats = list(event.rows);
   if (event.kind === 'augment_offer') {
+    // 新一轮面板出现后，上一轮的“已选”通知不能继续代表当前轮。
+    state.notices=(state.notices??[]).filter(n=>!String(n.key??'').startsWith('aug-picked:'));
     // 轮次变化说明上一轮已结束：把待确认的已选落账；同轮刷新则视为误判丢弃。
     if(state.pendingPick){
       const sameRoll=event.roll==null||state.pendingPick.roll==null||event.roll===state.pendingPick.roll;
@@ -930,8 +932,10 @@ const playerRows = players.map(p => {
       });
     }
     // 2) 已选：识别到新的强化
+    const offerOpen=Array.isArray(state.offers)&&state.offers.some(Boolean);
+    if(offerOpen)state.notices=(state.notices??[]).filter(n=>!String(n.key??'').startsWith('aug-picked:'));
     const picked=owned.at(-1);
-    if(picked){
+    if(picked&&!offerOpen){
       const row=ranked.find(r=>r.name===picked);
       noticePush(state,'aug-picked:'+picked,{
         at:Date.now(),stage:'augment',dimension:'augment',

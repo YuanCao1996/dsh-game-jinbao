@@ -427,3 +427,18 @@ test('post-pick cooldown still accepts a clearly new augment round',()=>{
   assert.equal(output.length,before+1,'新面板必须在冷却期内被接受');
   assert.deepEqual(output.at(-1).options.map(o=>o.name),['面包和奶酪','无尽大杀四方','易损']);
 });
+
+test('a new augment offer clears the previous round picked notice',()=>{
+  const s=initialOverlayState();s.game='lol';s.match='one';s.me.champion='安妮';
+  let at=1000;const emit=event=>applyOverlayEvent(s,{game:'lol',match:'one',t:++at,...event},'one');
+  emit({kind:'game_start',me:{champion:'安妮'}});
+  emit({kind:'augment_offer',roll:1,options:[{name:'弹球',slot:0},{name:'循环往复',slot:1},{name:'易损',slot:2}]});
+  emit({kind:'augment_offer_closed',roll:1});
+  emit({kind:'augment_picked',who:'self',name:'弹球',augment:'弹球',roll:1,source:'vision-click',confidence:'high'});
+  overlayView(s);
+  assert.ok((s.notices??[]).some(n=>String(n.key).startsWith('aug-picked:')),'上一轮选中后应有通知');
+  emit({kind:'augment_offer',roll:2,options:[{name:'面包和奶酪',slot:0},{name:'无尽大杀四方',slot:1},{name:'易损',slot:2}]});
+  overlayView(s);
+  assert.equal((s.notices??[]).some(n=>String(n.key).startsWith('aug-picked:')),false,'新面板出现后不能继续显示上一轮已选');
+});
+
