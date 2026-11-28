@@ -46,6 +46,7 @@ export function createAugmentObserver(names, emit, {now=Date.now,maxFrameAgeMs=4
   let firstPartialAt=null;
   let ignoreUntil=0;
   let postPick=false;
+let prePickNames=[];
   let panelGap=false;
 // Catalog gaps are reported once per match so the shipped list can be extended.
 const unknownNames=new Set();
@@ -59,6 +60,7 @@ const unknownNames=new Set();
     // 选出强化后面板会关闭，但 HUD/提示里仍可能残留强化名；先静默 6 秒，
     // 否则残留文字会被当成同一轮的 reroll，污染排名与推荐。
     markPicked(){
+      prePickNames=[...current].filter(Boolean);
       suspended=null;current=[null,null,null];history=[];slots=[[],[],[]];anchors=null;
       pending=[null,null,null];misses=0;firstPartialAt=null;ignoreUntil=now()+6000;
       postPick=true;panelGap=false;
@@ -69,9 +71,17 @@ const unknownNames=new Set();
       // 选完后必须看到面板真正消失（标题不足 2 行）才允许下一轮，否则同一面板
       // 会在 6 秒后又被当成新的一轮（实测连出两次“捐赠”）。
       if(postPick){
-        if(((frame.titleLines??[]).length)<2)panelGap=true;
-        if(!panelGap||at<ignoreUntil){pending=[null,null,null];diagnostic={recognized:0,method:frame?.method??'none',reason:'post_pick_cooldown'};return;}
-        postPick=false;
+        // 选完强化后新面板可能 5 秒内就出现；旧逻辑会整轮漏掉。
+        // 只要看清 3 张与刚选轮次不同的新卡，立即当作新一轮，不再等满 6 秒冷却。
+        const early=[...(frame.titleLines??[])].map(line=>resolveName(line.text)).filter(Boolean);
+        const earlyNames=[...new Set(early.map(hit=>hit.name))];
+        const fresh=earlyNames.filter(name=>!prePickNames.includes(name));
+        if(earlyNames.length>=3&&fresh.length>=2){postPick=false;panelGap=false;ignoreUntil=0;}
+        else{
+          if(((frame.titleLines??[]).length)<2)panelGap=true;
+          if(!panelGap||at<ignoreUntil){pending=[null,null,null];diagnostic={recognized:0,method:frame?.method??'none',reason:'post_pick_cooldown'};return;}
+          postPick=false;
+        }
       }
       if(frame.capturedAt!==undefined){
         if(!Number.isFinite(frame.capturedAt)||at-frame.capturedAt>maxFrameAgeMs||frame.capturedAt>at+500){pending=[null,null,null];diagnostic={recognized:0,knownSlots:current.filter(Boolean).length,method:frame.method??'none',reason:'capture_stale'};return;}

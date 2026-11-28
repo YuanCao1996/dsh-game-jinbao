@@ -414,3 +414,16 @@ test('只有部分是标签的名字仍然可以收录（避免误杀真实强�
   const names = (offer?.options ?? []).map((option) => option.name);
   assert.ok(names.includes('伤害射手'), '含有标签但整体不全是标签，应保留');
 });
+
+test('post-pick cooldown still accepts a clearly new augment round',()=>{
+  const output=[],names=['面包和奶酪','无尽大杀四方','易损','弹球','循环往复','缩小引擎'];
+  const observer=createAugmentObserver(names,e=>output.push(e));
+  const frame=choices=>({available:true,foreground:true,width:1920,height:1080,cardLayout:'stacked-title-regions',titleLines:choices.map((text,slot)=>({text,slot,x:500+slot*370,y:430})),lines:[]});
+  observer.observe(frame(['弹球','循环往复','易损']));
+  assert.deepEqual(output.at(-1).options.map(o=>o.name),['弹球','循环往复','易损']);
+  observer.markPicked();
+  const before=output.length;
+  observer.observe(frame(['面包和奶酪','无尽大杀四方','易损']));
+  assert.equal(output.length,before+1,'新面板必须在冷却期内被接受');
+  assert.deepEqual(output.at(-1).options.map(o=>o.name),['面包和奶酪','无尽大杀四方','易损']);
+});
