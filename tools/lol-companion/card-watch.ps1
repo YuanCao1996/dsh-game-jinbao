@@ -219,7 +219,7 @@ function Invoke-JinbaoCardWatch {
   [scriptblock]$Sleep={ param($ms) Start-Sleep -Milliseconds $ms },
   [switch]$KeepFrames
 )
- $baseline=$null;$previous=$null;$picked=$null;$candidate=$null;$streak=0;$frames=0;$baselineFrames=$null;$lastFrames=$null;$baselineAt=0;$closedStreak=0
+ $baseline=$null;$previous=$null;$picked=$null;$candidate=$null;$streak=0;$frames=0;$baselineFrames=$null;$lastFrames=$null;$baselineAt=0;$closedStreak=0;$hoverPicked=$null;$hoverLost=0
  $peak=@(0.0,0.0,0.0)
  $startedAt=& $Clock
  $reason='undecided'
@@ -269,14 +269,22 @@ function Invoke-JinbaoCardWatch {
     # 高亮/入场动画不足以说明玩家选了哪张，实况里选中卡与第二名的峰值只差 1.6 倍。
     if($candidate -eq $argmax){ $streak++ } else { $candidate=$argmax;$streak=1 }
     $closedStreak=0
-    if($streak -ge 2){ $picked=$candidate }
+    if($streak -ge 2){
+      # 悬停/高亮动画不等于玩家已点选；线上带 ClickLog 时先记候选，等面板关闭再落账。
+      if($ClickLog){ $hoverPicked=$candidate;$hoverLost=0 }
+      else{ $picked=$candidate }
+    }
          }elseif($max -ge $Threshold -and $quiet -eq 0){
     # 三张一起大改：面板可能在关闭/淡出——也可能只是开局镜头、入场动画或整屏光照变化。
     # 必须连续两帧都如此、且基线已稳定一会儿，才认作真关闭（2026-11-19 第一次海克斯就死在单帧误判）。
     $closedStreak++
-    if($closedStreak -ge 2 -and ((& $Clock)-$baselineAt) -gt 900){ $reason='panel-closed';break }
+    if($closedStreak -ge 2 -and ((& $Clock)-$baselineAt) -gt 900){
+      if($ClickLog -and $hoverPicked -ne $null){ $picked=$hoverPicked;$reason='hover-then-closed';break }
+      $reason='panel-closed';break
+    }
    }else{
     $candidate=$null;$streak=0;$closedStreak=0
+    if($hoverPicked -ne $null){ $hoverLost++;if($hoverLost -ge 4){ $hoverPicked=$null;$hoverLost=0 } }
    }
   }finally{
    if($frame){
