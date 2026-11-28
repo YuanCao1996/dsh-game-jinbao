@@ -8,6 +8,7 @@
 
 if(-not('JinbaoCardWatch' -as [type])){
  Add-Type -AssemblyName System.Drawing
+ Add-Type -AssemblyName System.Windows.Forms
  Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System;
 using System.Drawing;
@@ -26,6 +27,7 @@ public static class JinbaoCardWatch {
  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr hwnd, System.Text.StringBuilder text, int max);
+ [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
 
  // 32x12 灰度缩略图：足以体现缩放/发光动画，又便宜到可以 20Hz 跑。
  public static byte[] Signature(Bitmap source) {
@@ -208,6 +210,18 @@ function Get-JinbaoClickSlot([string]$Path,[long]$Since,[long]$Now){
  return $null
 }
 
+function Get-JinbaoCardSlotAt([int]$x,[int]$y){
+  try{
+    $bounds=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    $H=[double]$bounds.Height
+    for($slot=0;$slot -lt 3;$slot++){
+      $left=$bounds.Width/2+$H*(-0.4713+0.3413*$slot)
+      $centerX=$left+($H*0.302)/2
+      if([Math]::Abs([double]$x-$centerX) -le $H*0.151 -and [double]$y -ge $H*0.14 -and [double]$y -le $H*0.50){return $slot}
+    }
+  }catch{}
+  return $null
+}
 function Invoke-JinbaoCardWatch {
  param(
   [Parameter(Mandatory=$true)][scriptblock]$Capture,
@@ -219,7 +233,7 @@ function Invoke-JinbaoCardWatch {
   [scriptblock]$Sleep={ param($ms) Start-Sleep -Milliseconds $ms },
   [switch]$KeepFrames
 )
- $baseline=$null;$previous=$null;$picked=$null;$candidate=$null;$streak=0;$frames=0;$baselineFrames=$null;$lastFrames=$null;$baselineAt=0;$closedStreak=0;$hoverPicked=$null;$hoverLost=0
+ $baseline=$null;$previous=$null;$picked=$null;$candidate=$null;$streak=0;$frames=0;$baselineFrames=$null;$lastFrames=$null;$baselineAt=0;$closedStreak=0;$hoverPicked=$null;$hoverLost=0;$clickedSlot=$null;$mouseDown=$false
  $peak=@(0.0,0.0,0.0)
  $startedAt=& $Clock
  $reason='undecided'
@@ -230,6 +244,19 @@ function Invoke-JinbaoCardWatch {
    $frame=& $Capture
    if(-not $frame -or @($frame).Count -lt 3){ $reason='no-frame'; break }
    $frames++
+  # 游戏点击不会写入 overlay-clicks；直接轮询鼠标左键，按卡片位置映射到 slot。
+  if($ClickLog -and $null -eq $clickedSlot){
+    try{
+      $down=(([JinbaoCardWatch]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0)
+      if($down -and -not $mouseDown){
+        $pos=[System.Windows.Forms.Cursor]::Position
+        $slot=Get-JinbaoCardSlotAt $pos.X $pos.Y
+        if($null -ne $slot){ $clickedSlot=$slot }
+      }
+      $mouseDown=$down
+    }catch{}
+    if($null -ne $clickedSlot){ $picked=$clickedSlot;$reason='mouse-click';break }
+  }
    $signatures=@()
    for($i=0;$i -lt 3;$i++){ $signatures+=,[JinbaoCardWatch]::Signature($frame[$i]) }
 
@@ -279,7 +306,7 @@ function Invoke-JinbaoCardWatch {
     # 必须连续两帧都如此、且基线已稳定一会儿，才认作真关闭（2026-11-19 第一次海克斯就死在单帧误判）。
     $closedStreak++
     if($closedStreak -ge 2 -and ((& $Clock)-$baselineAt) -gt 900){
-      if($ClickLog -and $hoverPicked -ne $null){ $picked=$hoverPicked;$reason='hover-then-closed';break }
+      # ClickLog 路径只相信真实点击；悬停候选不能落账，否则会把“看过但没点”的卡记成已选。
       $reason='panel-closed';break
     }
    }else{
