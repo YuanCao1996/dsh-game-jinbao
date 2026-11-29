@@ -710,6 +710,21 @@ if(detailUrl.pathname==='/api/highlights'&&req.method==='GET'){send(res,200,{ena
  if(req.url==='/api/diagnostics'&&req.method==='GET'){send(res,200,diagnostics?.status()??{recording:false,supported:false});return;}
    if(req.url==='/api/diagnostics/mark'&&req.method==='POST'&&diagnostics){const value=await body(req,1024);send(res,200,diagnostics.mark(value.kind));return;}
    if(req.url==='/api/diagnostics/export'&&req.method==='GET'&&diagnostics){res.setHeader('Content-Disposition','attachment; filename="jinbao-diagnostics.json"');send(res,200,await diagnostics.export());return;}
+  if(req.url==='/api/diagnostics/upload'&&req.method==='POST'&&diagnostics){
+    const token=await resolve('cloud');
+    if(!token)throw error(401);
+    const data=await diagnostics.export();
+    let version=null;try{version=JSON.parse(await readFile(join(stateDir,'launcher-state.json'),'utf8')).version??null;}catch{}
+    const payload={format:'jinbao-diagnostics-v1',createdAt:Date.now(),runtime:runtimeId??null,version,platform:process.platform,arch:process.arch,diagnostics:data};
+    const encoded=JSON.stringify(payload);
+    if(Buffer.byteLength(encoded)>12*1024*1024)throw error(413);
+    let response;
+    try{response=await fetchImpl(new URL('/desktop/agent-preview/diagnostics',service),{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:encoded,signal:AbortSignal.timeout(30000)});}
+    catch{throw error(503);}
+    let result=null;try{result=await response.json();}catch{}
+    if(!response.ok)throw error(response.status===429?429:502);
+    send(res,200,{accepted:true,id:typeof result?.id==='string'?result.id:null,at:Number(result?.at)||Date.now(),bytes:Buffer.byteLength(encoded)});return;
+  }
    const memoryPage=/^\/api\/memory\/(lol|wzry|generic)$/.exec(req.url);
    if(memoryPage&&req.method==='GET'){send(res,200,{game:memoryPage[1],preferences:await memories.list(memoryPage[1])});return;}
    if(req.url==='/api/overlay'&&req.method==='GET'){send(res,200,overlay.view());return;}

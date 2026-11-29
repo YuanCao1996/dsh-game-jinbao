@@ -95,3 +95,20 @@ test('diagnostic endpoints require the local nonce and export only the fixed ses
  new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
  assert.match(html,/标记问题时间/);assert.match(html,/导出诊断记录/);
 });
+
+test('diagnostic upload requires local nonce, uses the cloud token, and sends only the sanitized export',async t=>{
+const f=await fixture(t),values=new Map([['JINBAO_SERVICE_TOKEN','cloud-token']]),calls=[];
+const credentials={resolve:async k=>values.has(k)?{value:values.get(k)}:undefined,set:async(k,v)=>values.set(k,v),unset:async k=>values.delete(k)};
+const setup=await createSetupServer({stateDir:f.stateDir,port:0,credentials,diagnostics:f.d,runtimeId:'standalone',fetchImpl:async(url,options)=>{calls.push({url:String(url),options});return Response.json({accepted:true,id:'diag123',at:100});}});
+t.after(()=>setup.close());const [base,nonce]=setup.url.split('/#'),headers={'x-jinbao-setup':nonce};
+assert.equal((await fetch(base+'/api/diagnostics/upload',{method:'POST'})).status,403);
+const response=await fetch(base+'/api/diagnostics/upload',{method:'POST',headers});
+assert.equal(response.status,200);
+const result=await response.json();assert.equal(result.id,'diag123');
+assert.equal(calls.length,1);assert.match(calls[0].url,/\/desktop\/agent-preview\/diagnostics$/);
+assert.equal(calls[0].options.headers.Authorization,'Bearer cloud-token');
+const payload=JSON.parse(calls[0].options.body);
+assert.equal(payload.format,'jinbao-diagnostics-v1');
+assert.equal(payload.diagnostics.summary.schema,1);
+assert.doesNotMatch(calls[0].options.body,/private-account-match|Do not save me/);
+});
