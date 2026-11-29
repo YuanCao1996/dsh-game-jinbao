@@ -8,11 +8,11 @@ function Check($name,$ok){if(!$ok){throw "Countdown regression: $name"};Write-Ou
 function Prompt($id){return [pscustomobject]@{id=$id;title='选择确认';options=@([pscustomobject]@{name='A';label='A'},[pscustomobject]@{name='B';label='B'})}}
 $script:snapshot=[pscustomobject]@{confirmation=(Prompt 'one')}
 $script:confirmationTestNow=1000;Update-ConfirmationCountdown
-Check 'starts at 10 seconds' ($controls.ConfirmationTitle.Text -match '10 秒后默认确认')
+Check 'starts at 10 seconds' ($controls.ConfirmationTitle.Text -match '10 秒后标记未确认')
 $script:confirmationTestNow=2000;Update-ConfirmationCountdown
-Check 'refresh does not reset deadline' ($controls.ConfirmationTitle.Text -match '9 秒后默认确认')
+Check 'refresh does not reset deadline' ($controls.ConfirmationTitle.Text -match '9 秒后标记未确认')
 $script:confirmationTestNow=11000;Update-ConfirmationCountdown;Update-ConfirmationCountdown
-Check 'one default submission, first choice, distinct source' ($script:submitted.Count -eq 1 -and $script:submitted[0].name -eq 'A' -and $script:submitted[0].timeoutDefault)
+Check 'timeout dismisses without selecting a card' ($script:submitted.Count -eq 1 -and $script:submitted[0].dismiss -eq $true -and !$script:submitted[0].name)
 Check 'hides both confirmation surfaces' ($controls.ConfirmationPanel.Visibility -eq 'Collapsed' -and !$quickConfirm.IsOpen)
 $script:snapshot.confirmation=Prompt 'two';$script:confirmationTestNow=12000;Update-ConfirmationCountdown
 $script:confirmationHandledId='two';$script:confirmationTestNow=23000;Update-ConfirmationCountdown
@@ -21,7 +21,7 @@ $script:snapshot.confirmation=Prompt 'three';$script:confirmationTestNow=24000;U
 $script:displayMode='silent';$script:confirmationTestNow=35000;Update-ConfirmationCountdown
 Check 'hidden silent mode never auto accepts' ($script:submitted.Count -eq 1)
 $script:displayMode='large';$script:confirmationTestNow=36000;Update-ConfirmationCountdown
-Check 'unhide preserves remaining time' ($controls.ConfirmationTitle.Text -match '10 秒后默认确认')
+Check 'unhide preserves remaining time' ($controls.ConfirmationTitle.Text -match '10 秒后标记未确认')
 $script:snapshot.confirmation=$null;Update-ConfirmationCountdown
 Check 'cleared task drops countdown' (!$script:confirmationClockId)
 $button=[pscustomobject]@{Content='';Background='';Foreground='';BorderBrush='';BorderThickness=0}
@@ -31,6 +31,6 @@ $script:snapshot.confirmation=Prompt 'four';$script:confirmationTestNow=40000;Up
 $script:confirmationTestNow=49000;Update-ConfirmationCountdown
 $script:snapshot.confirmation.options=@([pscustomobject]@{name='B';label='B'},[pscustomobject]@{name='A';label='A'})
 Update-ConfirmationCountdown
-Check 'changed options reset visible default countdown' ($controls.ConfirmationTitle.Text -match '10 秒后默认确认')
+Check 'changed options reset visible default countdown' ($controls.ConfirmationTitle.Text -match '10 秒后标记未确认')
 $script:confirmationTestNow=59000;Update-ConfirmationCountdown
-Check 'adopts the newly displayed first choice only' ($script:submitted[-1].name -eq 'B')
+Check 'timeout dismisses instead of adopting the newly displayed choice' ($script:submitted[-1].dismiss -eq $true -and !$script:submitted[-1].name)

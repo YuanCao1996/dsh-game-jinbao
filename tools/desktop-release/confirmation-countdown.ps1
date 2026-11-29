@@ -29,14 +29,15 @@ function Update-ConfirmationCountdown {
  $script:confirmationPaused=$hidden;$script:confirmationLastTick=$now
  if($script:confirmationHandledId -eq $id){return}
  $seconds=[int][Math]::Max(0,[Math]::Min(10,[Math]::Ceiling(($script:confirmationDeadline-$now)/1000.0)))
- $text=[string]$prompt.title+' · '+$seconds+' 秒后默认确认'
+ $text=[string]$prompt.title+' · '+$seconds+' 秒后标记未确认'
  $controls.ConfirmationTitle.Text=$text
  if($script:quickConfirmationTitle){$script:quickConfirmationTitle.Text=$text}
  if(!$hidden -and $seconds -eq 0 -and !$script:confirmationJob){
   $options=@($prompt.options)
   if($options.Count -gt 0){
    $script:confirmationHandledId=$id
-   Start-Confirmation @{id=$id;name=[string]$options[0].name;timeoutDefault=$true}
+   # 玩家没有点选时不能把推荐项当成已选：超时只标记未确认，不写入选卡记录。
+   Start-Confirmation @{id=$id;dismiss=$true;timeoutDismiss=$true}
    $controls.ConfirmationPanel.Visibility='Collapsed';$quickConfirm.IsOpen=$false
   }
  }

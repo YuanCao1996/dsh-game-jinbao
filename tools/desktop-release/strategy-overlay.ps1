@@ -747,11 +747,11 @@ function Update-State {
    $script:confirmationId=$confirmId;$controls.ConfirmationChoices.Children.Clear()
    $controls.ConfirmationPanel.Visibility=if($confirmId){'Visible'}else{'Collapsed'}
    if($confirmId){
-    $controls.ConfirmationTitle.Text=[string]$confirmation.title+' · 10 秒后默认确认'
+    $controls.ConfirmationTitle.Text=[string]$confirmation.title+' · 10 秒后标记未确认'
     $choiceIndex=0
     foreach($option in $confirmation.options){
      $choice=New-Object Windows.Controls.Button;$choice.Content=[string]$option.label;$choice.Tag=[string]$option.name;$choice.FontSize=11
-     Set-ConfirmationChoiceStyle $choice $option ($choiceIndex -eq 0);$choiceIndex++
+     Set-ConfirmationChoiceStyle $choice $option $false;$choiceIndex++
      $choice.Add_Click({param($sender,$e) Start-Request 'confirm' @{id=$script:confirmationId;name=[string]$sender.Tag}})
      $controls.ConfirmationChoices.Children.Add($choice)|Out-Null
     }

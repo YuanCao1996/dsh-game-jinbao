@@ -20,7 +20,7 @@ function Show-QuickConfirmation($confirmation){
  $script:popupConfirmId=[string]$confirmation.id
  $script:popupConfirmKey=Get-ConfirmationChoiceKey $confirmation
  $border=New-Object Windows.Controls.Border;$border.Background='#F0172033';$border.CornerRadius='8';$border.Padding='8';$border.Width=360
- $stack=New-Object Windows.Controls.StackPanel;$title=New-Object Windows.Controls.TextBlock;$title.Text=[string]$confirmation.title+' · 10 秒后默认确认';$title.TextWrapping='Wrap';$title.Foreground='#FBBF24';$title.Margin='4';$stack.Children.Add($title)|Out-Null
+ $stack=New-Object Windows.Controls.StackPanel;$title=New-Object Windows.Controls.TextBlock;$title.Text=[string]$confirmation.title+' · 10 秒后标记未确认';$title.TextWrapping='Wrap';$title.Foreground='#FBBF24';$title.Margin='4';$stack.Children.Add($title)|Out-Null
  $script:quickConfirmationTitle=$title;$choiceIndex=0
  foreach($option in $confirmation.options){
   $button=New-Object Windows.Controls.Button;$button.Content=[string]$option.label;$button.Margin='3';$button.Padding='6';$button.Background='#29364E';$button.Foreground='#E2E8F0';$button.Tag=@{id=$script:popupConfirmId;name=[string]$option.name}
