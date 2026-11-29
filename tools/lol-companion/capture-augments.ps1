@@ -83,6 +83,24 @@ public static class JinbaoChatSignature {
  $engine=$global:JinbaoAugmentOcrEngine
  if(!$engine){$engine=[Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($language);$global:JinbaoAugmentOcrEngine=$engine}
  $engineReady=[bool]$engine
+# 卡片标题必须以本地强化名录校验；OCR 偶发读到 HUD 玩家名/英雄名时不能当卡名。
+$global:JinbaoAugmentNameSet=$null
+try{
+    $augmentNames=Get-Content (Join-Path $PSScriptRoot 'augment-names.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    if($augmentNames.Count -gt 0){
+        $global:JinbaoAugmentNameSet=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach($name in $augmentNames){
+            $normalized=(([string]$name -replace '\s+','') -replace '[·・：:，,。.!！?？\-]','')
+            if($normalized){[void]$global:JinbaoAugmentNameSet.Add($normalized)}
+        }
+    }
+}catch{$global:JinbaoAugmentNameSet=$null}
+function Normalize-JinbaoCardText([string]$value){return (([string]$value -replace '\s+','') -replace '[·・：:，,。.!！?？\-]','')}
+function Test-JinbaoAugmentName([string]$value){
+    if(!$global:JinbaoAugmentNameSet){return $false}
+    $normalized=Normalize-JinbaoCardText $value
+    return [bool]($normalized -and $global:JinbaoAugmentNameSet.Contains($normalized))
+}
  if($CheckOnly){@{available=$engineReady;reason=$(if($engineReady){''}else{'chinese_language_unavailable'})} | ConvertTo-Json -Compress;exit 0}
  if($ImagePath){$bytes=[IO.File]::ReadAllBytes([IO.Path]::GetFullPath($ImagePath))}else{
  [JinbaoAugmentCapture]::SetProcessDPIAware() | Out-Null
@@ -276,36 +294,46 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
     }catch{$titleChanged=$true}finally{if($titleSigBmp){$titleSigBmp.Dispose()}}
     $titleSigMs=$captureWatch.ElapsedMilliseconds-$titleSigStart
     $titleCached=$global:JinbaoTitleCache
-    if((-not $titleChanged) -and $titleCached -and $titleCached.sig -eq $titleSig){
-     $titleLines=$titleCached.lines
-     $titleReuse=$true
+    if((-not $titleChanged) -and $titleCached -and $titleCached.sig -eq $titleSig -and @($titleCached.lines).Count -ge 2){
+      $titleLines=$titleCached.lines
+      $titleReuse=$true
     } else {
-     $strip.Save($stripBytes,[Drawing.Imaging.ImageFormat]::Bmp);$local=Read-OcrImage $stripBytes.ToArray()
-     foreach($line in $local.lines){
-      $slot=[int][Math]::Floor($line.y/$stride)
-      if($slot -ge 0 -and $slot -lt 3 -and ($line.y-$slot*$stride) -lt $h*3){
-       $x=[int]($inputBitmap.Width/2+$inputBitmap.Height*(-0.4803+0.3413*$slot));$y=[int]($inputBitmap.Height*0.342)
-       $titleLines+=@{text=$line.text;x=($x+$line.x/3);y=($y+($line.y-$slot*$stride)/3);slot=$slot}
+      $strip.Save($stripBytes,[Drawing.Imaging.ImageFormat]::Bmp);$local=Read-OcrImage $stripBytes.ToArray()
+      foreach($line in $local.lines){
+        $slot=[int][Math]::Floor($line.y/$stride)
+        if($slot -ge 0 -and $slot -lt 3 -and ($line.y-$slot*$stride) -lt $h*3){
+          $x=[int]($inputBitmap.Width/2+$inputBitmap.Height*(-0.4803+0.3413*$slot));$y=[int]($inputBitmap.Height*0.342)
+          $titleLines+=@{text=$line.text;x=($x+$line.x/3);y=($y+($line.y-$slot*$stride)/3);slot=$slot}
+        }
       }
-     }
-     $global:JinbaoTitleCache=@{sig=$titleSig;lines=$titleLines}
+      # 只缓存真正的强化卡名；HUD 玩家名/英雄名会让三选一面板永久串卡。
+      $titleLines=@($titleLines | Where-Object { Test-JinbaoAugmentName $_.text })
+      if($titleLines.Count -ge 2){$global:JinbaoTitleCache=@{sig=$titleSig;lines=$titleLines}}
+      else{$global:JinbaoTitleCache=$null;$titleReuse=$false}
     }
    }finally{$stripBytes.Dispose()}
   }finally{$stripGraphics.Dispose();$strip.Dispose()}
-  # 城邦事件会出现 4 选 1：三卡条只切到前三张，补一次四卡条 OCR。
-$slotCount=@($titleLines|ForEach-Object{[int]$_.slot}|Select-Object -Unique).Count
-$cardCount=3
-if($slotCount -ge 3){
-  $cache=$global:JinbaoFourCardCache
-  if($cache -and $cache.sig -eq $titleSig){$four=@($cache.lines)}
-  else{
-    $four=@(Read-JinbaoCardTitles $inputBitmap 4)
-    $global:JinbaoFourCardCache=@{sig=$titleSig;lines=$four}
-  }
-  $fourSlots=@($four|ForEach-Object{[int]$_.slot}|Select-Object -Unique).Count
-  if($fourSlots -ge 4){$titleLines=$four;$slotCount=$fourSlots;$cardCount=4}
-}
-if($titleLines.Count -ge 2){Save-JinbaoAugmentFrames $inputBitmap $titleLines}
+    # 城邦事件会出现 4 选 1。不要对每个三选一面板都跑四卡 OCR：
+    # 四卡 OCR 曾经把 HUD 名字当成卡名并缓存，导致后续正常三选一丢卡。
+    # 只用完整画面 OCR 中同时出现的 4 个「本地名录内」标题判断四选一。
+    $fullTitles=@()
+    if($frame -and @($frame.lines).Count){
+      foreach($line in @($frame.lines)){
+        $yy=[double]$line.y
+        if($yy -lt $inputBitmap.Height*0.30 -or $yy -gt $inputBitmap.Height*0.48){continue}
+        if(!(Test-JinbaoAugmentName $line.text)){continue}
+        $fullTitles+=@{text=[string]$line.text;x=[double]$line.x;y=$yy}
+      }
+    }
+    $fullTitles=@($fullTitles | Sort-Object {[double]$_.x})
+    $distinctFull=@($fullTitles | ForEach-Object { Normalize-JinbaoCardText $_.text } | Select-Object -Unique)
+    $cardCount=3
+    if($distinctFull.Count -ge 4){
+      $cardCount=4
+      $titleLines=@()
+      for($slot=0;$slot -lt 4;$slot++){$line=$fullTitles[$slot];$titleLines+=@{text=$line.text;x=$line.x;y=$line.y;slot=$slot}}
+    }
+    if($titleLines.Count -ge 2){Save-JinbaoAugmentFrames $inputBitmap $titleLines}
   # Chat text is small and low contrast, and whole-frame OCR mangles CJK there
   # ("已终结了" -> "已 终 了", "无人能挡" -> "无人能了"). Crop the chat box and
   # enlarge it exactly like the card titles, then map the boxes back so the
