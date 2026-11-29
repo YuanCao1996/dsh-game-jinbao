@@ -357,7 +357,7 @@ el('previewSpeech').onclick=()=>run(async()=>{const r=await api('speech/preview'
 el('markIssue').onclick=()=>run(async()=>{const r=await api('diagnostics/mark',{kind:el('diagnosticKind').value});el('diagnosticFeedback').textContent='已标记 '+new Date(r.at).toLocaleTimeString()+'，测试后请导出诊断记录。';});
 if(el('uploadDiagnostics'))el('uploadDiagnostics').onclick=()=>run(async()=>{
 const button=el('uploadDiagnostics');el('diagnosticFeedback').textContent='正在上传诊断记录…';button.disabled=true;
-try{const r=await api('diagnostics/upload');el('diagnosticFeedback').textContent='已上传诊断记录'+(r.id?' · 编号 '+String(r.id).slice(0,12):'')+'，请把编号发给客服。';}
+try{const r=await api('diagnostics/upload',{});el('diagnosticFeedback').textContent='已上传诊断记录'+(r.id?' · 编号 '+String(r.id).slice(0,12):'')+'，请把编号发给客服。';}
 finally{button.disabled=false;}
 });
 el('exportDiagnostics').onclick=()=>run(async()=>{const data=await api('diagnostics/export');const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jinbao-diagnostics-'+data.summary.runId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('diagnosticFeedback').textContent='已导出脱敏诊断记录，请保留用于排查。';});
