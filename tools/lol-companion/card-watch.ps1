@@ -411,6 +411,7 @@ if($MyInvocation.InvocationName -ne '.'){
   # 所有采集都会卡住。
   $timeoutMs=12000
   $threshold=8.0
+  $cardCount=3
   for($i=0;$i -lt $args.Count;$i++){
    if($args[$i] -eq '-TimeoutMs' -and $i+1 -lt $args.Count){ [int]::TryParse([string]$args[$i+1],[ref]$timeoutMs) | Out-Null }
    if($args[$i] -eq '-Threshold' -and $i+1 -lt $args.Count){ [double]::TryParse([string]$args[$i+1],[ref]$threshold) | Out-Null }
