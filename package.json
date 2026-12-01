@@ -12,7 +12,9 @@
                     "test:all":  "npm run test \u0026\u0026 npm run test:generic",
                     "build":  "node tools/desktop-release/build.mjs",
                     "test:regression":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/desktop-release/run-regression.ps1",
-                    "test:regression:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/desktop-release/run-regression.ps1 -IncludeQuarantine"
+                    "test:regression:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/desktop-release/run-regression.ps1 -IncludeQuarantine",
+                    "test:screens":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1",
+                    "test:screens:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1 -All"
                 },
     "dependencies":  {
                          "@deepseek-ai/schemastery":  "3.18.2",
