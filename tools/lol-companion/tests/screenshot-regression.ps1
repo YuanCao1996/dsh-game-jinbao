@@ -1,7 +1,11 @@
 ﻿param(
   [string]$Root = 'D:\JinbaoData\augment-frames',
   [string]$DiagnosticsRoot = 'D:\JinbaoData\overlay-diagnostics',
+  [string]$HandoffRoot = 'D:\work\DSH\handoff\shots',
+  [string]$NegativeRoot = 'D:\JinbaoData\highlights',
+  [string]$ExtraNegativeRoot = 'C:\Users\Administrator\Pictures\Screenshots',
   [switch]$IncludeDiagnostics,
+  [switch]$IncludeNegatives,
   [string]$CaptureScript = '',
   [int]$Sample = 20,
   [switch]$All,
@@ -14,6 +18,12 @@ if(!$CaptureScript){$CaptureScript=Join-Path $repo 'tools/lol-companion/capture-
 if(!(Test-Path $CaptureScript)){throw "capture script not found: $CaptureScript"}
 $images=@()
 if(Test-Path $Root){$images += @(Get-ChildItem $Root -Recurse -File -Include 'panel.jpg' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
+if(Test-Path $HandoffRoot){$images += @(Get-ChildItem $HandoffRoot -Recurse -File -Include '*-augment.png','*-augment.jpg' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
+if($IncludeNegatives){
+  foreach($nr in @($NegativeRoot,$ExtraNegativeRoot)){
+    if(Test-Path $nr){$images += @(Get-ChildItem $nr -Recurse -File -Include '*.jpg','*.png' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
+  }
+}
 if($IncludeDiagnostics -and (Test-Path $DiagnosticsRoot)){$images += @(Get-ChildItem $DiagnosticsRoot -Recurse -File -Include 'frame-*.jpg','frame-*.png' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
 $images=@($images|Sort-Object)
 if(!$images.Count){throw "no screenshots found under $Root"}

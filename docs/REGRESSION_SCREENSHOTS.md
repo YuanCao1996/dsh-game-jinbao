@@ -1,20 +1,24 @@
 # 截图回归测试
 
-## 截图库
+## 截图库（本机，不提交 Git）
 
-本机真实截图，不提交 Git：
-
-```text
-D:\JinbaoData\augment-frames\         949 张海克斯面板
-D:\JinbaoData\overlay-diagnostics\    386 张面板关闭/动画帧
-```
+| 来源 | 数量 |
+|---|---:|
+| `augment-frames` 海克斯面板 | 949 |
+| `handoff/shots` 带 augment 标记的真实截图 | 597 |
+| `overlay-diagnostics` 关闭/动画帧 | 386 |
+| `highlights` 局内截图（负样本） | 289 |
+| `Pictures/Screenshots` 桌面/加载/选人等截图（负样本） | 110 |
+| 合计 | **2,331** |
 
 ## 命令
 
 ```powershell
-npm run test:screens               # 默认：均匀抽 20 张面板
-npm run test:screens:all           # 全部 949 张面板
-npm run test:screens:transitions   # 额外包含 386 张关闭动画帧
+npm run test:screens               # 默认：均匀抽 20 张
+npm run test:screens:all           # 全部 augment 面板
+npm run test:screens:transitions   # 加入关闭动画帧
+npm run test:screens:negative      # 加入局内/桌面负样本
+npm run test:screens:everything    # 全部来源
 ```
 
 每张生成：
@@ -23,28 +27,23 @@ npm run test:screens:transitions   # 额外包含 386 张关闭动画帧
 1280x720 / 1600x900 / 2560x1440
 ```
 
-与 1920×1080 原图的识别结果比较：
+与 1920×1080 原图比较卡牌数量、卡名集合，不逐像素比较。
 
-- 卡牌数量；
-- 卡名集合；
-- 不做逐像素比较。
-
-## 已做的 OCR 修复
+## 已做 OCR 修复
 
 1. 所有输入统一缩放到 1920 宽再 OCR；
-2. 高亮/悬停卡片标题漏读时，对缺失 slot 做局部放大 OCR 兜底。
+2. 高亮/悬停卡片漏读时，对缺失 slot 做局部放大 OCR 兜底。
 
 ## 当前抽样结果
 
-默认 20 张面板：
+- 默认 augment 抽样 20 张：**19 pass / 1 fail**；
+- 加入负样本后抽样 20 张：**19 pass / 1 fail**。
+
+剩余失败集中在低分辨率下的个别卡片漏识别，例如：
 
 ```text
-18 pass / 2 fail
+20261128-213000-095  panel.jpg
+1280x720 下结果不一致
 ```
 
-剩余失败：
-
-- `20261122-215206-544`：1280 分辨率少识别一张“缩小射线”；
-- `20261128-212955-932`：1280 分辨率结果不一致。
-
-说明低分辨率长尾场景仍需要继续做标题对比度/位置自适应；截图回归已经能把这类真实问题稳定复现。
+截图回归已经能真实复现窗口化、缩放、悬停高亮和负样本误报问题。
