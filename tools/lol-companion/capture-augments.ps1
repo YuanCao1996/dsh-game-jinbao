@@ -102,7 +102,29 @@ function Test-JinbaoAugmentName([string]$value){
     return [bool]($normalized -and $global:JinbaoAugmentNameSet.Contains($normalized))
 }
  if($CheckOnly){@{available=$engineReady;reason=$(if($engineReady){''}else{'chinese_language_unavailable'})} | ConvertTo-Json -Compress;exit 0}
- if($ImagePath){$bytes=[IO.File]::ReadAllBytes([IO.Path]::GetFullPath($ImagePath))}else{
+# 固定 OCR 输入尺度：低分辨率窗口放大到 1920，高分辨率压缩到 2000。
+function Get-JinbaoOcrBitmap([Drawing.Bitmap]$source){
+    $sourceWidth=$source.Width
+    if($sourceWidth -eq 1920){return [pscustomobject]@{Bitmap=$source;Scaled=$false;Width=$sourceWidth;Height=$source.Height}}
+    $targetWidth=1920
+    $targetHeight=[int][Math]::Round($source.Height*$targetWidth/$sourceWidth)
+    $scaled=[Drawing.Bitmap]::new($source,[Drawing.Size]::new($targetWidth,$targetHeight))
+    return [pscustomobject]@{Bitmap=$scaled;Scaled=$true;Width=$targetWidth;Height=$targetHeight}
+}
+if($ImagePath){
+    $bytes=[IO.File]::ReadAllBytes([IO.Path]::GetFullPath($ImagePath))
+    try{
+        $sourceStream=[IO.MemoryStream]::new($bytes,$false)
+        $sourceBitmap=[Drawing.Bitmap]::new($sourceStream)
+        $normalized=Get-JinbaoOcrBitmap $sourceBitmap
+        if($normalized.Scaled){
+            $outStream=[IO.MemoryStream]::new()
+            try{$normalized.Bitmap.Save($outStream,[Drawing.Imaging.ImageFormat]::Png);$bytes=$outStream.ToArray()}finally{$outStream.Dispose()}
+            $normalized.Bitmap.Dispose()
+        }
+        $sourceBitmap.Dispose();$sourceStream.Dispose()
+    }catch{}
+}else{
  [JinbaoAugmentCapture]::SetProcessDPIAware() | Out-Null
  $handle=[JinbaoAugmentCapture]::GetForegroundWindow();$gamePid=[uint32]0
  [JinbaoAugmentCapture]::GetWindowThreadProcessId($handle,[ref]$gamePid) | Out-Null
@@ -128,13 +150,15 @@ function Test-JinbaoAugmentName([string]$value){
  $bitmap=[Drawing.Bitmap]::new($width,$height)
  . (Join-Path $PSScriptRoot '../desktop-release/window-pixels.ps1')
  $captureBackend=Copy-JinbaoGamePixels $handle $bitmap $left $top $StateDir
- $capturedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
- $scaled=$null;$memory=[IO.MemoryStream]::new()
- try{
-  if($width -gt 2000){$scaled=[Drawing.Bitmap]::new($bitmap,[Drawing.Size]::new(2000,[int]($height*2000/$width)));$width=$scaled.Width;$height=$scaled.Height;$scaled.Save($memory,[Drawing.Imaging.ImageFormat]::Png)}
-  else{$bitmap.Save($memory,[Drawing.Imaging.ImageFormat]::Png)}
-  $bytes=$memory.ToArray()
- }finally{if($scaled){$scaled.Dispose()};$memory.Dispose();$bitmap.Dispose()}
+$capturedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+$memory=[IO.MemoryStream]::new()
+$normalized=$null
+try{
+    $normalized=Get-JinbaoOcrBitmap $bitmap
+    $width=$normalized.Width;$height=$normalized.Height
+    $normalized.Bitmap.Save($memory,[Drawing.Imaging.ImageFormat]::Png)
+    $bytes=$memory.ToArray()
+}finally{if($normalized -and $normalized.Scaled){$normalized.Bitmap.Dispose()};$memory.Dispose();$bitmap.Dispose()}
  }
  if(!$capturedAt){$capturedAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()}
  $pixelMs=$captureWatch.ElapsedMilliseconds

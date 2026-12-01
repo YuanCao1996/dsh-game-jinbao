@@ -27,7 +27,7 @@ function Resize-Image([string]$src,[string]$dst,[int]$w,[int]$h){
   $img=[Drawing.Image]::FromFile($src)
   try{$bmp=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($bmp)
     try{$g.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic;$g.DrawImage($img,0,0,$w,$h)}finally{$g.Dispose()}
-    try{$bmp.Save($dst,[Drawing.Imaging.ImageFormat]::Jpeg)}finally{$bmp.Dispose()}
+    try{$bmp.Save($dst,[Drawing.Imaging.ImageFormat]::Png)}finally{$bmp.Dispose()}
   }finally{$img.Dispose()}
 }
 function Get-Cards([string]$image){
