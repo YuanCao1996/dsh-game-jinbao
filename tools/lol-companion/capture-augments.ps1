@@ -337,7 +337,35 @@ function Save-JinbaoAugmentFrames($bitmap,$lines){
     }
    }finally{$stripBytes.Dispose()}
   }finally{$stripGraphics.Dispose();$strip.Dispose()}
-    # 城邦事件会出现 4 选 1。不要对每个三选一面板都跑四卡 OCR：
+    # 高亮/悬停卡片的标题背景会变化，主标题条 OCR 可能少读一张。
+# 对缺失 slot 做一次更干净的局部 OCR 兜底。
+try{
+    $presentSlots=@($titleLines | ForEach-Object {[int]$_.slot} | Select-Object -Unique)
+    for($missing=0;$missing -lt 3;$missing++){
+        if($presentSlots -contains $missing){continue}
+        $found=$null
+        $probeW=[int]($inputBitmap.Height*0.32)
+        $probeH=[int]($inputBitmap.Height*0.14)
+        foreach($fy in @(0.33,0.345,0.36)){
+            $probeX=[int]($inputBitmap.Width/2+$inputBitmap.Height*(-0.4803+0.3413*$missing))
+            $probeY=[int]($inputBitmap.Height*$fy)
+            $probeRect=[Drawing.Rectangle]::new($probeX,$probeY,[Math]::Min($probeW,$inputBitmap.Width-$probeX),[Math]::Min($probeH,$inputBitmap.Height-$probeY))
+            if($probeRect.Width -le 10 -or $probeRect.Height -le 10){continue}
+            $probe=$null;$probeBig=$null;$probeStream=[IO.MemoryStream]::new()
+            try{
+                $probe=$inputBitmap.Clone($probeRect,$inputBitmap.PixelFormat)
+                $probeBig=[Drawing.Bitmap]::new($probe,[Drawing.Size]::new($probe.Width*5,$probe.Height*5))
+                $probeBig.Save($probeStream,[Drawing.Imaging.ImageFormat]::Bmp)
+                $probeOcr=Read-OcrImage $probeStream.ToArray()
+                $candidate=@($probeOcr.lines | ForEach-Object {[string]$_.text} | Where-Object {Test-JinbaoAugmentName $_} | Select-Object -First 1)
+                if($candidate.Count){$found=@{text=$candidate[0];slot=$missing;x=[double]($probeX);y=[double]($probeY)};break}
+            }catch{}finally{if($probe){$probe.Dispose()};if($probeBig){$probeBig.Dispose()};$probeStream.Dispose()}
+        }
+        if($found){$titleLines+= $found}
+    }
+}catch{}
+
+# 城邦事件会出现 4 选 1。不要对每个三选一面板都跑四卡 OCR：
     # 四卡 OCR 曾经把 HUD 名字当成卡名并缓存，导致后续正常三选一丢卡。
     # 只用完整画面 OCR 中同时出现的 4 个「本地名录内」标题判断四选一。
     $fullTitles=@()

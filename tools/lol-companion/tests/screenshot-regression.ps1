@@ -1,6 +1,7 @@
 ﻿param(
   [string]$Root = 'D:\JinbaoData\augment-frames',
   [string]$DiagnosticsRoot = 'D:\JinbaoData\overlay-diagnostics',
+  [switch]$IncludeDiagnostics,
   [string]$CaptureScript = '',
   [int]$Sample = 20,
   [switch]$All,
@@ -13,7 +14,7 @@ if(!$CaptureScript){$CaptureScript=Join-Path $repo 'tools/lol-companion/capture-
 if(!(Test-Path $CaptureScript)){throw "capture script not found: $CaptureScript"}
 $images=@()
 if(Test-Path $Root){$images += @(Get-ChildItem $Root -Recurse -File -Include 'panel.jpg' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
-if(Test-Path $DiagnosticsRoot){$images += @(Get-ChildItem $DiagnosticsRoot -Recurse -File -Include 'frame-*.jpg','frame-*.png' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
+if($IncludeDiagnostics -and (Test-Path $DiagnosticsRoot)){$images += @(Get-ChildItem $DiagnosticsRoot -Recurse -File -Include 'frame-*.jpg','frame-*.png' -ErrorAction SilentlyContinue | ForEach-Object {$_.FullName})}
 $images=@($images|Sort-Object)
 if(!$images.Count){throw "no screenshots found under $Root"}
 if(-not $All -and $Sample -lt $images.Count){

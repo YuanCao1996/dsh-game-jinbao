@@ -14,7 +14,8 @@
                     "test:regression":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/desktop-release/run-regression.ps1",
                     "test:regression:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/desktop-release/run-regression.ps1 -IncludeQuarantine",
                     "test:screens":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1",
-                    "test:screens:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1 -All"
+                    "test:screens:all":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1 -All",
+                    "test:screens:transitions":  "powershell -NoProfile -ExecutionPolicy Bypass -File tools/lol-companion/tests/screenshot-regression.ps1 -IncludeDiagnostics"
                 },
     "dependencies":  {
                          "@deepseek-ai/schemastery":  "3.18.2",
