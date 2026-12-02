@@ -17,3 +17,15 @@
 
 - 改服务端文件前先备份（`cp x x.bak-<时间戳>`），改完跑语法检查、说明重启影响，再重启。
 - 线上 nginx 配置追加用**无 BOM** 的 UTF-8；追加前先查是否已有同版本块，避免 duplicate location。
+
+## 四、任何代码修改都必须跑全量测试
+
+- 修改任何代码（`tools/**`、客户端、服务端脚本、测试基础设施）后，**必须**运行：
+  - `npm run test:regression`（全部 Node 测试 + 关键 PowerShell 自检）
+  - `npm run test:screens`（本机真实截图回归，默认抽样）
+- **不允许只跑与本次改动相关的子集，再声称测试通过。**
+- 发版前额外运行：
+  - `npm run test:screens:everything`（全部本机截图来源）
+- 测试失败时，不得直接提交或发版；必须先修复，或在回复中明确列出失败项并等待用户决定。
+- 该规则适用于本仓库所有会话，不只当前对话。
+- 本机截图库只在本地使用，不提交 Git；路径和命令见 `docs/REGRESSION_SCREENSHOTS.md`。
