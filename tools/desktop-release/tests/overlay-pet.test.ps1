@@ -19,7 +19,7 @@ Check '结算失利' 'lose' ([pscustomobject]@{ ended = $true; matchWin = $false
 Check '结算但胜负未知' 'wait' ([pscustomobject]@{ ended = $true })
 Check '阵亡' 'dead' ([pscustomobject]@{ dead = $true; phase = 'InProgress' })
 Check '选人' 'pick' ([pscustomobject]@{ phase = 'ChampSelect' })
-Check '刚播报完' 'talk' ([pscustomobject]@{ phase = 'InProgress'; playback = @([pscustomobject]@{ at = $now - 1000; text = 'x' }); coachStatus = [pscustomobject]@{ state = 'running' } })
+Check '播报文本不驱动口型（思考中）' 'think' ([pscustomobject]@{ phase = 'InProgress'; playback = @([pscustomobject]@{ at = $now - 1000; text = 'x' }); coachStatus = [pscustomobject]@{ state = 'running' } })
 Check '播报已过期' 'think' ([pscustomobject]@{ phase = 'InProgress'; playback = @([pscustomobject]@{ at = $now - 30000; text = 'x' }); coachStatus = [pscustomobject]@{ state = 'running' } })
 Check '动态里有进行中的步骤' 'think' ([pscustomobject]@{ phase = 'InProgress'; agentActivity = [pscustomobject]@{ rows = @([pscustomobject]@{ phase = 'running' }) } })
 Check '对局中无事发生' 'idle' ([pscustomobject]@{ phase = 'InProgress'; agentActivity = [pscustomobject]@{ rows = @() } })
@@ -61,7 +61,7 @@ $script:activePlayback = $true
 $script:playbackPhase = 'playing'
 $script:displayMode = 'narrow'
 Reset-SpeechProbe
-Check '字幕出字中' 'talk' (& $idleSnap)
+Check '只有字幕、没有语音时保持静止' 'idle' (& $idleSnap)
 
 # 字已经打完、只是在等阅读时间（linger）：嘴要停，否则就是"没在说话还在动口型"
 $script:playbackPhase = 'linger'
@@ -76,7 +76,7 @@ Reset-SpeechProbe
 Check '大框里暂停不算在说' 'idle' (& $idleSnap)
 $script:displayMode = 'narrow'
 Reset-SpeechProbe
-Check '回到窄条继续算在说' 'talk' (& $idleSnap)
+Check '回到窄条但没语音也只是待机' 'idle' (& $idleSnap)
 
 $script:activePlayback = $false
 $script:playbackPhase = 'idle'

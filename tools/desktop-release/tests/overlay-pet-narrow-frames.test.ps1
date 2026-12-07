@@ -104,7 +104,8 @@ $image2 = New-Object System.Windows.Controls.Image
 $tail2 = New-Object System.Windows.Shapes.Path
 $ok = Initialize-NarrowPet -Image $image2 -Tail $tail2 -StateDir $root -Root $root
 Check '初始化返回成功' ($ok -eq $true)
-Check '多帧启动动画计时器' ($null -ne $script:narrowPetTimer)
+Check '没有语音时初始化不启动动画' ($null -eq $script:narrowPetTimer)
+Check '没有语音时显示静止首帧' ([object]::ReferenceEquals($image2.Source,$script:narrowPetFrames[0]))
 Stop-NarrowPetAnimation
 Check '停止后计时器清空' ($null -eq $script:narrowPetTimer)
 
@@ -119,13 +120,22 @@ $script:narrowPetVisible = $true
 $script:narrowPetStateDir = $root
 $script:narrowPetConfigAt = [DateTime]::Now
 [IO.File]::WriteAllText((Join-Path $root 'pet.json'), '{"enabled":true,"size":44}', [Text.UTF8Encoding]::new($false))
-# 让状态映射给出 talk：播报时间戳在 4 秒内
+# 没有语音状态文件时，文本播报不再驱动 talk/动画
 $nowMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
 $talkSnapshot = [pscustomobject]@{ phase = 'InProgress'; playback = @([pscustomobject]@{ at = $nowMs; text = '测试' }) }
-Check '快照映射为 talk' ((Get-PetState -Snapshot $talkSnapshot) -eq 'talk')
+$script:petSpeechProbeAt = [DateTime]::MinValue
+Check '没有语音时文本播报不算说话' ((Get-PetState -Snapshot $talkSnapshot) -eq 'idle')
+Update-NarrowPet -Snapshot $talkSnapshot -Force
+Check '无语音不推进帧' ($null -eq $script:narrowPetTimer)
+# 写入真实语音状态后，才进入 talk 并启动帧动画
+[IO.File]::WriteAllText((Join-Path $root 'speech-status.json'), ('{{"at":{0},"state":"playing"}}' -f $nowMs), [Text.UTF8Encoding]::new($false))
+$script:petSpeechProbeAt = [DateTime]::MinValue
+Check '有语音时映射为 talk' ((Get-PetState -Snapshot $talkSnapshot) -eq 'talk')
 Update-NarrowPet -Snapshot $talkSnapshot -Force
 Check '换状态后下标归零' ($script:narrowPetIndex -eq 0)
 Check '换状态后帧集换成 talk' ($script:narrowPetFrames.Count -eq 2)
+Check '有语音时启动帧动画' ($null -ne $script:narrowPetTimer)
+Remove-Item (Join-Path $root 'speech-status.json') -Force -ErrorAction SilentlyContinue
 Stop-NarrowPetAnimation
 
 Remove-Item -Recurse -Force $root -ErrorAction SilentlyContinue

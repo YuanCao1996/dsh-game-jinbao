@@ -104,7 +104,11 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
  const state=()=>({supported:true,...config,roleName:roleById(config.role).name,voice:roleById(config.role).voice,model:roleById(config.role).model,state:phase,queueDepth:queue.length,lastCode,cacheHits,cacheMisses,roles,minIntervalMs,maxChars:60,pendingLimit:1,nextSpeechAt:Number.isFinite(nextSpeechAt)?nextSpeechAt:0,quietRemainingMs:Number.isFinite(nextSpeechAt)?Math.max(0,nextSpeechAt-now()):0});
  let statusWrite=Promise.resolve();
  const publish=()=>{statusWrite=statusWrite.catch(()=>{}).then(async()=>{await writeFile(join(stateDir,'speech-status.json.tmp'),JSON.stringify({at:now(),...state()}),{mode:0o600});await rename(join(stateDir,'speech-status.json.tmp'),join(stateDir,'speech-status.json'));}).catch(()=>{});};
- const stop=()=>{generation++;active?.controller.abort();queue=[];};
+ // 长句播放/合成时状态文件也要保持新鲜：形象层只认 5 秒内的 playing/synthesizing。
+ let statusBeat=null;
+ const startStatusBeat=()=>{if(statusBeat)return;statusBeat=setInterval(()=>{try{publish()}catch{}},2000);try{statusBeat.unref?.()}catch{}};
+ const stopStatusBeat=()=>{if(statusBeat){clearInterval(statusBeat);statusBeat=null;}};
+ const stop=()=>{generation++;active?.controller.abort();queue=[];stopStatusBeat();};
  const stale=item=>{const v=view();return item.scope!==currentKey()||item.expiresAt<=now()||(!item.preview&&(!config.enabled||item.topic==='advice'&&(v.ended||v.phase==='CapturePaused'||!Number.isFinite(v.updatedAt)||now()-v.updatedAt>30000||(v.revokedPlayback??[]).includes(item.id))));};
  const prune=()=>{const remaining=queue.filter(item=>!stale(item));if(remaining.length<queue.length)emit('speech_discarded',{reason:'queue_expired'});queue=remaining;};
  function pump(){
@@ -139,11 +143,11 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
      for(const text of segments){
       // 已经开始出声就别中途切断：过期只用于丢弃还在排队的条目。
       if(closed||controller.signal.aborted||epoch!==generation||(!played&&stale(item)))break;
-      phase='synthesizing';publish();
+      phase='synthesizing';startStatusBeat();publish();
         let audio=await cacheGet(config.role,text);
         if(!audio){audio=await synthesize(text,config.role,controller.signal,config.source);await cachePut(config.role,text,audio);}
       if(controller.signal.aborted||epoch!==generation||stale(item))break;
-      phase='playing';played=true;publish();const started=now();await play(audio,controller.signal);emit('speech_segment_done',{elapsedMs:now()-started});
+      phase='playing';played=true;startStatusBeat();publish();const started=now();await play(audio,controller.signal);emit('speech_segment_done',{elapsedMs:now()-started});
       await pause(speechPause(text),controller.signal);
      }
      // 只有「真的被取消」才算中断。曾经把 stale(item) 也算进中断：一条播报念完时
@@ -155,7 +159,7 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
     }catch(error){
      if(controller.signal.aborted){emit('speech_cancelled');}
      else{lastCode=['speech_login_required','speech_key_required','speech_rate_limited','speech_audio_invalid','speech_playback_failed'].includes(error.code)?error.code:'speech_provider_unavailable';phase='unavailable';cooldownUntil=now()+15000;queue=[];emit('speech_failed',{code:lastCode});}
-    }finally{if(played)if(played)nextSpeechAt=now()+(item.topic==='praise'?praiseQuietMs:minIntervalMs);active=null;if(phase!=='unavailable')phase='idle';publish();}
+    }finally{stopStatusBeat();if(played)nextSpeechAt=now()+(item.topic==='praise'?praiseQuietMs:minIntervalMs);active=null;if(phase!=='unavailable')phase='idle';publish();}
    }
   })().finally(()=>{pumping=null;});
  }
@@ -249,7 +253,7 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
   preview(){syncScope();const ok=enqueue({id:randomUUID(),scope:currentKey(),topic:'preview',text:roleById(config.role).intro,priority:2,expiresAt:now()+30000,preview:true});return {queued:ok};},
   canAutoRequest(){return !closed&&!active&&!pumping&&!queue.length&&(!config.enabled||now()>=nextSpeechAt);},
   async settle(){await pumping;await statusWrite;await persistWrite;},
-  async close(){if(closed)return;closed=true;stop();await Promise.allSettled([pumping,writes,statusWrite,persistWrite]);phase='stopped';publish();await statusWrite;},
+  async close(){if(closed)return;closed=true;stop();stopStatusBeat();await Promise.allSettled([pumping,writes,statusWrite,persistWrite]);phase='stopped';publish();await statusWrite;},
  };
  function syncScope(){const key=currentKey();if(scope!==key){stop();scope=key;seen.clear();recent.clear();cooldownUntil=0;}}
  publish();await statusWrite;return api;

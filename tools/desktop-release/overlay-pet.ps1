@@ -275,26 +275,11 @@ function Get-PetState {
   }
   if ($Snapshot.dead -eq $true) { return 'dead' }
   if ($phase -eq 'ChampSelect') { return 'pick' }
-  # 说话：只有真的在出声（TTS）或真的在出字（字幕正在推进）才算
+  # 说话只认真实语音（TTS 正在播放/合成）：字幕出字不代表在说话，
+  # 没有语音时形象必须保持静止，不能一直做口型/呼吸/点头。
   $speaking = $false
   try { $speaking = Get-PetSpeechActive } catch { $speaking = $false }
-  if (-not $speaking) {
-    try {
-      # 只认 playing：linger 是「字已经打完、在等阅读时间」，这时候嘴该停。
-      # 还要求当前就在窄条形态：切到大框时播放时钟是停的，playbackPhase 会一直冻在
-      # playing（实测停顿 45 秒还是 playing），不判形态的话展开再收起就会一直张嘴。
-      if ($script:displayMode -eq 'narrow' -and $script:activePlayback -and [string]$script:playbackPhase -eq 'playing') { $speaking = $true }
-    } catch { }
-  }
   if ($speaking) { return 'talk' }
-  $playback = @($Snapshot.playback)
-  if ($playback.Count) {
-    $last = $playback[$playback.Count - 1]
-    $lastAt = [double]$(if ($null -ne $last.at) { $last.at } else { 0 })
-    # 兜底窗口从 4 秒收到 1.2 秒：字打完了、话说完了就该闭嘴。
-    # 4 秒会让"没有新消息"的大部分时间都判成 talk，用户看到的就是一直在张口。
-    if ($lastAt -gt 0 -and ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $lastAt) -lt 1200) { return 'talk' }
-  }
   $coach = $Snapshot.coachStatus
   if ($coach -and [string]$coach.state -eq 'running') { return 'think' }
   $rows = @($Snapshot.agentActivity.rows)
@@ -403,8 +388,9 @@ function Initialize-NarrowPet {
   $Image.Source = $frames[0]
   $Image.Visibility = 'Collapsed'
   if ($Tail) { $Tail.Visibility = 'Collapsed' }
-  # 多帧就转帧动画，只有一张就叠呼吸（否则单帧会一动不动）
-  if ($frames.Count -gt 1) { Start-NarrowPetAnimation -Fps $script:narrowPetFps } else { Start-PetBreathing -Control $Image }
+  # 没有语音播报时保持静止：先只显示首帧，等真的出声再启动帧动画。
+  Stop-NarrowPetAnimation
+  Stop-PetBreathing -Control $Image
   Set-PetPosture -Control $Image -State 'idle'
   return $true
 }
@@ -432,6 +418,8 @@ function Start-NarrowPetAnimation {
   $timer.Add_Tick({
     try {
       if (-not $script:narrowPetVisible) { return }
+      # 没有真实语音时保持静止；这里兜底防止状态切换瞬间多走一帧。
+      if (-not (Get-PetSpeechActive)) { Stop-NarrowPetAnimation; return }
       Step-NarrowPetFrame | Out-Null
     } catch { }
   })
@@ -471,12 +459,13 @@ function Test-NarrowPetInMatch {
       $script:narrowPetProcAt = [DateTime]::Now
       $script:narrowPetProcInGame = [bool](Get-Process -Name 'League of Legends' -ErrorAction SilentlyContinue)
     }
-    return $script:narrowPetProcInGame
-  } catch {
-    $phase = [string]$Snapshot.phase
-    if ($phase -eq 'InProgress' -or $phase -eq 'GameStart' -or $phase -eq 'Reconnect') { return $true }
-    return ([string]$Snapshot.gameTime -match '^\d{1,2}:\d{2}$')
-  }
+    if ($script:narrowPetProcInGame) { return $true }
+  } catch { }
+  # 进程查不到时用阶段/时钟兜底：大厅、选人仍算局外。
+  $phase = [string]$Snapshot.phase
+  if ($phase -eq 'InProgress' -or $phase -eq 'Reconnect') { return $true }
+  if ($null -ne $Snapshot.gameSeconds -and [double]$Snapshot.gameSeconds -gt 0) { return $true }
+  return ([string]$Snapshot.gameTime -match '^\d{1,2}:\d{2}$')
 }
 
 function Update-NarrowPet {
@@ -530,22 +519,25 @@ function Update-NarrowPet {
   if (-not $script:narrowPetVisible) { return }
   $desired = Get-PetState -Snapshot $Snapshot
   if (-not $desired) { return }
-  # 收起成“只剩人物”时：只有正在播报才做口型/特效动画，其余时间保持静态。
-  # 用户实测反馈：没说话时人物也在呼吸/点头，看起来一直在表演。
-  $speakingNow = [bool]$script:activePlayback -or [bool]$script:playbackQueue.Count -or ([string]$script:playbackPhase -eq 'playing')
-  if (($script:narrowPetFrame -eq 'full') -and (-not $script:narrowBarShown) -and (-not $speakingNow)) {
-    $idleFrames = Get-NarrowAction -Root $script:petRoot -State 'idle' -Frame $script:narrowPetFrame
-    if ($idleFrames) {
-      $script:narrowPetState = 'idle'
-      $script:narrowPetFrames = $idleFrames
+  # 没有真实语音（TTS playing/synthesizing）时，形象保持静止：
+  # 只显示当前状态的首帧，不轮播、不呼吸、不口型、不欢呼。
+  $voiceActive = $false
+  try { $voiceActive = [bool](Get-PetSpeechActive) } catch { $voiceActive = $false }
+  if (-not $voiceActive) {
+    $staticState = if ($desired -eq 'talk') { 'idle' } else { $desired }
+    $staticFrames = Get-NarrowAction -Root $script:petRoot -State $staticState -Frame $script:narrowPetFrame
+    if (-not $staticFrames -and $staticState -ne 'idle') { $staticState = 'idle'; $staticFrames = Get-NarrowAction -Root $script:petRoot -State 'idle' -Frame $script:narrowPetFrame }
+    if ($staticFrames) {
+      $script:narrowPetState = $staticState
+      $script:narrowPetFrames = $staticFrames
       $script:narrowPetIndex = 0
-      try { if ($script:narrowPetControl.Source -ne $idleFrames[0]) { $script:narrowPetControl.Source = $idleFrames[0] } } catch { }
+      try { if ($script:narrowPetControl.Source -ne $staticFrames[0]) { $script:narrowPetControl.Source = $staticFrames[0] } } catch { }
     }
     Stop-NarrowPetAnimation
     Stop-PetBreathing -Control $script:narrowPetControl
     Stop-PetTalk -Control $script:narrowPetControl
     Stop-PetCheer -Control $script:narrowPetControl
-    Set-PetPosture -Control $script:narrowPetControl -State 'idle'
+    Set-PetPosture -Control $script:narrowPetControl -State $staticState
     return
   }
   # 只要不是待机/睡觉就把挂机计时清零：否则打完一局回到大厅再进新局，
