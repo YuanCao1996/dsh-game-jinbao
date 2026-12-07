@@ -43,7 +43,7 @@ function Set-NarrowMetrics {
   if($script:narrowPetFrame -ne 'head'){$petW=[Math]::Round($petW*0.523)}
   $showBar=($script:narrowBarShown -or -not $script:narrowPetVisible)
   if($showBar){
-    if($script:narrowPetFrame -eq 'full'){$minWidth=[Math]::Min([Math]::Max(300,[double]$script:narrowPetDisplay+300),$area.Width-20)}else{$minWidth=[Math]::Min(260,$area.Width-20)}
+    if($script:narrowPetFrame -eq 'full'){$minWidth=[Math]::Min([Math]::Max(220,[double]$script:narrowPetDisplay+220),$area.Width-20)}else{$minWidth=[Math]::Min(220,$area.Width-20)}
     $window.MinWidth=$minWidth;$window.MinHeight=40
     $window.Width=[Math]::Min([Math]::Max($window.MinWidth,$script:narrowWidth),$area.Width-20)
   }else{
@@ -123,12 +123,14 @@ function Set-NarrowBarShown {
   $timer.Interval=[TimeSpan]::FromMilliseconds(200)
   $timer.Add_Tick({
     try{
-      if($script:narrowBarShown){$timer.Stop();return}
-      if($script:activePlayback -or $script:playbackQueue.Count){$script:narrowBarShown=$true;Set-NarrowMetrics;$timer.Stop();return}
+      if($script:narrowBarShown){try{$script:barHideTimer.Stop()}catch{};return}
+      if($script:activePlayback -or $script:playbackQueue.Count){$script:narrowBarShown=$true;Set-NarrowMetrics;try{$script:barHideTimer.Stop()}catch{};return}
       Clear-PlaybackRows
       Set-NarrowMetrics
     }catch{}
-    $timer.Stop()
+    # 事件处理器在函数返回后才触发，局部变量 $timer 此时可能已不可见（实测报 Null 异常），
+    # 统一用脚本作用域的引用。
+    try{if($script:barHideTimer){$script:barHideTimer.Stop()}}catch{}
   })
   $script:barHideTimer=$timer
   $timer.Start()
@@ -417,6 +419,12 @@ function Playback-Tick {
   elseif($script:lineElapsed -ge 280){
    # 不在这里 Clear-PlaybackRows：清了就只剩一个透明空条，看着像悬浮窗没了。
    Finish-Playback
+   # 为显示播报临时从小球展开的，播完/队列空后收回静默小球。
+   if($script:autoWakeFromSilent -and !$script:playbackQueue.Count){
+    $script:autoWakeFromSilent=$false
+    try{Set-DisplayMode 'silent'}catch{}
+    $modeClock.Stop();return
+   }
    if($script:displayMode -eq 'narrow'){
     try{
      $controls.NarrowCanvas.BeginAnimation([Windows.UIElement]::OpacityProperty,$null);$controls.NarrowCanvas.Opacity=1

@@ -297,10 +297,8 @@ export function buildLolCoachingPlan(events = [], current = null) {
     factsJson = JSON.stringify(compact);
     prompt = buildPrompt().join(String.fromCharCode(10));
   }
-  if (prompt.length > 1950) {
-    mayhemBrief = '';
-    prompt = buildPrompt().join(String.fromCharCode(10));
-  }
+  // 海克斯大乱斗攻略是本模式的核心打法依据，即使超预算也保留；
+  // 先压事实和历史，不静默丢掉模式规则。
   return { stage, facts, prompt, promptLength: prompt.length };
 }
 

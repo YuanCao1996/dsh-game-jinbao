@@ -9,3 +9,14 @@ test('Windows standalone entry serves settings, protects credentials and exits w
   assert.ok((await readFile(join(dir,'credentials.dpapi'),'utf8')).length>20);const exit=once(child,'exit');await writeFile(join(dir,'overlay-stopped'),'test');await exit;assert.equal(child.exitCode,0);const shutdown=JSON.parse(await readFile(join(dir,'shutdown-state.json'),'utf8'));assert.equal(shutdown.state,'completed');assert.deepEqual(shutdown.failedSteps,[]);await assert.rejects(fetch(url.origin,{signal:AbortSignal.timeout(1000)}));
  }finally{if(child.exitCode===null)child.kill();await rm(dir,{recursive:true,force:true});}
 });
+
+test('opt-in node preview starts and shuts down with an empty isolated profile',{skip:process.platform!=='win32',timeout:25000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'jinbao-node-entry-'));
+ const child=spawn(process.execPath,[fileURLToPath(new URL('../main.mjs',import.meta.url)),'--headless','--node-agent-preview','--state',dir,'--port','0'],{windowsHide:true,stdio:['ignore','pipe','pipe']});let output='',errors='';
+ child.stderr.on('data',b=>errors+=b.toString());
+ try{
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Preview startup timeout: '+errors)),15000);child.stdout.on('data',b=>{output+=b.toString();if(output.includes('"standalone":true')){clearTimeout(timer);resolve();}});child.once('exit',code=>{if(!output.includes('"standalone":true')){clearTimeout(timer);reject(Error('Preview exited '+code+': '+errors));}});});
+  const exit=once(child,'exit');await writeFile(join(dir,'overlay-stopped'),'test');await exit;
+  assert.equal(child.exitCode,0);const shutdown=JSON.parse(await readFile(join(dir,'shutdown-state.json'),'utf8'));assert.equal(shutdown.state,'completed');assert.deepEqual(shutdown.failedSteps,[]);
+ }finally{if(child.exitCode===null)child.kill();await rm(dir,{recursive:true,force:true});}
+});

@@ -38,6 +38,15 @@ test('a new match never inherits the previous failure state',()=>{
   assert.equal(state.coachStatus,null);
 });
 
+test('a known auth failure is surfaced verbatim instead of the generic model error',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'jinbao-agent-status-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  await createAgentStatus(dir,'lol','match-one')('error',undefined,'登录已失效，请在设置页重新登录');
+  const saved=JSON.parse(await readFile(join(dir,'agent-status.json'),'utf8'));
+  assert.equal(saved.phase,'error');
+  assert.equal(saved.label,'登录已失效，请在设置页重新登录');
+});
+
 test('429 rate limiting is worded differently from an exhausted quota',()=>{
   assert.match(chatFailureMessage({status:429,code:'rate_limited'}),/过于频繁/);
   assert.match(chatFailureMessage({status:429,code:'model_quota_denied'}),/额度不足/);

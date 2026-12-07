@@ -6,7 +6,7 @@ const html=readFileSync(new URL('../settings.html',import.meta.url),'utf8');
 function render(status){
  const nodes=new Map(),el=id=>{if(!nodes.has(id))nodes.set(id,{classList:{toggle(){} }});return nodes.get(id);};
  const source=html.slice(html.indexOf('function renderUpdate(s)'),html.indexOf("el('checkUpdate').onclick"));
- runInNewContext(source+';renderUpdate(status);',{el,status,Date});return el;
+ runInNewContext(source+';renderUpdate(status);',{el,status,Date,teamToggleLoaded:false,refreshTeamToggle:()=>{}});return el;
 }
 test('installed notes survive acknowledged notice, failed checks and a newer download',()=>{
  for(const update of [{state:'checking'},{state:'failed'},{state:'ready',version:'1.2.4',notes:'Next release'}]){

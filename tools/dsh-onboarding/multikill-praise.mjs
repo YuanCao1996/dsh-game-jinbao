@@ -23,52 +23,44 @@ export const PRAISE_ROLES = Object.freeze(['jinbao', 'liurufeng', 'wangbatian', 
 // 例：哇塞，你这波三杀把我看愣住啦，牛呀！对面的安妮被你打成麻瓜了
 const VOICE = {
   jinbao: {
-    exclaim: ['哇塞', '耶', '嘿嘿', '呜呼', '天呐', '好耶', '哇哦'],
+    exclaim: ['哇塞', '耶', '嘿嘿', '呜呼', '天呐', '好耶', '哇哦', '好家伙', '我去', '可以啊', '漂亮', '牛'],
     react: [
       '把我看愣住啦', '看得我眼睛都直了', '我手都拍红啦', '我都蹦起来啦',
       '尖叫到破音啦', '差点把水杯打翻', '刚才还在替你捏把汗呢', '这一下我整个人都精神了',
+      '节奏拉满', '技能衔接太丝滑', '伤害算得死死的', '进场时机完美',
     ],
-    praise: ['牛呀', '太厉害啦', '你太猛啦', '这也太帅了吧', '我服气啦', '好强呀', '帅我一脸', '这波我记一辈子'],
-    mock: [
-      '被你打成麻瓜了', '话都说不出来', '直接不吭声了', '被打得找不着北',
-      '只能站在原地发愣', '已经懵在原地了', '连逃跑都忘了', '像被人关掉了开关',
-    ],
+    praise: ['牛呀', '太厉害啦', '你太猛啦', '这也太帅了吧', '我服气啦', '好强呀', '帅我一脸', '这波我记一辈子', '打得漂亮', '稳准狠', '我直接膜拜', '没谁了'],
+    mock: ['被你打成麻瓜了', '话都说不出来', '直接不吭声了', '被打得找不着北', '只能站在原地发愣', '已经懵在原地了', '连逃跑都忘了', '像被人关掉了开关', '当场就傻眼了', '复活点见吧', '操作都变形了', '只剩苦笑'],
   },
   liurufeng: {
-    exclaim: ['不错', '很好', '可以', '稳', '漂亮', '干净'],
+    exclaim: ['不错', '很好', '可以', '稳', '漂亮', '干净', '合理', '到位'],
     react: [
       '节奏拿得很稳', '处理得很干净', '时机掐得正好', '出手没有多余动作',
       '走位一点没浪费', '收得很利落', '技能交换算得很准', '从头到尾都很清楚',
+      '判断很冷静', '衔接很顺畅',
     ],
-    praise: ['干得漂亮', '这就是执行力', '值得记一笔', '判断正确', '打得明白', '这个选择很聪明', '值得复盘的正面例子'],
-    mock: [
-      '被打崩了节奏', '完全接不住', '只能往回缩', '阵型被撕开了',
-      '一点反打空间都没剩', '只能被动挨打', '资源被吃干净了', '前后排都被切断了',
-    ],
+    praise: ['干得漂亮', '这就是执行力', '值得记一笔', '判断正确', '打得明白', '这个选择很聪明', '值得复盘的正面例子', '处理得专业', '稳中带狠'],
+    mock: ['被打崩了节奏', '完全接不住', '只能往回缩', '阵型被撕开了', '一点反打空间都没剩', '只能被动挨打', '资源被吃干净了', '前后排都被切断了', '节奏彻底乱了', '只能让出位置'],
   },
   wangbatian: {
-    exclaim: ['漂亮', '痛快', '好', '够劲', '就这样', '爽'],
+    exclaim: ['漂亮', '痛快', '好', '够劲', '就这样', '爽', '够狠', '行啊'],
     react: [
       '把对面按在地上打', '一点机会都没给', '气势完全压住了', '从头压到尾',
-      '打得对面抬不起头', '把这波彻底吃干', '一步都没退', '直接把场子撑住了',
+      '打得对面抬不起头', '彻底吃干', '一步都没退', '直接把场子撑住了',
+      '正面硬吃都不虚', '气势拉满',
     ],
-    praise: ['够狠', '就该这么打', '我服了', '这才叫打', '有我当年的样子', '干得解气', '够胆', '看得痛快'],
-    mock: [
-      '连还手的余地都没有', '直接被打穿了', '看着都没脾气了', '只能缩在塔下',
-      '当场被打散', '一点气势都不剩', '连装备都不敢出了', '人已经站在复活点了',
-    ],
+    praise: ['够狠', '就该这么打', '我服了', '这才叫打', '有我当年的样子', '干得解气', '够胆', '看得痛快', '这才够劲', '压得漂亮'],
+    mock: ['连还手的余地都没有', '直接被打穿了', '看着都没脾气了', '只能缩在塔下', '当场被打散', '一点气势都不剩', '连装备都不敢出了', '人已经站在复活点了', '只能原地罚站', '被气势压死了'],
   },
   tiezhi: {
-    exclaim: ['行啊', '好家伙', '嘿', '嚯', '可以可以', '哎哟'],
+    exclaim: ['行啊', '好家伙', '嘿', '嚯', '可以可以', '哎哟', '哟', '嚯嚯'],
     react: [
       '看得我直乐', '我服了', '真给我整不会了', '这操作我看傻了',
       '笑得我手一抖', '我就当看了一场表演', '有点不讲道理啊', '这段可以录下来',
+      '有点东西', '操作拉满了',
     ],
-    praise: ['可以啊', '有东西', '牛', '有点东西', '学不来学不来', '够我吹一晚上', '算你厉害'],
-    mock: [
-      '被打得没脾气', '话都说不利索了', '直接摆烂了', '心态当场就崩了',
-      '连语音都不敢开', '在地上找牙', '已经放弃思考了', '估计在想怎么解释',
-    ],
+    praise: ['可以啊', '有东西', '牛', '有点东西', '学不来学不来', '够我吹一晚上', '算你厉害', '真行', '这波服气'],
+    mock: ['被打得没脾气', '话都说不利索了', '直接摆烂了', '心态当场就崩了', '连语音都不敢开', '在地上找牙', '已经放弃思考了', '估计在想怎么解释', '人已经麻了', '原地发呆了'],
   },
 };
 const STREAK_LABEL = { 2: '双杀', 3: '三杀', 4: '四杀', 5: '五杀' };
@@ -100,8 +92,11 @@ export function praiseText({ streak, side = 'self', role = 'jinbao', hero = '', 
   // 四个部分各自独立取词：同一个 pick 结果稳定（同一条链不会边说边变），
   // 不同 pick 之间互相解耦，组合数从「跟词库一样多」变成「叹词×反应×夸奖×幽默」上千种。
   // splitmix32：同 pick 稳定，不同 pick 之间充分打散（简单 LCG 的低位会让叹词一直撞同一个）。
+  const seedText = String(hero ?? "") + "|" + String(role ?? "") + "|" + String(side ?? "") + "|" + String(Number(pick) || 0);
+  let seedBase = 2166136261;
+  for (const ch of seedText) { seedBase ^= ch.charCodeAt(0); seedBase = Math.imul(seedBase, 16777619); }
   const rng = (() => {
-    let state = Math.imul((Number(pick) || 0) + 1, 0x9E3779B1) >>> 0;
+    let state = Math.imul(seedBase + 1, 0x9E3779B1) >>> 0;
     return () => {
       state = (state + 0x9E3779B9) >>> 0;
       let z = state;
@@ -117,12 +112,23 @@ export function praiseText({ streak, side = 'self', role = 'jinbao', hero = '', 
 
   if (side === 'ally') {
     const name = String(hero ?? '').trim().slice(0, 12);
-    if (!name) return `${exclaim}，${label}！${praise}。`;
-    return `${exclaim}，${name}这波${label}${react}，${praise}。`;
+    // 队友的夸奖不能套用对玩家说的“替你捏把汗”这类反应。
+    const allyReactPool = voice.react.filter(line => !/你/.test(line));
+    const allyReact = allyReactPool.length ? pickFrom(allyReactPool) : '把我看愣住啦';
+    const allyPraisePool = voice.praise.filter(line => !/你/.test(line));
+    const allyPraise = allyPraisePool.length ? pickFrom(allyPraisePool) : '太厉害啦';
+    if (!name) return `${exclaim}，${label}！${allyPraise}。`;
+    return `${exclaim}，${name}这波${label}${allyReact}，${allyPraise}。`;
   }
 
   const revengeNames = (Array.isArray(revenge) ? revenge : []).map(name => String(name ?? '').trim()).filter(Boolean);
-  const base = `${exclaim}，你这波${label}${react}，${praise}！`;
+  const shapes = [
+    `${exclaim}，你这波${label}${react}，${praise}！`,
+    `${exclaim}，${label}，${react}，${praise}！`,
+    `${praise}，这波${label}${react}！`,
+  ];
+  let base = shapes[rng() % shapes.length];
+  if (base.length > 24) base = `${exclaim}，你这波${label}${react}，${praise}！`;
   if (revengeNames.length) return `${base}${revengeNames[0].slice(0, 12)}那笔仇报了。`;
   const victimsText = victimsClause(victims);
   if (!victimsText) return base;
@@ -186,7 +192,7 @@ export function recordMultikill(state, { streak, side = 'self', hero = '', at, n
     // One praise per chain: an escalating 2 -> 3 -> 4 must not become three utterances.
     // The settle delay already waits for the chain's real final level.
     settled: sameChain ? prior.settled === true : false,
-    variant: (prior?.variant ?? -1) + 1,
+    variant: (state.praiseVariantSeq = (Number(state.praiseVariantSeq) || 0) + 1),
     // 同一波连杀里逐个累积击杀对象；复仇名单只保留本波命中的。
     victims: [...new Set([...(sameChain ? prior.victims ?? [] : []), ...(Array.isArray(victims) ? victims : [])])].slice(0, 5),
     revenge: [...new Set([...(sameChain ? prior.revenge ?? [] : []), ...(Array.isArray(revenge) ? revenge : [])])].slice(0, 3),
@@ -212,8 +218,13 @@ export function settlePraise(state, now = Date.now(), {
     // 云端优先：链安静后先等 cloudGraceMs 让云端那句话赶上来；
     // 等不到（模型慢或失败）才用本地兜底，避免玩家先听固定文案再被覆盖成两句。
     if (cloudGraceMs > 0 && !stalled && now - chain.lastAt < settleMs + cloudGraceMs) continue;
-    const text = praiseText({ streak: chain.streak, side: chain.side, role, hero: chain.hero, pick: chain.variant, victims: chain.victims ?? [], revenge: chain.revenge ?? [] });
+    let text = "";
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const candidate = praiseText({ streak: chain.streak, side: chain.side, role, hero: chain.hero, pick: Number(chain.variant) + attempt * 11, victims: chain.victims ?? [], revenge: chain.revenge ?? [] });
+      if (candidate && candidate !== state.praiseLastText) { text = candidate; break; }
+    }
     if (!text) continue;
+    state.praiseLastText = text;
     const id = `${chain.key}@${chain.chainAt}`;
     state.broadcasts = (state.broadcasts ?? []).filter(reply => reply.praiseChain !== id);
     state.broadcasts.push({
@@ -231,7 +242,7 @@ export function settlePraise(state, now = Date.now(), {
 }
 
 export function resetPraise(state) {
-  if (state) state.praiseChains = {};
+  if (state) { state.praiseChains = {}; state.praiseVariantSeq = 0; state.praiseLastText = ''; }
 }
 
 // 从最近的击杀事件里取“这波我杀了谁”，并标出此前杀过我的人（复仇）。

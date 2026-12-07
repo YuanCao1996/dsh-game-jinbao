@@ -8,7 +8,10 @@ export const isAutomatic=request=>request.automatic===true||(request.priority!==
 const topicOf=request=>{const value=request?.topic;return typeof value==='string'&&value?value:'advice';};
 export function createAutomaticPacing({now=Date.now,busy=()=>false,intervalMs=60000,onSkip=()=>{}}={}){
  let active=false;
+ let idleWaiters=[];
  const nextAt=new Map();
+ const waitIdle=()=>new Promise(resolve=>idleWaiters.push(resolve));
+ const releaseWaiters=()=>{const waiters=idleWaiters.splice(0);for(const resolve of waiters)resolve();};
  // Coarse gate for pre-flight checks: the coach asks this before building context.
  // Whether this particular topic may run is decided in run(), the real admission point.
  // `urgent` covers the moments the player explicitly asked for guidance (a confirmed
@@ -24,12 +27,19 @@ const openFor=request=>request?.urgent===true||now()>=(nextAt.get(topicOf(reques
   async run(request,execute){
    if(!isAutomatic(request))return execute(request);
    const topic=topicOf(request);
+   // urgent（确认海克斯后的装备重算）立即放弃会一直输给正在跑的普通建议，
+   // 实测要等 1.5~2.5 分钟才更新六件。改成排队等当前回合结束：最多等 120 秒，
+   // 仍然是单飞执行，只是不再把窗口让掉。
+   if(!allowed(request)&&request?.urgent===true){
+    const deadline=now()+120000;
+    while(active&&now()<deadline)await waitIdle();
+   }
    if(!allowed(request)||!openFor(request)){
     try{onSkip(request);}catch{}
     throw Object.assign(Error('Automatic analysis deferred'),{code:'auto_deferred',status:409,retryAt:Math.max(now()+3000,nextAt.get(topic)??-Infinity)});
    }
    active=true;
    try{return await execute({...request,automatic:true});}
-   finally{active=false;nextAt.set(topic,now()+intervalMs);}
+   finally{active=false;nextAt.set(topic,now()+intervalMs);releaseWaiters();}
   }};
 }

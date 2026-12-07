@@ -48,9 +48,9 @@ test('a partial modern roster already containing self is not inflated into five 
 test('late first game-start metadata keeps already observed choices; a subsequent actual start isolates the next match',()=>{
  const router=createOverlayRouter(),emit=e=>router.apply({game:'lol',...e},'historical');
  emit({kind:'state',t:1000,me:{champion:'安妮'},state:{time:5}});const match=router.state().match;
- emit({kind:'augment_offer',t:1001,roll:1,options:['甲','乙','丙']});emit({kind:'augment_picked',t:1002,who:'self',name:'甲',confidence:'high'});
+ emit({kind:'augment_offer',t:1001,roll:1,options:['甲','乙','丙']});emit({kind:'augment_picked',t:1002,who:'self',name:'甲',confidence:'high'});emit({kind:'augment_offer_closed',t:1002,roll:1});
  emit({kind:'game_start',t:1003,me:{champion:'安妮'}});
- assert.equal(router.state().match,match);assert.deepEqual(router.state().ownedAugments,['甲']);assert.equal(router.state().offers.length,3);assert.equal(router.state().gameSeconds,5);
+ assert.equal(router.state().match,match);assert.deepEqual(router.state().ownedAugments,['甲']);assert.equal(router.state().offers.length,0);assert.equal(router.state().gameSeconds,5);
  emit({kind:'event',t:2000,name:'GameEnd',time:900});emit({kind:'game_start',t:3000,gameTime:0,me:{champion:'金克丝'}});
  assert.notEqual(router.state().match,match);assert.deepEqual(router.state().ownedAugments,[]);assert.equal(router.state().me.champion,'金克丝');
 });

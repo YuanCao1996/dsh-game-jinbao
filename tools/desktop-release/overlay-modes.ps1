@@ -1,10 +1,10 @@
 ﻿# Display and input policies; the Agent/session implementation remains in DSH.
 foreach($name in @('NarrowPanel','NarrowCanvas','NarrowText','NarrowExpand','NarrowMenu','NarrowClose','BubbleLabel','PreviousSubtitle','OutgoingSubtitle')){$controls[$name]=$window.FindName($name)}
-$script:narrowWidth=300.0;
+$script:narrowWidth=260.0;
 $script:collapseStyle='ball'
 $script:managedSpeech=$false
 try{$voiceStatus=[IO.File]::ReadAllText((Join-Path $StateDir 'speech-status.json'))|ConvertFrom-Json;$script:managedSpeech=$voiceStatus.supported -and ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()-$voiceStatus.at -lt 15000) -and $voiceStatus.state -ne 'stopped'}catch{}
-$script:displayMode='large';$script:subtitleMode=$true;$script:speakEnabled=$false;$script:unread=0;$script:clickThrough=$true;$script:narrowLastClickAt=0.0
+$script:displayMode='large';$script:subtitleMode=$true;$script:speakEnabled=$false;$script:unread=0;$script:clickThrough=$true;$script:narrowLastClickAt=0.0;$script:autoWakeFromSilent=$false
 $script:playbackMatch='';$script:seenPlayback=New-Object 'Collections.Generic.HashSet[string]'
 $script:seenPlaybackOrder=New-Object 'Collections.Generic.Queue[string]'
 $script:playbackQueue=New-Object 'Collections.Generic.List[object]';$script:activePlayback=$null
@@ -62,11 +62,13 @@ function Set-DisplayMode([string]$mode){
   if($mode -notin @('large','narrow','silent')){return}
   $quickConfirm.IsOpen=$false;$script:popupConfirmId=''
   $modeClock.Stop()
-  if($script:displayMode -eq 'large' -and !$script:collapsed -and $window.Width -ge 280 -and $window.Height -ge 300){$script:expandedWidth=$window.Width;$script:expandedHeight=$window.Height}
+  if($script:displayMode -eq 'large' -and !$script:collapsed -and $window.Width -ge 220 -and $window.Height -ge 300){$script:expandedWidth=$window.Width;$script:expandedHeight=$window.Height}
   if($mode -eq 'large'){
+    # 窄条/小球展开时按新宽度重新贴右边框：沿用窄条左坐标会伸出屏幕或留下空隙。
+    $wasNarrow=($script:displayMode -eq 'narrow') -or $script:collapsed -or $script:narrowResume
     # 一次性切到大框：不要先走窄条布局再改尺寸，否则会看到 126→300→126→380 的闪动和残影。
     $script:collapsed=$false
-    $targetWidth=[Math]::Max(280,[double]$script:expandedWidth)
+    $targetWidth=[Math]::Max(220,[double]$script:expandedWidth)
     $targetHeight=[Math]::Max(300,[double]$script:expandedHeight)
     $script:expandedWidth=$targetWidth;$script:expandedHeight=$targetHeight
     $controls.NarrowPanel.Visibility='Collapsed';$controls.Expanded.Visibility='Visible'
@@ -77,13 +79,14 @@ function Set-DisplayMode([string]$mode){
     # 先设 Width/Height，再设 Min：否则 Min 会先把 126/232 顶到 360/300，
     # 再跳到最终尺寸——这就是展开时多出来的一次尺寸切换。
     $window.Width=$targetWidth;$window.Height=$targetHeight
-    $window.MinWidth=280;$window.MinHeight=300
+    $window.MinWidth=220;$window.MinHeight=300
     $controls.MainBorder.Padding='12';$controls.MainBorder.BorderThickness=1;Set-BackgroundOpacity
     $controls.ResizeGrip.Visibility='Visible';$controls.ResizeGrip.Cursor='SizeNWSE';$controls.ResizeGrip.Width=26;$controls.ResizeGrip.Height=26;$controls.ResizeGrip.Margin='0,0,-8,-8'
     $script:unread=0;$controls.BubbleLabel.Text=[char]0x25C9
     try{$window.UpdateLayout();$controls.Expanded.InvalidateVisual();$controls.MainBorder.InvalidateVisual()}catch{}
     try{Log-OverlayState 'mode-exit' @{target=$mode}}catch{}
     $window.Left=[Math]::Max($area.Left,[Math]::Min($window.Left,$area.Right-$window.Width))
+    if($wasNarrow){$window.Left=[Math]::Max($area.Left,$area.Right-$window.Width)}
     Save-DisplayMode
     if(Get-Command Update-AgentActivity -ErrorAction SilentlyContinue){Update-AgentActivity}
     return
@@ -100,7 +103,7 @@ function Set-DisplayMode([string]$mode){
     Set-NarrowMetrics;$window.UpdateLayout();$script:playbackLastTick=Get-PlaybackNow
   try{
     $latest=@($script:snapshot.playback)|Select-Object -Last 1
-    if($latest -and [string]$latest.text){
+    if($latest -and [string]$latest.text -and (Get-PlaybackNow)-[double]$latest.at -lt 30000 -and (!$latest.expiresAt -or (Get-PlaybackNow) -lt [double]$latest.expiresAt)){
       Set-HighlightedText $controls.NarrowText ([string]$latest.text)
       if($script:narrowPetVisible){Set-NarrowBarShown $true}
     }
@@ -174,7 +177,11 @@ function Update-OverlayPlayback {
   $script:seenPlaybackOrder.Enqueue([string]$message.id)
   if($script:seenPlaybackOrder.Count -gt 128){$null=$script:seenPlayback.Remove($script:seenPlaybackOrder.Dequeue())}
   if(!$script:playbackInitialized -and $now-[double]$message.at -gt 30000){continue}
-  if($script:displayMode -eq 'silent'){$script:unread=[Math]::Min(99,$script:unread+1)}
+  if($script:displayMode -eq 'silent'){
+   $script:unread=[Math]::Min(99,$script:unread+1)
+   # 静默小球也要有文字：临时展开成窄条，播完自动收回，否则只剩语音。
+   try{if(-not $script:autoWakeFromSilent){$script:autoWakeFromSilent=$true;Set-DisplayMode 'narrow'}}catch{}
+  }
   if($script:displayMode -eq 'narrow'){
    Add-PlaybackMessage $message
   }
@@ -216,6 +223,14 @@ $controls.NarrowPanel.Add_PreviewMouseLeftButtonDown({param($s,$e) Start-Drag $s
 # 窄条整条可点：点一下展开成大框（拖动仍然是移动窗口）。
 $controls.NarrowPanel.Add_MouseLeftButtonUp({param($s,$e)
  if($script:moved){return}
+ # 空闲只显示小头像（字幕条已收起）时，头像就是全部界面：单击直接展开。
+ # 用户实测：点小头像没反应，会以为悬浮窗坏了/消失了。
+ if(-not $script:narrowBarShown){
+  $script:narrowResume=$true
+  Set-DisplayMode 'large'
+  Save-DisplayMode 'narrow'
+  return
+ }
  # 双击才展开：单击只记时间，打游戏时误触不会把窄条点开。
  $now=[DateTime]::UtcNow.Ticks/10000
  if(($now-$script:narrowLastClickAt) -ge 500){$script:narrowLastClickAt=$now;return}

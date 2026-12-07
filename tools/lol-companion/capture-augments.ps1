@@ -29,6 +29,33 @@ public static class JinbaoAugmentCapture {
 '@
  }
  Add-Type -AssemblyName System.Runtime.WindowsRuntime,System.Drawing
+ # Windows 中文 OCR 对同样的美术字在不同缩放下可能给出繁体字形（实测 1920 原图读「缩小射线」，
+ # 缩到 1280 再放大后读成「縮小射線」）。强化名录是简体，不统一字形就会被名录校验丢掉一张卡。
+ if(-not('JinbaoTraditionalChinese' -as [type])){
+  try{
+   Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class JinbaoTraditionalChinese {
+ [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
+ static extern int LCMapStringEx(string locale, uint flags, string src, int srcLen, StringBuilder dst, int dstLen, IntPtr version, IntPtr reserved, IntPtr sortHandle);
+ const uint LCMAP_SIMPLIFIED_CHINESE = 0x02000000;
+ public static string ToSimplified(string text) {
+  if (string.IsNullOrEmpty(text)) return text;
+  var buffer = new StringBuilder(text.Length * 2 + 2);
+  int written = LCMapStringEx("zh-CN", LCMAP_SIMPLIFIED_CHINESE, text, text.Length, buffer, buffer.Capacity, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+  return written > 0 ? buffer.ToString(0, written) : text;
+ }
+}
+'@
+  }catch{}
+ }
+ function ConvertTo-JinbaoSimplified([string]$value){
+  if(!$value){return ''}
+  try{if('JinbaoTraditionalChinese' -as [type]){return [string][JinbaoTraditionalChinese]::ToSimplified($value)}}catch{}
+  return $value
+ }
  # Exact pixel compare for the chat region, kept entirely on the native side: passing a
  # 1.3MB byte[] across the PowerShell boundary every frame costs ~40ms, a single bool
  # costs nothing. Returns true only when the pixels actually differ from last time.
@@ -85,21 +112,72 @@ public static class JinbaoChatSignature {
  $engineReady=[bool]$engine
 # 卡片标题必须以本地强化名录校验；OCR 偶发读到 HUD 玩家名/英雄名时不能当卡名。
 $global:JinbaoAugmentNameSet=$null
+$global:JinbaoAugmentNameList=@()
+$global:JinbaoAugmentNameMap=@{}
 try{
     $augmentNames=Get-Content (Join-Path $PSScriptRoot 'augment-names.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     if($augmentNames.Count -gt 0){
         $global:JinbaoAugmentNameSet=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach($name in $augmentNames){
             $normalized=(([string]$name -replace '\s+','') -replace '[·・：:，,。.!！?？\-]','')
-            if($normalized){[void]$global:JinbaoAugmentNameSet.Add($normalized)}
+            if($normalized){[void]$global:JinbaoAugmentNameSet.Add($normalized);$global:JinbaoAugmentNameList+=$normalized;if(!$global:JinbaoAugmentNameMap.ContainsKey($normalized)){$global:JinbaoAugmentNameMap[$normalized]=[string]$name}}
         }
     }
 }catch{$global:JinbaoAugmentNameSet=$null}
-function Normalize-JinbaoCardText([string]$value){return (([string]$value -replace '\s+','') -replace '[·・：:，,。.!！?？\-]','')}
+function Normalize-JinbaoCardText([string]$value){return (((ConvertTo-JinbaoSimplified $value) -replace '\s+','') -replace '[·・：:，,。.!！?？\-]','')}
 function Test-JinbaoAugmentName([string]$value){
     if(!$global:JinbaoAugmentNameSet){return $false}
     $normalized=Normalize-JinbaoCardText $value
     return [bool]($normalized -and $global:JinbaoAugmentNameSet.Contains($normalized))
+}
+# 局部兜底时允许一个字以内的 OCR 误差（低分辨率放大后常见“多/少一笔”），
+# 但只在候选唯一时采纳，避免把别的卡名凑过来。
+function Test-JinbaoAugmentNameFuzzy([string]$value){
+    $normalized=Normalize-JinbaoCardText $value
+    if(!$normalized -or $normalized.Length -lt 3){return $false}
+    if($global:JinbaoAugmentNameSet -and $global:JinbaoAugmentNameSet.Contains($normalized)){return $true}
+    $hitCount=0
+    foreach($name in $global:JinbaoAugmentNameList){
+        $a=$normalized;$b=[string]$name
+        if(!$b -or [Math]::Abs($a.Length-$b.Length) -gt 1){continue}
+        $i=0;$j=0;$edits=0
+        while($i -lt $a.Length -and $j -lt $b.Length){
+            if($a[$i] -eq $b[$j]){$i++;$j++;continue}
+            $edits++
+            if($edits -gt 1){break}
+            if($a.Length -gt $b.Length){$i++}elseif($a.Length -lt $b.Length){$j++}else{$i++;$j++}
+        }
+        $remaining=($a.Length-$i)+($b.Length-$j)
+        if($remaining -gt 0){$edits++}
+        if($edits -le 1){$hitCount++;if($hitCount -gt 1){return $false}}
+    }
+    return ($hitCount -eq 1)
+}
+# 上屏/落盘用名录里的规范名：同一张卡在 1920 读成「生机迸发」、缩放后读成「生机进发」，
+# 不归一化就会被回归判定成两张不同的卡（实测 3 张真实截图都栽在这一字之差）。
+function Resolve-JinbaoAugmentName([string]$value){
+    $simplified=ConvertTo-JinbaoSimplified $value
+    $normalized=Normalize-JinbaoCardText $value
+    if(!$normalized){return $simplified}
+    if($global:JinbaoAugmentNameMap -and $global:JinbaoAugmentNameMap.ContainsKey($normalized)){return $global:JinbaoAugmentNameMap[$normalized]}
+    if($normalized.Length -lt 3){return $simplified}
+    $hit=$null;$hitCount=0
+    foreach($name in $global:JinbaoAugmentNameList){
+        $a=$normalized;$b=[string]$name
+        if(!$b -or [Math]::Abs($a.Length-$b.Length) -gt 1){continue}
+        $i=0;$j=0;$edits=0
+        while($i -lt $a.Length -and $j -lt $b.Length){
+            if($a[$i] -eq $b[$j]){$i++;$j++;continue}
+            $edits++
+            if($edits -gt 1){break}
+            if($a.Length -gt $b.Length){$i++}elseif($a.Length -lt $b.Length){$j++}else{$i++;$j++}
+        }
+        $remaining=($a.Length-$i)+($b.Length-$j)
+        if($remaining -gt 0){$edits++}
+        if($edits -le 1){$hitCount++;$hit=[string]$b;if($hitCount -gt 1){return $simplified}}
+    }
+    if($hitCount -eq 1 -and $hit -and $global:JinbaoAugmentNameMap.ContainsKey($hit)){return $global:JinbaoAugmentNameMap[$hit]}
+    return $simplified
 }
  if($CheckOnly){@{available=$engineReady;reason=$(if($engineReady){''}else{'chinese_language_unavailable'})} | ConvertTo-Json -Compress;exit 0}
 # 固定 OCR 输入尺度：低分辨率窗口放大到 1920，高分辨率压缩到 2000。
@@ -346,20 +424,31 @@ try{
         $found=$null
         $probeW=[int]($inputBitmap.Height*0.32)
         $probeH=[int]($inputBitmap.Height*0.14)
-        foreach($fy in @(0.33,0.345,0.36)){
-            $probeX=[int]($inputBitmap.Width/2+$inputBitmap.Height*(-0.4803+0.3413*$missing))
-            $probeY=[int]($inputBitmap.Height*$fy)
-            $probeRect=[Drawing.Rectangle]::new($probeX,$probeY,[Math]::Min($probeW,$inputBitmap.Width-$probeX),[Math]::Min($probeH,$inputBitmap.Height-$probeY))
-            if($probeRect.Width -le 10 -or $probeRect.Height -le 10){continue}
-            $probe=$null;$probeBig=$null;$probeStream=[IO.MemoryStream]::new()
-            try{
-                $probe=$inputBitmap.Clone($probeRect,$inputBitmap.PixelFormat)
-                $probeBig=[Drawing.Bitmap]::new($probe,[Drawing.Size]::new($probe.Width*5,$probe.Height*5))
-                $probeBig.Save($probeStream,[Drawing.Imaging.ImageFormat]::Bmp)
-                $probeOcr=Read-OcrImage $probeStream.ToArray()
-                $candidate=@($probeOcr.lines | ForEach-Object {[string]$_.text} | Where-Object {Test-JinbaoAugmentName $_} | Select-Object -First 1)
-                if($candidate.Count){$found=@{text=$candidate[0];slot=$missing;x=[double]($probeX);y=[double]($probeY)};break}
-            }catch{}finally{if($probe){$probe.Dispose()};if($probeBig){$probeBig.Dispose()};$probeStream.Dispose()}
+        # 多个放大倍数 + 多个纵向偏移：低分辨率缩放后标题位置/笔画都会漂移，
+        # 单一 5x、单一 y 经常漏读（实测 3 张真实截图只在某个变体少一张卡）。
+        foreach($scale in @(5,4,6)){
+            foreach($fy in @(0.325,0.34,0.355,0.37)){
+                $probeX=[int]($inputBitmap.Width/2+$inputBitmap.Height*(-0.4803+0.3413*$missing))
+                $probeY=[int]($inputBitmap.Height*$fy)
+                $probeRect=[Drawing.Rectangle]::new($probeX,$probeY,[Math]::Min($probeW,$inputBitmap.Width-$probeX),[Math]::Min($probeH,$inputBitmap.Height-$probeY))
+                if($probeRect.Width -le 10 -or $probeRect.Height -le 10){continue}
+                $probe=$null;$probeBig=$null;$probeStream=[IO.MemoryStream]::new()
+                try{
+                    $probe=$inputBitmap.Clone($probeRect,$inputBitmap.PixelFormat)
+                    $probeBig=[Drawing.Bitmap]::new($probe,[Drawing.Size]::new($probe.Width*$scale,$probe.Height*$scale))
+                    $probeBig.Save($probeStream,[Drawing.Imaging.ImageFormat]::Bmp)
+                    $probeOcr=Read-OcrImage $probeStream.ToArray()
+                    $lines=@($probeOcr.lines | Sort-Object {[double]$_.y},{[double]$_.x})
+                    $texts=@($lines | ForEach-Object {[string]$_.text})
+                    $joined=@()
+                    for($li=0;$li -lt $texts.Count-1;$li++){$joined+=[string]($texts[$li]+$texts[$li+1])}
+                    $candidates=@($texts)+@($joined)
+                    $candidate=@($candidates | Where-Object {Test-JinbaoAugmentName $_} | Select-Object -First 1)
+                    if(-not $candidate.Count){$candidate=@($candidates | Where-Object {Test-JinbaoAugmentNameFuzzy $_} | Select-Object -First 1)}
+                    if($candidate.Count){$found=@{text=$candidate[0];slot=$missing;x=[double]($probeX);y=[double]($probeY)};break}
+                }catch{}finally{if($probe){$probe.Dispose()};if($probeBig){$probeBig.Dispose()};$probeStream.Dispose()}
+            }
+            if($found){break}
         }
         if($found){$titleLines+= $found}
     }
@@ -385,6 +474,9 @@ try{
       $titleLines=@()
       for($slot=0;$slot -lt 4;$slot++){$line=$fullTitles[$slot];$titleLines+=@{text=$line.text;x=$line.x;y=$line.y;slot=$slot}}
     }
+    # 上屏与落盘统一用简体：OCR 的繁体字形只用于识别，不能出现在卡名里，
+    # 否则同一张卡在 1920 与缩放下会给出两个不同的名字。
+    foreach($line in $titleLines){if($line.text){$line.text=Resolve-JinbaoAugmentName ([string]$line.text)}}
     if($titleLines.Count -ge 2){Save-JinbaoAugmentFrames $inputBitmap $titleLines}
   # Chat text is small and low contrast, and whole-frame OCR mangles CJK there
   # ("已终结了" -> "已 终 了", "无人能挡" -> "无人能了"). Crop the chat box and

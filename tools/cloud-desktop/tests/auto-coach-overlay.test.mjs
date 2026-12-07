@@ -14,8 +14,9 @@ test('cloud advice log reaches battle page and playback; the next match clears i
   await mkdir(join(dir,'logs'));const file=join(dir,'logs/lol-fixture.jsonl'),at=Date.now()-100;
   await writeFile(file,JSON.stringify({game:'lol',match:'one',kind:'game_start',mode:'KIWI',t:at,gameTime:180,me:{champion:'安妮',level:6,items:[]}})+'\n');
   overlay=await createOverlayService({stateDir:dir,pollMs:20,agentChat:async()=>{throw Error('No equipment model in this test');},search:async()=>({results:[]})});
-  const memory=createGameMemory(dir),answer='安妮有大招时，等队友控制命中后再接提伯斯。';
+  const memory=createGameMemory(dir),answer='有大招时，等队友控制命中后再交技能。';
   coach=createCloudCoach({stateDir:dir,view:overlay.view,getContext:(game,match)=>memory.currentFacts(game,match),agent:{ask:async()=>answer}});
+  await waitFor(()=>overlay.view().match==='one');
   await coach.tick();await waitFor(()=>overlay.view().advice.includes(answer));
   const saved=JSON.parse((await readFile(join(dir,'logs/coach_broadcasts.jsonl'),'utf8')).trim());
   assert.equal(saved.match,'one');assert.equal(saved.kind,'cloud-advice');assert.equal(saved.broadcast,answer);

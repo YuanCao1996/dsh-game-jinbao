@@ -1,10 +1,10 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {initialOverlayState,applyOverlayEvent,overlayView,createOverlayService} from '../overlay-state.mjs';
-import {praiseText,settlePraise,whoKilled,PRAISE_SETTLE_MS,PRAISE_MAX_WAIT_MS} from '../multikill-praise.mjs';
+import {praiseText,settlePraise,whoKilled,recordMultikill,PRAISE_SETTLE_MS,PRAISE_MAX_WAIT_MS} from '../multikill-praise.mjs';
 import {createSpeech} from '../../cloud-desktop/speech.mjs';
 
 // Anchored near real time: overlayView revokes playback entries whose expiresAt has
@@ -201,17 +201,19 @@ test('the live service uses the mentor the player actually picked',async t=>{
     praise=service.view().playback.find(row=>row.topic==='praise')??null;
   }
   assert.ok(praise,'the service must surface the praise');
-  assert.equal(praise.text,praiseText({streak:5,role:'tiezhi'}),'tone must follow the selected mentor');
-  assert.notEqual(praise.text,praiseText({streak:5,role:'jinbao'}));
+  // 词句会在词库/句式中随机取，不再对应固定 pick：校验它来自所选导师的词库。
+  const tiezhiTexts=new Set(Array.from({length:400},(_,i)=>praiseText({streak:5,role:'tiezhi',pick:i})));
+  assert.ok(tiezhiTexts.has(praise.text),'tone must follow the selected mentor');
+  assert.ok(!new Set(Array.from({length:80},(_,i)=>praiseText({streak:5,role:'liurufeng',pick:i}))).has(praise.text),'must not fall back to another mentor');
 });
 
-test('台词按「叹词+你+多杀+反应+夸奖+被击杀者+幽默」组合',()=>{
+test('台词按「叹词/夸奖开头 + 多杀 + 反应 + 夸奖 + 被击杀者 + 幽默」组合',()=>{
   const one=praiseText({streak:3,pick:0,victims:['安妮']});
-  assert.match(one,/^[^，]{1,4}，/,'要有叹词');
-  assert.match(one,/你这波三杀/,'要有主语和多杀详情');
+  assert.match(one,/^[^，]{1,8}[，！]/,'要以短叹词或夸奖开头、并断开');
+  assert.match(one,/三杀/,'要有主语和多杀详情');
 
   assert.match(one,/对面的安妮/,'要点名被击杀者');
-  assert.match(one,/麻瓜|不吭声|说不出来|找不着北|发愣|懵|逃跑|开关/,'要有一句幽默说法');
+  assert.match(one,/麻瓜|不吭声|说不出来|找不着北|发愣|懵|逃跑|开关|傻眼|变形|苦笑|复活点/,'要有一句幽默说法');
   assert.ok(Array.from(one).length<=60,'语音单段上限: '+one);
 
   const two=praiseText({streak:3,pick:0,victims:['安妮','塞拉斯']});
@@ -234,4 +236,36 @@ test('同一角色不同 pick 能组合出大量不同句子',()=>{
   for(const role of ['jinbao','liurufeng','wangbatian','tiezhi']) roles.add(praiseText({streak:4,role,pick:3,victims:['安妮']}));
   assert.equal(roles.size,4,'四个人设不能被同一套词覆盖');
   for(const text of roles) assert.ok(Array.from(text).length<=60,'不超过语音单段上限: '+text);
+});
+
+test('不同队友的同级连杀不再撞同一句台词',()=>{
+ const state={praiseChains:{},praiseVariantSeq:0};
+ recordMultikill(state,{streak:4,side:'ally',hero:'锐雯',at:1000});
+ recordMultikill(state,{streak:4,side:'ally',hero:'劫',at:2000});
+ assert.equal(settlePraise(state,2000+PRAISE_SETTLE_MS),true);
+ const texts=(state.broadcasts??[]).map(row=>row.text);
+ assert.equal(texts.length,2);
+ assert.notEqual(texts[0],texts[1],'两个不同队友的四杀不能套同一句');
+});
+
+test('词库扩充后单角色可组合出足够多的不同台词',()=>{
+ const seen=new Set();
+ for(let pick=0;pick<40;pick++) seen.add(praiseText({streak:4,pick}));
+ assert.ok(seen.size>=20,'40 次里至少 20 句不同，实际 '+seen.size);
+});
+test('多杀夸奖经过语音预处理后不能被截成半句（真实事故：只念出「天呐！双杀！」）', async () => {
+ const { briefSpeech } = await import('../../cloud-desktop/roles.mjs');
+ for (let pick = 0; pick < 30; pick += 1) {
+  const full = praiseText({ streak: 3, pick, victims: ['安妮', '韦鲁斯'] });
+  const spoken = briefSpeech(full);
+  assert.ok(spoken.length >= 8, 'spoken line must not collapse: ' + JSON.stringify({ pick, full, spoken }));
+  assert.match(spoken, /安妮|韦鲁斯/, '被击杀者不能被语音预处理吃掉: ' + JSON.stringify({ pick, full, spoken }));
+ }
+});
+
+test('队友夸奖不使用“替你/看你”这类对玩家说的话', () => {
+ for (let pick = 0; pick < 12; pick += 1) {
+  const text = praiseText({ streak: 4, side: 'ally', hero: '锐雯', pick });
+  assert.doesNotMatch(text, /替你|看你|你太/, 'ally praise must stay third-person: ' + text);
+ }
 });

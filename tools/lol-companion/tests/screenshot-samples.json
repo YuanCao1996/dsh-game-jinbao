@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026/12/6 20:38:17",
+  "note": "stable sample list for screenshot consistency regression; local screenshots only; 2026-12-06 新增当日海克斯大乱斗 12 张（抽样全部通过）",
+  "images": [
+    "D:\\JinbaoData\\augment-frames\\20261122-215206-544\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261128-213000-095\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261128-221312-111\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261129-213517-597\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185502-493\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185507-124\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185511-449\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185902-884\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185907-201\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-185911-690\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-190208-588\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-190213-194\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-190417-861\\panel.jpg",
+    "D:\\JinbaoData\\augment-frames\\20261122-190426-418\\panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-153101-462/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-153527-324/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-154044-671/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-154432-871/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-155136-391/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-155542-300/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-155843-161/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-160310-905/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-161413-073/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-162237-753/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-162655-861/panel.jpg",
+    "D:/JinbaoData/augment-frames/20261206-163203-680/panel.jpg"
+  ]
+}

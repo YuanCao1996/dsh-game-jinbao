@@ -6,8 +6,8 @@ import {join} from 'node:path';
 import {createOverlayService} from '../../dsh-onboarding/overlay-state.mjs';
 
 // The opening build plan was only covered at the coach level. This runs the real overlay
-// service end to end: a loading game with both teams must reach the battle page as a
-// broadcast, be kept on the state, and never be published twice.
+// service end to end: a loading game with both teams must reach the overlay once.
+// 六件顺序行只进图标层（推荐装备栏），播报正文只保留理由——这是 2026-12-06 之后的约定。
 
 const waitFor = async (check, label) => {
   for (let i = 0; i < 150; i += 1) {
@@ -18,6 +18,7 @@ const waitFor = async (check, label) => {
 };
 
 const PLAN = '六件顺序：1 卢登的回声 2 法师之靴 3 影焰 4 灭世者的死亡之帽 5 中娅沙漏 6 虚空之杖；对面锐雯与劫是主要威胁，先做中娅。';
+const planOnStrip = (view) => (view.recommendedItemRows ?? []).some((row) => row.name === '卢登的回声');
 
 async function start({search = async () => ({ results: [] })} = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'jinbao-opening-'));
@@ -41,14 +42,14 @@ const loadingEvent = (at) => ({
   enemies: ['锐雯', '劫', '薇恩', '锤石', '阿狸'].map((champion) => ({ champion })),
 });
 
-test('a loading game with both teams puts the six-item plan on the battle page once', async () => {
+test('a loading game with both teams puts the six-item plan on the item strip once', async () => {
   const { dir, service, asked } = await start();
   try {
     const at = Date.now();
     const log = join(dir, 'logs/lol-open.jsonl');
     await writeFile(log, JSON.stringify(loadingEvent(at)) + '\n');
 
-    await waitFor(() => service.view().advice.includes('卢登'), 'plan reached the battle page');
+    await waitFor(() => planOnStrip(service.view()) && service.view().advice.includes('中娅'), 'plan reached the overlay');
     const askedOnce = asked.length;
     assert.ok(askedOnce >= 1, 'the agent must be asked for the plan');
     assert.match(asked[0].question, /六件/);
@@ -57,13 +58,14 @@ test('a loading game with both teams puts the six-item plan on the battle page o
     await appendFile(log, JSON.stringify({ game: 'lol', match: 'open1', kind: 'state', t: at + 80,
       state: { time: 95, level: 3, items: [{ id: 1052, name: '增幅典籍' }] } }) + '\n');
     await new Promise((r) => setTimeout(r, 300));
-    assert.match(service.view().advice, /卢登|六件/, 'the plan must survive the first purchase');
+    assert.ok(planOnStrip(service.view()), 'the plan must survive the first purchase');
+    assert.match(service.view().advice, /中娅|锐雯/, 'the opening reason must stay on the battle page');
 
     // A second loading frame with the same teams must not ask again.
     await appendFile(log, JSON.stringify({ ...loadingEvent(at + 100) }) + '\n');
     await new Promise((r) => setTimeout(r, 400));
     assert.equal(asked.length, askedOnce, 'the opening plan is per match, not per frame');
-    assert.equal(service.view().advice.split('卢登').length - 1 >= 1, true, 'the plan stays visible');
+    assert.ok(planOnStrip(service.view()), 'the plan stays visible on the item strip');
   } finally {
     await service.close();
     await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
@@ -92,7 +94,7 @@ test('a turn that fails never blocks the opening plan from being retried', async
       me: { champion: '安妮', items: [] },
       allies: [{ champion: '盖伦' }, { champion: '拉克丝' }],
       enemies: [{ champion: '锐雯' }, { champion: '劫' }] }) + '\n');
-    await waitFor(() => service.view().advice.includes('卢登'), 'plan retried after a failed turn');
+    await waitFor(() => planOnStrip(service.view()) || service.view().advice.includes('中娅'), 'plan retried after a failed turn');
     assert.ok(attempts >= 2, 'a failed opening turn must be retried, saw ' + attempts);
   } finally {
     await service.close();

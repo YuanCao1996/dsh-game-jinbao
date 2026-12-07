@@ -8,6 +8,7 @@ import {limitedJson,serviceUrl} from '../dsh-game-services/client.mjs';
 import {roles,roleById,briefSpeech,speechPause} from './roles.mjs';
 
 const failure=(code,status=503)=>Object.assign(Error('语音服务暂不可用'),{code,status});
+const VOICE_MODES=new Set(['quiet','light','balanced']);
 export function playNative(audio,signal){
  return runSpeechProcess(fileURLToPath(new URL('./audio-player.ps1',import.meta.url)),audio,{signal}).catch(()=>{throw failure(signal.aborted?'speech_cancelled':'speech_playback_failed');});
 }
@@ -34,11 +35,39 @@ export function cloudSpeech({getToken,fetchImpl=fetch,serviceBaseUrl='https://ap
  };
 }
 
-export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playNative,now=Date.now,trace=()=>{},minIntervalMs=45000,praiseQuietMs=15000,pause=(ms,signal)=>sleep(ms,undefined,{signal})}){
+// 播报频率三档：安静（只保留决策/情绪关键句）、轻度（信息型不播）、推荐（轻度+战术降频）。
+// 默认为安静，设置页可选。分类优先用播放条目上的 voiceCategory，旧条目/测试条目走文本兜底。
+function voiceCategoryOf(item){
+ const text=String(item?.text??'').trim();
+ const known=typeof item?.voiceCategory==='string'?item.voiceCategory:'';
+ if(/^(局势|局势估计|我方\s*高于|敌方\s*高于)/.test(text)||/^(选人建议|阵容建议)/.test(text))return 'info';
+ if(/^(状态满格[，,]?\s*开打|7级这波亏了|安静发育|这局结束|嘿嘿[，,]?\s*一起上分|来了来了|开局走起|打完啦|这局开始)/.test(text))return 'chatter';
+ if(/^(金币不足[，,]?\s*暂无新成装|下一件[\s：:]+[\u4e00-\u9fa5]{1,8}[。！]?$)/.test(text))return 'equipment-status';
+ if(known)return known;
+ if(item?.topic==='chat')return 'chat';
+ if(item?.topic==='praise')return 'praise';
+ if(item?.urgentSpeech)return 'confirm';
+ return 'other';
+}
+function voiceAllowed(mode,category,item){
+ if(category==='chat'||category==='preview')return true;
+ if(category==='confirm'||item?.urgentSpeech===true)return true;
+ if(mode==='quiet')return ['praise','augment','death','confirm','other'].includes(category); // augment-note 只上屏
+ if(category==='info'||category==='chatter'||category==='equipment-status')return false;
+ return true;
+}
+
+export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playNative,now=Date.now,trace=()=>{},minIntervalMs=45000,praiseQuietMs=15000,repeatDedupeMs=10*60_000,pause=(ms,signal)=>sleep(ms,undefined,{signal})}){
  const path=join(stateDir,'speech-settings.json');await mkdir(stateDir,{recursive:true});
- let config={enabled:false,chat:true,role:'jinbao',source:'official'},closed=false,scope='',generation=0,queue=[],active=null,pumping=null,writes=Promise.resolve(),lastCode='',phase='idle',cooldownUntil=0;
- const seen=new Map(),recent=new Map();let nextSpeechAt=-Infinity,lastPraiseAt=-Infinity;
- try{const saved=JSON.parse(await readFile(path,'utf8'));if(typeof saved.enabled==='boolean')config.enabled=saved.enabled;if(typeof saved.chat==='boolean')config.chat=saved.chat;if(roles.some(r=>r.id===saved.role))config.role=saved.role;if(['official','byok'].includes(saved.source))config.source=saved.source;}catch(error){if(error.code==='ENOENT')try{config.enabled=JSON.parse(await readFile(join(stateDir,'overlay-display.json'),'utf8')).speech===true;}catch{}}
+ let config={enabled:false,chat:true,role:'jinbao',source:'official',voiceMode:'quiet'},closed=false,scope='',generation=0,queue=[],active=null,pumping=null,writes=Promise.resolve(),lastCode='',phase='idle',cooldownUntil=0;
+ const seen=new Map(),recent=new Map();let nextSpeechAt=-Infinity,lastPraiseAt=-Infinity,lastTacticalAt=-Infinity,lastEquipmentAt=-Infinity;
+ try{const saved=JSON.parse(await readFile(path,'utf8'));if(typeof saved.enabled==='boolean')config.enabled=saved.enabled;if(typeof saved.chat==='boolean')config.chat=saved.chat;if(roles.some(r=>r.id===saved.role))config.role=saved.role;if(['official','byok'].includes(saved.source))config.source=saved.source;if(VOICE_MODES.has(saved.voiceMode))config.voiceMode=saved.voiceMode;}catch(error){if(error.code==='ENOENT')try{config.enabled=JSON.parse(await readFile(join(stateDir,'overlay-display.json'),'utf8')).speech===true;}catch{}}
+ // 跨重启去重：同一句话 10 分钟内不重复念（修客户端/重启时，日志回放会把旧夸奖和开局台词再念一遍）。
+ const recentFile=join(stateDir,'speech-recent.json');
+ const persistent=new Map();
+ try{const saved=JSON.parse(await readFile(recentFile,'utf8'));for(const row of Array.isArray(saved?.entries)?saved.entries:[]){if(typeof row?.signature==='string'&&Number.isFinite(Number(row.at))&&now()-Number(row.at)<900_000)persistent.set(row.signature,Number(row.at));}}catch{}
+ let persistWrite=Promise.resolve();
+ const persistRecent=()=>{persistWrite=persistWrite.catch(()=>{}).then(async()=>{try{const entries=[...persistent].map(([signature,at])=>({signature,at})).sort((a,b)=>a.at-b.at).slice(-256);await writeFile(recentFile+'.tmp',JSON.stringify({at:now(),entries}),{mode:0o600});await rename(recentFile+'.tmp',recentFile);}catch{}});};
  const currentKey=()=>{const v=view();return (v.game||'lol')+':'+(v.match||'waiting');};
  const emit=(action,value={})=>{try{trace({action,role:config.role,...value});}catch{}};
  // 语音审计：把「本来要念的文本」和「实际念出去的文本」都落盘，
@@ -95,12 +124,14 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
        if(epoch===generation)await cachePut(config.role,head.text,audio);
       }
      }catch(error){lastCode=['speech_login_required','speech_key_required','speech_rate_limited','speech_audio_invalid'].includes(error.code)?error.code:'speech_provider_unavailable';}
-     while(queue[0]===head&&!closed&&generation===epoch&&now()<head.playAfter)await pause(Math.min(250,head.playAfter-now()));
+     let prewarmWaitLoops=0;
+     while(queue[0]===head&&!closed&&generation===epoch&&now()<head.playAfter){if(++prewarmWaitLoops>400)break;await pause(Math.min(250,head.playAfter-now()));}
      if(queue[0]!==head)continue;
      if(closed||generation!==epoch)break;
      if(stale(head)){queue.shift();audit({event:'discarded',id:String(head.id??''),reason:'stale',spoken:head.text});continue;}
     }
-    if(!queue[0].preview&&queue[0].topic!=='praise'&&now()<nextSpeechAt)break;
+    // urgentSpeech（三选一确认）几秒窗口；importantSpeech（装备更新）允许在当前条后补播、并跳过 45 秒间隔。
+    if(!queue[0].preview&&!queue[0].urgentSpeech&&!queue[0].importantSpeech&&queue[0].topic!=='praise'&&now()<nextSpeechAt)break;
     const item=queue.shift();if(stale(item)){emit('speech_discarded');audit({event:'discarded',id:String(item.id??''),reason:'stale',spoken:item.text});continue;}
     const epoch=generation,controller=new AbortController();let played=false;active={...item,controller};
     try{
@@ -124,33 +155,64 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
     }catch(error){
      if(controller.signal.aborted){emit('speech_cancelled');}
      else{lastCode=['speech_login_required','speech_key_required','speech_rate_limited','speech_audio_invalid','speech_playback_failed'].includes(error.code)?error.code:'speech_provider_unavailable';phase='unavailable';cooldownUntil=now()+15000;queue=[];emit('speech_failed',{code:lastCode});}
-    }finally{if(played)nextSpeechAt=now()+(item.topic==='praise'?praiseQuietMs:minIntervalMs);active=null;if(phase!=='unavailable')phase='idle';publish();}
+    }finally{if(played)if(played)nextSpeechAt=now()+(item.topic==='praise'?praiseQuietMs:minIntervalMs);active=null;if(phase!=='unavailable')phase='idle';publish();}
    }
   })().finally(()=>{pumping=null;});
  }
  function enqueue(item){
   if(closed||(!item.preview&&(!config.enabled||item.topic==='chat'&&!config.chat))||!item.text?.trim()||item.scope!==currentKey())return false;
   const originalText=item.text;
-  item={...item,text:briefSpeech(item.text),expiresAt:Math.min(item.expiresAt,now()+20000)};
+  const category=voiceCategoryOf({...item,text:String(originalText)});
+  if(!voiceAllowed(config.voiceMode,category,item)){emit('speech_discarded',{reason:'voice_mode',category});audit({event:'discarded',id:String(item.id??''),reason:'voice_mode',category,spoken:String(originalText)});return false;}
+  // 确认提示只有几秒窗口（8 秒后自动标记未确认）：不能排在当前播报后面等，
+  // 否则就是"语音在念旧建议，玩家听不到确认提示"。直接打断当前条。
+  const urgentSpeech=item.urgentSpeech===true;
+  if(urgentSpeech){
+   try{generation++;active?.controller.abort();}catch{}
+   queue=[];
+  }
+  item={...item,text:briefSpeech(item.text),expiresAt:Math.min(urgentSpeech?now()+12000:item.importantSpeech?now()+45000:(item.expiresAt??now()+20000),urgentSpeech?now()+12000:item.importantSpeech?now()+45000:now()+20000)};
   if(!item.text){emit('speech_discarded',{reason:'text_too_long'});return false;}
+  if(item.voiceCategory===undefined&&category!=='other')item.voiceCategory=category;
   if(item.preview&&(active?.preview||queue.some(entry=>entry.preview)))return false;
-  if(item.topic==='advice'){
-   if((active&&!active.controller.signal.aborted)||queue.length){emit('speech_discarded',{reason:'output_backpressure'});return false;}
-   if(now()<nextSpeechAt){
+  const signature=createHash('sha256').update(item.scope+item.text.replace(/\s+/g,'').slice(0,6000)).digest('hex');
+  // 跨重启重复：自动播报 10 分钟内同一句不再重念；聊天/确认/试听不受影响。
+  if(repeatDedupeMs>0&&!item.preview&&!item.urgentSpeech&&item.topic!=='chat'&&category!=='augment'){
+   const prior=persistent.get(signature);
+   if(prior!==undefined&&now()-prior<repeatDedupeMs){emit('speech_discarded',{reason:'repeat_after_restart',category});audit({event:'discarded',id:String(item.id??''),reason:'repeat_after_restart',category,spoken:item.text});return false;}
+  }
+  if(urgentSpeech){
+   item.playAfter=0;
+  }else if(item.topic==='advice'){
+   if(active&&!active.controller.signal.aborted){
+    // 装备更新不丢：先挂起，当前这条念完立刻补播（普通建议仍按最新优先丢弃）。
+    if(!item.importantSpeech){emit('speech_discarded',{reason:'output_backpressure'});return false;}
+   }
+   if(now()<nextSpeechAt&&!item.importantSpeech){
     const wait=nextSpeechAt-now();
     if(wait>30000){emit('speech_discarded',{reason:'output_backpressure'});return false;}
     item.playAfter=nextSpeechAt;
     item.expiresAt=nextSpeechAt+10000;
    }
-  }
-  const normalized=item.text.replace(/\s+/g,'').slice(0,6000),signature=createHash('sha256').update(item.scope+normalized).digest('hex');
-  const prior=recent.get(signature);if(!item.preview&&prior!==undefined&&now()-prior<(item.priority>=2?15000:60000))return false;
+  }else if(queue.length){queue=[];}
+  const normalized=item.text.replace(/\s+/g,'').slice(0,6000),recentSignature=createHash('sha256').update(item.scope+normalized).digest('hex');
+  const recentPrior=recent.get(recentSignature);if(!item.preview&&recentPrior!==undefined&&now()-recentPrior<(item.priority>=2?15000:60000))return false;
   if(!item.preview&&now()<cooldownUntil)return false;
+  // 推荐档：自动战术建议 75 秒内只播一条；装备更新 3 分钟内只播一条。
+  if(config.voiceMode==='balanced'&&!item.preview&&!item.urgentSpeech){
+   if(category==='tactical'&&now()-lastTacticalAt<75_000){emit('speech_discarded',{reason:'voice_rhythm',category});audit({event:'discarded',id:String(item.id??''),reason:'voice_rhythm',category,spoken:item.text});return false;}
+   if(category==='equipment'&&now()-lastEquipmentAt<180_000){emit('speech_discarded',{reason:'voice_rhythm',category});audit({event:'discarded',id:String(item.id??''),reason:'voice_rhythm',category,spoken:item.text});return false;}
+  }
   // Praise is allowed past the 45s quiet window because the moment would otherwise be
   // gone, but two chains still cannot talk back to back.
   if(item.topic==='praise'){if(now()-lastPraiseAt<8000){emit('speech_discarded',{reason:'praise_throttled'});return false;}lastPraiseAt=now();}
-  recent.set(signature,now());if(recent.size>128)recent.delete(recent.keys().next().value);
-  audit({event:'queued',id:String(item.id??''),kind:item.topic??'',original:String(originalText??''),spoken:item.text});
+  if(!item.preview){
+   if(category==='tactical')lastTacticalAt=now();
+   if(category==='equipment')lastEquipmentAt=now();
+   persistent.set(signature,now());persistRecent();
+  }
+  recent.set(recentSignature,now());if(recent.size>128)recent.delete(recent.keys().next().value);
+  audit({event:'queued',id:String(item.id??''),kind:item.topic??'',category,original:String(originalText??''),spoken:item.text});
   if(queue.length)emit('speech_queue_trimmed');
   queue=[item]; // At most one pending manual answer; newest replaces older.
   emit('speech_queued');publish();pump();return true;
@@ -159,7 +221,7 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
   async configure(next){
    const task=writes.catch(()=>{}).then(async()=>{
     if(closed)throw failure('speech_closed',409);
-    if(Object.keys(next).some(k=>!['enabled','chat','role','source'].includes(k))||next.enabled!==undefined&&typeof next.enabled!=='boolean'||next.chat!==undefined&&typeof next.chat!=='boolean'||next.role!==undefined&&!roles.some(r=>r.id===next.role)||next.source!==undefined&&!['official','byok'].includes(next.source))throw failure('speech_invalid',400);
+    if(Object.keys(next).some(k=>!['enabled','chat','role','source','voiceMode'].includes(k))||next.enabled!==undefined&&typeof next.enabled!=='boolean'||next.chat!==undefined&&typeof next.chat!=='boolean'||next.role!==undefined&&!roles.some(r=>r.id===next.role)||next.source!==undefined&&!['official','byok'].includes(next.source)||next.voiceMode!==undefined&&!VOICE_MODES.has(next.voiceMode))throw failure('speech_invalid',400);
     const value={...config,...next};await writeFile(path+'.tmp',JSON.stringify(value),{mode:0o600});await rename(path+'.tmp',path);
     const reset=value.role!==config.role||value.source!==config.source||!value.enabled;
     if(reset)stop();else if(!value.chat){queue=queue.filter(item=>item.topic!=='chat');if(active?.topic==='chat')active.controller.abort();}
@@ -186,8 +248,8 @@ export async function createSpeech({stateDir,view=()=>({}),synthesize,play=playN
   chat({game,match,text}){syncScope();return enqueue({id:randomUUID(),scope:game+':'+match,text,topic:'chat',priority:2,expiresAt:now()+90000});},
   preview(){syncScope();const ok=enqueue({id:randomUUID(),scope:currentKey(),topic:'preview',text:roleById(config.role).intro,priority:2,expiresAt:now()+30000,preview:true});return {queued:ok};},
   canAutoRequest(){return !closed&&!active&&!pumping&&!queue.length&&(!config.enabled||now()>=nextSpeechAt);},
-  async settle(){await pumping;await statusWrite;},
-  async close(){if(closed)return;closed=true;stop();await Promise.allSettled([pumping,writes,statusWrite]);phase='stopped';publish();await statusWrite;},
+  async settle(){await pumping;await statusWrite;await persistWrite;},
+  async close(){if(closed)return;closed=true;stop();await Promise.allSettled([pumping,writes,statusWrite,persistWrite]);phase='stopped';publish();await statusWrite;},
  };
  function syncScope(){const key=currentKey();if(scope!==key){stop();scope=key;seen.clear();recent.clear();cooldownUntil=0;}}
  publish();await statusWrite;return api;

@@ -19,11 +19,12 @@ export function createVisionVerify({
   log = () => {},
 } = {}) {
   const done = new Set();
+  const donePicks = new Set();
 
-  async function freshImage(path) {
+  async function freshImage(path, maxAgeMs = freshnessMs) {
     try {
       const info = await statImpl(path);
-      if (!Number.isFinite(info?.mtimeMs) || now() - info.mtimeMs > freshnessMs) return null;
+      if (!Number.isFinite(info?.mtimeMs) || now() - info.mtimeMs > maxAgeMs) return null;
       const data = await readFileImpl(path);
       return data?.byteLength ? data : null;
     } catch { return null; }
@@ -68,6 +69,37 @@ export function createVisionVerify({
       const lines = result.list.filter((line) => typeof line === 'string' && line.trim());
       if (!lines.length) return null;
       return { lines, ms: result.ms, model: result.model };
+    },
+
+    /**
+     * card-watch 像素判定没结论时的云端兜底：用「面板刚出现 / 关闭前」两帧判断被选槽位。
+     * 同一轮只试一次；只接受能映射到已知候选名的结果。
+     */
+    async pickFromFrames({ roll, baselineImage, lastImage, options = [], matchId } = {}) {
+      if (!assist || !baselineImage || !lastImage) return null;
+      const key = String(roll ?? '');
+      if (!key || donePicks.has(key)) return null;
+      donePicks.add(key);
+      if (donePicks.size > 32) donePicks.delete(donePicks.values().next().value);
+      const [baseline, last] = await Promise.all([freshImage(baselineImage, 15000), freshImage(lastImage, 15000)]);
+      if (!baseline || !last) {
+        log({ event: 'vision_verify', kind: 'pick', status: 'skipped', reason: 'stale_frame' });
+        return null;
+      }
+      const result = await assist.readPick({
+        images: [{ data: baseline, mimeType: 'image/jpeg' }, { data: last, mimeType: 'image/jpeg' }],
+        matchId,
+      });
+      const raw = result?.list?.[0];
+      const slot = raw == null || raw === 'null' ? NaN : Number(raw);
+      if (!Number.isInteger(slot) || slot < 0 || slot > 3) {
+        log({ event: 'vision_verify', kind: 'pick', status: 'rejected', slot: raw ?? null });
+        return null;
+      }
+      const option = options.find((row) => Number(row?.slot) === slot) ?? options[slot];
+      const name = option?.name;
+      if (typeof name !== 'string' || !name) return null;
+      return { slot, name, ms: result.ms, model: result.model };
     },
   };
 }

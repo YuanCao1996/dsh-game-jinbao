@@ -1,4 +1,6 @@
 import { commonChampionName, humanizeChampions } from '../dsh-coach-server/lib/advice-names.js';
+import { sanitizeBroadcast } from '../shared/broadcast-copy.mjs';
+import { diversifyOpening } from '../shared/broadcast-style.mjs';
 import {activityLine} from './activity-line.mjs';
 import { condenseAdvice, stripSources } from '../cloud-desktop/advice-text.mjs';
 import { hextechLeaderboardPage, heroLeaderboardPage, topRuneId, leaderboardRowData } from './leaderboard-pages.mjs';
@@ -133,9 +135,9 @@ export function initialOverlayState() {
   return { game: null, mode: '', match: null, at: 0, selfIdentityAt: 0, matchStartedAt: 0, gameSeconds: null, ended: false, phase: '',observedMatch:false,
     me: {}, allies: [], enemies: [], bench: [], playerStats: [], enemyItems: [], events: [], equipmentSnapshots:new Map(), activityEvents:[],
     ownedAugments: [], revealedAugments: [], augmentSelections: [], augmentRounds: [], offers: [], offerRound: null, offerHistory: [], augmentCaptureAvailable: null, augmentCaptureReason: '', equipment: '', equipmentPlan: '', equipmentStatus:'', equipmentAssumptions: [], augmentAdvice: '', teamfight: '', broadcasts: [], chat: [],
-    agentStatus:'', agentError:'', coachStatus:null, praiseChains:{}, notices:[], noticeWinRate:null,
+    agentStatus:'', agentError:'', authRequired:false, coachStatus:null, praiseChains:{}, notices:[], noticeWinRate:null,
     // 触发型台词（连杀被终结/五杀被抢/队友挂机/首次上手/连胜）由这里排队，交给 settleExtraMoments 渲染。
-    pendingMoments: [], killStreak: 0, allyWatch: {}, firstChampionChecked: false };
+    pendingMoments: [], killStreak: 0, allyWatch: {}, firstChampionChecked: false, lastDeathKiller: null };
 }
 // Pure projection shared by live polling and log replay tests. Epoch time only orders
 // records; the displayed clock always comes from the game's elapsed seconds.
@@ -213,7 +215,28 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
   }
   if (event.broadcast) {
     if(at<state.matchStartedAt||(event.game&&state.game&&event.game!==state.game)||(event.match&&event.match!==state.match))return;
-    const reply = { at, text: text(event.broadcast), ...(event.noSpeech===true?{noSpeech:true}:{}), validity:event.validity ?? null,priority:Number.isInteger(event.priority)?Math.max(0,Math.min(2,event.priority)):0,dimension:typeof event.dimension==='string'?event.dimension:'',stage:typeof event.key==='string'?event.key:'' };
+    // 统一文案清洗（编造名/海克斯当装备/散件/六件顺序/占位词/标点）后再上屏与朗读；
+    // 清洗后为空则不上屏，但装备六件顺序仍要交给图标层。
+    const cleanText = sanitizeBroadcast(text(event.broadcast));
+    if(!cleanText){
+      if(event.equipmentPlan)state.equipmentPlan=String(event.equipmentPlan).slice(0,500);
+      return;
+    }
+    // 同一事件可能被“直接 apply”和“从 coach_broadcasts 回放”各喂一次（装备教练就是这种写法）。
+    // 以前同文会命中相同文本去重，但加了开头去重后第二次会变成改写版，于是两条都被朗读。
+    // 这里按事件时间先去重：同一毫秒的播报只认第一条。
+    const duplicateEvent = (state.broadcasts ?? []).some(row => Number(row.at) === at);
+    if (duplicateEvent) {
+      if (event.equipmentPlan) state.equipmentPlan = String(event.equipmentPlan).slice(0, 500);
+      return;
+    }
+    // 跨条去重：最近几条开头词相同就删口头禅/首个分句，避免连续“别犹豫、先别急”。
+    const styledText = diversifyOpening(cleanText, (state.broadcasts??[]).slice(-5).map(row=>row.text));
+    if(!styledText){
+      if(event.equipmentPlan)state.equipmentPlan=String(event.equipmentPlan).slice(0,500);
+      return;
+    }
+    const reply = { at, text: styledText, cloudAdvice: event.kind==='cloud-advice', equipmentAdvice: event.kind==='equipment-advice', urgentSpeech: event.kind==='confirmation-prompt', ...(event.noSpeech===true?{noSpeech:true}:{}), validity:event.validity ?? null,priority:Number.isInteger(event.priority)?Math.max(0,Math.min(2,event.priority)):0,dimension:typeof event.dimension==='string'?event.dimension:'',stage:typeof event.key==='string'?event.key:'' };
     // 云端多杀点评：同一个 praiseChain 只留一条播报。云端先到就直接落一条；
     // 本地兜底先到就只替换文案并保留原来的 at，避免同一波连杀被播两遍。
     if (typeof event.praiseChain === 'string' && event.praiseChain) {
@@ -240,14 +263,21 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
     if(event.equipmentPlan)state.equipmentPlan=String(event.equipmentPlan).slice(0,500);
     return;
   }
-  if (!event.game || at < state.at) return;
+  if (!event.game) return;
+  if (at < state.at) {
+    // Coach-generated status/broadcast writes can advance state.at while the JSONL
+    // event we are reading carries a slightly older capture time. Accept a late
+    // event for the same match instead of dropping a real death/state frame.
+    if (event.match && event.match !== state.match) return;
+    if (state.at - at > 30000) return;
+  }
   const match = event.match ?? file;
   if(!state.match){state.match=match;state.matchStartedAt=at;state.game=event.game;}
   if (((event.kind === 'game_start' || event.kind === 'match_start')&&!continueStart) || (event.kind==='state' && state.match !== match)) {
     Object.assign(state, initialOverlayState(), { match, matchStartedAt:at, game: event.game });
     resetHumanMoments(state);
   }
-  state.at = at;
+  state.at = Math.max(Number(state.at)||0, at);
   state.game = event.game;
   // Unrelated events must not make a previously observed hero appear fresh.
   if (state.game === 'lol' && ['game_start', 'state'].includes(event.kind)) {
@@ -361,7 +391,7 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
     const lastPick=state.lastPick??null;
     const freshPick=!!lastPick&&Date.now()-Number(lastPick.at??0)<20000;
     const rolled=offerNames(state.offers);
-    if(freshPick&&rolled.length&&!rolled.includes(lastPick.name)){
+    if(freshPick&&rolled.length&&!rolled.includes(lastPick.name)&&Number.isFinite(Number(lastPick.roll))&&Number(lastPick.roll)===Number(state.offerRound)){
       state.ownedAugments=state.ownedAugments.filter(name=>name!==lastPick.name);
       state.notices=(state.notices??[]).filter(n=>n.key!=='aug-picked:'+lastPick.name);
       // 视觉认错又没把握时别猜：标记成待确认，等 trackAugmentRound 跑完再收尾
@@ -410,7 +440,7 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
   }
   // 已选必须离开候选才算数：面板还开着、这张卡还在候选里时，先记为待确认，
   // 等换轮（roll 变化）或面板关闭再落账；同轮刷新掉这张则视为误判，直接丢弃。
-  if(event.kind==='augment_picked'&&!(event.source==='team-user-confirmed')){
+  if(event.kind==='augment_picked'&&!['team-user-confirmed','vision-model','vision-click'].includes(event.source)){
     const name=event.augment??event.name;
     const open=offerNames(state.offers);
     if(name&&open.includes(name)){
@@ -470,6 +500,12 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
   {
     const added=state.ownedAugments.filter(name=>!previousOwned.includes(name));
     if(added.length)state.lastPick={name:added.at(-1),roll:event.roll??state.offerRound??null,at:Date.now()};
+    // 确认海克斯后立刻给一条可见反馈：装备教练随后会重算六件出装，
+    // 玩家至少先看到“已确认、正在核对装备”，不用等播报。
+    if(event.kind==='augment_picked'&&event.who==='self'){
+      const name=added.at(-1)||String(event.augment??event.name??'');
+      if(name)noticePush(state,'equip-check:'+name,{at:Date.now(),stage:'augment',dimension:'augment',text:`海克斯已确认：${name}，正在核对六件出装是否需要调整。`,brief:'核对六件出装'});
+    }
   }
   if (event.kind === 'event') {
     const seconds = Number(event.time ?? event.EventTime);
@@ -497,8 +533,15 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
       // 事件里的受害者是「名字#标签」，自己的标识可能是 riotId / 召唤师名 / 英雄名，逐个比。
       const myNames = [state.me?.riotId, state.me?.summonerName, mine].map(v => String(v ?? '').trim()).filter(Boolean);
       const victimIsMe = !!victim && myNames.some(name => victim === name || victim.includes(name) || name.includes(victim));
-      if (whoKilled(state, event).side === 'self') state.killStreak = (Number(state.killStreak) || 0) + 1;
+      const who=whoKilled(state, event);
+      if (who.side === 'self') state.killStreak = (Number(state.killStreak) || 0) + 1;
       if (victimIsMe) {
+        // 阵亡反应要点名“真正杀你的人”，不能拿敌方第一人凑数（P0：曾经出现“又是锐雯”其实被劫杀）。
+        const killerRaw=String(event.killer ?? event.KillerName ?? '').trim();
+        const killerChampion=killerRaw?championLabel(state,killerRaw):'';
+        if(killerChampion&&(who.side==='enemy'||who.side==='other')){
+          state.lastDeathKiller={name:killerChampion,raw:killerRaw,gameSeconds:Number(state.gameSeconds)||0,at:Date.now()};
+        }
         const streak = Number(state.killStreak) || 0;
         if (streak >= 3) {
           state.pendingMoments = [...(state.pendingMoments ?? []), { kind: 'streakEnded', key: 'streak:' + String(event.id ?? event.t ?? Date.now()), facts: { n: streak } }];
@@ -622,9 +665,10 @@ export function createOverlayRouter(limit = 64) {
       }
       if(event.matchEnded&&!(event.kind==='event'&&event.name==='GameEnd'))return;
       if(event.broadcast){
+        if(event.kind==='cloud-advice'&&(!event.match||event.match===active.match)){applyOverlayEvent(active,{...event,match:active.match},file);return active;}
         const requested=typeof event.match==='string'?event.match.replace(/^file-/,''):null;
         const legacy=event.match?.startsWith('file-')?[...states.values()].find(state=>state.game===event.game&&state.match?.endsWith('#1')&&state.source?.replace(/\.jsonl$/i,'')===requested):null;
-        const target=requested?states.get(event.game+':'+requested)??legacy:event.source
+        const target=requested?(states.get(event.game+':'+requested)??legacy):event.source
           ? [...states.values()].filter(state=>state.game===event.game&&state.source===event.source).at(-1)
           : active;
         if(target)applyOverlayEvent(target,{...event,...(requested?{match:target.match}:{})},file);
@@ -634,7 +678,7 @@ export function createOverlayRouter(limit = 64) {
       const at=eventTimestamp(event);
       const identity=tracker.identify(event.game,file,{seconds:event.state?.time??event.gameTime,at,
         started:event.kind==='game_start'||event.kind==='match_start',ended:event.kind==='event'&&event.name==='GameEnd',match:event.match});
-      if(identity.pending)return;
+      if(identity.pending){return;}
       const key=event.game+':'+identity.match;
       let state=states.get(key);
       if(!state){
@@ -1078,7 +1122,7 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
     // "slightly earlier advice": they assert a fact that stops being true within seconds.
     const ephemeral = !!reply.allyUltimate;
     const expired = !!(reply.expiresAt && Date.now()>=reply.expiresAt);
-    const invalid = !adviceIsValid(reply.validity,state);
+    const invalid = !reply.cloudAdvice && !reply.equipmentAdvice && !adviceIsValid(reply.validity,state);
     if (reply.revokedHard || expired || invalid){
       reply.revoked = true;
       if (ephemeral) reply.revokedHard = true;
@@ -1122,8 +1166,35 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
   const score = reply => (Number(reply.priority) || 0) + situationBonus(reply);
   const byUrgency = (a, b) => score(b) - score(a) || (Number(b.at) || 0) - (Number(a.at) || 0);
   const fitting = validBroadcasts.filter(live).sort(byUrgency);
-  const current = (fitting[0] ?? [...validBroadcasts].sort(byUrgency)[0])?.text || staleText || state.agentError || state.coachStatus?.label || (state.broadcasts.length?'局势已变化，正在更新针对性建议…':'等待进入游戏，检测到对局后自动生成策略建议。');
+  const cloudAdvice = [...(state.broadcasts??[])].reverse().find(r => r.cloudAdvice && !r.revokedHard && r.text && Date.now() - (Number(r.at)||0) < 300000);
+  const equipmentAdvice = [...(state.broadcasts??[])].reverse().find(r => r.equipmentAdvice && !r.revokedHard && r.text && Date.now() - (Number(r.at)||0) < 300000);
+  // 登录失效必须压过一切建议：这时云端建议、装备和语音都不会再来，界面若只显示
+  // “等待进入游戏/局势已变化”，玩家会以为是在正常等待，而不是账号掉了。
+  const authMessage = state.authRequired === true ? '登录已失效，请在设置页重新登录；云端建议与语音已暂停。' : '';
+  const current = authMessage || (cloudAdvice?.text) || (equipmentAdvice?.text) || (fitting[0] ?? [...validBroadcasts].sort(byUrgency)[0])?.text || staleText || state.agentError || state.coachStatus?.label || (state.broadcasts.length?'局势已变化，正在更新针对性建议…':'等待进入游戏，检测到对局后自动生成策略建议。');
   const playbook=!state.ended&&state.augmentPlaybook?.owned===JSON.stringify([...state.ownedAugments].sort())&&state.augmentPlaybook.text!==current?'\n\n强化方案参考 · '+clock(state.augmentPlaybook.gameSeconds)+'\n'+state.augmentPlaybook.text:'';
+  // 大框只显示一条最新建议：云端连续播报时其余内容只剩声音。把最近 5 分钟内的
+  // 播报按普通消息一样列在正文里（最多 5 条，去重、避免刷屏），不再用浮层遮盖。
+  const recentBroadcasts=[];
+  {
+    const seenLines=new Set();const currentLine=String(current).replace(/\s+/g,' ').trim();
+    const all=state.broadcasts??[];
+    for(let i=all.length-1;i>=0&&recentBroadcasts.length<5;i--){
+      const r=all[i];
+      if(!r||r.revokedHard||!r.text)continue;
+      const at=Number(r.at)||0;
+      if(Date.now()-at>300000)continue;
+      const line=String(r.text).replace(/\s+/g,' ').trim();
+      if(!line||line===currentLine||seenLines.has(line))continue;
+      seenLines.add(line);recentBroadcasts.unshift({at:at||Date.now(),line});
+    }
+  }
+  const recentBroadcastText=recentBroadcasts.length
+    ? '\n\n最近播报\n'+recentBroadcasts.map(r=>{
+        let hm='';try{hm=new Date(r.at).toTimeString().slice(0,5);}catch{}
+        return `· ${hm} ${r.line.length>140?r.line.slice(0,140)+'…':r.line}`;
+      }).join('\n')
+    : '';
   // Only for the opening window of a match: a greeting must not linger all game.
   const companionLine = state.companionLine && Date.now() - (Number(state.matchStartedAt) || 0) < 120000
     ? String(state.companionLine)
@@ -1159,8 +1230,17 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
     selfIdentityAt: state.selfIdentityAt,
     selfChampionAlias: typeof me.championAlias==='string' ? me.championAlias : '',
     // 窄条/收起态只显示一行：把内联信息的速览也排进播报队列（id 稳定，不会重复念）。
-    playback:[...validBroadcasts.map(r=>({id:r.praiseChain?'praise:'+r.praiseChain:String(r.at)+':'+r.text,at:r.at,text:r.text,priority:r.priority??0,...(r.noSpeech?{noSpeech:true}:{}),...(r.praise?{topic:'praise'}:{}),...(r.praiseChain?{praiseChain:r.praiseChain}:{}),expiresAt:r.expiresAt??r.validity?.expiresAt??null})),
-     ...(state.notices??[]).filter(n=>n.brief&&Date.now()-n.at<300000).map(n=>({id:'notice:'+n.key,at:n.at,text:n.brief,priority:2,expiresAt:n.at+180000}))].sort((a,b)=>a.at-b.at),
+    playback:[...validBroadcasts.map(r=>{
+       const voiceCategory=r.praiseChain?'praise':r.choiceReaction?'choice':r.humanMoment?(r.humanKind==='death'?'death':'human'):r.urgentSpeech?'confirm':r.equipmentAdvice?'equipment':r.cloudAdvice?'tactical':r.localAlert?'info':r.stage==='pregame'?'info':'';
+       return {id:r.praiseChain?'praise:'+r.praiseChain:String(r.at)+':'+r.text,at:r.at,text:r.text,priority:r.priority??0,...(r.noSpeech?{noSpeech:true}:{}),...(r.urgentSpeech?{urgentSpeech:true}:{}),...(r.equipmentAdvice?{importantSpeech:true}:{}),...(voiceCategory?{voiceCategory}:{}),...(r.praise?{topic:'praise'}:{}),...(r.praiseChain?{praiseChain:r.praiseChain}:{}),expiresAt:r.expiresAt??r.validity?.expiresAt??null};}),
+     ...(state.notices??[]).filter(n=>n.brief&&Date.now()-n.at<300000).map(n=>{
+       const key=String(n.key??'');
+       // 海克斯推荐/改选：当前条念完立即补播（不打断战术建议）；核对出装只是过渡状态，只上屏不出声。
+       const importantSpeech=/^aug-offer:/.test(key)||/^aug-fix:/.test(key);
+       const noSpeech=/^equip-check:/.test(key);
+       const noticeCategory=/^aug-offer:/.test(key)&&/排名靠后|都不推荐/.test(String(n.brief??''))?'augment-note':/^aug-offer:/.test(key)||/^aug-fix:/.test(key)?'augment':'info';
+       return {id:'notice:'+n.key,at:n.at,text:n.brief,priority:2,expiresAt:n.at+180000,voiceCategory:noticeCategory,...(importantSpeech?{importantSpeech:true}:{}),...(noSpeech?{noSpeech:true}:{})};
+     })].sort((a,b)=>a.at-b.at),
     // 已安静、但还没上屏的连杀链：云端教练据此生成一句话点评。
     // 超过宽限仍未填充时由 settlePraise 用本地兜底补上。
     pendingPraise:Object.values(state.praiseChains??{}).filter(chain=>chain&&!chain.settled&&!chain.cloudFilled).map(chain=>({chain:chain.key+'@'+chain.chainAt,streak:chain.streak,side:chain.side,hero:chain.hero??'',victims:Array.isArray(chain.victims)?chain.victims:[],revenge:Array.isArray(chain.revenge)?chain.revenge:[],at:Number.isFinite(chain.lastAt)?chain.lastAt:0})),
@@ -1175,7 +1255,7 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
     // Cheap confirmation signal for the coach's pre-flight guard: it must decide whether
     // a turn is worth a context read without reading the context.
     ownedAugmentCount: state.ownedAugments.length,
-    advice: (state.game==='generic'?[me.genericState?.gameName||'游戏身份待核实',me.genericState?.gameMode,me.genericState?.roundState==='between'?'等待下一局':'当前窗口观察中']:['对局 '+clock(state.gameSeconds),shortChampion(me.champion),me.level!=null?'Lv'+me.level:'',me.k!=null?`${me.k}/${me.d??0}/${me.a??0}`:'',me.gold!=null?'金币 '+me.gold:'']).filter(Boolean).join(' · ')+'\n\n'+(companionLine?companionLine+'\n\n':'')+current+playbook+(state.game==='lol'&&offered.length?'\n\n海克斯推荐 · 当前三选一\n'+candidates.join('\n'):'')+(state.game==='lol'&&state.ownedAugments.length?'\n\n本局已选海克斯\n'+state.ownedAugments.join('、'):'')+(partnerHint?'\n\n'+partnerHint:''),
+    advice: (state.game==='generic'?[me.genericState?.gameName||'游戏身份待核实',me.genericState?.gameMode,me.genericState?.roundState==='between'?'等待下一局':'当前窗口观察中']:['对局 '+clock(state.gameSeconds),shortChampion(me.champion),me.level!=null?'Lv'+me.level:'',me.k!=null?`${me.k}/${me.d??0}/${me.a??0}`:'',me.gold!=null?'金币 '+me.gold:'']).filter(Boolean).join(' · ')+'\n\n'+(companionLine?companionLine+'\n\n':'')+current+playbook+recentBroadcastText+(state.game==='lol'&&offered.length?'\n\n海克斯推荐 · 当前三选一\n'+candidates.join('\n'):'')+(state.game==='lol'&&state.ownedAugments.length?'\n\n本局已选海克斯\n'+state.ownedAugments.join('、'):'')+(partnerHint?'\n\n'+partnerHint:''),
     equipment: '当前装备\n' + (own || '等待装备日志') + '\n\n推荐出装\n' + (state.equipment || builds.join('\n\n') || friendlyKnowledgeMessage(knowledge.message) || '进入对局后自动检索并结合装备与海克斯更新建议。')+(!state.ended&&state.equipmentStatus?'\n'+state.equipmentStatus:'')+(state.equipmentAssumptions.length?'\n\n待确认的强化推测\n'+state.equipmentAssumptions.map(a=>`第${a.round}轮暂按 ${a.name} 考虑`).join('\n'):'')+(equipmentUpdates?'\n\n装备动态\n'+equipmentUpdates:''),
     augments: state.game==='wzry'?'王者荣耀常规对局没有海克斯强化。可在战况页查看建议，或通过聊天咨询当前局势。':
       (offered.length?augmentTitle+'\n按该英雄适配排名排序\n'+augmentBody+rerollLine+'\n\n':'')+(state.game==='lol'&&me.champion&&augmentRankingRows.length?'英雄 Top10 海克斯 · '+(shortChampion(me.champion)||'等待英雄')+'\n\n':'英雄 Top10 海克斯 · '+(shortChampion(me.champion)||'等待英雄')+'\n'+(ranked.slice(0,10).map(augmentLine).join('\n')||friendlyKnowledgeMessage(knowledge.message)||'正在查询英雄适配排名…')+'\n\n')+'资料库推荐组合 · '+(me.champion||'等待英雄')+'\n'+(combinations.join('\n')||'暂无该英雄的组合记录')+
@@ -1252,6 +1332,8 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
     // 因此把它放进视图就等于放进提示词，无需再改消息构造。
     experience: typeof state.experienceSection==='string' ? state.experienceSection : '',
     status: state.agentStatus|| (knowledge.loading ? '正在检索推荐…' : ''), updatedAt: state.at,
+    // 常驻给状态点/标题用：登录已失效时优先提示“请重新登录”，而不是“模型异常”。
+    authRequired: state.authRequired === true, authError: authMessage,
   };
 }
 
@@ -1408,11 +1490,21 @@ export async function createOverlayService({ stateDir, agentChat, agentImage, se
   }
   // Serialize disk snapshots: model requests and polling may finish concurrently.
   let writes = Promise.resolve();
+  // 三选一无把握时悬浮窗会弹确认；以前只有画面没有声音，玩家经常说“没看到确认”。
+  // 同一个确认只播报一次，播报后玩家至少知道要回来点一下。
+  let lastConfirmedPromptId='';
+  // 每局结束后异步归档一次：原始日志/抽样截图/可回放事件进入本机测试库。
+  let archivedSessionMatch='';
   const flush = () => (writes = writes.catch(() => {}).then(save));
   const equipmentCoach=createEquipmentCoach({getState:()=>state,canRequest:canAutoRequest,agentChat,save:flush,onAdvice:async(current,answer,reason)=>{
      const stage=reason==='opening'?'opening':reason==='death'?'death':'purchase';
-    const event={game:current.game,match:current.match,at:Date.now(),kind:'equipment-advice',broadcast:humanizeChampions(condenseAdvice(answer)),priority:2,validity:createAdviceValidity(stage,current)};
+     // 六件顺序回写到图标层：只更新文字不让图标变，玩家会以为没听进去。
+     const planMatch=String(answer??'').match(/六件顺序[：:][^\n]*/);
+    const reasonText=sanitizeBroadcast(humanizeChampions(condenseAdvice(answer)))||'已按当前海克斯和装备更新六件顺序。';
+    const event={game:current.game,match:current.match,at:Date.now(),kind:'equipment-advice',broadcast:reasonText,priority:2,validity:createAdviceValidity(stage,current),...(planMatch?{equipmentPlan:planMatch[0]}:{})};
     router.apply(event,'coach_broadcasts.jsonl');await appendFile(join(logs,'coach_broadcasts.jsonl'),JSON.stringify(event)+'\n',{mode:0o600});
+    // 告诉装备教练这次回答有没有带六件顺序：没有就立刻重试，否则图标层会停在旧计划。
+    return {hasPlan:Boolean(planMatch)};
   },debounceMs:equipmentDebounceMs,cooldownMs:equipmentCooldownMs,openingRetryMs:equipmentOpeningRetryMs});
   function refresh(force = true) {
     if(closed)return Promise.resolve();
@@ -1603,12 +1695,12 @@ async function performRefresh() {
    if(tiebreaks.size>32)tiebreaks.delete(tiebreaks.values().next().value);
    const options=Array.isArray(event.options)&&event.options.length?event.options:state.offers;
    try{
-    const answer=await agentImage({question:TIEBREAK_QUESTION,images:[
+const answer=await agentImage({question:TIEBREAK_QUESTION,images:[
      {path:event.baselineImage,mediaType:'image/png'},
      {path:event.lastImage,mediaType:'image/png'},
     ]});
     if(closed)return;
-    const pick=tiebreakPick({answer,options,roll:event.roll});
+const pick=tiebreakPick({answer,options,roll:event.roll});
     if(!pick)return;
     const applied={game:state.game,match:state.match,at:Date.now(),...pick};
     router.apply(applied,'coach_broadcasts.jsonl');
@@ -1736,6 +1828,9 @@ async function performRefresh() {
       for(const event of ambiguous)void runTiebreak(event);
       try{const progress=JSON.parse(await readFile(join(stateDir,'coach-status.json'),'utf8'));state.coachStatus=progress.game===state.game&&progress.match===state.match&&Date.now()-progress.at<120000?progress:null;}catch{state.coachStatus=null;}
       try{const progress=JSON.parse(await readFile(join(stateDir,'agent-status.json'),'utf8'));const same=progress.game===state.game&&progress.match===state.match,age=Date.now()-Number(progress.at??0);state.agentStatus=same&&age<30000?String(progress.label??''):'';/* A failed model/auth round is worth showing far longer than a transient progress label; a successful turn rewrites this file with phase=complete and clears it. */state.agentError=same&&progress.phase==='error'&&age<120000?String(progress.label??''):'';}catch{state.agentStatus='';state.agentError='';}
+      // 登录状态由设置服务落盘（cloud-renew.json），这里只做投影：state=invalid 表示
+      // 服务端已拒绝这个 token（不是“还没到期”），悬浮窗要一直提示重新登录。
+      try{const renew=JSON.parse(await readFile(join(stateDir,'cloud-renew.json'),'utf8'));state.authRequired=renew?.state==='invalid';}catch{state.authRequired=false;}
       if(state.match&&restoredChat){
         if(restoredChat.game===state.game&&restoredChat.match===state.match&&restoredChat.matchStartedAt===state.matchStartedAt){
           state.chat=restoredChat.chat.slice(-50);restoredChat=null;
@@ -1797,6 +1892,28 @@ async function performRefresh() {
       observeAllyActivity(state, Date.now());
       void checkFirstChampion(state, memory);
       settleExtraMoments(state, Date.now(), { role: await currentPraiseRole() });
+      // 对局结束后异步归档（日志/抽样截图/回放数据）；延迟几秒等日志落盘，失败不影响游戏。
+      try{
+       if(state.ended&&state.match&&archivedSessionMatch!==state.match&&/^lol-live-.+\.jsonl#/.test(String(state.match))){
+        const matchFile=String(state.match).split('#')[0];
+        archivedSessionMatch=state.match;
+        void (async()=>{
+         await new Promise(resolve=>setTimeout(resolve,8000));
+         if(closed)return;
+         try{const {archiveSession}=await import('../shared/session-archive.mjs');await archiveSession({stateDir,matchFile});}catch{}
+        })();
+       }
+      }catch{}
+      // 三选一确认：界面弹卡片的同时补一条语音播报，避免“确认弹了我没看见/没听见”。
+      try{
+       if(state.game==='lol'&&state.match&&!state.ended){
+        const prompt=augmentConfirmation(state,knowledge.rows??[],Date.now());
+        if(prompt&&prompt.id!==lastConfirmedPromptId){
+         lastConfirmedPromptId=prompt.id;
+         router.apply({game:state.game,match:state.match,at:Date.now(),kind:'confirmation-prompt',broadcast:'刚才选了哪个海克斯？在悬浮窗里点一下确认，这一轮才不会漏记哦。',priority:2},'coach_broadcasts.jsonl');
+        }
+       }
+      }catch{}
       await flush();
       if(!knowledge.loading)equipmentCoach.tick();
     } catch {} finally { scanning = false; }

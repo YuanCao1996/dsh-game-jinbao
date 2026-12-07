@@ -6,6 +6,8 @@ import{readFileSync}from'node:fs';
 import{stateCoachingTrigger,buildLolCoachingPlan,createAdviceValidity,adviceIsValid}from'../dsh-coach-server/lib/lol-coaching-plan.js';
 import{HIGH_THREAT_AUGMENTS}from'../dsh-onboarding/progress-events.mjs';
 import{createCoachScheduler}from'./coach-scheduler.mjs';
+import{sanitizeBroadcast}from'../shared/broadcast-copy.mjs';
+import{openingPromptHint}from'../shared/broadcast-style.mjs';
 // 配合窗口只取决于双方存活人数差，所以每轮都把人数算好塞进 state 事件。
 // c.allies 在某些采集路径下已经把本人算进去了，先按英雄名去掉本人再补一次，
 // 否则自己会被数两遍，人数差永远偏向我方。
@@ -38,6 +40,17 @@ function coordinationEdge(side,previous){
  return strong(side)!==strong(previous)||strong(-side)!==strong(-previous);
 }
 export function createCloudCoach({stateDir,view,getContext,agent,enabled=()=>true,canRequest=()=>true,now=Date.now,trace=()=>{},diaryLine=null,absenceTone=null,publish=entry=>appendFile(join(stateDir,'logs/coach_broadcasts.jsonl'),JSON.stringify(entry)+'\n',{mode:0o600}),publishStatus=async value=>{if(!stateDir)return;const file=join(stateDir,'coach-status.json');await writeFile(file+'.tmp',JSON.stringify(value),{mode:0o600});await rename(file+'.tmp',file);}}){
+ // 发布前统一清洗播报文案（编造装备名/海克斯当装备/散件/六件顺序/占位词/标点）；
+ // 清洗后为空就丢弃这条，宁可不播也不播错。
+ {const rawPublish=publish;
+  publish=entry=>{
+   if(entry&&typeof entry.broadcast==='string'){
+    const cleaned=sanitizeBroadcast(entry.broadcast);
+    if(!cleaned)return Promise.resolve();
+    entry={...entry,broadcast:cleaned};
+   }
+   return rawPublish(entry);
+  };}
  let busy=false,closed=false,match='',store={},offers='',owned='',ownedCount=0,selection='',retryAt=0;
  // 这一轮进程里已经播出去的建议：提示词要求「别重复」，逐字重复的直接拦掉。
  const advised=[];
@@ -179,7 +192,10 @@ const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItem
 
    const freshObjective=(()=>{for(const [name,trigger] of OBJECTIVES){const hit=freshEvents.find(e=>e.kind===name);if(hit)return {trigger,event:{name,time:hit.time,text:String(hit.text??'').slice(0,120)}};}return null;})();
 
-   const seenNow=(c.events??[]).slice(-40).map(e=>e.key).filter(Boolean);
+   // 已消费事件的记忆窗口必须覆盖整个事件上下文（state.events 上限 200 条）。
+   // 以前只记最近 40 条：一个更早的「团灭」会从记忆里滑出去，却仍留在上下文里，
+   // 于是被判成“新事件”反复触发（实测一局 5 次团灭打出了 28 条团灭建议）。
+   const seenNow=(c.events??[]).slice(-200).map(e=>e.key).filter(Boolean);
    let events=[];const nextStore=structuredClone(store);
    if(c.offers?.length&&offerKey!==offers)events=[{kind:'augment_offer',options:c.offers}];
    else if((c.ownedAugments?.length||c.revealedAugments?.length)&&ownedKey!==owned)events=[{kind:'augment_mutate'}];
@@ -198,8 +214,7 @@ const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItem
    // Dying is the most actionable automatic turn, and it must not depend on an earlier
    // publish having taught the coach the alive baseline (a busy queue swallows those).
    // 第一次阵亡不播报：开局第一波掉人信息量低，还打断节奏。
- if(deathEdge&&deathTurns===1)note(v,'skip','first_death');
- if(deathEdge&&deathTurns>1)events=[{kind:'state',coachTrigger:'death',state:{...c.me,time:c.gameSeconds,enemyItems:(c.enemies??[]).flatMap(p=>p.items??[]),...aliveCounts(c)}}];
+ if(deathEdge)events=[{kind:'state',coachTrigger:'death',state:{...c.me,time:c.gameSeconds,enemyItems:(c.enemies??[]).flatMap(p=>p.items??[]),...aliveCounts(c)}}];
    if(!events.length&&store.lastValidity&&!adviceIsValid(store.lastValidity,c,now())&&now()-(store.lastAt??0)>=30000){events=c.offers?.length?[{kind:'augment_offer',options:c.offers}]:['Loading','GameStart'].includes(c.phase)?[{kind:'loading_roster'}]:[{kind:'state',coachTrigger:'situation'}];}
    // Remember what has already been seen even when this tick does nothing, so a consumed
 
@@ -237,7 +252,8 @@ const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItem
    // 刚说过的话：既用来在提示词里要求「别重复」，也用来兜住几乎逐字重复的兜底过滤。
    let actionable=message+'\n'+workflow+'这是口头播报，要像真人在语音里说话：每条至少带一个语气助词（啦、呀、呢、哦、嘛、吧、啊），最多两个，别每句都加；整条播报最多一个叹词，放在最带情绪那句的开头——顺利或赢团用嘿嘿、嘻嘻、哇塞，失误或被反杀用啊这、哎呦、天呐；中娅、出装、活命这类紧急提醒不加叹词，但仍带一个语气助词；避免书面语与长定语句；播报只讲成装，不要提散件/组件装备、不要播报购买散件；不要用「第一次」「首次」开头播报。像这样说话：别急呀，等兵线过来再打哦；哎呀这波亏了，回头补个人头嘛。这是战况即时播报：分成 2~3 个短句，每句不超过 20 字，用换行分开——先说现在做什么，再补一句为什么或注意什么；像边想边说，不必一次说全。不要复述时钟、等级、比分、KDA或整套装备清单；不播报「我方N人已就位/到齐」这类人数清点，不写泛泛的注意走位/配合队友。不编造冷却、价格、排名或未知技能状态；缺资料时依据已确认事实给保守建议，避免用整段工具错误说明占据正文。没核实的东西不要写进播报：不出现「待统计、待确认、未知、未查到」这类占位词，缺资料就换一个站得住的说法，实在没有就不提这件事。未确认可购买时，把装备建议安排在下一次可购买时，不说现在先买再上线；不以英雄总胜率解释单件装备强度，省略未核验百分比；不把召唤物挡路说成能够阻断位移，不断言未经核验的技能交互。装备建议只能来自可购买的成装，不提散件/组件；强化不是商店物品，不要建议购买或合成强化。"'+diaryHint+(()=>{
    const last=recentAdvice();
-   return last?"\n刚才你已经说过：「"+last.slice(0,60)+"」。这次只补充新信息，不要重复同一句建议；没有新东西就说得更具体（买什么、去哪、别做什么），别换个说法讲同一件事。这条提示只给你自己看，播报里不要提「刚才说过」「上次」。":"";
+  const openingHint=openingPromptHint(advised.slice(-5).map(row=>row.text));
+   return (last?"\n刚才你已经说过：「"+last.slice(0,60)+"」。这次只补充新信息，不要重复同一句建议；没有新东西就说得更具体（买什么、去哪、别做什么），别换个说法讲同一件事。这条提示只给你自己看，播报里不要提「刚才说过」「上次」。":"")+openingHint;
   })();
    actionable=fitPromptBudget(actionable);
   const startedAt=now();

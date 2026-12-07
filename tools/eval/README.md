@@ -95,6 +95,36 @@ if payload.get("model") != expected: raise ValueError("invalid_model_payload")
 - 平衡改动后，旧用例标 `superseded`，不要删——保留历史可比性。
 - 新增用例时同时报告"旧用例上的分数"，防止只在新数据上变好。
 
+## 补充任务：装备 / 海克斯后建议 / 聊天转写
+
+| 任务 | 输入 | 真值来源 | 评分 |
+|---|---|---|---|
+| `equipment-recognition` | 局内截图 | `me.items` / `enemyItems`（已解析） | 集合比对，部分分 |
+| `post-augment-advice` | 局内截图 + 刚选的强化 | `ownedAugments` 最新一条（面板已关） | rubric + 确定性断言 |
+| `chat-transcription` | 聊天区裁切图 | 人工逐行转写 | **CER**（字符错误率），阈值建议 5% |
+
+### 海克斯后建议的确定性断言
+
+不需要知道"最优解"也能判的四条：
+
+```
+must_mention: [刚选的强化名]          必须点名
+must_not_mention: [其它已拥有的强化]   不得把旧的说成刚选的
+must_cover: [trigger, combo, enemy_threat]  触发条件 / 连招 / 敌方威胁都要提
+```
+
+剩下"讲得对不对"交给 rubric（可执行 / 针对性强 / 证据一致 / 像人说话）。
+
+### 聊天转写
+
+链路本来就存在：`capture-augments.ps1` 裁左下角聊天区（0,600 / 840×400）→ 放大 3 倍 → PP-OCRv6，
+读不清时走 `vision-assist.mjs` 的 `CHAT_QUESTION` 兜底。
+
+评估采集仅在 `JINBAO_EVAL_CAPTURE=1` 时把聊天区原图存到 `<状态目录>/capture-pairs/chat/`，
+**无论这次识别成功与否**——评估要的是"原图 + 人工真值"，不能只留失败样本。
+
+真值必须人工逐行转写：OCR 自己的输出不能当真值（否则永远 100% 准确）。
+
 ## 人工审核页
 
 ```bash
@@ -107,53 +137,66 @@ node tools/eval/review-server.mjs        # 默认 http://127.0.0.1:3099/
 - **安全边界**：只监听 `127.0.0.1`；`/img` 只放行已经出现在用例里的图片路径，`C:/Windows/win.ini` 这类越权读取返回 404（已测）。
 - 每次保存会写入 `meta.reviewed_at` 与 `meta.note`，便于追溯"谁在什么时候改了什么"。
 
-## 配对采集（解决"图与真相配不上"）
+## 配对采集（记录即标注）
 
-现有 1 万张截图没有对应日志，无法自动出真值。`pair-capture.mjs` 让**以后每一帧都自带真值**：
+**核心原则：真值来自对局本身，不需要事后人工标。**
+
+对局过程中，系统本来就知道答案：`offers` 是当前三选一面板刷的三个强化，`allies/enemies` 是双方英雄，`gameSeconds/kda/level/gold` 是 HUD 数值。截图时把这些一起写下来，一帧就自带标签。
 
 ```js
-import { savePair } from './tools/eval/pair-capture.mjs';
-
-const result = savePair({
-  dir: `${stateDir}/capture-pairs`,     // 由调用方决定，默认不落盘
-  image: pngBuffer,
-  facts: { game, match, gameSeconds, me, offers, champSelect },
-  source: 'host',
-});
-// { written: true, png, json } | { written: false, reason: 'duplicate_frame' }
+// 采集（内测开关打开时自动发生）
+captureFacts(state)        // 有界投影：局时、阶段、英雄、KDA、金币、offers、双方英雄
+deriveLabels(facts)        // → [{task, prompt, ground_truth, scoring}, ...]
+// 落盘：<基础名>.png + <基础名>.json（侧车含 labels）
 ```
 
-约束：
+一个时刻能同时产出多条标签：
 
-- 同内容帧按 `sha256` 去重，重复截屏不占空间。
-- `facts` 必填且**原样保存**，模块不会补任何字段。
-- 侧车带 `candidate_tasks` 提示（有 `offers` → 海克斯；有 `champSelect` → 英雄），人工确认后即可转成正式用例。
-- **默认关闭**：截图可能含玩家昵称，落盘目录必须显式传入；生产环境上线前需要产品确认保留周期。
+| 标签 | 来源 | 触发条件 |
+|---|---|---|
+| `augment-recognition` | `state.offers[0].options` | 面板上有三个强化 |
+| `hero-recognition` | `state.allies/enemies` | 阵容已知（加载/选人） |
+| `scene-understanding` | `state.gameSeconds/me` | 总是产出 |
 
-### 尚未接线的部分
+### 从配对到用例
 
-**已决定：只在开发 / 内测环境开启（方案 A）。**
+```bash
+node tools/eval/scripts/promote-pairs.mjs <配对目录> <cases/auto-captured.jsonl>
+```
 
-开关是进程级环境变量，默认关闭，不从 `NODE_ENV` 推断：
+- 每条标签生成一条用例，`status: "labeled"`、`meta.labeled_by: "live-log"`——**不需要人审就能用**。
+- 按 `id`（基础名+任务）幂等，重复执行不会重复入库（已测：第二次运行 `cases: 0, skipped: 2`）。
+- 没有标签的配对进入 `unlabeled` 计数，供后续人工补标。
+
+### 人工的角色：抽样复核，不是逐条标注
+
+审核页（`review-server.mjs`）的用途随之变成：
+
+- `labeled` + `live-log`：抽查，发现错标就改（`draft` 流程可复用为"待复核"）。
+- `draft`：助手目视标注的（历史语料没有日志，只能这样补）。
+- `unlabeled`：仍然无真值的旧图。
+
+### 开关（仅内测）
 
 ```powershell
-$env:JINBAO_EVAL_CAPTURE='1'   # 仅内测包设置这一项
+$env:JINBAO_EVAL_CAPTURE='1'   # 默认关闭，不从 NODE_ENV 推断
 ```
 
-接线情况：
+| 线 | 状态 |
+|---|---|
+| 宿主内 | ✅ 已接线（`screen-tool.js` → `inspect_latest_screen`） |
+| 独立版 | ✅ 已接线（`cloud-desktop/capture.mjs`） |
 
-| 线 | 状态 | 位置 |
+安全约束：关闭时不创建任何文件；`captureFacts()` 不采集聊天与用户原话；同内容帧按 `sha256` 去重；落盘固定为 `<状态目录>/capture-pairs`，删除即清空。
+
+保留策略（已实现，按小时节流）：
+
+| 限制 | 默认值 | 行为 |
 |---|---|---|
-| 宿主内 | ✅ 已接线 | `dsh-coach-server/lib/screen-tool.js` → `inspect_latest_screen` 拍到有效帧时写入 |
-| 独立版 | ❌ 未接线 | `cloud-desktop` 的采集路径尚未加钩子 |
+| 时长 | 7 天 | 超过即删 |
+| 体积 | 2 GB | 超限时从最旧开始删 |
 
-已实现的安全约束：
+`prunePairs(dir, {maxAgeMs, maxBytes})` 可覆盖默认值；配对按 png+json 成对删除，不会留下半条记录。
 
-- 关闭时**不创建任何文件**（有测试守护）。
-- `captureFacts()` 只保留有界字段（局时、阶段、英雄、K/D/A、金币、强化列表），**不采集聊天与用户原话**。
-- 同内容帧按 `sha256` 去重，重复截屏不占空间。
-- 落盘目录固定为 `<状态目录>/capture-pairs`，删除该目录即清空。
-
-内测包还需补一条清理策略（建议：7 天或 2GB 上限，取先到者），否则长期运行会持续增长。
 
 

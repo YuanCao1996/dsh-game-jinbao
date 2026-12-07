@@ -15,6 +15,7 @@
   .badge.labeled { background: #1f3b2a; color: #7ee2a8; }
   .badge.unlabeled { background: #3b2f1f; color: #e2c07e; }
   .badge.superseded { background: #3b1f24; color: #e28a95; }
+  .badge.draft { background: #2a2350; color: #b5a6ff; }
   #stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 10px; background: #0f1115; }
   #stage img { max-width: 100%; max-height: 100%; image-rendering: auto; box-shadow: 0 4px 24px #0008; }
   #stage.zoom img { max-width: none; max-height: none; cursor: zoom-out; }
@@ -42,6 +43,7 @@
     <span id="statusBadge" class="badge">-</span>
     <span class="grow"></span>
     <select id="filter" title="筛选">
+      <option value="draft">待审核（草稿）</option>
       <option value="unlabeled">待标注</option>
       <option value="all">全部</option>
       <option value="augment-recognition">海克斯</option>
@@ -72,8 +74,9 @@
 
     <label for="status">状态</label>
     <select id="status">
+      <option value="draft">草稿（待审核）</option>
       <option value="unlabeled">待标注</option>
-      <option value="labeled">已标注</option>
+      <option value="labeled">已标注（已通过）</option>
       <option value="superseded">已过期</option>
     </select>
 
@@ -86,6 +89,8 @@
       <button id="save">保存 <kbd>Ctrl+S</kbd></button>
       <button class="ghost" id="prev">上一条</button>
       <button class="ghost" id="next">下一条</button>
+      <button class="ghost" id="approve">通过</button>
+      <button class="ghost" id="reject">驳回</button>
       <button class="ghost" id="skip">跳过</button>
     </div>
     <div class="hint" id="savedHint"></div>
@@ -107,8 +112,10 @@ function applyFilter() {
   const mode = $('filter').value;
   view = mode === 'all' ? all.slice()
     : mode === 'unlabeled' ? all.filter(c => !c.status || c.status === 'unlabeled')
+    : mode === 'draft' ? all.filter(c => c.status === 'draft')
     : all.filter(c => c.task === mode);
-  view.sort((a, b) => (a.status === 'unlabeled' ? 0 : 1) - (b.status === 'unlabeled' ? 0 : 1));
+  const rank = s => s === 'draft' ? 0 : (s === 'unlabeled' || !s) ? 1 : 2;
+  view.sort((a, b) => rank(a.status) - rank(b.status));
   index = Math.min(index, Math.max(0, view.length - 1));
   render();
 }
@@ -191,6 +198,13 @@ async function save() {
 function next() { if (index < view.length - 1) { index++; render(); } }
 function prev() { if (index > 0) { index--; render(); } }
 function skip() { next(); }
+async function setStatus(status) {
+  if (!current) return;
+  $('status').value = status;
+  await save();
+}
+$('approve').onclick = () => setStatus('labeled');
+$('reject').onclick = () => setStatus('unlabeled');
 
 $('save').onclick = save;
 $('next').onclick = next;
@@ -210,6 +224,8 @@ document.addEventListener('keydown', event => {
   else if (event.key === 'ArrowLeft') prev();
   else if (event.key.toLowerCase() === 's') save();
   else if (event.key.toLowerCase() === 'x') skip();
+  else if (event.key === 'Enter') setStatus('labeled');
+  else if (event.key === 'Backspace') setStatus('unlabeled');
   else if (event.key.toLowerCase() === 'z') $('zoom').click();
 });
 

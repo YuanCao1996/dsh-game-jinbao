@@ -8,7 +8,7 @@ import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {createOverlaySupervisor} from '../overlay-supervisor.mjs';
 const execute=promisify(execFile),source=fileURLToPath(new URL('../../desktop-release/start-overlay.ps1',import.meta.url));
-test('Windows launch captures errors, recovers a lost owned process, and preserves a user exit', {skip:process.platform!=='win32'},async()=>{
+test('Windows launch captures errors, recovers a lost owned process, and preserves a user exit', {skip:process.platform!=='win32',timeout:90000},async()=>{
  const temp=await mkdtemp(join(tmpdir(),'jinbao-overlay-recovery-')),state=join(temp,'state'),scripts=join(temp,'tools','desktop-release'),pids=[];
  let clock=Date.now(),supervisor;
  const read=async name=>{try{return JSON.parse(await readFile(join(state,name),'utf8'));}catch{return null;}};

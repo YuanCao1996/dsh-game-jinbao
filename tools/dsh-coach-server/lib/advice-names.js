@@ -119,13 +119,19 @@ export function namesInText(text) {
 
 // 越界英雄名 + 同一英雄被写成多个名字。
 export function adviceNameIssues(text, lineup) {
-  const allowed = new Set(
-    Array.isArray(lineup?.all) && lineup.all.length
-      ? lineup.all
-      : [lineup?.self, ...toList(lineup?.allies).map(nameOf), ...toList(lineup?.enemies).map(nameOf)].map(s => String(s ?? '').trim()).filter(Boolean)
-  );
+  const lineupNames = Array.isArray(lineup?.all) && lineup.all.length
+  ? lineup.all
+  : [lineup?.self, ...toList(lineup?.allies).map(nameOf), ...toList(lineup?.enemies).map(nameOf)].map(s => String(s ?? '').trim()).filter(Boolean);
+  const allowed = new Set();
+  for (const name of lineupNames) {
+    allowed.add(name);
+    const title = surfaceToTitle.get(name) ?? name;
+    allowed.add(title);
+    for (const alias of ALIASES[title] ?? []) allowed.add(alias);
+  }
   const found = namesInText(text);
-  const unknown = found.filter(item => !allowed.has(item.title)).map(item => item.title);
+  const ignored = new Set(['提伯斯','德玛西亚','小兵','防御塔']);
+  const unknown = found.filter(item => !allowed.has(item.title) && !ignored.has(item.title)).map(item => item.title);
   // 同一个英雄出现两种以上写法（称号 + 本名）→ 会被当成两个英雄
   const aliased = found
     .map(item => ({ title: item.title, surfaces: item.surfaces }))

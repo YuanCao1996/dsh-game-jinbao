@@ -5,8 +5,8 @@
   "required": ["id", "task"],
   "properties": {
     "id": { "type": "string" },
-    "task": { "enum": ["augment-recognition", "hero-recognition", "strategy-advice", "scene-understanding", "unlabeled"] },
-    "status": { "enum": ["labeled", "unlabeled", "superseded"] },
+    "task": { "enum": ["augment-recognition", "hero-recognition", "equipment-recognition", "post-augment-advice", "chat-transcription", "scene-understanding", "strategy-advice", "unlabeled"] },
+    "status": { "enum": ["labeled", "unlabeled", "draft", "superseded"], "description": "draft = 由助手标注、等待人工审核；labeled = 人工已确认" },
     "prompt": { "type": "string" },
     "image": {
       "type": "object",
@@ -18,7 +18,7 @@
     "scoring": {
       "type": ["object", "null"],
       "properties": {
-        "type": { "enum": ["exact-set", "field-match", "rubric"] },
+        "type": { "enum": ["exact-set", "field-match", "rubric", "cer"] },
         "fields": { "type": "array", "items": { "type": "string" } },
         "partial_credit": { "type": "boolean" },
         "aliases": { "type": "object" }

@@ -117,6 +117,7 @@ test('a late announcement confirms its own round, never the panel that is open n
  assert.deepEqual(s.augmentRounds.find(r=>r.id===2).confirmed,[],'round 2 must stay unconfirmed so its dialog can still appear');
  assert.deepEqual(s.augmentRounds.find(r=>r.id===1).confirmed,['甲'],'the announcement confirms the round it belongs to');
  emit({kind:'augment_picked',roll:2,name:'戊',augment:'戊',who:'self',source:'vision-click',confidence:'high'});
+ emit({kind:'augment_offer_closed',roll:2});
  assert.deepEqual(s.augmentRounds.find(r=>r.id===2).confirmed,['戊']);
 });
 

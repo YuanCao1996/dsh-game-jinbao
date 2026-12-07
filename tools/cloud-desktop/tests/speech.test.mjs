@@ -79,6 +79,7 @@ test('capture pause and explicit revocation cancel advice without silencing manu
  let release,signal;const f=await fixture(t,{synthesize:async(_text,_role,s)=>{signal=s;return new Promise(r=>release=r);}});
  await f.speech.configure({enabled:true});f.message('one','旧建议');f.speech.tick();while(!release)await flush();
  f.view.phase='CapturePaused';f.view.revokedPlayback=['one'];f.speech.tick();assert.equal(signal.aborted,true);release({text:'旧建议'});await f.speech.settle();assert.equal(f.played.length,0);
+  release=null;signal=null;
  assert.equal(f.speech.chat({game:'lol',match:'one',text:'手动回答'}),true);while(!release)await flush();release({text:'手动回答'});await f.speech.settle();assert.equal(f.played.at(-1),'手动回答');
 });
 
@@ -87,12 +88,13 @@ test('speech HTTP settings protect keys, support role preview and expose the dee
  const setup=await createSetupServer({stateDir:f.stateDir,port:0,credentials,speech:f.speech,runtimeId:'standalone',fetchImpl:async()=>Response.json({})});t.after(()=>setup.close());
  const [base,nonce]=setup.url.split('/#'),headers={'x-jinbao-setup':nonce,'Content-Type':'application/json'};
  assert.equal((await fetch(base+'/api/speech')).status,403);
- let response=await fetch(base+'/api/speech',{method:'POST',headers,body:JSON.stringify({role:'liurufeng',source:'byok',apiKey:'private-voice-key'})});assert.equal(response.status,200);
- const value=await response.json();assert.equal(value.keyConfigured,true);assert.ok(!JSON.stringify(value).includes('private-voice-key'));
+ let response=await fetch(base+'/api/speech',{method:'POST',headers,body:JSON.stringify({role:'liurufeng',source:'byok',voiceMode:'light',apiKey:'private-voice-key'})});assert.equal(response.status,200);
+ const value=await response.json();assert.equal(value.keyConfigured,true);assert.equal(value.voiceMode,'light');assert.ok(!JSON.stringify(value).includes('private-voice-key'));
  assert.equal(values.get('JINBAO_USER_SPEECH_API_KEY'),'private-voice-key');
  assert.equal((await fetch(base+'/api/speech/preview',{method:'POST',headers,body:'{}'})).status,200);await f.speech.settle();assert.equal(f.played.at(-1),roles[1].intro);
  assert.equal((await fetch(base+'/?page=voice')).status,200);
  response=await fetch(base+'/api/speech',{method:'POST',headers,body:JSON.stringify({role:'invalid'})});assert.equal(response.status,400);
+ response=await fetch(base+'/api/speech',{method:'POST',headers,body:JSON.stringify({voiceMode:'loud'})});assert.equal(response.status,400);
 });
 
 test('official speech uses the authenticated fixed endpoint and validates audio before playback',async()=>{
@@ -139,4 +141,111 @@ test('a pending manual answer is replaced by the latest before the next quiet sl
  f.message('one','自动建议。');f.speech.tick();await f.speech.settle();
  f.advance(35000);f.speech.chat({game:'lol',match:'one',text:'旧聊天。'});f.speech.chat({game:'lol',match:'one',text:'新聊天。'});await f.speech.settle();assert.equal(f.calls.length,1);
  f.advance(10000);f.speech.tick();await f.speech.settle();assert.deepEqual(f.played,['自动建议。','新聊天。']);
+});
+
+test('确认提示(urgentSpeech)打断正在播放的普通播报',async t=>{
+ let release,signal;const order=[];
+ const f=await fixture(t,{play:async(audio,s)=>{order.push(audio.text);if(order.length===1){signal=s;await new Promise(r=>release=r);}}});
+ await f.speech.configure({enabled:true});
+ f.message('one','正在播放的普通建议');f.speech.tick();while(!release)await flush();
+ f.view.playback.push({id:'confirm',text:'刚才选了哪个海克斯？点一下确认。',priority:2,urgentSpeech:true,at:10000,expiresAt:55000});
+ f.speech.tick();
+ while(!signal.aborted)await flush();
+ release();await f.speech.settle();
+ assert.equal(signal.aborted,true,'urgent speech must interrupt the running segment');
+ assert.deepEqual(order,['正在播放的普通建议','刚才选了哪个海克斯？点一下确认。']);
+});
+test('确认提示(urgentSpeech)不受 45 秒语音间隔限制',async t=>{
+ const f=await fixture(t,{minIntervalMs:45000});
+ await f.speech.configure({enabled:true});
+ f.message('one','第一条普通建议');f.speech.tick();await f.speech.settle();
+ assert.deepEqual(f.played,['第一条普通建议']);
+ // 刚播完，45 秒间隔还没到；确认提示必须照样立刻播。
+ f.view.playback.push({id:'confirm2',text:'刚才选了哪个海克斯？点一下确认。',priority:2,urgentSpeech:true,at:10000,expiresAt:55000});
+ f.speech.tick();await f.speech.settle();
+ assert.deepEqual(f.played,['第一条普通建议','刚才选了哪个海克斯？点一下确认。'],'urgent speech must bypass the min interval');
+});
+test('装备更新(importantSpeech)语音忙时不丢弃，当前条念完立即补播',async t=>{
+ let release;const order=[];
+ const f=await fixture(t,{minIntervalMs:45000,play:async(audio)=>{order.push(audio.text);if(order.length===1)await new Promise(r=>release=r);}});
+ await f.speech.configure({enabled:true});
+ f.message('one','正在播放的普通建议');f.speech.tick();
+ while(!release)await flush();
+ f.view.playback.push({id:'equip1',text:'下一件成装：卢登的回声。',priority:2,importantSpeech:true,at:10000,expiresAt:55000});
+ f.speech.tick();
+ assert.equal(f.speech.status().queueDepth,1,'important speech must wait instead of being dropped');
+ release();await f.speech.settle();
+ assert.equal(order[0],'正在播放的普通建议');
+ assert.match(order[1]??'',/卢登的回声/,'the important equipment line must play right after the current segment');
+});
+
+test('语音频率三档：默认安静只播关键句，轻度/推荐逐步放开',async t=>{
+ const f=await fixture(t);await f.speech.configure({enabled:true});
+ assert.equal(f.speech.status().voiceMode,'quiet','默认安静');
+ const push=async(category,text,extra={})=>{f.message('id-'+Math.random().toString(36).slice(2),text,2);Object.assign(f.view.playback.at(-1),{voiceCategory:category},extra);f.speech.tick();await f.speech.settle();};
+ await push('praise','稳准狠，这波双杀节奏拉满！');
+ await push('augment','推荐选 珠光护手，第1名 T1');
+ await push('death','又是安妮！这个坏家伙');
+ await push('confirm','刚才选了哪个海克斯？在悬浮窗里点一下确认，这一轮才不会漏记哦。',{urgentSpeech:true});
+ await push('tactical','跟赛恩一起压上去。');
+ await push('equipment','下一件出破败王者之刃。');
+ await push('info','局势估计，我方 52%，敌方 48%。');
+ await push('chatter','状态满格，开打');
+ const quiet=[...f.played];
+ assert.ok(quiet.includes('稳准狠，这波双杀节奏拉满！'));
+ assert.ok(quiet.includes('推荐选 珠光护手，第1名 T1'));
+ assert.ok(quiet.includes('又是安妮！这个坏家伙'));
+ assert.ok(quiet.some(x=>/刚才选了哪个海克斯/.test(x)));
+ assert.ok(!quiet.some(x=>/跟赛恩一起压上去/.test(x)),'安静档不播战术');
+ assert.ok(!quiet.some(x=>/下一件出破败/.test(x)),'安静档不播装备');
+ assert.ok(!f.played.some(x=>/局势估计/.test(x)));
+ assert.ok(!f.played.some(x=>/状态满格/.test(x)));
+ // 轻度：战术/装备恢复，信息型仍静音
+ await f.speech.configure({voiceMode:'light'});f.played.length=0;
+ await push('tactical','跟赛恩一起压上去。');
+ await push('equipment','下一件出破败王者之刃。');
+ await push('info','局势估计，我方 52%，敌方 48%。');
+ await push('chatter','状态满格，开打');
+ assert.ok(f.played.some(x=>/跟赛恩一起压上去/.test(x)));
+ assert.ok(f.played.some(x=>/破败王者之刃/.test(x)));
+ assert.ok(!f.played.some(x=>/局势估计|状态满格/.test(x)));
+ await assert.rejects(f.speech.configure({voiceMode:'loud'}),e=>e.code==='speech_invalid');
+});
+
+test('推荐档：战术建议 75 秒最多一条，装备 3 分钟最多一条',async t=>{
+ const f=await fixture(t);await f.speech.configure({enabled:true,voiceMode:'balanced'});
+ const push=async(category,text)=>{f.message('id-'+Math.random().toString(36).slice(2),text,1);Object.assign(f.view.playback.at(-1),{voiceCategory:category});f.speech.tick();await f.speech.settle();};
+ await push('tactical','先跟赛恩一起上。');assert.ok(f.played.includes('先跟赛恩一起上。'));
+ f.advance(30_000);await push('tactical','等皇子大招再上。');assert.ok(!f.played.includes('等皇子大招再上。'),'30 秒内第二条战术应静音');
+ f.advance(50_000);await push('tactical','先收后排再追。');assert.ok(f.played.includes('先收后排再追。'),'75 秒后恢复');
+ await push('equipment','下一件出破败王者之刃。');assert.ok(f.played.some(x=>/破败王者之刃/.test(x)));
+ f.advance(60_000);await push('equipment','下一件出智慧末刃。');assert.ok(!f.played.some(x=>/智慧末刃/.test(x)),'装备 3 分钟内只播一条');
+ f.advance(130_000);await push('equipment','下一件出黑切。');assert.ok(f.played.some(x=>/黑切/.test(x)),'3 分钟后恢复');
+});
+
+test('跨重启去重：同一句自动播报 10 分钟内不重复念',async t=>{
+ const {mkdtemp,rm}=await import('node:fs/promises');const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const stateDir=await mkdtemp(join(tmpdir(),'jinbao-speech-dedup-'));
+ const played=[];let time=20_000;const view={game:'lol',match:'one',ended:false,updatedAt:time,playback:[]};
+ const make=()=>createSpeech({stateDir,view:()=>view,now:()=>time,minIntervalMs:0,synthesize:async text=>({text}),play:async audio=>played.push(audio.text),pause:async()=>{}});
+ const first=await make();await first.configure({enabled:true});
+ view.playback.push({id:'praise-1',text:'稳准狠，这波双杀节奏拉满！',at:time,expiresAt:time+30000,priority:2,voiceCategory:'praise'});
+ first.tick();await first.settle();await first.close();
+ assert.deepEqual(played,['稳准狠，这波双杀节奏拉满！']);
+ time+=5_000;view.updatedAt=time;view.playback=[{id:'praise-2',text:'稳准狠，这波双杀节奏拉满！',at:time,expiresAt:time+30000,priority:2,voiceCategory:'praise'}];
+ const second=await make();await second.configure({enabled:true});second.tick();await second.settle();await second.close();
+ assert.deepEqual(played,['稳准狠，这波双杀节奏拉满！'],'重启后 10 分钟内同一句不应再念');
+ await rm(stateDir,{recursive:true,force:true});
+});
+
+test('安静档：排名靠后提示只上屏；海克斯推荐每轮重复措辞不被跨重启去重',async t=>{
+ const f=await fixture(t);await f.speech.configure({enabled:true});
+ const push=async(category,text)=>{f.message('id-'+Math.random().toString(36).slice(2),text,2);Object.assign(f.view.playback.at(-1),{voiceCategory:category});f.speech.tick();await f.speech.settle();};
+ await push('augment-note','三个都排名靠后');
+ assert.equal(f.played.length,0,'augment-note 在安静档不播');
+ await push('augment','推荐选 渴血，第14名 T1');
+ assert.ok(f.played.includes('推荐选 渴血，第14名 T1'));
+ f.advance(120_000);
+ await push('augment','推荐选 渴血，第14名 T1');
+ assert.equal(f.played.filter(x=>/推荐选 渴血/.test(x)).length,2,'海克斯推荐每轮都可能重复，不应被跨重启去重吞掉');
 });

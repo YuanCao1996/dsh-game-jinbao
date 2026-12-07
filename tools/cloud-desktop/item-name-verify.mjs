@@ -119,6 +119,9 @@ export function unknownItemMentions(text, contextNames = []) {
  for (const match of source.matchAll(recommendations)) {
   const raw = String(match[1] ?? '').replace(/[了吧啦哦呀嘛呢了啊]+$/g, '');
   if (!raw) continue;
+  if (GENERIC_ITEM_WORDS.has(normalize(raw).toLowerCase())) continue;
+  const rawKey = normalize(raw);
+  if ([...known].some(name => name.includes(rawKey) || rawKey.includes(name))) continue;
   const parts = raw.split(/(?:还是|就|再|先|也|直接|成装|装备|组件|散件|小件|补|做|买|出|走|拿|用|转|换|改|件|个|把|的|了|吧|啦|哦|呀|嘛|呢|啊)/g).filter(Boolean);
   let checked = false;
   for (const part of parts) {

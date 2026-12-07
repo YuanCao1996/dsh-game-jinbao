@@ -1,4 +1,4 @@
-﻿// Lightweight log collection with native Windows OCR; no strategy database or model credential.
+// Lightweight log collection with native Windows OCR; no strategy database or model credential.
 import { readCredentials } from './lockfile.mjs';
 import { lcuRequest, getGameflowSession } from './lcu.mjs';
 import { getAllGameData,compactState,diffEvents } from './live.mjs';
@@ -37,7 +37,7 @@ let lastDataAt=0,silenceEnded=false;const silenceEndMs=Number(process.env.JINBAO
 const readSelection=createChampionSelectionReader(lcuRequest);
 let selectionLog=null,selectionMatch=null;
 console.log('LoL collector started; waiting for client. Logs: '+folder);
-let running=true,lastLiveState=null,capturing=false,lastCaptureAvailable=null,nextCaptureAt=0,captureGeneration=0;
+let running=true,lastLiveState=null,capturing=false,lastCaptureAvailable=null,nextCaptureAt=0,captureGeneration=0,visionMatchSeq=0,visionMatchKey='m0';
 const captureStop=new AbortController();
 const captureWorker=createAugmentCaptureWorker({stateDir});
 // 整屏 OCR 每次要 1–2 秒，正好卡在面板出现的瞬间；卡标题只要几百毫秒。
@@ -50,18 +50,17 @@ try{
  if(process.env.JINBAO_VISION_ASSIST!=='0'){
   const {createCredentials}=await import('../cloud-desktop/credentials.mjs');
   const credentials=await createCredentials(stateDir);
-  const token=(await credentials.resolve('JINBAO_SERVICE_TOKEN'))?.value;
-  if(token){
-   const assist=createVisionAssist({
-    stateDir,
-    getToken:async()=>token,
-    tier:process.env.JINBAO_VISION_TIER??'basic',
-    budgets:{augment:1500,chat:2500},
-    log:row=>{try{log.append({kind:'vision_assist',...row});}catch{}},
-   });
-   visionVerify=createVisionVerify({assist,catalogue:names});
-   console.log('vision assist ready');
-  }else console.log('vision assist skipped: no service token');
+  // 关键：令牌每次调用时现取。续期会轮换令牌，进程启动时缓存的旧令牌会变成 401，
+  // 视觉辅助随后整局熔断（2026-12-05 20:05 实测：19:21 续期后视觉请求 401）。
+  const assist=createVisionAssist({
+   stateDir,
+   getToken:async()=>(await credentials.resolve('JINBAO_SERVICE_TOKEN'))?.value,
+   tier:process.env.JINBAO_VISION_TIER??'basic',
+   budgets:{augment:1500,chat:2500},
+   log:row=>{try{log.append({kind:'vision_assist',...row});}catch{}},
+  });
+  visionVerify=createVisionVerify({assist,catalogue:names});
+  console.log('vision assist ready (token read per call)');
  }
 }catch(error){console.error('vision assist unavailable: '+String(error?.message??error));}
 let captureReportBusy=false,lastCaptureReport=0,captureSequence=0;
@@ -102,7 +101,10 @@ const startCardWatch=offer=>{
   void writeCardWatchMeta(watchMeta);
  };
  let buffer='';
- const onLine=line=>{
+ // 像素判定失败时的云端选卡兜底：同一轮只问一次，不能反复花额度。
+ const visionPickTried=new Set();
+ const undecidedLogged=new Set();
+ const onLine=async line=>{
   let result;try{result=JSON.parse(line);}catch{return;}
   if(!running||!offer)return;
   // A watcher can outlive its own decision (the panel fades, or the same round is re-emitted
@@ -112,6 +114,23 @@ const startCardWatch=offer=>{
   if(roundKey!==null&&decidedRolls.has(roundKey))return;
   if(!Number.isInteger(result.picked)){
    const options=Array.isArray(offer.options)?offer.options:[];
+   // 同一轮多帧可能重复报“没判出来”；只处理第一次。
+   if(roundKey!==null&&undecidedLogged.has(roundKey))return;
+   if(roundKey!==null)undecidedLogged.add(roundKey);
+   // 本地 pixel 判定没结论时，用两张帧问一次云端视觉模型要“哪张卡被选中”；
+   // 能判出唯一槽位就直接落账，避免把每一轮都甩给玩家确认（昨晚 2 轮就是这样漏记的）。
+   if(roundKey!==null&&!visionPickTried.has(roundKey)&&visionVerify&&running&&result.baselineImage&&result.lastImage){
+    visionPickTried.add(roundKey);
+    let pick=null;
+    try{pick=await visionVerify.pickFromFrames({roll:offer.roll,baselineImage:result.baselineImage,lastImage:result.lastImage,options,matchId:visionMatchKey});}catch{}
+    if(pick&&running&&!decidedRolls.has(roundKey)){
+     decidedRolls.add(roundKey);
+     try{observer.markPicked()}catch{}
+     log.append({kind:'augment_picked',who:'self',name:pick.name,augment:pick.name,roll:offer.roll??null,source:'vision-model-pick',confidence:'medium',visionReason:'card-watch-ambiguous',visionMs:pick.ms,gameTime:lastLiveState?.gameTime??gameTime??null});
+     log.append({kind:'augment_offer_closed',roll:offer.roll??null,reason:'picked',gameTime:lastLiveState?.gameTime??gameTime??null});
+     return;
+    }
+   }
    // 判定不出来时把两帧路径留下：既是视觉兜底的输入，也是阈值标定的原始数据。
    if(result.baselineImage&&result.lastImage)log.append({kind:'augment_vision_ambiguous',options:options.slice(0,4),roll:offer.roll??null,baselineImage:result.baselineImage,lastImage:result.lastImage,gameTime:lastLiveState?.gameTime??gameTime??null});
    // 真机事故（2026-11-12 狂厄蔷薇那局）：卡牌监视器整局没判定成功，
@@ -147,16 +166,15 @@ const startCardWatch=offer=>{
   log.append({kind:'augment_offer_closed',roll:offer.roll??null,reason:'picked',gameTime:lastLiveState?.gameTime??gameTime??null});
  };
  child.stdout?.setEncoding('utf8');
- child.stdout?.on('data',chunk=>{buffer+=chunk;if(buffer.length>8192){stopCardWatch();return;}let end=buffer.indexOf('\n');while(end>=0){onLine(buffer.slice(0,end).trim());buffer=buffer.slice(end+1);end=buffer.indexOf('\n');}});
+ child.stdout?.on('data',chunk=>{buffer+=chunk;if(buffer.length>8192){stopCardWatch();return;}let end=buffer.indexOf('\n');while(end>=0){void onLine(buffer.slice(0,end).trim()).catch(()=>{});buffer=buffer.slice(end+1);end=buffer.indexOf('\n');}});
  child.on('error',finish);child.on('exit',finish);
 };
 const observer=createAugmentObserver(names,event=>{
  if(!running)return;
  log.append(event);
  if(event.kind==='augment_offer'){startCardWatch(event);void maybeCorrectOffer(event);}
- // 面板关闭不杀监视器：它的判定结果可能还差一帧才输出，让它自然结束（淡出即停或超时）。
-});
-// 本地读错的卡名用云端补读纠正：只在有名字吸附不上名录时触发，同一轮只试一次。
+}, {maxFrameAgeMs:15000});
+
 const correctedRolls=new Set();
 const maybeCorrectOffer=async event=>{
  if(!visionVerify||!running)return;
@@ -166,7 +184,7 @@ const maybeCorrectOffer=async event=>{
  if(!options.some(option=>option?.name&&!snapAugmentName(option.name,names)))return;
  correctedRolls.add(roll);
  try{
-  const result=await visionVerify.correctOffer({roll,options,stateDir,matchId:String(lastLiveState?.gameId??'')});
+  const result=await visionVerify.correctOffer({roll,options,stateDir,matchId:visionMatchKey});
   if(result)log.append({kind:'augment_offer_corrected',roll:event.roll,options:result.options,previous:result.previous,ms:result.ms,model:result.model,source:'vision-model'});
  }catch{}
 };
@@ -177,7 +195,7 @@ const maybeCorrectChat=async frame=>{
  if(Date.now()-chatCorrectAt<4000)return;
  chatCorrectAt=Date.now();
  try{
-  const result=await visionVerify.readChat({stateDir,matchId:String(lastLiveState?.gameId??'')});
+  const result=await visionVerify.readChat({stateDir,matchId:visionMatchKey});
   if(!result)return;
   const H=Number(frame.height)||1080;
   const lines=result.lines.map((text,index)=>{const y=H*0.58+index*22;return {text,box:[[10,y],[600,y],[600,y+18],[10,y+18]]};});
@@ -241,6 +259,9 @@ while(running){
     const session=await getGameflowSession(credentials);
     const queue=session?.gameData?.queue?.queueId??session?.gameData?.queueId??null;
     nextMatch=false;gameTime=null;lastLiveState=null;lastDataAt=0;silenceEnded=false;decidedRolls.clear();stopCardWatch();
+    // 视觉辅助的额度按“这一局”记：Live Client 状态里没有 gameId，以前所有局都记账到空串，
+    // 一天累计的聊天补读会把整局额度吃光（实测团灭局 pick 兜底因此被 bytes_limit 跳过）。
+    visionMatchSeq+=1;visionMatchKey='m'+visionMatchSeq;
     log=createEventLog(folder,'live-'+Date.now());lastEvent=-1;observer.reset();chatObserver.reset();ultimateObserver.reset();hudAssets.reset();captureSchedule.reset();
     log.append({kind:'game_start',me:{},queue,gameTime:0,allies:[],enemies:[],source:'lcu-gameflow'});
     log.append({kind:'phase',phase});

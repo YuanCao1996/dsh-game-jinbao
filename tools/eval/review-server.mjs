@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const CASES = join(here, 'cases');
 const PAGE = join(here, 'review.html');
-const PORT = Number(process.env.EVAL_REVIEW_PORT ?? 3099);
+// 3099 是本机 PP-OCR 的默认端口（见 adapters/lol.js），审核页必须避开。
+const PORT = Number(process.env.EVAL_REVIEW_PORT ?? 3098);
 
 const caseFiles = () => readdirSync(CASES).filter(n => n.endsWith('.jsonl'));
 
@@ -116,9 +117,12 @@ const server = createServer(async (req, res) => {
       const byTask = {};
       for (const c of cases) {
         const t = c.task;
-        byTask[t] ??= { total: 0, labeled: 0 };
+        byTask[t] ??= { total: 0, labeled: 0, draft: 0, unlabeled: 0 };
         byTask[t].total++;
-        if ((c.status ?? (t === 'unlabeled' ? 'unlabeled' : 'labeled')) !== 'unlabeled') byTask[t].labeled++;
+        const status = c.status ?? (t === 'unlabeled' ? 'unlabeled' : 'labeled');
+        if (status === 'draft') byTask[t].draft++;
+        else if (status === 'unlabeled') byTask[t].unlabeled++;
+        else byTask[t].labeled++;
       }
       return json(res, 200, { total: cases.length, byTask });
     }

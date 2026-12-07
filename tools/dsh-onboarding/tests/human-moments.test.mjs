@@ -133,12 +133,21 @@ test('jinbao 的台词 51 句，且全部带着事实槽位或短语气口', asy
 
 test('事实槽位：有值就替换，缺值就放弃这句而不是硬编', async () => {
   const { renderMoment, momentFacts } = await import('../human-moments.mjs');
-  const facts = momentFacts({ match: 'm', gameSeconds: 600, me: { level: 8, k: 3 }, enemies: [{ champion: '锐雯' }] });
+  const facts = momentFacts({ match: 'm', gameSeconds: 600, me: { level: 8, k: 3 }, lastDeathKiller: { name: '劫', gameSeconds: 595 } });
   assert.equal(renderMoment('{level}级被抓，亏一点', facts), '8级被抓，亏一点');
-  assert.equal(renderMoment('又是{opponent}？记住他', facts), '又是锐雯？记住他');
+  assert.equal(renderMoment('又是{opponent}？记住他', facts), '又是劫？记住他');
   assert.equal(renderMoment('{minute}分钟了，稳住', facts), '10分钟了，稳住');
   assert.equal(renderMoment('拿下！{kills}个人头呢', facts), '拿下！3个人头呢');
   assert.equal(renderMoment('又是{opponent}？记住他', momentFacts({ match: 'm', me: {} })), '', '缺事实时返回空串');
+});
+
+test('阵亡台词只认真正击杀者：没有击杀记录、或记录过期时不填对手', async () => {
+  const { renderMoment, momentFacts } = await import('../human-moments.mjs');
+  // 敌方列表第一个人是锐雯，但阵亡的是被劫杀的：不能再拿锐雯凑数。
+  const noKiller = momentFacts({ match: 'm', gameSeconds: 600, me: {}, enemies: [{ champion: '锐雯' }] });
+  assert.equal(renderMoment('又是{opponent}？记住他', noKiller), '');
+  const stale = momentFacts({ match: 'm', gameSeconds: 900, me: {}, lastDeathKiller: { name: '劫', gameSeconds: 300 } });
+  assert.equal(renderMoment('又是{opponent}？记住他', stale), '', '旧对局的击杀者不能带到本局');
 });
 
 test('同一局内不重复同一句，用尽后才会重来', async () => {

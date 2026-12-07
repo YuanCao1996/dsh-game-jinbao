@@ -21,18 +21,20 @@ try{
  Wait-Condition {Test-Path (Join-Path $StateDir 'overlay-hotkeys.json')}
  $keys=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json
  foreach($id in @(702,703,704,705,712,713,714,715)){if(!($keys.bindings|Where-Object {$_.id -eq $id -and $_.registered})){throw 'Physical-key test combination is occupied'}}
- if(![JinbaoInputProbe]::Shortcut(119)){throw 'Native SendInput failed'}
- Wait-Condition {try{$d=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json;return $d.lastReceived.id -eq 703}catch{return $false}}
- if(![JinbaoInputProbe]::Shortcut(118)){throw 'Native SendInput failed'}
- Wait-Condition {try{$d=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json;return $d.lastReceived.id -eq 702}catch{return $false}}
- foreach($binding in @(@(120,704),@(121,705))){
-  if(![JinbaoInputProbe]::Shortcut($binding[0])){throw 'Native page shortcut input failed'}
-  $expected=$binding[1];Wait-Condition {try{$d=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json;return $d.lastReceived.id -eq $expected}catch{return $false}}
+ # SendInput 偶尔会被系统吞掉（回归并发/前台切换时实测），失败就重发，而不是一次丢失就整组超时。
+
+ function Send-Shortcut([int]$key,[bool]$alt,[int]$expected){
+  for($attempt=0;$attempt -lt 30;$attempt++){
+   if(![JinbaoInputProbe]::Shortcut([uint16]$key,$alt)){throw 'Native SendInput failed'}
+   Start-Sleep -Milliseconds 50
+   try{$d=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json;if($d.lastReceived.id -eq $expected){return}}catch{}
+  }
+  throw ('Native shortcut not received: '+$expected)
  }
- foreach($binding in @(@(40,703),@(38,702),@(37,704),@(39,705))){
-  if(![JinbaoInputProbe]::Shortcut($binding[0],$true)){throw 'Native arrow shortcut input failed'}
-  $expected=$binding[1];Wait-Condition {try{$d=[IO.File]::ReadAllText((Join-Path $StateDir 'overlay-hotkeys.json'))|ConvertFrom-Json;return $d.lastReceived.id -eq $expected}catch{return $false}}
- }
+ Send-Shortcut 119 $false 703
+ Send-Shortcut 118 $false 702
+ foreach($binding in @(@(120,704),@(121,705))){Send-Shortcut $binding[0] $false $binding[1]}
+ foreach($binding in @(@(40,703),@(38,702),@(37,704),@(39,705))){Send-Shortcut $binding[0] $true $binding[1]}
  Wait-Condition {Test-Path (Join-Path $StateDir 'overlay-capture-host.json')}
  . (Join-Path $root 'capture-coordination.ps1')
  $lease=Enter-JinbaoCapture $StateDir

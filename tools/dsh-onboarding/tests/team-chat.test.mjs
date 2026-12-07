@@ -15,7 +15,7 @@ test('队友打字和信号进入数据层（标记为不上屏）', () => {
   }, 'live.jsonl');
   const team = state.chat.filter(row => row.origin === 'team');
   assert.equal(team.length, 3, '三条都要进数据层');
-  assert.equal(team[0].displayName, '诺天暗淡');
+  assert.equal(team[0].displayName, '队友');
   assert.equal(team[0].text, '中路来一下');
   assert.equal(team[1].self, true, '自己说的话要标记 self');
   assert.equal(team[2].text, '点了信号');
@@ -60,7 +60,7 @@ test('识别到的队聊和信号进智能体动态，但节流', () => {
   }, 'live.jsonl');
   const rows = state.activityEvents.filter(row => row.kind === 'chat');
   assert.equal(rows.length, 3);
-  assert.match(rows[0].text, /诺天暗淡：中路来一下/);
+  assert.match(rows[0].text, /队友：中路来一下/);
   assert.match(rows[1].text, /^你：等我两波/, '自己说的话用「你」');
   assert.match(rows[2].text, /点了信号/);
 });

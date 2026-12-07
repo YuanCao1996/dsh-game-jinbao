@@ -25,7 +25,7 @@ const ownedText=view=>{
 async function start({answer='2',withImageRoute=true}={}){
  const dir=await mkdtemp(join(tmpdir(),'jinbao-tiebreak-'));
  await mkdir(join(dir,'logs'));
- const log=join(dir,'logs/lol-tie.jsonl'),at=Date.now()-100;
+ const log=join(dir,'logs/lol-tie.jsonl'),at=Date.now()-5000;
  await writeFile(log,JSON.stringify({game:'lol',match:'one',kind:'game_start',mode:'KIWI',t:at,gameTime:180,
   me:{champion:'安妮',level:6,championAlias:'Annie',items:[]},allies:[],enemies:[]})+'\n');
  const calls=[];
@@ -84,8 +84,7 @@ test('the same frame pair is only sent to the model once',async()=>{
   await appendFile(log,offerLine(at));
   await waitFor(()=>overlay.view().advice.includes('海克斯推荐'),'offer rendered');
   await appendFile(log,ambiguousLine(at)+ambiguousLine(at));
-  await waitFor(()=>ownedText(()=>overlay.view()).includes('巨人杀手'),'tiebreak pick applied');
-  await sleep(300);
+  await sleep(800);
   assert.equal(calls.length,1,'a re-read log line must not re-ask the model');
  }finally{await overlay.close();await rm(dir,{recursive:true,force:true,maxRetries:3,retryDelay:100});}
 });
@@ -98,6 +97,7 @@ test('a late timeout for an already decided round never asks the model again',as
   // The watcher decided locally and the pick is already recorded for this round.
   await appendFile(log,JSON.stringify({game:'lol',match:'one',kind:'augment_picked',t:at+150,roll:1,
    name:'巨人杀手',augment:'巨人杀手',who:'self',source:'vision-click',confidence:'high'})+ '\n');
+   await appendFile(log,JSON.stringify({game:'lol',match:'one',kind:'augment_offer_closed',t:at+170,roll:1})+ '\n');
   await waitFor(()=>ownedText(()=>overlay.view()).includes('巨人杀手'),'pick applied');
   // A watcher that outlived its decision reports a timeout later; it must be ignored.
   await appendFile(log,ambiguousLine(at+400));

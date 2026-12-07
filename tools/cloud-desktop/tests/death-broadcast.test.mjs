@@ -116,6 +116,12 @@ test('a busy voice queue does not swallow the death reminder', async () => {
     await waitFor(() => overlay.view().advice.includes('安妮'), 'state applied');
     await appendFile(file, JSON.stringify({ ...base, kind: 'state', t: at + 100, state: { time: 130 } }) + '\n');
     await waitFor(() => overlay.view().gameTime === '02:10', 'alive frame applied');
+    // First death is intentionally quiet; record it before the busy death that must speak.
+    await appendFile(file, JSON.stringify({ ...base, kind: 'state', t: at + 150, state: { time: 131 }, me: { ...base.me, dead: true, respawn: 10 } }) + '\n');
+    await waitFor(() => overlay.view().gameTime === '02:11', 'first death applied');
+    await coach.tick(); await new Promise((r) => setTimeout(r, 120));
+    await appendFile(file, JSON.stringify({ ...base, kind: 'state', t: at + 160, state: { time: 132 } }) + '\n');
+    await waitFor(() => overlay.view().gameTime === '02:12', 'first respawn applied');
     for (let i = 0; i < 150; i += 1) { await coach.tick(); await new Promise((r) => setTimeout(r, 30)); }
     await appendFile(file, JSON.stringify({
       ...base, kind: 'state', t: at + 200, state: { time: 140 },

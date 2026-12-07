@@ -33,6 +33,7 @@ test('同一角色同一句话第二次直接读缓存，不再调用合成', as
     view: () => view,
     now: () => time,
     minIntervalMs: 0,
+    repeatDedupeMs: 0,
     synthesize: async () => { calls += 1; return { mediaType: 'audio/wav', audioBase64: wavBase64() }; },
     play: async () => {},
   });

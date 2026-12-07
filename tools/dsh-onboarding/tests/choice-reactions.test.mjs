@@ -145,3 +145,20 @@ test('选完海克斯也会触发反馈（事件链路）', () => {
   const reaction = (s.broadcasts ?? []).find(b => b.choiceReaction);
   assert.ok(reaction && reaction.agreed === true, '选了推荐的强化应当被肯定');
 });
+
+test('装备/海克斯反馈词库扩充：同结果也能取到足够多的不同句子',()=>{
+ const agreeItems=new Set(), disagreeItems=new Set(), escalateItems=new Set();
+ const agreeAugments=new Set(), disagreeAugments=new Set();
+ for(let pick=0;pick<60;pick+=1){
+  agreeItems.add(choiceReaction({role:'jinbao',kind:'item',agreed:true,pick,name:'心之钢'}));
+  disagreeItems.add(choiceReaction({role:'jinbao',kind:'item',agreed:false,pick,name:'心之钢'}));
+  escalateItems.add(choiceReaction({role:'jinbao',kind:'item',agreed:false,repeat:2,pick,name:'心之钢'}));
+  agreeAugments.add(choiceReaction({role:'jinbao',kind:'augment',agreed:true,pick,name:'珠光护手'}));
+  disagreeAugments.add(choiceReaction({role:'jinbao',kind:'augment',agreed:false,pick,name:'珠光护手'}));
+ }
+ assert.ok(agreeItems.size>=8,'肯定装备反馈至少 8 句，实际 '+agreeItems.size);
+ assert.ok(disagreeItems.size>=8,'不同意见装备反馈至少 8 句，实际 '+disagreeItems.size);
+ assert.ok(escalateItems.size>=5,'升级语气至少 5 句，实际 '+escalateItems.size);
+ assert.ok(agreeAugments.size>=6,'肯定海克斯反馈至少 6 句，实际 '+agreeAugments.size);
+ assert.ok(disagreeAugments.size>=6,'不同意见海克斯反馈至少 6 句，实际 '+disagreeAugments.size);
+});

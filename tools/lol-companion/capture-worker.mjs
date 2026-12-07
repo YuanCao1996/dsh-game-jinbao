@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 // A hung OCR cycle must not stall the whole capture loop: one failed attempt already
 // blocked 12 seconds of a real match (no augment or chat reads during that window).
-export function createAugmentCaptureWorker({spawnImpl=spawn,timeoutMs=6000,stateDir}={}){
+export function createAugmentCaptureWorker({spawnImpl=spawn,timeoutMs=15000,stateDir}={}){
  let child=null,pending=null,buffer='',closed=false;
  const reset=error=>{const owned=child;child=null;buffer='';if(pending){const request=pending;pending=null;clearTimeout(request.timer);request.signal?.removeEventListener('abort',request.abort);request.reject(error);}owned?.kill();};
  function start(){

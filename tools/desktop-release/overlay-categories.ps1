@@ -84,7 +84,8 @@ function Get-OverlayTagCategory {
     if ($ranked.Count -gt 1 -and $ranked[1].Value -ge 1.4) { $labels += $ranked[1].Key }
   }
   # 4) 保底
-  if ($row.role -eq 'user') { $labels = @('提问') }
+  if ($row.origin -eq 'viewer') { $labels = @(if($row.role -eq 'user'){'观众提问'}else{'观众回复'}) }
+  elseif ($row.role -eq 'user') { $labels = @('提问') }
   # 没有任何实体命中时不要再打一个"回答"的兜底标签：它没有信息量，而且和正文的相对位置
   # 随行变化，看起来像标签错乱（实测战况页出现"回答"忽上忽下）。夸奖是有意义的，保留。
   elseif (!$labels -or ($labels.Count -eq 0)) { $labels = @(if ($row.kind -eq 'praise') { '夸奖' }) }

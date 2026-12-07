@@ -45,11 +45,13 @@ for (const name of frames) {
   cases.push({
     id: `augment-${name.replace(/^shot_/, '').replace(/_1920x1080\.png$/, '')}`,
     task: 'augment-recognition',
+    // 真值来自对局日志侧车，不是模型或人工推断，因此直接算已标注。
+    status: 'labeled',
     // The model must read the three options actually on screen.
     prompt: '读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。',
     image: { path, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length },
     ground_truth: { options: best.offer.options, roll: best.offer.roll },
-    meta: { source: 'augment-frames', captured_at: new Date(t).toISOString(), offset_ms: best.d, sidecar: '_truth.json' },
+    meta: { source: 'augment-frames', labeled_by: 'log', captured_at: new Date(t).toISOString(), offset_ms: best.d, sidecar: '_truth.json' },
     scoring: { type: 'exact-set', fields: ['options'], partial_credit: true },
   });
 }

@@ -10,7 +10,7 @@ import {createSetupServer} from '../server.mjs';
 test('new names, wrapped titles and duplicated OCR boxes still emit current three candidates',async()=>{
  const names=await augmentNames();assert.ok(names.includes('术士果汁盒'));
  const events=[],o=createAugmentObserver(names,e=>events.push(e));
- const f={available:true,foreground:true,width:1200,height:600,lines:[{text:'术士',x:100,y:100},{text:'果汁盒',x:100,y:120},{text:'尤里卡',x:500,y:100},{text:'尤里卡',x:502,y:101},{text:'缩小引擎',x:900,y:100}]};
+ const f={available:true,foreground:true,width:1200,height:600,lines:[{text:'术士',x:100,y:100},{text:'果汁盒',x:160,y:100},{text:'尤里卡',x:500,y:100},{text:'尤里卡',x:502,y:101},{text:'缩小引擎',x:900,y:100}]};
  o.observe(f);o.observe(f);assert.equal(events.length,1);assert.deepEqual(events[0].options.map(o=>o.name),['术士果汁盒','尤里卡','缩小引擎']);
 });
 test('combination display decodes exported arrays and never shows source fields or effect details',()=>{

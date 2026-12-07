@@ -161,3 +161,19 @@ test('a side-man swing opens a coordination turn that names real champions', asy
   assert.match(question, /跟谁一起上/);
   coach.close();
 });
+
+test('an objective older than the recent-event window never refires as fresh', async () => {
+ let current = base();
+ const { state, coach } = harness(() => current);
+ await coach.tick();
+ // 46 条事件里 Ace 排第一：旧的“只记最近 40 条”会把它挤出记忆，
+ // 但它仍留在上下文里，于是每轮都被当成新团灭（实测一局 5 次团灭发 28 条建议）。
+ const filler = Array.from({ length: 45 }, (_, i) => ({ key: 'Multikill:' + (100 + i), kind: 'Multikill', time: '02:00', text: '多杀' }));
+ current = { ...current, events: [{ key: 'Ace:1', kind: 'Ace', time: '01:00', text: '团灭' }, ...filler] };
+ await coach.tick();
+ assert.equal(state.entries.filter(entry => entry.key === 'ace').length, 1, 'a fresh ace fires once');
+ state.time += 5000;
+ await coach.tick();
+ assert.equal(state.entries.filter(entry => entry.key === 'ace').length, 1, 'consumed ace must not refire when it slides past the 40-key window');
+ coach.close();
+});

@@ -491,8 +491,9 @@ function Update-NarrowPet {
     $enabled = [bool]$settings.enabled
     $size = [int]$settings.size
     $script:fullBodySize = [int]$settings.fullSize
-    # 局内用头肩（按设置大小），局外用全身（固定尺寸）。
-    $frame = if (Test-NarrowPetInMatch $Snapshot) { 'head' } else { 'full' }
+    # 局内用头肩（按设置大小）；局外只在“只剩形象”的空闲态用全身，
+    # 一旦出现字幕条就用头肩，否则 210px 全身会把窄条撑到 510×232（用户反馈太大）。
+    $frame = if ((Test-NarrowPetInMatch $Snapshot) -or $script:narrowBarShown) { 'head' } else { 'full' }
     $script:narrowPetFps = if ($frame -eq 'full') { 24 } else { 12 }
     $display = if ($frame -eq 'head') { $size } else { $script:fullBodySize }
     $relayout = $false
@@ -529,6 +530,24 @@ function Update-NarrowPet {
   if (-not $script:narrowPetVisible) { return }
   $desired = Get-PetState -Snapshot $Snapshot
   if (-not $desired) { return }
+  # 收起成“只剩人物”时：只有正在播报才做口型/特效动画，其余时间保持静态。
+  # 用户实测反馈：没说话时人物也在呼吸/点头，看起来一直在表演。
+  $speakingNow = [bool]$script:activePlayback -or [bool]$script:playbackQueue.Count -or ([string]$script:playbackPhase -eq 'playing')
+  if (($script:narrowPetFrame -eq 'full') -and (-not $script:narrowBarShown) -and (-not $speakingNow)) {
+    $idleFrames = Get-NarrowAction -Root $script:petRoot -State 'idle' -Frame $script:narrowPetFrame
+    if ($idleFrames) {
+      $script:narrowPetState = 'idle'
+      $script:narrowPetFrames = $idleFrames
+      $script:narrowPetIndex = 0
+      try { if ($script:narrowPetControl.Source -ne $idleFrames[0]) { $script:narrowPetControl.Source = $idleFrames[0] } } catch { }
+    }
+    Stop-NarrowPetAnimation
+    Stop-PetBreathing -Control $script:narrowPetControl
+    Stop-PetTalk -Control $script:narrowPetControl
+    Stop-PetCheer -Control $script:narrowPetControl
+    Set-PetPosture -Control $script:narrowPetControl -State 'idle'
+    return
+  }
   # 只要不是待机/睡觉就把挂机计时清零：否则打完一局回到大厅再进新局，
   # 旧的 10 分钟会立刻把它判成睡觉，新局一开始就趴着。
   if ($desired -ne 'idle' -and $desired -ne 'sleep') { $script:petIdleSince = [DateTime]::Now }

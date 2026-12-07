@@ -19,6 +19,10 @@ export function createRuntimeRouter({getMode,factories,isCurrent=()=>true,maxQue
   return error.code||'other';
  };
  const manual=request=>request.priority==='manual'||request.topic==='chat';
+ // 确认海克斯后的装备重算带 urgent：它比普通自动建议更应该抢到回合，
+ // 但不能抢玩家的手动提问。
+ const urgent=request=>request?.urgent===true||request?.priority==='urgent';
+ const rank=request=>manual(request)?0:urgent(request)?1:2;
  const emit=(task,event,extra={})=>{try{onEvent({game:task.request.game,match:task.request.match,topic:task.request.topic,requestId:task.request.activityId,event,...extra});}catch{}};
  function retire(previous,reason){
   if(!previous)return Promise.resolve();
@@ -38,12 +42,12 @@ export function createRuntimeRouter({getMode,factories,isCurrent=()=>true,maxQue
  async function drain(){
   if(draining||closed)return;draining=true;
   try{while(queue.length&&!closed){
-   queue.sort((a,b)=>(manual(a.request)?0:1)-(manual(b.request)?0:1));const task=queue.shift();
+   queue.sort((a,b)=>rank(a.request)-rank(b.request));const task=queue.shift();
    if(!isCurrent(task.request.game,task.request.match)){emit(task,'task_stale');task.reject(failure('对局已切换'));continue;}
    const epoch=generation;active=task;
    try{
     if(retiring)emit(task,'task_waiting_handoff');
-    if(!manual(task.request)){
+    if(retiring||!manual(task.request)){
       await retirement;
     }
     if(epoch!==generation||closed)throw failure('调用方式已切换');
@@ -65,12 +69,12 @@ export function createRuntimeRouter({getMode,factories,isCurrent=()=>true,maxQue
   ask(request){
    if(closed)return Promise.reject(failure('请求较多，请稍后重试'));
    if(queue.length>=maxQueue){
-    const index=manual(request)?queue.findLastIndex(task=>!manual(task.request)):-1;
+    const index=manual(request)||urgent(request)?queue.findLastIndex(task=>!manual(task.request)):-1;
     if(index<0)return Promise.reject(failure('请求较多，请稍后重试'));
     const [displaced]=queue.splice(index,1);emit(displaced,'task_cancelled');displaced.reject(failure('已优先处理手动请求','agent_preempted'));
    }
    // 玩家最新提问优先于上一轮手动提问：新问题抢占，旧回答丢弃。
-  if(manual(request)&&active){active.interrupted=true;generation++;const previous=instance;instance=null;mode='';if(previous)void retire(previous,'preempt').catch(()=>{});}
+  if((manual(request)||urgent(request))&&active&&(manual(request)||!manual(active.request))){active.interrupted=true;generation++;const previous=instance;instance=null;mode='';if(previous)void retire(previous,'preempt').catch(()=>{});}
    return new Promise((resolve,reject)=>{const task={request:{...request,activityId:randomUUID()},resolve,reject};queue.push(task);emit(task,'task_queued');void drain();});
   },async close(){closed=true;await reset();}};
 }

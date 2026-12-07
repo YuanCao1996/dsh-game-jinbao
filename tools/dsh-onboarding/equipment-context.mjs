@@ -109,12 +109,14 @@ function equipmentAdviceProblem(state,text){
 
 export function createEquipmentCoach({getState,agentChat,save,onAdvice=()=>{},canRequest=()=>true,now=Date.now,debounceMs=2000,cooldownMs=30000,openingRetryMs=15000}){
   let pending='',since=0,lastAt=-Infinity,lastDone='',busy=false,closed=false,retryAt=0,lastConfirmed='',failures=0,lastAttemptAt=0;
+  // 模型偶尔忘带「六件顺序」：图标层会停在旧计划。记录一次立即重试（同一决策最多两次）。
+  let planRetryKey='',planRetryCount=0,planRetryPending=false;
    // 对局是否还活着要看游戏时间有没有推进：state.at 只要采集器还在写快照就是新鲜的，
    // 实测对局结束后 at 仍每分钟更新、gameSeconds 却冻在 08:19。
    let lastClock=null,lastClockAt=0;
   // 阵亡与开局都是"一次性事件"，不是"事实又变了"：它们各自只发一次，不走购买那次
   // 的防抖与冷却，否则玩家阵亡时正好撞上冷却就永远收不到提醒。
-  let lastMatch='',opening={match:'',done:false,retryAt:0};
+  let lastMatch='',opening={match:'',done:false,retryAt:0},retryTimer=null;
   const backoffMs=()=>Math.min(60000,5000*2**Math.min(4,Math.max(0,failures-1)));
 const oneShot=(reason,question,{onSuccess=()=>{},onFailure=()=>{}}={})=>{
    busy=true;lastAttemptAt=now();const current=getState(),match=current.match,started=current.matchStartedAt;
@@ -123,10 +125,10 @@ const oneShot=(reason,question,{onSuccess=()=>{},onFailure=()=>{}}={})=>{
     const now= getState();if(closed||now.ended||now.match!==match||now.matchStartedAt!==started)return;
     if(typeof answer!=='string'||!answer.trim())return;const text=answer.trim().slice(0,4000);
     const problem=equipmentAdviceProblem(now,text);
-    if(problem){now.equipmentStatus='建议含未确认名称，已拦截';onFailure();return;}
+    if(problem){console.error('EQPROB',JSON.stringify({problem,text:text.slice(0,300)}));now.equipmentStatus='建议含未确认名称，已拦截';onFailure();return;}
     if(reason==='opening')now.openingBuild=text;
     await onAdvice(now,text,reason);await save();onSuccess();
-   }).catch(()=>{failures+=1;lastAt=now();lastAttemptAt=now();retryAt=Math.max(retryAt,now()+backoffMs());opening.retryAt=Math.max(opening.retryAt,now()+Math.max(openingRetryMs,backoffMs()));onFailure();}).finally(()=>{busy=false;});
+   }).catch(()=>{failures+=1;lastAt=now();lastAttemptAt=now();retryAt=Math.max(retryAt,now()+backoffMs());opening.retryAt=Math.max(opening.retryAt,now()+(reason==='opening'?openingRetryMs:Math.max(openingRetryMs,backoffMs())));onFailure();if(reason==='opening'&&!closed){if(retryTimer)clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;if(!closed&&!opening.done)oneShot(reason,question,{onSuccess,onFailure});},Math.max(50,openingRetryMs));}}).finally(()=>{busy=false;});
   };
   return {
     tick(){
@@ -153,10 +155,10 @@ const oneShot=(reason,question,{onSuccess=()=>{},onFailure=()=>{}}={})=>{
       if(key!==pending){pending=key;since=now();state.equipmentStatus=lastDone?'正在结合最新装备与海克斯更新建议…':'正在生成出装建议…';}
       // A confirmation changes the build inputs, so it must not wait for the cooldown or the
       // voice queue. The first turn has no baseline yet and keeps the previous behaviour.
-      const confirmedKey=JSON.stringify(facts.confirmedAugments),urgent=lastConfirmed!==''&&confirmedKey!==lastConfirmed;
+      const confirmedKey=JSON.stringify(facts.confirmedAugments),urgent=planRetryPending||(lastConfirmed!==''&&confirmedKey!==lastConfirmed);
       if(busy||key===lastDone||now()<retryAt||(!urgent&&(now()-since<debounceMs||now()-lastAt<cooldownMs)))return;
       if(!canRequest()&&!urgent){state.equipmentStatus=lastDone?'低频更新中，已有出装建议仍可参考':'等待低频自动分析';return;}
-      busy=true;lastAt=now();lastAttemptAt=now();
+      busy=true;lastAt=now();lastAttemptAt=now();planRetryPending=false;
       const match=state.match,started=state.matchStartedAt;
       let question='【自动出装建议任务】请结合当前装备、facts.enemies 中敌方五人的英雄定位、技能、成装和已记录海克斯，以及自己所有已确认海克斯和下列明确标注为推测的强化，更新出装建议。优先说明装备与已选海克斯的联动，或针对敌方某英雄的克制理由；不要只报“下一件买X”。推测强化必须写成“暂按…考虑，待确认”，不得宣称已拥有；所有已确认强化都要参与取舍。没有可信排名时不要编造推测。播报不要提散件/组件装备，只讲成装，也不要播报购买散件；如果有成装已经拥有散件，不要重复提醒合成这件成装，直接讲下一件成装。不要重复列出敌方装备明细或购买事件。敌方海克斯只使用 facts 中已有的 OCR/聊天记录；没有记录就写未知，不得编造敌方已选。玩法与装备数值不确定时调用工具查证。最后必须附一行「六件顺序：1 名称 2 名称 3 名称 4 名称 5 名称 6 名称」，只列成装；海克斯会改变取舍时要按当前已确认海克斯和敌方阵容调整。播报句式优先使用“X 搭配你选择的 A 海克斯可发挥…效果”或“X 可针对敌方 Y 的…”，并点名依据。只用 coach_reply 提交不超过600字的最终建议。\n【装备决策事实 JSON】\n'+JSON.stringify(facts);
   if(fullBuild)question='【满装替换评估】当前已经买满六件成装。不要建议新增装备；只有确实需要替换时才说明：换掉哪一件、换成什么、为什么。若当前六件就是最优，只回复四个字：无需换装。不要提散件/组件。\n【对局事实 JSON】\n'+JSON.stringify({hero:state.me.champion,currentItems:ownCompleted,enemies:facts.enemies,confirmedAugments:facts.confirmedAugments,assumedAugments:facts.assumedAugments});
@@ -169,14 +171,29 @@ const oneShot=(reason,question,{onSuccess=()=>{},onFailure=()=>{}}={})=>{
   if(problem){current.equipmentStatus='建议含未确认名称，已拦截';return;}
    if(fullBuild&&/无需换装|不需要换装|不用换装|保持.{0,4}六件|没有.{0,4}替换/.test(answer)){current.equipmentStatus='六件成装，暂不换装';return;}
    if(fullBuild)await onAdvice(current,answer.trim().slice(0,4000),'purchase');
-   current.equipment=answer.trim().slice(0,4000);current.equipmentAssumptions=facts.assumedAugments;current.equipmentStatus=decisionKey(current,equipmentContext(current))===key?'':'敌方装备已变化，稍后更新建议';lastDone=key;lastConfirmed=confirmedKey;if(!current.equipmentStatus)await onAdvice(current,current.equipment);await save();}
+   current.equipment=answer.trim().slice(0,4000);current.equipmentAssumptions=facts.assumedAugments;current.equipmentStatus=decisionKey(current,equipmentContext(current))===key?'':'敌方装备已变化，稍后更新建议';
+   const adviceResult=current.equipmentStatus?'':await onAdvice(current,current.equipment);
+   // 回答里没有「六件顺序」：图标层不会更新，别当成完成，立即按同一决策重试（最多两次）。
+   if(adviceResult&&adviceResult.hasPlan===false&&!fullBuild){
+    if(planRetryKey!==key){planRetryKey=key;planRetryCount=0;}
+    planRetryCount+=1;
+    if(planRetryCount<=2){
+     planRetryPending=true;lastDone='';retryAt=now()+800;
+     current.equipmentStatus='出装顺序缺失，正在重试…';
+     await save();
+     return;
+    }
+    current.equipmentStatus='出装顺序缺失，保留上一条计划';
+   }
+   planRetryKey='';planRetryCount=0;planRetryPending=false;
+   lastDone=key;lastConfirmed=confirmedKey;await save();}
       }).catch(error=>{
         const current=getState();
         if(error?.code==='auto_deferred'){lastAt=-Infinity;retryAt=Math.max(now()+3000,Number(error.retryAt)||0);if(!closed&&current.match===match&&!current.ended)current.equipmentStatus='等待低频自动分析';return;}
         if(!closed&&!current.ended&&current.match===match&&current.matchStartedAt===started){failures+=1;lastAt=now();retryAt=Math.max(retryAt,now()+backoffMs());const interrupted=error?.code==='agent_preempted';if(interrupted){lastAt=-Infinity;retryAt=now()+1000;}if(decisionKey(current,equipmentContext(current))===key)current.equipmentStatus=interrupted?'已优先处理手动请求，稍后继续生成出装建议':'出装建议暂未生成，稍后自动重试';}
       }).finally(()=>{busy=false;});
     },
-    close(){closed=true;},
+    close(){closed=true;if(retryTimer)clearTimeout(retryTimer);},
     invalidate(){lastAt=-Infinity;},
   };
 }

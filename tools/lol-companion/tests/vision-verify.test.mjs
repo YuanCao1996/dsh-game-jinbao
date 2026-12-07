@@ -62,3 +62,23 @@ test('聊天补读：过滤空行，保留可解析的行', async () => {
   const result = await verify.readChat({ stateDir: 'C:/state', matchId: 'm' });
   assert.deepEqual(result.lines, ['00:51 A：你好', '00:52 B：收到']);
 });
+
+test('像素判定失败时用两帧让模型判断选中卡，并映射回卡名',async()=>{
+ const calls=[];const now=1_000_000;
+ const assist={async readPick(request){calls.push(request);return {list:['2'],ms:180,model:'game-vision'};}};
+ const verify=createVisionVerify({assist,catalogue,now:()=>now,statImpl:async()=>({mtimeMs:now-1000}),readFileImpl:async()=>Buffer.from('jpeg')});
+ const request={roll:3,baselineImage:'C:/state/cw-a/baseline.jpg',lastImage:'C:/state/cw-a/last.jpg',options:[{name:'甲',slot:0},{name:'乙',slot:1},{name:'丙',slot:2}],matchId:'m'};
+ const result=await verify.pickFromFrames(request);
+ assert.deepEqual(result&&{slot:result.slot,name:result.name},{slot:2,name:'丙'});
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].images.length,2);
+ assert.equal(await verify.pickFromFrames(request),null,'同一轮只试一次');
+ assert.equal(calls.length,1);
+});
+
+test('模型给的槽位映射不到卡名时不采纳',async()=>{
+ const now=1_000_000;
+ const assist={async readPick(){return {list:['9'],ms:90,model:'game-vision'};}};
+ const verify=createVisionVerify({assist,catalogue,now:()=>now,statImpl:async()=>({mtimeMs:now-1000}),readFileImpl:async()=>Buffer.from('jpeg')});
+ assert.equal(await verify.pickFromFrames({roll:4,baselineImage:'a.jpg',lastImage:'b.jpg',options:[{name:'甲',slot:0}],matchId:'m'}),null);
+});

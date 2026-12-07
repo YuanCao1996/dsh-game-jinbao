@@ -37,6 +37,9 @@ $StateDir=[IO.Path]::GetFullPath($StateDir)
 [IO.Directory]::CreateDirectory($StateDir) | Out-Null
 $stateFile=Join-Path $StateDir 'overlay-state.json'
 $script:lastHeartbeatAt=0
+# 主刷新定时器停摆时界面会冻在上一帧（进程还在、指针定时器还在写 capture-host，
+# 主进程以为一切正常）。记录最后一次 tick 时间，交给下面的看门狗自愈。
+$script:lastStateTick=0
 function Write-OverlayUiLog {
  try{
   $confirmVisible=($controls.ConfirmationPanel.Visibility -eq 'Visible')
@@ -221,7 +224,7 @@ if(!$owned){$mutex.Dispose();Write-Output 'Jinbao strategy overlay is already ru
     <Border x:Name="BubbleBadge" Width="20" Height="20" CornerRadius="10" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#FF9F2F" BorderBrush="#30343A" BorderThickness="1" Visibility="Collapsed">
     <TextBlock x:Name="BubbleBadgeText" Text="" Foreground="#FFFFFF" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
     </Border>
-   </Grid>
+  </Grid>
   </Grid>
  </Border>
 </Window>
@@ -266,9 +269,11 @@ $script:job=$null;$script:chatSeenAt=0
 $script:dragging=$false
 $script:lastThrough=$null
 $script:lastFocusable=$null
+$script:lastPointerHot=$null
+$script:pointerTickCount=0
 $script:lastControl=0
 $script:closing=$false
-$script:expandedWidth=300.0;$script:expandedHeight=369.0
+$script:expandedWidth=260.0;$script:expandedHeight=369.0
 $script:lastAugmentOfferKey=''
 $script:augmentRestoreTab=$null
 $script:tray=$null
@@ -278,7 +283,7 @@ $window.Left=$area.Right-$window.Width-18;$window.Top=$area.Top+30
 if(!$SelfTest){
  try{
   $saved=[IO.File]::ReadAllText($boundsFile) | ConvertFrom-Json
-  if($saved.width -ge 280 -and $saved.width -le $area.Width){$window.Width=[double]$saved.width}
+  if($saved.width -ge 220 -and $saved.width -le $area.Width){$window.Width=[double]$saved.width}
   if($saved.height -ge 220 -and $saved.height -le $area.Height){$window.Height=[double]$saved.height}
   $window.Left=[Math]::Max($area.Left,[Math]::Min([double]$saved.left,$area.Right-$window.Width))
   $window.Top=[Math]::Max($area.Top,[Math]::Min([double]$saved.top,$area.Bottom-$window.Height))
@@ -290,8 +295,15 @@ function Set-PointerMode([bool]$hotzone){
  # 大框展开后恢复可点，方便阅读和操作。Ctrl+Alt+J 仍可整体切换交互。
  $through=if($script:clickThrough){-not ($script:interactiveMode -or $script:dragging -or $hotzone)}else{$false}
  $focusable=($script:interactiveMode -or $hotzone) -and !$script:collapsed
- if($script:lastThrough -ne $through -or $script:lastFocusable -ne $focusable){
-  [JinbaoOverlayNative]::InputMode($script:windowHandle,$through,$focusable)
+ # 以实际窗口样式为准自愈：脚本状态可能和真实 exstyle 不同步（实测 lastThrough=false
+ # 但窗口仍是 WS_EX_TRANSPARENT，悬停永远点不动）。每次对比真实样式，不一致就重设。
+ $actual=$null
+ try{$actual=[JinbaoOverlayNative]::GetWindowLong($script:windowHandle,-20)}catch{}
+ $actualThrough=if($null -ne $actual){($actual -band 0x20) -ne 0}else{$null}
+ $actualNoActivate=if($null -ne $actual){($actual -band 0x08000000) -ne 0}else{$null}
+ $wantNoActivate=-not $focusable
+ if($script:lastThrough -ne $through -or $script:lastFocusable -ne $focusable -or $actualThrough -ne $through -or $actualNoActivate -ne $wantNoActivate){
+  try{[JinbaoOverlayNative]::InputMode($script:windowHandle,$through,$focusable)}catch{}
   $script:lastThrough=$through;$script:lastFocusable=$focusable
  }
 }
@@ -324,7 +336,7 @@ function Set-Collapsed([bool]$on,[switch]$PreserveMode){
    $controls.Bubble.Visibility='Collapsed'
    $script:displayMode='narrow';$script:narrowResume=$false
    $rowHeight=[Math]::Ceiling(([double]$controls.FontSlider.Value+1)*1.6+4)
-   $window.Width=[Math]::Min([Math]::Max(260,$script:narrowWidth),$area.Width-20)
+   $window.Width=[Math]::Min([Math]::Max(220,$script:narrowWidth),$area.Width-20)
    $window.Height=if($script:subtitleMode){2*$rowHeight+24}else{$rowHeight+24}
    $window.Left=$area.Right-$window.Width
    $window.Top=[Math]::Max($area.Top,[Math]::Min($window.Top,$area.Bottom-$window.Height))
@@ -345,7 +357,7 @@ function Set-Collapsed([bool]$on,[switch]$PreserveMode){
    $controls.MainBorder.CornerRadius='28';$controls.MainBorder.Padding='0';$controls.MainBorder.BorderThickness=0
   }
  }else{
-  $window.MinWidth=360;$window.MinHeight=320;$window.ResizeMode='CanResize'
+  $window.MinWidth=220;$window.MinHeight=320;$window.ResizeMode='CanResize'
   $window.Width=$script:expandedWidth;$window.Height=$script:expandedHeight
   $window.Left=[Math]::Min($window.Left,$area.Right-$window.Width)
   $window.Top=[Math]::Min($window.Top,$area.Bottom-$window.Height)
@@ -938,6 +950,17 @@ function Test-PointerHotzone([Windows.Point]$screenPoint) {
  }
  return $false
 }
+# 兜底热区：控件坐标换算在某些 DPI/隐藏控件上会抛错，导致鼠标悬停时窗口一直穿透、
+# 用户点不动。窗口矩形判断不依赖控件树，作为 OR 条件保证悬停一定能交互。
+function Test-PointerInWindow([int]$x,[int]$y){
+ try{
+  $m=$script:source.CompositionTarget.TransformFromDevice
+  if(!$m -or $m.M11 -le 0){$m=$null}
+  $scaleX=if($m){$m.M11}else{1.0};$scaleY=if($m){$m.M22}else{1.0}
+  $left=$window.Left/$scaleX;$top=$window.Top/$scaleY
+  return ($x -ge $left -and $x -lt ($left+$window.ActualWidth) -and $y -ge $top -and $y -lt ($top+$window.ActualHeight))
+ }catch{return $false}
+}
 function Pointer-Tick {
  Update-CaptureLease
  $p=New-Object 'JinbaoOverlayNative+Point'
@@ -952,7 +975,21 @@ function Pointer-Tick {
  }
  $script:leftWasDown=$leftDown
  Update-Drag $p.X $p.Y $leftDown
- Set-PointerMode (Test-PointerHotzone (New-Object Windows.Point($p.X,$p.Y)))
+ $hot=$false
+ try{$hot=[bool](Test-PointerHotzone (New-Object Windows.Point($p.X,$p.Y)))}catch{try{Log-OverlayState 'pointer-error' @{stage='hotzone';message=[string]$_.Exception.Message}}catch{}}
+ if(!$hot){$hot=[bool](Test-PointerInWindow $p.X $p.Y)}
+ try{Set-PointerMode $hot}catch{try{Log-OverlayState 'pointer-error' @{stage='mode';message=[string]$_.Exception.Message}}catch{}}
+ # 悬停是否生效只靠肉眼很难复现：状态变化时落一条指针诊断，便于事后核对
+ # 光标坐标、窗口矩形、穿透开关和最终 lastThrough 是否一致。
+ try{
+  if($hot -ne $script:lastPointerHot){
+   $script:lastPointerHot=$hot
+   $row=@{at=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds();x=$p.X;y=$p.Y;hot=[bool]$hot;left=[double]$window.Left;top=[double]$window.Top;w=[double]$window.ActualWidth;h=[double]$window.ActualHeight;mode=[string]$script:displayMode;clickThrough=[bool]$script:clickThrough;interactive=[bool]$script:interactiveMode;lastThrough=$script:lastThrough}
+   $logsDir=Join-Path $StateDir 'logs';[IO.Directory]::CreateDirectory($logsDir)|Out-Null
+   [IO.File]::AppendAllText((Join-Path $logsDir 'overlay-pointer.jsonl'),(($row|ConvertTo-Json -Compress)+[Environment]::NewLine),[Text.UTF8Encoding]::new($false))
+  }
+ }catch{}
+ $script:pointerTickCount=[int]$script:pointerTickCount+1
 }
 function Set-CaptureLeaseAffinity([uint32]$affinity){
  $handles=@($script:windowHandle)
@@ -1043,8 +1080,27 @@ $window.Add_SourceInitialized({
   $script:tray.ContextMenuStrip=$menu;$script:tray.Add_DoubleClick({Set-Collapsed $false;Set-Interaction $true})
  }
 })
-$timer=New-Object Windows.Threading.DispatcherTimer;$timer.Interval=[TimeSpan]::FromMilliseconds(250)
-$timer.Add_Tick({Update-State;try{Update-ItemStrip}catch{};Update-OverlayPlayback;Write-OverlayHeartbeat;Write-OverlayUiLog;try{Update-NarrowPet -Snapshot $script:snapshot}catch{}})
+function Invoke-StateTick {
+ $script:lastStateTick=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+ # 每一段单独兜底：21:27 实测 Update-OverlayPlayback 抛错后，心跳/页面日志全部停写，
+ # 主进程以为 UI 还在（进程活、capture-host 由 40ms 指针定时器续写），
+ # 结果整块界面冻在上一帧：点不动、新播报不显示、三选一确认不弹。
+ try{Update-State}catch{try{Log-OverlayState 'tick-error' @{stage='state';message=[string]$_.Exception.Message}}catch{}}
+ try{Update-ItemStrip}catch{}
+ try{Update-OverlayPlayback}catch{try{Log-OverlayState 'tick-error' @{stage='playback';message=[string]$_.Exception.Message}}catch{}}
+ Write-OverlayHeartbeat
+ try{Write-OverlayUiLog}catch{}
+ try{Update-NarrowPet -Snapshot $script:snapshot}catch{}
+}
+# 定时器可能整体停摆（实测 22:58 起多次 Stop/Start 都救不回来）：看门狗要能
+# 直接重建一个全新实例，所以创建逻辑单独抽成函数。
+function New-StateTimer {
+ $t=New-Object Windows.Threading.DispatcherTimer
+ $t.Interval=[TimeSpan]::FromMilliseconds(250)
+ $t.Add_Tick({try{Invoke-StateTick}catch{try{Log-OverlayState 'tick-error' @{stage='wrapper';message=[string]$_.Exception.Message}}catch{}}})
+ return $t
+}
+$script:stateTimer=New-StateTimer
 $pointerTimer=New-Object Windows.Threading.DispatcherTimer;$pointerTimer.Interval=[TimeSpan]::FromMilliseconds(40)
 $pointerTimer.Add_Tick({Pointer-Tick})
 $script:exitApproved=$false;$script:testExitChoice=$true;$script:exitConfirmations=0
@@ -1056,7 +1112,7 @@ $window.Add_Closing({param($sender,$eventArgs)
  }
  if(!$SelfTest){[IO.File]::WriteAllText((Join-Path $StateDir 'overlay-stopped'),'closed',[Text.UTF8Encoding]::new($false))}
 })
-$window.Add_Closed({$script:closing=$true;$timer.Stop();$pointerTimer.Stop();if($script:hotkeyWatch){$script:hotkeyWatch.Stop()}})
+$window.Add_Closed({$script:closing=$true;$script:stateTimer.Stop();$pointerTimer.Stop();if($script:stateWatchdog){$script:stateWatchdog.Stop()};if($script:hotkeyWatch){$script:hotkeyWatch.Stop()}})
 . (Join-Path $PSScriptRoot 'confirmation-countdown.ps1')
 . (Join-Path $PSScriptRoot 'overlay-modes.ps1')
 . (Join-Path $PSScriptRoot 'overlay-ui.ps1')
@@ -1174,7 +1230,7 @@ try{
     Set-PointerMode (Test-PointerHotzone ($controls.ResizeGrip.PointToScreen((New-Object Windows.Point(13,13)))))
     $script:testResult.resizeReceivesMouse=([JinbaoOverlayNative]::GetWindowLong($script:windowHandle,-20) -band 0x20) -eq 0
     Resize-Window -10000 -10000;$window.UpdateLayout()
-    $script:testResult.resizeMinimum=$window.Width -eq 360 -and $window.Height -eq 320 -and $controls.PageScroll.ActualHeight -gt 60
+    $script:testResult.resizeMinimum=$window.Width -eq 220 -and $window.Height -eq 320 -and $controls.PageScroll.ActualHeight -gt 60
     $script:testResult.summaryOnlyInBattle=$controls.TimeText.Parent.Visibility -eq 'Collapsed'
     Resize-Window 160 380;$window.UpdateLayout();Save-Bounds
     $savedBounds=[IO.File]::ReadAllText($boundsFile) | ConvertFrom-Json
@@ -1432,7 +1488,41 @@ try{
    }else{$script:shortcutHintAt=0}
    Save-ShortcutDiagnostics
   })
-  $timer.Start();if(!$SelfTest){$pointerTimer.Start();$script:hotkeyWatch.Start()}
+  $script:stateTimer.Start();if(!$SelfTest){$pointerTimer.Start();$script:hotkeyWatch.Start()}
+# 看门狗：主刷新定时器一旦停摆（实测 21:27、22:25 各一次），界面会冻住但进程还活着。
+# 用独立定时器检测最后一次 tick；超过 12 秒没有 tick 就重启主定时器自愈，并落盘证据。
+$script:stateWatchdog=New-Object Windows.Threading.DispatcherTimer
+$script:stateWatchdog.Interval=[TimeSpan]::FromMilliseconds(4000)
+$script:stateWatchdog.Add_Tick({
+ try{
+  $now=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+  $gap=if($script:lastStateTick -gt 0){$now-[double]$script:lastStateTick}else{0}
+  try{[IO.File]::WriteAllText((Join-Path $StateDir 'overlay-watchdog.json'),(@{at=$now;pid=$PID;lastTick=[double]$script:lastStateTick;gapMs=[double]$gap;timerEnabled=$(try{[bool]$script:stateTimer.IsEnabled}catch{$false})}|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))}catch{}
+  if($gap -gt 12000){
+   try{Log-OverlayState 'watchdog-restart-timer' @{gapMs=[double]$gap}}catch{}
+   # Stop/Start 救不回来（实测连续 12 次仍不跳），直接重建全新的 DispatcherTimer。
+   $restartError=''
+   try{$script:stateTimer.Stop()}catch{$restartError+=' stop:'+[string]$_.Exception.Message}
+   try{$script:stateTimer=New-StateTimer;$script:stateTimer.Start()}catch{$restartError+=' new:'+[string]$_.Exception.Message}
+   if($restartError){try{Log-OverlayState 'watchdog-restart-error' @{error=$restartError}}catch{}}
+   # 连续两次重建都不生效，说明 UI 定时器子系统已经坏了：整窗自杀，
+   # 主进程的 overlay supervisor 会在几秒内自动重拉一个干净实例。
+   try{
+    if(!$script:watchdogRestartTimes){$script:watchdogRestartTimes=@()}
+    $script:watchdogRestartTimes=@($script:watchdogRestartTimes|Where-Object{($now-$_) -lt 90000})+@($now)
+    if($script:watchdogRestartTimes.Count -ge 3){
+     try{Log-OverlayState 'watchdog-kill-self' @{restarts=$script:watchdogRestartTimes.Count}}catch{}
+     Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile','-Command',('Start-Sleep -Milliseconds 300; Stop-Process -Id '+$PID+' -Force') -WindowStyle Hidden | Out-Null
+    }
+   }catch{}
+   $script:lastStateTick=$now
+  }elseif($gap -gt 8000){
+   # 定时器半死（时快时慢）时的降级刷新：直接同步跑一次刷新，别让界面停住。
+   try{Invoke-StateTick}catch{}
+  }
+ }catch{}
+})
+$script:stateWatchdog.Start()
   try{
  $window.add_SizeChanged({try{Log-OverlayState 'window-resize'}catch{}})
  $window.add_LocationChanged({try{Log-OverlayState 'window-move'}catch{}})
@@ -1472,7 +1562,7 @@ $window.ShowDialog() | Out-Null
   }
  }
 }finally{
- $timer.Stop();$pointerTimer.Stop()
+ $script:stateTimer.Stop();$pointerTimer.Stop()
  if($modeClock){$modeClock.Stop()}
  if($quickConfirm){$quickConfirm.IsOpen=$false}
  foreach($ownedJob in @($script:confirmationJob,$script:speechJob)){if($ownedJob){Stop-Job $ownedJob -ErrorAction SilentlyContinue;Remove-Job $ownedJob -Force -ErrorAction SilentlyContinue}}

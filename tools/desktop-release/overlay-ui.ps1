@@ -180,6 +180,8 @@ function Format-OverlayBubbleTime($at){
 # 标题栏状态点：一眼看出在采集、在生成、还是没对局。
 function Get-OverlayStatus($snapshot){
  if(!$snapshot){return [pscustomobject]@{state='idle';label='等待对局';color='#6B7280'}}
+ # 登录失效要压过“模型异常”和普通的进行中状态：它不是本局偶发失败，而是需要玩家动作。
+ if($snapshot.authRequired){return [pscustomobject]@{state='error';label='请重新登录';color='#F87171'}}
  if($snapshot.agentError){return [pscustomobject]@{state='error';label='模型异常';color='#F87171'}}
  if($snapshot.status){return [pscustomobject]@{state='busy';label=[string]$snapshot.status;color='#60A5FA'}}
  if($snapshot.ended){return [pscustomobject]@{state='ended';label='对局结束';color='#6B7280'}}

@@ -110,6 +110,7 @@ const unknownNames=new Set();
         // 只要求横向顺序，不再要求 b.y 严格大于 a.y。
         if(b.x<=a.x||Math.abs(b.y-a.y)>frame.height*0.07)continue;
         const hit=resolveName(a.text+b.text);
+        if(hit){for(let fi=found.length-1;fi>=0;fi--){const row=found[fi];if(row.source==='full'&&((Math.abs(row.x-a.x)<Math.max(2,frame.width*0.02)&&Math.abs(row.y-a.y)<frame.height*0.07)||(Math.abs(row.x-b.x)<Math.max(2,frame.width*0.02)&&Math.abs(row.y-b.y)<frame.height*0.07)))found.splice(fi,1);}}
         if(hit)found.push({...a,name:hit.name,fuzzy:!hit.exact});
       }
       // Full-frame OCR establishes geometry only from three aligned titles.

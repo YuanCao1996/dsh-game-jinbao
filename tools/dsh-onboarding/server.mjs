@@ -203,8 +203,13 @@ try{
   await credentials.set(refs.cloud,result.sessionToken);
   if(previous&&previous===await resolve('sync')&&result.sessionToken.startsWith('jd_'))await acceptSync(result);
   nextRenewAttempt=0;
+  // 新登录/续期成功后必须清掉旧的“需要重新登录”记录：否则设置页会继续显示
+  // “自动续期连续失败 N 次，请重新登录”，用户以为刚登录没生效。
+  cloudRenew={state:'idle',at:Date.now(),status:null,code:null,failures:0};
+  await rm(join(stateDir,'cloud-renew.json'),{force:true}).catch(()=>{});
   if(Number.isFinite(result.expiresIn)&&result.expiresIn>0&&result.expiresIn<=2592000){
    await writeFile(join(stateDir,'cloud-login.json'),JSON.stringify({expiresAt:Date.now()+result.expiresIn*1000,renewAfter:Date.now()+86400000}));
+   await writeFile(join(stateDir,'cloud-session.json'),JSON.stringify({expiresAt:Date.now()+result.expiresIn*1000,remainingMs:result.expiresIn*1000,state:'idle',checkedAt:Date.now()},{mode:0o600})).catch(()=>{});
   }else await rm(join(stateDir,'cloud-login.json'),{force:true});
   // A deliberate BYOK choice survives account linking. New installations default to cloud.
   if(config.mode!=='byok')await saveConfig({mode:'cloud',baseUrl:'',model:''});
@@ -236,7 +241,7 @@ try{
  // 续期结果落盘，重启后仍能提示“需要重新登录”，而不是每次重启都忘记失败过。
  try{const saved=JSON.parse(await readFile(join(stateDir,'cloud-renew.json'),'utf8'));if(saved&&Number.isFinite(saved.failures))cloudRenew={...cloudRenew,...saved};}catch{}
  async function renewCloudSession({force=false}={}){
-  if(cloudRenew.state==='expired'&&!force)return cloudRenew;
+  if((cloudRenew.state==='expired'||cloudRenew.state==='invalid')&&!force)return cloudRenew;
   const token=await resolve('cloud');
   if(!token){cloudRenew={state:'absent',at:Date.now(),status:null,failures:0};return cloudRenew;}
   let lifetime=null;
@@ -255,11 +260,29 @@ try{
    await writeFile(join(stateDir,'cloud-renew.json'),JSON.stringify(cloudRenew),{mode:0o600}).catch(()=>{});
   }catch(error){
    const status=Number.isFinite(error?.status)?error.status:null;
-   // 401/403 is the server's final answer: this token can never be renewed again and
-   // only a fresh login recovers, so stop spending attempts on it.
-   cloudRenew={state:status===401||status===403?'expired':'failed',at:Date.now(),status,failures:(Number(cloudRenew.failures)||0)+1};
+   // 401/403 有两种含义：只是“续期这条路”被拒（token 本身还能用），或者 token 已被
+   // 服务端撤销/过期（只能重新登录）。差别决定用户是“先继续玩”还是“现在去登录”，
+   // 所以这里用 /desktop/account 实测一次，而不是按失败次数猜。
+   let remoteCode=typeof error?.remoteCode==='string'?error.remoteCode:null;
+   let invalid=false;
+   if(status===401||status===403){
+    try{await remote('/desktop/account',token);}
+    catch(probe){
+     const probeStatus=Number.isFinite(probe?.status)?probe.status:null;
+     if(probeStatus===401||probeStatus===403){invalid=true;if(typeof probe?.remoteCode==='string')remoteCode=probe.remoteCode;}
+    }
+   }
+   // 401/403 且账号接口也拒绝，才是服务端最终答案：这个 token 再也续不回来。
+   cloudRenew={state:invalid?'invalid':status===401||status===403?'expired':'failed',at:Date.now(),status,code:remoteCode??null,failures:(Number(cloudRenew.failures)||0)+1};
    await writeFile(join(stateDir,'cloud-renew.json'),JSON.stringify(cloudRenew),{mode:0o600}).catch(()=>{});
   }
+  return cloudRenew;
+ }
+ // 模型请求已经实测拿到 401 时，不再等下一次续期：立刻标记，让悬浮窗/设置页在
+ // 玩家重新登录前一直显示原因，而不是一条普通的“模型请求失败”。
+ async function markAuthInvalid(remoteCode){
+  cloudRenew={state:'invalid',at:Date.now(),status:401,code:typeof remoteCode==='string'?remoteCode.slice(0,80):null,failures:(Number(cloudRenew.failures)||0)+1};
+  await writeFile(join(stateDir,'cloud-renew.json'),JSON.stringify(cloudRenew),{mode:0o600}).catch(()=>{});
   return cloudRenew;
  }
  async function syncToken(){
@@ -298,7 +321,13 @@ try{
  }
  async function remote(path,token,data){
   const response=await fetchImpl(new URL(path,service),{method:data===undefined?'GET':'POST',headers:{...(token?{Authorization:'Bearer '+token}:{}),...(data===undefined?{}:{'Content-Type':'application/json'})},...(data===undefined?{}:{body:JSON.stringify(data)}),redirect:'error',signal:AbortSignal.timeout(10000)});
-  if(!response.ok){await response.body?.cancel();throw error(response.status);}
+  if(!response.ok){
+   // 服务端会给出 invalid_or_expired_code 这类具体原因；只留 401 的话，既解释不清
+   // “为什么掉登录”，也没法在设置页区分“该重新登录”还是“稍后再试”。
+   let remoteCode=null;
+   try{const raw=await response.text();if(raw&&raw.length<=2048){const parsed=JSON.parse(raw);const value=typeof parsed?.error==='string'?parsed.error:parsed?.error?.code;if(typeof value==='string'&&/^[A-Za-z0-9_.-]{1,80}$/.test(value))remoteCode=value;}}catch{}
+   const failure=error(response.status);if(remoteCode)failure.remoteCode=remoteCode;throw failure;
+  }
   return limitedJson(response,16384);
  }
  async function diagnostic(){
@@ -528,7 +557,8 @@ const overlay=await createOverlayService({stateDir,activity,canAutoRequest,exper
    if(req.url==='/api/login-lifetime'&&req.method==='GET'){
     let lifetime=null;try{lifetime=JSON.parse(await readFile(join(stateDir,'cloud-login.json'),'utf8'));}catch{}
     const expiresAt=lifetime&&Number.isFinite(Number(lifetime.expiresAt))?Number(lifetime.expiresAt):null;
-    const failures=Number(cloudRenew.failures)||0;send(res,200,{expiresAt,remainingMs:expiresAt?Math.max(0,expiresAt-Date.now()):null,state:cloudRenew.state,failures,reauthRequired:failures>=2&&cloudRenew.state==='expired'});
+    const failures=Number(cloudRenew.failures)||0;const invalid=cloudRenew.state==='invalid';
+    send(res,200,{expiresAt,remainingMs:expiresAt?Math.max(0,expiresAt-Date.now()):null,state:cloudRenew.state,code:cloudRenew.code??null,tokenUsable:!invalid,failures,reauthRequired:invalid||(failures>=2&&cloudRenew.state==='expired')});
     return;
    }
    if(req.url==='/api/exploration/suggestion'&&req.method==='GET'){const view=overlay.view();send(res,200,{suggestion:currentHeroSuggestion(view),modeSuggestion:currentModeSuggestion(view)});return;}
@@ -730,7 +760,7 @@ if(detailUrl.pathname==='/api/highlights'&&req.method==='GET'){send(res,200,{ena
    if(req.url==='/api/overlay'&&req.method==='GET'){send(res,200,overlay.view());return;}
    // 显示设置：网页设置页读写，悬浮窗监听文件变化即时生效。
    if(req.url==='/api/display'&&req.method==='GET'){
-    let value={mode:'large',subtitle:true,speech:false,width:300,clickThrough:true};
+    let value={mode:'large',subtitle:true,speech:false,width:260,clickThrough:true};
     try{value=JSON.parse(await readFile(join(stateDir,'overlay-display.json'),'utf8'));}catch{}
     send(res,200,value);return;
    }
@@ -744,7 +774,7 @@ if(detailUrl.pathname==='/api/highlights'&&req.method==='GET'){send(res,200,{ena
     if(input.speech!==undefined&&typeof input.speech!=='boolean')throw error(400);
     if(input.width!==undefined&&!(Number.isInteger(input.width)&&input.width>=220&&input.width<=900))throw error(400);
 if(input.clickThrough!==undefined&&typeof input.clickThrough!=='boolean')throw error(400);
-    let current={mode:'large',subtitle:true,speech:false,width:300};
+    let current={mode:'large',subtitle:true,speech:false,width:260};
     try{current=JSON.parse(await readFile(join(stateDir,'overlay-display.json'),'utf8'));}catch{}
     const next={...current,...input,widthVersion:2};
     // 收起后形态：ball=圆形小球，bar-subtitle=窄条字幕，bar-scroll=窄条跑马灯
@@ -991,6 +1021,21 @@ if(input.clickThrough!==undefined&&typeof input.clickThrough!=='boolean')throw e
    const remaining=Number(lifetime.expiresAt)-Date.now();
    const due=Number.isFinite(lifetime.renewAfter)?Date.now()>Number(lifetime.renewAfter):true;
    if(due||remaining<36*3600*1000)await renewCloudSession({force:true});
+   else{
+    // 没到续期时间也要抽查一次：服务端可能已经撤销了还没到期的 token。只靠到期前
+    // 续期的话，用户会在一整局里撞见“模型请求失败”却不知道是登录掉了。
+    const token=await resolve('cloud');
+    if(token)try{
+     await remote('/desktop/account',token);
+     if(cloudRenew.state!=='idle'&&cloudRenew.state!=='renewed'&&cloudRenew.state!=='failed'){
+      cloudRenew={state:'idle',at:Date.now(),status:null,code:null,failures:0};
+      await rm(join(stateDir,'cloud-renew.json'),{force:true}).catch(()=>{});
+     }
+    }catch(probe){
+     const probeStatus=Number.isFinite(probe?.status)?probe.status:null;
+     if(probeStatus===401||probeStatus===403)await markAuthInvalid(typeof probe?.remoteCode==='string'?probe.remoteCode:null);
+    }
+   }
    await writeFile(join(stateDir,'cloud-session.json'),JSON.stringify({
     expiresAt:Number(lifetime.expiresAt),remainingMs:Math.max(0,remaining),
     state:cloudRenew.state,checkedAt:Date.now()},{mode:0o600})).catch(()=>{});
@@ -1000,5 +1045,5 @@ if(input.clickThrough!==undefined&&typeof input.clickThrough!=='boolean')throw e
  let httpClosing;
  const stopAccepting=()=>{accepting=false;team?.stopAccepting();if(!httpClosing){httpClosing=new Promise(resolve=>server.close(()=>resolve()));server.closeAllConnections();}};
  const stopSetup=createShutdown({quiesce:stopAccepting,steps:[['renewal',()=>{clearInterval(renewTimer);}],['item_icons',()=>{clearInterval(itemIconPrefetch.timer);}],['commands',()=>mutation],['stream',()=>stopStream({unbind:true})],['audience_agent',()=>audienceResponder.close()],['phone',()=>phoneSync.close()],['team',()=>team?.close()],['memories',()=>memories.close()],['overlay',()=>overlay.close()],['http',()=>httpClosing]]});
- return {url,settingsLinkSaved,port:server.address().port,stopAccepting,view:overlay.view,config:()=>({...config}),ensureTrialLogin:()=>locked(async()=>{if(config.mode!=='cloud'||await resolve('cloud'))return;await acceptCloud(await remote('/desktop/auth/ip/register',null,{}));}),search:async query=>{const token=await resolve('cloud');if(!token)throw error(401);return remote('/site/search',token,query);},close:async()=>{if((await stopSetup()).failed.length)throw Error('setup_shutdown_failed');}};
+ return {url,settingsLinkSaved,port:server.address().port,stopAccepting,view:overlay.view,config:()=>({...config}),markAuthInvalid:async code=>{try{return await markAuthInvalid(code);}catch{return cloudRenew;}},ensureTrialLogin:()=>locked(async()=>{if(config.mode!=='cloud'||await resolve('cloud'))return;await acceptCloud(await remote('/desktop/auth/ip/register',null,{}));}),search:async query=>{const token=await resolve('cloud');if(!token)throw error(401);return remote('/site/search',token,query);},close:async()=>{if((await stopSetup()).failed.length)throw Error('setup_shutdown_failed');}};
 }

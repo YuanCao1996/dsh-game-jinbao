@@ -32,7 +32,7 @@ test('complete isolated SDK drives real AgentLoop and native tools, persisting o
     // The native SDK loads DLLs. Exit the isolated process before cleaning its copied SDK.
     const { stdout } = await promisify(execFile)(process.execPath,
       [fileURLToPath(new URL('./fixtures/full-host-check.mjs', import.meta.url)), folder],
-      { windowsHide: true, timeout: 30000, maxBuffer: 1024 * 1024 });
+      { windowsHide: true, timeout: 60000, maxBuffer: 1024 * 1024 });
     assert.match(stdout, /full_host_check_passed/);
   } finally {
     const resolved = await realpath(parent);

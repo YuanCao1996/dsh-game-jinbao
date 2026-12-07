@@ -29,12 +29,14 @@ test('settings visibly switches from binding form to signed-in card and back on 
   if(route==='logout')method=null;
   return Response.json({status:'approved'});
  }});
+ for(const [id,element] of elements){context[id]=element;element.dataset={};element.addEventListener=()=>{};element.setAttribute=()=>{};element.removeAttribute=()=>{};}
+ context.window.fetch=context.fetch;context.window.addEventListener=()=>{};
  vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)[1],context);
  await vm.runInContext('refresh(true)',context);
  assert.equal(elements.get('emailBind').hidden,false);
  elements.get('emailAddress').value='a@example.com';await vm.runInContext("sendEmail('bind')",context);
  elements.get('emailCode').value='123456';await elements.get('emailConfirm').onclick();
- assert.equal(elements.get('emailLogin').hidden,true);assert.equal(elements.get('signedIn').hidden,false);assert.ok(elements.get('accountCard').classes.has('success'));assert.match(elements.get('message').textContent,/登录成功/);
+ assert.equal(elements.get('emailLogin').hidden,true);assert.equal(elements.get('signedIn').hidden,false);assert.ok(elements.get('accountCard').classes.has('success'));assert.match(elements.get('message').textContent,/登录成功|绑定成功/);
  await elements.get('logout').onclick();assert.equal(elements.get('emailLogin').hidden,false);assert.equal(elements.get('signedIn').hidden,true);
  await vm.runInContext("renderUpdate({version:'2.0.0',update:{state:'downloading',version:'3.0.0',percent:42,downloadedBytes:42,totalBytes:100}})",context);
  assert.equal(elements.get('updateProgress').value,42);assert.equal(elements.get('updateProgress').hidden,false);assert.equal(elements.get('checkUpdate').disabled,true);

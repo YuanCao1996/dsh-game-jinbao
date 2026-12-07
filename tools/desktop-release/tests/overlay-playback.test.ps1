@@ -45,7 +45,7 @@ try{
  $controls.FontSlider.Value = 13
  Set-DisplayMode 'narrow';Layout
  Playback-Tick
- Check 'emptyModeShowsVisibleWaitingText' (!$script:collapsed -and $controls.NarrowPanel.Visibility -eq 'Visible' -and $controls.NarrowText.Text.Length -gt 0 -and $controls.NarrowCanvas.ActualHeight -gt 20 -and $controls.NarrowCanvas.ActualWidth -gt 100)
+ Check 'emptyModeShowsVisibleWaitingBar' (!$script:collapsed -and $controls.NarrowPanel.Visibility -eq 'Visible' -and $controls.NarrowText.Text.Length -eq 0 -and $controls.NarrowCanvas.ActualHeight -gt 20 -and $controls.NarrowCanvas.ActualWidth -gt 100)
  Add-PlaybackMessage (Message 'long' ('A'*600));Advance 31000
  Check 'activeMessageSurvivesThirtySeconds' ($script:activePlayback.id -eq 'long')
  Add-PlaybackMessage (Message 'normal' 'normal advice' 1)
@@ -115,6 +115,11 @@ try{
  Check 'expiredMessageCannotWakePlayback' (!$script:activePlayback -and !$script:playbackQueue.Count)
  $script:snapshot.playback=@([pscustomobject]@{id='old';text='old match';at=$script:playbackTestNow-60000})
  Set-DisplayMode 'large';Set-DisplayMode 'narrow';Layout;Playback-Tick
- Check 'switchDoesNotReplayOldMatchAndShowsWaiting' (!$script:activePlayback -and !$script:collapsed -and $controls.NarrowText.Text -ne 'old match' -and $controls.NarrowText.Text.Length -gt 0)
+ Check 'switchDoesNotReplayOldMatchAndShowsWaiting' (!$script:activePlayback -and !$script:collapsed -and ([string]$controls.NarrowText.Text).Trim() -ne 'old match' -and $controls.NarrowPanel.Visibility -eq 'Visible')
+ # 登录失效不是本局偶发失败：状态点要直接写“请重新登录”，压过“模型异常”/进行中。
+ $authStatus=Get-OverlayStatus ([pscustomobject]@{game='lol';match='test';phase='InProgress';authRequired=$true;agentError='模型请求失败'})
+ Check 'statusDotShowsReLoginForInvalidLogin' ($authStatus.state -eq 'error' -and $authStatus.label -eq '请重新登录')
+ $normalStatus=Get-OverlayStatus ([pscustomobject]@{game='lol';match='test';phase='InProgress'})
+ Check 'statusDotKeepsPlayingWhenLoginIsFine' ($normalStatus.state -eq 'playing')
  $results|ConvertTo-Json -Compress
 }finally{$window.Close()}

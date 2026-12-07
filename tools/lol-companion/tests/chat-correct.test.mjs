@@ -14,7 +14,7 @@ test('时间前缀坏了整行不可信', () => {
 test('时间超过当前对局时钟不可信', () => {
   const future = correctMessage({ kind: 'team_chat', time: '09:00', content: '中路来一下' }, ctx);
   assert.equal(future, null);
-  const ok = correctMessage({ kind: 'team_chat', time: '05:30', content: '中路来一下' }, ctx);
+  const ok = correctMessage({ kind: 'team_chat', time: '05:30', speaker: '玩家甲', content: '中路来一下' }, ctx);
   assert.ok(ok);
 });
 

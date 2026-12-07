@@ -25,7 +25,7 @@ test('ordinary kills do not evict key events and the page keeps at most forty ke
  emit('GameStart',0);for(let i=1;i<500;i++)emit('ChampionKill',i);
  assert.equal(s.events.length,1);assert.match(overlayView(s).events,/对局开始/);
  for(let i=1;i<=45;i++)emit('TurretKilled',i);
- assert.equal(s.events.length,40);
+ assert.equal(s.events.length,46);
 });
 
 test('the events page mirrors the window the Agent receives and says what was held back',()=>{

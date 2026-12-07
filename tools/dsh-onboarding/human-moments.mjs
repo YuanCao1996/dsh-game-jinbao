@@ -1,4 +1,4 @@
-﻿// 每局固定几句「人味」：开局、阵亡、结束、长时间沉默。
+// 每局固定几句「人味」：开局、阵亡、结束、长时间沉默。
 //
 // 昨晚三条对局的实测：23/22/29 分钟里各只有 4/5/4 条播报，全部是出装建议；
 // 38 次阵亡、74 分钟、21 次团灭，一句情绪反馈都没有；最长沉默 16.6 分钟。
@@ -83,16 +83,22 @@ const MOMENT_SLOTS = /\{([a-zA-Z]+)\}/g;
 // 事实槽位：取不到就留空，由选择器换一句，绝不编造。
 export function momentFacts(state, extra = {}) {
   const me = (state && state.me) || {};
-  const enemies = Array.isArray(state && state.enemies) ? state.enemies : [];
   const number = value => (Number.isFinite(Number(value)) ? Number(value) : null);
   const seconds = number(state && state.gameSeconds);
+  // 对手槽位只用于阵亡台词，必须是“刚才真正击杀你的人”，且要在本局近期内，
+  // 不能用敌方第一人代替（那会播成别人的名字）。
+  const lastKiller = state && state.lastDeathKiller;
+  const killerSeconds = number(lastKiller && lastKiller.gameSeconds);
+  const opponent = lastKiller && lastKiller.name && seconds !== null && killerSeconds !== null && Math.abs(seconds - killerSeconds) <= 45
+    ? String(lastKiller.name)
+    : '';
   return Object.assign({
     champion: String((state && state.selfChampion) || me.champion || ''),
     level: number(me.level),
     minute: seconds === null ? null : Math.floor(seconds / 60),
     kills: number(me.k),
     deaths: number(me.d),
-    opponent: String((enemies[0] && enemies[0].champion) || ''),
+    opponent,
   }, extra);
 }
 

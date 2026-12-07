@@ -196,3 +196,60 @@ test('调用方回报"读错了"也能升档；回报采纳则复位', async () 
   assert.equal(bodies.at(-1).model, 'game-vision-chat');
   assert.deepEqual(bodies.at(-1).thinking, { type: 'disabled' });
 });
+test('双帧选卡：两张图一起发出，只解析一个序号', async () => {
+ const bodies=[];
+ const assist=createVisionAssist({stateDir:tempDir(),getToken:async()=>'jc_test',fetchImpl:async(url,opts)=>{bodies.push(JSON.parse(opts.body));return {ok:true,status:200,text:async()=>JSON.stringify({choices:[{message:{content:'{"titles":["2"]}'}}]})};}});
+ const result=await assist.readPick({images:[jpeg('a'),jpeg('b')],matchId:'m1'});
+ assert.deepEqual(result.list,['2']);
+ const content=bodies[0].messages[1].content;
+ assert.equal(content.filter((item)=>item.type==='image_url').length,2);
+ assert.equal(assist.stats().matches.m1.augment,1);
+});
+
+test('选卡兜底缺一张图时不发请求', async () => {
+ let calls=0;
+ const assist=createVisionAssist({stateDir:tempDir(),getToken:async()=>'jc_test',fetchImpl:async()=>{calls+=1;return {ok:true,status:200,text:async()=>'{}'};}});
+ assert.equal(await assist.readPick({images:[jpeg('a'),null],matchId:'m1'}),null);
+ assert.equal(calls,0);
+});
+test('熔断按时间半开：令牌轮换/网络恢复后 60 秒可以再试', async () => {
+ let nowMs = 5_000_000;
+ let calls = 0;
+ let fail = true;
+ const assist = createVisionAssist({
+  stateDir: tempDir(), getToken: async () => 'jc_test', now: () => nowMs,
+  fetchImpl: async () => {
+   calls += 1;
+   if (fail) return { ok: false, status: 401, text: async () => '{}' };
+   return { ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: '{"titles":["a",null,null]}' } }] }) };
+  },
+ });
+ assert.equal(await assist.readTitles({ image: jpeg('h1'), matchId: 'm1' }), null);
+ assert.equal(await assist.readTitles({ image: jpeg('h2'), matchId: 'm1' }), null);
+ assert.equal(await assist.readTitles({ image: jpeg('h3'), matchId: 'm1' }), null, '熔断窗口内不请求');
+ assert.equal(calls, 2);
+ nowMs += 61_000;
+ fail = false;
+ const result = await assist.readTitles({ image: jpeg('h4'), matchId: 'm1' });
+ assert.deepEqual(result.list, ['a', null, null]);
+ assert.equal(calls, 3, '60 秒后允许一次半开重试');
+});
+test('聊天补读不能吃光额度：选卡兜底始终保留 40% 图片字节', async () => {
+ const assist = createVisionAssist({
+  stateDir: tempDir(), getToken: async () => 'jc_test', tier: 'basic',
+  fetchImpl: async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: '{"lines":["a"],"titles":["1"]}' } }] }) }),
+ });
+ // 7 次聊天、每次约 45KB：聊天份额约 240KB，到第 6 次就会被挡。
+ for (let i = 0; i < 7; i += 1) {
+  await assist.readChat({ image: { data: Buffer.alloc(45000, 1 + i), mimeType: 'image/jpeg' }, matchId: 'm' });
+ }
+ const pick = await assist.readPick({
+  images: [
+   { data: Buffer.alloc(40000, 200), mimeType: 'image/jpeg' },
+   { data: Buffer.alloc(40000, 201), mimeType: 'image/jpeg' },
+  ],
+  matchId: 'm',
+ });
+ assert.ok(pick, 'augment pick must keep a reserved slice of the per-match byte budget');
+ assert.deepEqual(pick.list, ['1']);
+});
