@@ -127,6 +127,8 @@ $script:petSpeechProbeAt = [DateTime]::MinValue
 Check '没有语音时文本播报不算说话' ((Get-PetState -Snapshot $talkSnapshot) -eq 'idle')
 Update-NarrowPet -Snapshot $talkSnapshot -Force
 Check '无语音不推进帧' ($null -eq $script:narrowPetTimer)
+Check '无语音不呼吸' ($script:petBreathing -ne $true)
+Check '无语音不做口型' ($script:petTalking -ne $true)
 # 写入真实语音状态后，才进入 talk 并启动帧动画
 [IO.File]::WriteAllText((Join-Path $root 'speech-status.json'), ('{{"at":{0},"state":"playing"}}' -f $nowMs), [Text.UTF8Encoding]::new($false))
 $script:petSpeechProbeAt = [DateTime]::MinValue

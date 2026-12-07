@@ -534,9 +534,11 @@ function Update-NarrowPet {
       try { if ($script:narrowPetControl.Source -ne $staticFrames[0]) { $script:narrowPetControl.Source = $staticFrames[0] } } catch { }
     }
     Stop-NarrowPetAnimation
-    Stop-PetBreathing -Control $script:narrowPetControl
     Stop-PetTalk -Control $script:narrowPetControl
     Stop-PetCheer -Control $script:narrowPetControl
+    # Stop-PetTalk / Stop-PetCheer 会重新挂呼吸（它们原本用于"说完话回到呼吸"），
+    # 静止态必须在它们之后再把呼吸停掉，否则形象会一直轻微呼吸/抖动。
+    Stop-PetBreathing -Control $script:narrowPetControl
     Set-PetPosture -Control $script:narrowPetControl -State $staticState
     return
   }
