@@ -89,7 +89,7 @@ test('播报条目携带语音分类，供设置页三档频率过滤', () => {
  applyOverlayEvent(state,{game:'lol',match:'m',at:now,kind:'equipment-advice',broadcast:'下一件成装：卢登的回声。'},'x');
  applyOverlayEvent(state,{game:'lol',match:'m',at:now+1,kind:'cloud-advice',broadcast:'跟赛恩一起压上去。'},'x');
  applyOverlayEvent(state,{game:'lol',match:'m',at:now+2,kind:'confirmation-prompt',broadcast:'刚才选了哪个海克斯？在悬浮窗里点一下确认。'},'x');
- state.notices=[{key:'aug-offer:r1',brief:'推荐选 珠光护手（No.3 T1）',at:now-500},{key:'lineup',brief:'阵容 · 局势估计 · 我方 51%',at:now-600},{key:'aug-offer:r2',brief:'三个都排名靠后',at:now-700}];
+ state.notices=[{key:'aug-offer:r1',brief:'推荐选 珠光护手（No.3 T1）',at:now-500},{key:'lineup',brief:'阵容 · 局势估计 · 我方 51%',at:now-600},{key:'aug-offer:r2',brief:'三个都排名靠后',at:now-700},{key:'aug-picked:黄金阶',brief:'选了黄金阶，获得随机黄金阶强化符文。',at:now-800}];
  const playback=overlayView(state).playback??[];
  assert.equal(playback.find(row=>/卢登/.test(row.text))?.voiceCategory,'equipment');
  assert.equal(playback.find(row=>/跟赛恩/.test(row.text))?.voiceCategory,'tactical');
@@ -97,4 +97,6 @@ test('播报条目携带语音分类，供设置页三档频率过滤', () => {
  assert.equal(playback.find(row=>row.id==='notice:aug-offer:r1')?.voiceCategory,'augment');
  assert.equal(playback.find(row=>row.id==='notice:lineup')?.voiceCategory,'info','阵容/局势是信息型，安静档应静音');
  assert.equal(playback.find(row=>row.id==='notice:aug-offer:r2')?.voiceCategory,'augment-note','排名靠后的提示只上屏');
+ assert.equal(playback.find(row=>row.id==='notice:aug-picked:黄金阶')?.voiceCategory,'augment-picked');
+ assert.equal(playback.find(row=>row.id==='notice:aug-picked:黄金阶')?.importantSpeech,true,'已选海克斯要保证出声');
 });

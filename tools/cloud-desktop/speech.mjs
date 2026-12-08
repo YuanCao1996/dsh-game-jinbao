@@ -52,7 +52,7 @@ function voiceCategoryOf(item){
 function voiceAllowed(mode,category,item){
  if(category==='chat'||category==='preview')return true;
  if(category==='confirm'||item?.urgentSpeech===true)return true;
- if(mode==='quiet')return ['praise','augment','death','confirm','other'].includes(category); // augment-note 只上屏
+ if(mode==='quiet')return ['praise','augment','augment-picked','death','confirm','other'].includes(category); // augment-note 只上屏
  if(category==='info'||category==='chatter'||category==='equipment-status')return false;
  return true;
 }

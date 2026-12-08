@@ -1,4 +1,4 @@
-﻿import { test } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { choiceReaction, recordChoice, settleChoiceReactions, resetChoiceReactions, CHOICE_ROLES } from '../choice-reactions.mjs';
 import { applyOverlayEvent, initialOverlayState } from '../overlay-state.mjs';
@@ -133,17 +133,14 @@ test('自己买成装（items 差分）会触发选择反馈', () => {
   assert.equal(reaction.agreed, true, '买的就是推荐的那件: ' + reaction.text);
 });
 
-test('选完海克斯也会触发反馈（事件链路）', () => {
+test('选完海克斯不再走通用犟种反馈，改由“选了X，效果…”播报', () => {
   const s = initialOverlayState();
   const t0 = Date.now();
   applyOverlayEvent(s, { game: 'lol', match: 'm1', t: t0, kind: 'game_start', me: { champion: '安妮', riotId: '我#1' }, allies: [], enemies: [] }, 'm1');
   s.broadcasts = [{ at: t0 + 100, broadcast: '推荐选 小丑学院（No.15 T1）', priority: 1 }];
   applyOverlayEvent(s, { game: 'lol', match: 'm1', t: t0 + 5000, kind: 'augment_picked', augment: '小丑学院', who: 'self', source: 'vision-click', confidence: 'high', gameTime: 300 }, 'm1');
-  assert.equal((s.pendingChoices ?? []).length, 1);
-  assert.equal(s.pendingChoices[0].kind, 'augment');
-  assert.equal(settleChoiceReactions(s, t0 + 6000, { role: 'jinbao' }), true);
-  const reaction = (s.broadcasts ?? []).find(b => b.choiceReaction);
-  assert.ok(reaction && reaction.agreed === true, '选了推荐的强化应当被肯定');
+  assert.equal((s.pendingChoices ?? []).length, 0, '海克斯选择不再进入装备/海克斯通用反馈');
+  assert.equal(settleChoiceReactions(s, t0 + 6000, { role: 'jinbao' }), false);
 });
 
 test('装备/海克斯反馈词库扩充：同结果也能取到足够多的不同句子',()=>{

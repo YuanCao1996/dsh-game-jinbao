@@ -1,6 +1,7 @@
 import { commonChampionName, humanizeChampions } from '../dsh-coach-server/lib/advice-names.js';
 import { sanitizeBroadcast } from '../shared/broadcast-copy.mjs';
 import { diversifyOpening } from '../shared/broadcast-style.mjs';
+import { augmentPickLine } from '../shared/augment-pick-line.mjs';
 import {activityLine} from './activity-line.mjs';
 import { condenseAdvice, stripSources } from '../cloud-desktop/advice-text.mjs';
 import { hextechLeaderboardPage, heroLeaderboardPage, topRuneId, leaderboardRowData } from './leaderboard-pages.mjs';
@@ -410,12 +411,6 @@ export function applyOverlayEvent(state, event, file, {continueStart=false}={}) 
         recordChoice(state, { kind: 'item', name: message.item, at });
       }
     }
-  }
-  if (event.kind === 'augment_picked' && event.who === 'self' && (event.augment ?? event.name)) {
-    recordChoice(state, { kind: 'augment', name: String(event.augment ?? event.name), at });
-  }
-  if (event.kind === 'augment_mutate' && event.who === 'self' && event.champion && event.champion === state.me?.champion && event.augment) {
-    recordChoice(state, { kind: 'augment', name: String(event.augment), at });
   }
   if (event.kind === 'augment_offer_closed'){
     // 面板关掉说明这一轮结束了，视觉看到的这张就是最终选择。
@@ -985,6 +980,7 @@ state.augmentOfferText = [
       noticePush(state,'aug-picked:'+picked,{
         at:Date.now(),stage:'augment',dimension:'augment',
         text:`已选海克斯 · ${picked}`+(row?`（${champName} ${Number(row.rank)>0?'No.'+Number(row.rank):'排名未上榜'}${row.tier?' · '+row.tier:''}）`:''),
+        brief:augmentPickLine(picked).slice(0,58),
       });
     }
     // 3) 阵容：单条消息原地更新，内容用表格（阵营/英雄/胜率/强度）——
@@ -1236,9 +1232,9 @@ footer:full?(ratesComplete?teamWinRates:(alliesRated>=5?'加权样本 · 我方 
      ...(state.notices??[]).filter(n=>n.brief&&Date.now()-n.at<300000).map(n=>{
        const key=String(n.key??'');
        // 海克斯推荐/改选：当前条念完立即补播（不打断战术建议）；核对出装只是过渡状态，只上屏不出声。
-       const importantSpeech=/^aug-offer:/.test(key)||/^aug-fix:/.test(key);
+       const importantSpeech=/^aug-offer:/.test(key)||/^aug-fix:/.test(key)||/^aug-picked:/.test(key);
        const noSpeech=/^equip-check:/.test(key);
-       const noticeCategory=/^aug-offer:/.test(key)&&/排名靠后|都不推荐/.test(String(n.brief??''))?'augment-note':/^aug-offer:/.test(key)||/^aug-fix:/.test(key)?'augment':'info';
+       const noticeCategory=/^aug-picked:/.test(key)?'augment-picked':/^aug-offer:/.test(key)&&/排名靠后|都不推荐/.test(String(n.brief??''))?'augment-note':/^aug-offer:/.test(key)||/^aug-fix:/.test(key)?'augment':'info';
        return {id:'notice:'+n.key,at:n.at,text:n.brief,priority:2,expiresAt:n.at+180000,voiceCategory:noticeCategory,...(importantSpeech?{importantSpeech:true}:{}),...(noSpeech?{noSpeech:true}:{})};
      })].sort((a,b)=>a.at-b.at),
     // 已安静、但还没上屏的连杀链：云端教练据此生成一句话点评。

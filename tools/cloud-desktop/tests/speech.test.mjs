@@ -186,6 +186,7 @@ test('语音频率三档：默认安静只播关键句，轻度/推荐逐步放�
  await push('praise','稳准狠，这波双杀节奏拉满！');
  await push('augment','推荐选 珠光护手，第1名 T1');
  await push('death','又是安妮！这个坏家伙');
+ await push('augment-picked','选了黄金阶，获得1个随机黄金阶强化符文。');
  await push('confirm','刚才选了哪个海克斯？在悬浮窗里点一下确认，这一轮才不会漏记哦。',{urgentSpeech:true});
  await push('tactical','跟赛恩一起压上去。');
  await push('equipment','下一件出破败王者之刃。');
@@ -196,6 +197,7 @@ test('语音频率三档：默认安静只播关键句，轻度/推荐逐步放�
  assert.ok(quiet.includes('推荐选 珠光护手，第1名 T1'));
  assert.ok(quiet.includes('又是安妮！这个坏家伙'));
  assert.ok(quiet.some(x=>/刚才选了哪个海克斯/.test(x)));
+ assert.ok(quiet.some(x=>/选了黄金阶，获得1个随机黄金阶强化符文/.test(x)),'安静档也要播已选海克斯');
  assert.ok(!quiet.some(x=>/跟赛恩一起压上去/.test(x)),'安静档不播战术');
  assert.ok(!quiet.some(x=>/下一件出破败/.test(x)),'安静档不播装备');
  assert.ok(!f.played.some(x=>/局势估计/.test(x)));
