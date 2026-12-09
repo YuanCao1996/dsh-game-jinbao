@@ -72,7 +72,7 @@ export function cloudContext(memory,game,match,{eventQuery=false,observationPlan
  return value;
 }
 export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgress=()=>{},capture,queryEvents,observationPlan,memoryTools,experienceTools,onObservation,
- getActivityEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000}){
+ getActivityEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000,longPoll=true,longPollWaitMs=4500,longPollPauseMs=80}){
  if(!['/desktop/agent','/desktop/agent-preview'].includes(apiPrefix))throw Error('Invalid Agent route');
  const service=serviceUrl(serviceBaseUrl);const lifetime=new AbortController(),teardown=new AbortController();let busy=false,settled=Promise.resolve(),finish=()=>{},wireRevision=0,wireKey='',wireValue,waitForCancellation=false;
  function transportContext(memory,request){
@@ -131,16 +131,31 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
    // 否则一次提问要等三轮 20 秒（实测 2026-11-12 23:32 那条提问等了 61 秒才失败）。
    // 后台自动任务机会成本低，仍保留两次。
    const transientRetries=request.priority==='manual'||request.topic==='chat'?1:2;
-   let cursor=0,revision=context.current_match_state.revision,nextContextAt=0,pollFailures=0;const handled=new Set();
+   let cursor=0,revision=context.current_match_state.revision,nextContextAt=0,pollFailures=0,activitySeq=0;const handled=new Set();
+   // Servers that understand `wait` hold the poll open until a task event or
+   // streamed answer delta exists, so text reaches the overlay one local hop
+   // after the model produces it. Older servers reject the query shape; we then
+   // fall back to the classic fixed-interval poll for the rest of the task.
+   let longPollEnabled=longPoll===true;
    while(true){
     signal.throwIfAborted();if(!current())throw fail(409,'Match changed');
     let update;
-    try{update=await call('/tasks/'+task+'?after='+cursor,token,undefined,signal);if(pollFailures)progress({event:'connection_restored'});pollFailures=0;}
-    catch(error){if(error.status===429){progress({event:'rate_limited'});await sleep(error.retryAfterMs,undefined,{signal});continue;}if(!signal.aborted&&(!error.status||[502,503,504].includes(error.status))&&pollFailures++<transientRetries){progress({event:'connection_retry'});await sleep(250*pollFailures,undefined,{signal});continue;}throw error;}
+    const pollPath='/tasks/'+task+(longPollEnabled?'?after='+cursor+'&activity='+activitySeq+'&wait='+longPollWaitMs:'?after='+cursor);
+    try{update=await call(pollPath,token,undefined,signal);if(pollFailures)progress({event:'connection_restored'});pollFailures=0;}
+    catch(error){
+     if(longPollEnabled&&(error.status===400||error.status===404)){longPollEnabled=false;continue;}
+     if(error.status===429){progress({event:'rate_limited'});await sleep(error.retryAfterMs,undefined,{signal});continue;}
+     if(!signal.aborted&&(!error.status||[502,503,504].includes(error.status))&&pollFailures++<transientRetries){progress({event:'connection_retry'});await sleep(250*pollFailures,undefined,{signal});continue;}
+     throw error;
+    }
     if(!Number.isSafeInteger(update.cursor)||update.cursor<cursor)throw fail(502,'Invalid cursor');cursor=update.cursor;
     const terminalUpdate=['completed','failed','cancelled'].includes(update.status);
     for(const event of (Array.isArray(update.activity)?update.activity:[]).slice(-8)){
-     if(event.event==='public_text'&&typeof event.text==='string'&&event.text.length<=1800&&Number.isSafeInteger(event.seq))progress({event:'public_text',text:event.text,reset:true,seq:event.seq,channel:'activity'});
+     // Long polls repeat the last known text; only forward unseen seq values.
+     if(event.event==='public_text'&&typeof event.text==='string'&&event.text.length<=1800&&Number.isSafeInteger(event.seq)&&event.seq>activitySeq){
+      activitySeq=event.seq;
+      progress({event:'public_text',text:event.text,reset:true,seq:event.seq,channel:'activity'});
+     }
     }
     for(const event of update.events??[]){
      progress(event);
@@ -199,12 +214,19 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
      if(rawReason)error.detail=rawReason.slice(0,160);
      throw error;
     }
-    const latest=transportContext(await getContext(request.game,request.match),request);
-    if(latest.current_match_state.revision>revision&&Date.now()>=nextContextAt){
-     try{await call('/context',token,{session_id:session,context:latest},signal);revision=latest.current_match_state.revision;nextContextAt=Date.now()+2000;}
-     catch(error){if(error.status!==429)throw error;nextContextAt=Date.now()+error.retryAfterMs;progress({event:'rate_limited'});}
+    // Rebuilding the full context packet is not free; long polling made this
+    // run on every received delta, so throttle it to the existing 2s cadence.
+    if(Date.now()>=nextContextAt){
+     nextContextAt=Date.now()+2000;
+     const latest=transportContext(await getContext(request.game,request.match),request);
+     if(latest.current_match_state.revision>revision){
+      try{await call('/context',token,{session_id:session,context:latest},signal);revision=latest.current_match_state.revision;}
+      catch(error){if(error.status!==429)throw error;nextContextAt=Date.now()+error.retryAfterMs;progress({event:'rate_limited'});}
+     }
     }
-    await sleep(getActivityEnabled()?Math.min(pollMs,250):pollMs,undefined,{signal});
+    // A long poll already waited for real data; the pause only coalesces bursts
+    // so one answer sentence does not turn into dozens of round trips.
+    await sleep(longPollEnabled?longPollPauseMs:(getActivityEnabled()?Math.min(pollMs,250):pollMs),undefined,{signal});
    }
   }catch(error){if(signal.aborted&&!lifetime.signal.aborted)throw fail(504,'Agent analysis timed out');throw error;}finally{
    if(task&&!terminal&&token){

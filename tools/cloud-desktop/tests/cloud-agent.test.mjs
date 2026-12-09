@@ -102,3 +102,34 @@ test('模型上下文注入双方名单，并去掉聊天区 OCR 的 champion �
  assert.deepEqual(value.client_context.facts.me.items,[],'facts.me.items 直接给模型');
  assert.deepEqual(value.client_context.facts.multikill,{streak:null});
 });
+test('long poll sends the activity cursor and falls back to plain polling on older servers',async()=>{
+ const polls=[];let count=0;
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,longPollPauseMs:1,fetchImpl:async url=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks'))return Response.json({task_id:'a'.repeat(32)});
+  polls.push(parsed.search);
+  if(++count===1)return Response.json({code:'desktop_agent_unavailable'},{status:404});
+  return Response.json({status:'completed',cursor:1,events:[],reply:'旧服务也能跑'});
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'hi'}),'旧服务也能跑');
+ assert.match(polls[0],/^\?after=0&activity=0&wait=4500$/,'首次轮询带长轮询参数');
+ assert.equal(polls[1],'?after=0','不支持时退回普通轮询');
+ await agent.close();
+});
+test('long poll forwards only newly seen answer drafts',async()=>{
+ const drafts=[],polls=[];let count=0;
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,onProgress:event=>{if(event.channel==='activity')drafts.push(event);},longPollPauseMs:1,fetchImpl:async url=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks'))return Response.json({task_id:'a'.repeat(32)});
+  polls.push(parsed.search);count++;
+  if(count===1)return Response.json({status:'running',cursor:1,events:[],activity:[{seq:1,event:'public_text',text:'先',reset:true}]});
+  if(count===2)return Response.json({status:'running',cursor:1,events:[],activity:[{seq:1,event:'public_text',text:'先',reset:true}]});
+  if(count===3)return Response.json({status:'running',cursor:1,events:[],activity:[{seq:2,event:'public_text',text:'先出',reset:true}]});
+  return Response.json({status:'completed',cursor:1,events:[],reply:'先出重伤'});
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'怎么打'}),'先出重伤');
+ assert.deepEqual(drafts.map(event=>event.text),['先','先出'],'同一个 seq 的重复文本不再转发');
+ assert.match(polls[1],/activity=1/,'第二次轮询带已见草稿游标');
+ assert.match(polls[3],/activity=2/);
+ await agent.close();
+});

@@ -1343,7 +1343,7 @@ export function skipStaleHistory({ size, mtimeMs, now = Date.now(), maxAgeMs = S
   if (!Number.isFinite(mtimeMs)) return false;
   return now - mtimeMs > maxAgeMs;
 }
-export async function createOverlayService({ stateDir, agentChat, agentImage, search, pollMs = 300, equipmentDebounceMs=2000, equipmentCooldownMs=30000, equipmentOpeningRetryMs=15000, knowledgeRetryMs=15000,activity,canAutoRequest,experience=null,praiseCloudGraceMs=0,preloadAramSnapshot=undefined }) {
+export async function createOverlayService({ stateDir, agentChat, agentImage, search, pollMs = 200, equipmentDebounceMs=2000, equipmentCooldownMs=30000, equipmentOpeningRetryMs=15000, knowledgeRetryMs=15000,activity,canAutoRequest,experience=null,praiseCloudGraceMs=0,preloadAramSnapshot=undefined }) {
   const rawSearch=search;
   search=createKnowledgeSearch(rawSearch);
   // 十人胜率是每日快照：空闲时一次预取整份榜单，对局中直接本地查表，不再按英雄检索。
