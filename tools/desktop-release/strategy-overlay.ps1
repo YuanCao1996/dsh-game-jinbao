@@ -1096,7 +1096,7 @@ function Invoke-StateTick {
 # 直接重建一个全新实例，所以创建逻辑单独抽成函数。
 function New-StateTimer {
  $t=New-Object Windows.Threading.DispatcherTimer
- $t.Interval=[TimeSpan]::FromMilliseconds(250)
+ $t.Interval=[TimeSpan]::FromMilliseconds(200)
  $t.Add_Tick({try{Invoke-StateTick}catch{try{Log-OverlayState 'tick-error' @{stage='wrapper';message=[string]$_.Exception.Message}}catch{}}})
  return $t
 }

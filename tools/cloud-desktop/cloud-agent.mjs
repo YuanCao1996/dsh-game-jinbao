@@ -204,7 +204,7 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
      try{await call('/context',token,{session_id:session,context:latest},signal);revision=latest.current_match_state.revision;nextContextAt=Date.now()+2000;}
      catch(error){if(error.status!==429)throw error;nextContextAt=Date.now()+error.retryAfterMs;progress({event:'rate_limited'});}
     }
-    await sleep(getActivityEnabled()?Math.min(pollMs,500):pollMs,undefined,{signal});
+    await sleep(getActivityEnabled()?Math.min(pollMs,250):pollMs,undefined,{signal});
    }
   }catch(error){if(signal.aborted&&!lifetime.signal.aborted)throw fail(504,'Agent analysis timed out');throw error;}finally{
    if(task&&!terminal&&token){

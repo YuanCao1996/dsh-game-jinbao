@@ -113,9 +113,11 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
     // Only explicit assistant text is accepted. Raw reasoning/tool arguments
     // never enter this store. Hold unfinished clauses before redaction/display.
     task.draft=((event.reset?'':task.draft)+event.text.slice(0,3600)).slice(0,3600);
-    const end=Math.max(task.draft.lastIndexOf('。'),task.draft.lastIndexOf('！'),task.draft.lastIndexOf('？'),task.draft.lastIndexOf('\n'));
-    if(end>=0)row(id+':draft',task,'话还没说完…','draft',{text:task.draft.slice(0,end+1)});
-    else if(event.reset){const length=rows.length;rows=rows.filter(entry=>entry.id!==id+':draft');if(rows.length!==length)revision++;}
+    // 流式正文：不再等整句结束才显示。取当前累积文本的末尾作为草稿预览，
+    // 快照层仍会统一脱敏；这里只用于悬浮窗一行展示，不落盘、不进上下文。
+    const visible=task.draft.trim();
+    if(visible.length>=2)row(id+':draft',task,'话还没说完…','draft',{text:task.draft});
+    else {const length=rows.length;rows=rows.filter(entry=>entry.id!==id+':draft');if(rows.length!==length)revision++;}
    }else if(['task_completed','task_failed','task_cancelled','task_stale'].includes(type)){
     task.terminal=true;task.draft='';rows=rows.filter(entry=>entry.id!==id+':draft');
     for(const entry of rows)if(entry.task===id&&['running','queued'].includes(entry.phase))entry.phase=type==='task_completed'?'done':'cancelled';
