@@ -1922,6 +1922,7 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
   // 单独写一个约 1KB 的 overlay-activity.json，悬浮窗用 50ms 定时器只读它；
   // 整份状态文件仍是权威数据，快通道文件缺失/过期时悬浮窗自动回退。
   const activityFastFile = join(stateDir, 'overlay-activity.json');
+  const activityDisplayLog = join(stateDir, 'logs', 'activity-display.jsonl');
   let activityFastRevision = null, activityFastWrites = Promise.resolve();
   const writeActivityFast = () => {
     if (closed || !activity || typeof activity.snapshot !== 'function') return;
@@ -1929,6 +1930,10 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
     try { snapshot = activityView(); } catch { return; }
     if (!snapshot || snapshot.revision === activityFastRevision) return;
     activityFastRevision = snapshot.revision;
+    const viewed = Array.isArray(snapshot.rows) ? snapshot.rows[0] : null;
+    const displayLine = viewed ? JSON.stringify({schema:1,at:Date.now(),game:state.game??null,match:state.match??null,
+      id:viewed.id??null,task:viewed.task??null,label:viewed.label??null,phase:viewed.phase??null,clock:viewed.clock??null,
+      startedAt:Number.isFinite(viewed.at)?viewed.at:null})+'\n' : '';
     const payload = JSON.stringify({ ...snapshot, game: state.game ?? null, match: state.match ?? null, at: Date.now() });
     activityFastWrites = activityFastWrites.catch(() => {}).then(async () => {
       try {
@@ -1936,6 +1941,14 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
         await writeFile(temp, payload, { mode: 0o600 });
         await rename(temp, activityFastFile);
       } catch {}
+      // 复盘用：记录实际发布到悬浮窗的那一行（只有过程标签，不含正文），
+      // 下次打局后可以直接统计“每行停了多久、每秒换几次”。
+      if(displayLine){
+        try{
+          try{const info=await stat(activityDisplayLog);if(info.size>4*1024*1024)await rename(activityDisplayLog,activityDisplayLog+'.1');}catch{}
+          await appendFile(activityDisplayLog, displayLine, { mode: 0o600 });
+        }catch{}
+      }
     });
   };
   const activityFastTimer = setInterval(writeActivityFast, 50); activityFastTimer.unref();

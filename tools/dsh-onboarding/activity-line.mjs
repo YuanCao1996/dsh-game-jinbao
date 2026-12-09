@@ -7,7 +7,7 @@ const kinds=new Set(['chat','Ace','TurretKilled','InhibKilled','InhibRespawningS
 export function activityLine(base,state,now=Date.now()){
  if(!base.enabled)return {...base,rows:[]};
  let q=queues.get(state);
- if(!q||q.match!==state.match){q={match:state.match,seen:new Set(),pending:[],current:null,until:0};queues.set(state,q);}
+ if(!q||q.match!==state.match){q={match:state.match,seen:new Set(),pending:[],current:null,until:0,stepId:null,stepRow:null,stepUntil:0};queues.set(state,q);}
  const events=[...(state.events??[]),...(state.activityEvents??[])];
  for(const e of events){
   if(!kinds.has(e.kind)||!e.text)continue;
@@ -31,10 +31,34 @@ export function activityLine(base,state,now=Date.now()){
  if(!q.current||now>=q.until){q.current=q.pending.shift()??null;q.until=now+4000;}
  const steps=base.rows??[];
  const learn=steps.find(e=>e.topic==='我记点经验'&&Number.isFinite(e.at)&&now-e.at>=0&&now-e.at<5000);
- // 正文流式草稿优先：它才是用户要看的“正在写的话”，别被“我想一想”阶段行挡住。
- const draft=[...steps].reverse().find(e=>e.phase==='draft'&&e.text);
- const step=draft??steps.find(e=>['running','queued'].includes(e.phase))??steps[0];
+ const isRunning=entry=>!!entry&&['running','queued'].includes(entry.phase);
+ // 具体步骤（工具/模型）优先；没有运行中的步骤时，宁可停在“这一步想好了”，
+ // 也不要落回任务行“呃，我看下这局”（模型多步之间会来回跳）。
+ const anyRunning=[...steps].reverse().find(isRunning);
+ let candidate;
+ if(anyRunning){
+  const runningStep=[...steps].reverse().find(entry=>isRunning(entry)&&String(entry.id)!==String(entry.task));
+  candidate=runningStep??([...steps].reverse().find(entry=>String(entry.id)!==String(entry.task)&&entry.phase!=='draft')??anyRunning);
+ }else{
+  // 任务行 id===task 是原地更新的：完成时它会被改成「我说完了」但位置仍在最前面，
+  // 所以不能直接取最后一条（那可能是“这一步想好了”），要优先找终态任务行。
+  const finished=[...steps].reverse().find(entry=>String(entry.id)===String(entry.task)&&['done','failed','cancelled','unavailable'].includes(entry.phase));
+  candidate=finished??steps[steps.length-1];
+ }
+ const critical=!!q.current||!!learn||!candidate||!isRunning(candidate);
+ if(!critical){
+  if(q.stepId===candidate.id){q.stepRow=candidate;}
+  else if(q.stepId&&q.stepUntil&&now<q.stepUntil){
+   // 关键步骤最短停留：工具行/模型行切换太快会让玩家只看到闪屏。
+   const kept=steps.find(entry=>entry.id===q.stepId)||q.stepRow;
+   if(kept)candidate=kept;
+  }else{q.stepId=candidate.id;q.stepRow=candidate;q.stepUntil=now+900;}
+ }
+ // 正文草稿只作为“正在写这句”的信号：动态行展示过程，不再重复正文/播报内容，
+ // 也不随文本增长刷新 revision（否则一行会被每秒几十次覆盖，根本看不清）。
+ const draft=[...steps].reverse().find(entry=>entry.phase==='draft'&&entry.text);
+ const writing=!!draft&&!!anyRunning&&anyRunning.task===draft.task&&candidate.id===anyRunning.id;
+ const step=writing?{...candidate,label:'我正在写这句',phase:'running'}:candidate;
  const row=q.current??learn??step;
- // revision 必须包含草稿文本，否则文本增长但 revision 不变，悬浮窗会跳过刷新。
- return {...base,revision:JSON.stringify([base.revision,row?.id,row?.label,row?.phase,row?.elapsedMs,row?.text]),rows:row?[row]:[]};
+ return {...base,revision:JSON.stringify([base.revision,row?.id,row?.label,row?.phase,row?.elapsedMs,writing?1:0]),rows:row?[row]:[]};
 }

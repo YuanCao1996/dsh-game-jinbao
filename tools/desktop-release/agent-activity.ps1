@@ -20,6 +20,8 @@ $script:activityRevision=-1;$script:activityScope='';$script:activityNodes=@{};$
 # 正文草稿不再等整份 overlay-state 的扫描周期。
 $script:activityFastFile=Join-Path $StateDir 'overlay-activity.json'
 $script:activityFastStamp=[long]0;$script:activityFastRev=-1
+# 过程行的秒表：动态行只显示“在做什么 + 已经做了多久”，让人看出智能体一直在动。
+$script:activityElapsedRow=$null;$script:activityElapsedNode=$null;$script:activityElapsedBase=''
 $controls.ActivityMenuItem=New-Object Windows.Controls.MenuItem
 $controls.ActivityMenuItem.Header='显示智能体当前步骤';$controls.ActivityMenuItem.IsCheckable=$true
 $controls.ActivityMenuItem.ToolTip='在大框战况页单行显示智能体当前步骤，随进度替换；网页设置中也可以开启。'
@@ -106,6 +108,21 @@ function Read-AgentActivityFast {
   Apply-AgentActivityFast $payload|Out-Null
  }catch{}
 }
+function Get-AgentActivityAgeText($row){
+ if($null -eq $row -or $null -eq $row.at){return ''}
+ if([string]$row.phase -notin @('running','queued')){return ''}
+ $seconds=[Math]::Max(0,[Math]::Floor((([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())-[double]$row.at)/1000))
+ if($seconds -lt 1){return ''}
+ return ' · '+$seconds+'秒'
+}
+function Update-AgentActivityElapsed {
+ if($script:closing){return}
+ $row=$script:activityElapsedRow
+ if(!$row -or $null -eq $row.at -or [string]$row.phase -notin @('running','queued')){return}
+ $node=$script:activityElapsedNode
+ if(!$node){return}
+ try{ if(!$node.IsLoaded){return}; $node.Text=$script:activityElapsedBase+(Get-AgentActivityAgeText $row) }catch{}
+}
 function Update-AgentActivity {
  if($script:activityJob -and $script:activityJob.State -ne 'Running'){
   $result=Receive-Job $script:activityJob -ErrorAction SilentlyContinue;Remove-Job $script:activityJob -Force -ErrorAction SilentlyContinue;$script:activityJob=$null
@@ -128,7 +145,7 @@ function Update-AgentActivity {
  if(!$activity.enabled){$controls.AgentActivityRows.Children.Clear();$script:activityNodes=@{};$script:activityRevision=-1;return}
  if(!$visible -or $script:activityRevision -eq $activity.revision){return}
  $script:activityRevision=$activity.revision;$scroll=$controls.AgentActivityScroll;$offset=$scroll.VerticalOffset
- $script:activityRendering=$true
+ $script:activityRendering=$true;$script:activityElapsedRow=$null;$script:activityElapsedNode=$null;$script:activityElapsedBase=''
  try{
   $rows=@(Select-AgentActivityRow $activity.rows 5000);$ids=@{}
   foreach($row in $rows){
@@ -147,15 +164,15 @@ function Update-AgentActivity {
     $line.ToolTip=([string]$row.clock)+'  '+([string]$row.text)
     $lineText=([string]$row.clock)+'  '+$draft
    }else{
-    $line.ToolTip=([string]$row.clock)+'  '+([string]$row.label)+$(if($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})
-    $lineText=if($learn){'✔ '+([string]$row.label)}else{([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events'){''}elseif($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})}
+    $line.ToolTip=([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events' -or $learn){''}else{Get-AgentActivityAgeText $row})+$(if($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})
+    $lineText=if($learn){'✔ '+([string]$row.label)}else{([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events'){''}else{Get-AgentActivityAgeText $row})+$(if($row.task -eq 'events'){''}elseif($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})}
    }
    if($row.equipment){
     Set-AgentActivityEquipment $line $row.equipment
     $line.Inlines.Add((New-Object Windows.Documents.Run($lineText)))
    }else{$line.Text=$lineText}
    # row.text 默认不渲染（会撑成多行）；只有 draft 行显示截断后的一行正文，完整内容放 ToolTip。
-   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#DCE6EF'}default{'#94A3B8'}}}
+   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#DCE6EF'}default{'#94A3B8'}}};if(!$row.equipment -and [string]$row.phase -in @('running','queued') -and $null -ne $row.at){$script:activityElapsedRow=$row;$script:activityElapsedNode=$line;$script:activityElapsedBase=([string]$row.clock)+'  '+([string]$row.label)}
   }
   foreach($id in @($script:activityNodes.Keys)){if(!$ids.ContainsKey($id)){$controls.AgentActivityRows.Children.Remove($script:activityNodes[$id]);$script:activityNodes.Remove($id)}}
   if(!$rows.Count){$line=New-Object Windows.Controls.TextBlock;$line.Text='等待新事件或下一步分析';$line.Foreground='#94A3B8';$line.FontSize=11;$line.TextWrapping='NoWrap';$line.TextTrimming='CharacterEllipsis';$controls.AgentActivityRows.Children.Clear();$controls.AgentActivityRows.Children.Add($line)|Out-Null}
@@ -187,6 +204,11 @@ function Test-AgentActivitySurface {
    $script:testResult.activityFastRenders=($fastApplied -eq $true) -and ($controls.AgentActivityRows.Children.Count -ge 1) -and ([string]$controls.AgentActivityRows.Children[0].Text).Contains('快通道刷新')
    $script:snapshot|Add-Member -Force NoteProperty agentActivity $activity
    $script:activityRevision=-1;$script:activityFastRev=-1
+   # 进行中的步骤要显示“已经做了多久”，并且每秒走表（不依赖新的快照）。
+   $activity.rows[0].phase='running';$activity.rows[0].text=$null;$activity.rows[0].at=([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()-3200);$activity.revision++;Update-AgentActivity;$window.UpdateLayout()
+   Update-AgentActivityElapsed;$window.UpdateLayout()
+   $script:testResult.activityElapsedCounts=([string]$script:activityNodes['trace-1'].Text).Contains('3秒')
+   $activity.rows[0].Remove('at')
    $activity.rows[0].phase='done';$activity.rows[0].text=$null;$activity.revision++;Update-AgentActivity
  $script:testResult.activityScrollHeld=$controls.AgentActivityScroll.ScrollableHeight -le 1 -and $controls.AgentActivityLatest.Visibility -eq 'Collapsed'
  $controls.AgentActivityLatest.RaiseEvent((New-Object Windows.RoutedEventArgs([Windows.Controls.Button]::ClickEvent)));$window.UpdateLayout()

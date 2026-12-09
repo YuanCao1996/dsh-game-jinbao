@@ -49,7 +49,7 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
  function row(id,task,label,phase,extra={},logKind='row'){
   let entry=rows.find(value=>value.id===id);
   if(entry){const updates={label,phase,...extra};if(Object.entries(updates).every(([key,value])=>entry[key]===value))return;Object.assign(entry,updates);}
-  else{entry={id,task:task.id,topic:topics[task.topic]??'智能体',clock:task.clock,label,phase,...extra};rows.push(entry);}
+  else{entry={id,task:task.id,topic:topics[task.topic]??'智能体',clock:task.clock,label,phase,at:Number(now()),...extra};rows.push(entry);}
   rows=rows.slice(-40);revision++;
   appendLog({at:Number(now()),kind:logKind,scope,game:scope.split(':')[0],match:scope.slice(scope.indexOf(':')+1),
    id:entry.id,task:entry.task,topic:entry.topic,clock:entry.clock,label:entry.label,phase:entry.phase,
@@ -115,11 +115,15 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
     // Only explicit assistant text is accepted. Raw reasoning/tool arguments
     // never enter this store. Hold unfinished clauses before redaction/display.
     task.draft=((event.reset?'':task.draft)+event.text.slice(0,3600)).slice(0,3600);
-    // 流式正文：不再等整句结束才显示。取当前累积文本的末尾作为草稿预览，
-    // 快照层仍会统一脱敏；这里只用于悬浮窗一行展示，不落盘、不进上下文。
-    const visible=task.draft.trim();
-    if(visible.length>=2)row(id+':draft',task,'话还没说完…','draft',{text:task.draft});
-    else {const length=rows.length;rows=rows.filter(entry=>entry.id!==id+':draft');if(rows.length!==length)revision++;}
+    // 草稿正文不再铺到动态行（玩家反馈：和正文/播报重复且刷得太快，看不清）。
+    // 这里只把它当作“正在写”的信号：首次出现时建一行，之后只更新内部文本，
+    // 不递增 revision，悬浮窗就不会逐字刷新。
+    const visible=task.draft.trim(),draftId=id+':draft';
+    const draftRow=rows.find(entry=>entry.id===draftId);
+    if(visible.length>=2){
+     if(draftRow)draftRow.text=task.draft;
+     else row(draftId,task,'我在写这句','draft',{text:task.draft});
+    }else if(draftRow){rows=rows.filter(entry=>entry.id!==draftId);revision++;}
    }else if(['task_completed','task_failed','task_cancelled','task_stale'].includes(type)){
     task.terminal=true;task.draft='';rows=rows.filter(entry=>entry.id!==id+':draft');
     for(const entry of rows)if(entry.task===id&&['running','queued'].includes(entry.phase))entry.phase=type==='task_completed'?'done':'cancelled';
