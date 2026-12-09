@@ -180,3 +180,22 @@ test('SSE reconnect resumes from the last cursor',async()=>{
  assert.equal(streams,2);assert.match(searches[0],/after=0/);assert.match(searches[1],/after=2/);
  await agent.close();
 });
+test('thinking is opt-in and forwards the model thinking channel',async()=>{
+ const events=[];let created=null,polls=0;
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,getActivityEnabled:()=>true,getThinkingEnabled:()=>true,onProgress:event=>events.push(event),pollMs:1,longPollPauseMs:1,fetchImpl:async(url,options)=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks')){created=JSON.parse(options.body);return Response.json({task_id:'a'.repeat(32)});}
+  polls++;
+  return polls===1
+   ? Response.json({status:'running',cursor:1,events:[],activity:[{event:'thinking_text',seq:1,text:'先看对局状态。'}]})
+   : Response.json({status:'completed',cursor:2,events:[],reply:'这是回答。'});
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'hi'}),'这是回答。');
+ assert.equal(created.context.client_context.capabilities.agent_activity_v1,true);
+ assert.equal(created.context.client_context.capabilities.agent_thinking_v1,true,'开启开关后必须请求思考通道');
+ const thinking=events.find(event=>event.channel==='thinking');
+ assert.ok(thinking,'思考增量要单独转发');
+ assert.equal(thinking.event,'thinking_text');
+ assert.equal(thinking.text,'先看对局状态。');
+ await agent.close();
+});

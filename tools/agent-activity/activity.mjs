@@ -84,7 +84,7 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
    let task=tasks.get(event.requestId);
    // Only the local router may open a display task. A delayed remote event
    // cannot recreate a terminal task after its bounded cache entry was evicted.
-   if(!task){if(!['task_queued','task_started'].includes(event.event))return;const view=getView();task={id:event.requestId,topic:event.topic,clock:view?.gameTime??clock(view?.gameSeconds),at:now(),draft:'',seq:{},tools:0};tasks.set(task.id,task);if(tasks.size>8){const oldest=tasks.keys().next().value;tasks.delete(oldest);rows=rows.filter(entry=>entry.task!==oldest);revision++;}}
+   if(!task){if(!['task_queued','task_started'].includes(event.event))return;const view=getView();task={id:event.requestId,topic:event.topic,clock:view?.gameTime??clock(view?.gameSeconds),at:now(),draft:'',thinking:'',thinkingAt:0,seq:{},tools:0};tasks.set(task.id,task);if(tasks.size>8){const oldest=tasks.keys().next().value;tasks.delete(oldest);rows=rows.filter(entry=>entry.task!==oldest);revision++;}}
    if(task.terminal)return;
    const current=getView();task.clock=current?.gameTime??clock(current?.gameSeconds);
    if(Number.isSafeInteger(event.seq)){
@@ -111,7 +111,19 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
    else if(type==='rate_limited')row(id+':wait',task,'云端忙，等一下','queued');
    else if(type==='connection_retry')row(id+':connection',task,'网断了，我重连','queued');
    else if(type==='connection_restored')row(id+':connection',task,'连回来了，继续','done');
-   else if(type==='public_text'&&typeof event.text==='string'){
+   else if(type==='thinking_text'&&typeof event.text==='string'){
+    // 模型自述思考：只做展示；节流到约 350ms 更新一次，避免逐字刷屏。
+    // 审计日志只记 hasText 不记正文；不进上下文、不播报，任务结束即清。
+    task.thinking=((event.reset?'':task.thinking)+event.text.slice(0,1600)).slice(0,1600);
+    const visible=task.thinking.trim();
+    if(visible.length>=2){
+     const stamp=Number(now());
+     if(!task.thinkingAt||stamp-task.thinkingAt>=350){
+      task.thinkingAt=stamp;
+      row(id+':thinking',task,'思考中','thinking',{text:visible.slice(-140)});
+     }
+    }
+   }else if(type==='public_text'&&typeof event.text==='string'){
     // Only explicit assistant text is accepted. Raw reasoning/tool arguments
     // never enter this store. Hold unfinished clauses before redaction/display.
     task.draft=((event.reset?'':task.draft)+event.text.slice(0,3600)).slice(0,3600);
@@ -125,7 +137,8 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
      else row(draftId,task,'我在写这句','draft',{text:task.draft});
     }else if(draftRow){rows=rows.filter(entry=>entry.id!==draftId);revision++;}
    }else if(['task_completed','task_failed','task_cancelled','task_stale'].includes(type)){
-    task.terminal=true;task.draft='';rows=rows.filter(entry=>entry.id!==id+':draft');
+    task.terminal=true;task.draft='';task.thinking='';
+    rows=rows.filter(entry=>entry.id!==id+':draft'&&entry.id!==id+':thinking');
     for(const entry of rows)if(entry.task===id&&['running','queued'].includes(entry.phase))entry.phase=type==='task_completed'?'done':'cancelled';
     // 失败不上面板：用户明确不要看到「这回没看成」。失败照样进日志，排查时看 agent-activity.jsonl。
   if(type==='task_failed'){const detail={at:Number(now()),kind:'task_failed',task:id,code:String(event.code??event.reason??'')};

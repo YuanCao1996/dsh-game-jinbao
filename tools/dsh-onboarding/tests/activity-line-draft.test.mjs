@@ -50,3 +50,18 @@ test('任务完成后显示终态任务行（说完了），即使它排在最�
  const out=activityLine({enabled:true,revision:1,rows},state,2000);
  assert.equal(out.rows[0].label,'我说完了');
 });
+
+test('思考行优先于过程步骤，正文开始后让位给“我正在写这句”',()=>{
+ const state={match:'m4',events:[],activityEvents:[]};
+ const rows=[
+  {id:'t',task:'t',topic:'我提醒你',phase:'running',label:'呃，我看下这局',clock:'15:00',at:1000},
+  {id:'t:model:1',task:'t',topic:'我提醒你',phase:'running',label:'我想一想',clock:'15:00',at:1200},
+  {id:'t:thinking',task:'t',topic:'我提醒你',phase:'thinking',label:'思考中',clock:'15:00',at:1300,text:'先看对局状态，再决定怎么答。'},
+ ];
+ const out=activityLine({enabled:true,revision:1,rows},state,2000);
+ assert.equal(out.rows[0].id,'t:thinking','有思考行时优先显示思考');
+ assert.equal(out.rows[0].label,'思考中');
+ assert.ok(!JSON.stringify(out.rows).includes('这是回答'));
+ const withDraft=activityLine({enabled:true,revision:2,rows:[rows[0],rows[1],{id:'t:draft',task:'t',topic:'我提醒你',phase:'draft',label:'我在写这句',clock:'15:00',at:1400,text:'这是回答。'}]},state,2200);
+ assert.equal(withDraft.rows[0].label,'我正在写这句','正文开始后思考行让位');
+});

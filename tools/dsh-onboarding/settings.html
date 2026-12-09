@@ -103,7 +103,7 @@
   </div>
   <p class="hint" id="streamHint">房间号在直播间地址里：live.bilibili.com/<b>6650029</b>。</p>
 </section>
-<section id="activitySettings"><h2>直播展示</h2><label><input id="agentActivityEnabled" type="checkbox" style="width:auto;margin-right:8px">在大框战况页显示智能体过程</label><p id="agentActivityHint">显示真实执行状态、工具调用与公开回答草稿；默认关闭。不会显示原始推理内容、工具参数或登录凭据。</p></section>
+<section id="activitySettings"><h2>直播展示</h2><label><input id="agentActivityEnabled" type="checkbox" style="width:auto;margin-right:8px">在大框战况页显示智能体过程</label><p id="agentActivityHint">显示真实执行状态、工具调用与公开回答；不会显示系统提示、工具参数或登录凭据。</p><label><input id="agentThinkingEnabled" type="checkbox" style="width:auto;margin-right:8px">显示模型思考过程（会略微增加等待）</label><p id="agentThinkingHint">开启后模型会先说一句可展示的思考再给回答；只在动态行显示，不播报、不落盘、不进上下文。</p></section>
 </main></div><script>
 const incomingNonce=location.hash.slice(1);let nonce=incomingNonce;
 try{if(/^[a-f0-9]{64}$/.test(incomingNonce))sessionStorage.setItem('jinbao-settings-setup',incomingNonce);else if(!incomingNonce)nonce=sessionStorage.getItem('jinbao-settings-setup')||'';}catch{}
@@ -153,7 +153,7 @@ const reset=q.period==='weekly'?'每周额度，周一北京时间 00:00 补满�
 el('quotaDetail').textContent=q.remaining.toLocaleString('zh-CN')+' / '+q.limit.toLocaleString('zh-CN')+' token · '+reset+'（含进行中请求预占）'+(s.mode==='byok'?'；当前使用自有 API Key，不扣此额度。':'');}
 async function refresh(fill=false){const s=await api('status'),keepDraft=modelDirty();latest=s;savedMode=s.mode;const teamNav=document.getElementById('navTeamRoom');if(teamNav){ const enabled=!!s.teamSupported; teamNav.classList.toggle('nav-disabled',!enabled); teamNav.setAttribute('aria-disabled',enabled?'false':'true'); teamNav.title=enabled?'':'需要开黑测试包（启动参数 --team-rooms）';}const email=s.account?.loginMethod==='email',logged=!!s.account;
 try{renderSpeech(await api('speech'));}catch{}
-el('agentActivityEnabled').checked=s.agentActivity?.enabled===true;el('agentActivityEnabled').disabled=s.agentActivity?.supported!==true;
+el('agentActivityEnabled').checked=s.agentActivity?.enabled===true;el('agentActivityEnabled').disabled=s.agentActivity?.supported!==true;el('agentThinkingEnabled').checked=s.agentThinking?.enabled===true;el('agentThinkingEnabled').disabled=s.agentThinking?.supported!==true;
 el('accountCard').classList.toggle('success',email);el('accountTitle').textContent=email?'✓ 邮箱已登录':'金宝账号';el('signedIn').hidden=!logged;renderLifetime(logged);
 el('account').textContent=email?(s.emailDisplay||'已验证邮箱'):(logged?'已登录原有账号，请绑定邮箱以便跨电脑使用。':'尚未登录，请使用邮箱验证码登录。');
 el('rights').textContent=logged?'官方模型：'+(s.account.features.model?'可用':'未开通')+' · 数据检索：'+(s.account.features.retrieval?'可用':'未开通'):'';
@@ -174,6 +174,7 @@ el('emailSend').onclick=()=>run(()=>sendEmail('login'));el('emailBind').onclick=
 el('emailAddress').oninput=()=>{emailChallenge=null;el('emailVerify').hidden=true;};
 el('emailConfirm').onclick=()=>run(async()=>{if(!emailChallenge)throw Error('请先发送验证码');const purpose=emailPurpose;el('emailConfirm').disabled=true;try{await api('login/email/verify',{challengeId:emailChallenge,code:el('emailCode').value.trim()});emailChallenge=null;changing=false;el('emailCode').value='';el('emailVerify').hidden=true;await refresh(true);const done=purpose==='bind'?'✓ 绑定成功！这个邮箱已关联当前账号。':'✓ 登录成功！此电脑已记住账号，可以返回游戏。';message(done,true);emailFeedback(done.replace('✓ ',''),true);el('accountCard').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){emailFeedback(emailFriendly(e.message));}finally{el('emailConfirm').disabled=false;}});
 el('agentActivityEnabled').onchange=()=>run(async()=>{const box=el('agentActivityEnabled');box.disabled=true;try{await api('agent-activity',{enabled:box.checked});message(box.checked?'已开启智能体过程，仅在大框战况页显示。':'已关闭智能体过程。',true);}finally{await refresh();}});
+el('agentThinkingEnabled').onchange=()=>run(async()=>{const box=el('agentThinkingEnabled');box.disabled=true;try{await api('agent-thinking',{enabled:box.checked});message(box.checked?'已开启模型思考展示：会先说一句思考再给回答，等待会略微增加。':'已关闭模型思考展示。',true);}finally{await refresh();}});
 el('changeAccount').onclick=()=>{changing=true;el('emailLogin').hidden=false;el('emailAddress').focus();};
 el('logout').onclick=()=>run(async()=>{clearTimeout(polling);await api('logout',{});changing=false;await refresh();message('已退出登录。',true);});
 function modelFieldError(id,text){const node=el(id+'Error');if(node){node.textContent=text;el(id).setAttribute('aria-invalid',String(!!text));}return !text;}

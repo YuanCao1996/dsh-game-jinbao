@@ -155,14 +155,14 @@ function Update-AgentActivity {
     $script:activityNodes[$id]=$line;$controls.AgentActivityRows.Children.Add($line)|Out-Null
    }
    $line=$script:activityNodes[$id]
-   $phase=switch([string]$row.phase){'running'{'进行中'}'queued'{'等待'}'done'{'完成'}'failed'{'失败'}'unavailable'{'不可用'}'cancelled'{'已取消'}'draft'{'草稿'}default{''}}
+   $phase=switch([string]$row.phase){'running'{'进行中'}'queued'{'等待'}'done'{'完成'}'failed'{'失败'}'unavailable'{'不可用'}'cancelled'{'已取消'}'draft'{'草稿'}'thinking'{'思考'}default{''}}
    $duration=if($null -ne $row.elapsedMs){' · '+([Math]::Round([double]$row.elapsedMs/1000,1))+'秒'}else{''}
    $learn=([string]$row.topic -eq '我记点经验')
-   $draft=if([string]$row.phase -eq 'draft'){Get-AgentDraftPreview ([string]$row.text)}else{''}
+   $draft=if([string]$row.phase -in @('draft','thinking')){Get-AgentDraftPreview ([string]$row.text)}else{''}
    if($draft){
     # 正文草稿只渲染一行预览；完整草稿放 ToolTip，仍然只做展示，不进上下文/语音。
     $line.ToolTip=([string]$row.clock)+'  '+([string]$row.text)
-    $lineText=([string]$row.clock)+'  '+$draft
+    $lineText=([string]$row.clock)+'  '+$(if([string]$row.phase -eq 'thinking'){'思考 '}else{''})+$draft
    }else{
     $line.ToolTip=([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events' -or $learn){''}else{Get-AgentActivityAgeText $row})+$(if($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})
     $lineText=if($learn){'✔ '+([string]$row.label)}else{([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events'){''}else{Get-AgentActivityAgeText $row})+$(if($row.task -eq 'events'){''}elseif($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})}
@@ -172,7 +172,7 @@ function Update-AgentActivity {
     $line.Inlines.Add((New-Object Windows.Documents.Run($lineText)))
    }else{$line.Text=$lineText}
    # row.text 默认不渲染（会撑成多行）；只有 draft 行显示截断后的一行正文，完整内容放 ToolTip。
-   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#DCE6EF'}default{'#94A3B8'}}};if(!$row.equipment -and [string]$row.phase -in @('running','queued') -and $null -ne $row.at){$script:activityElapsedRow=$row;$script:activityElapsedNode=$line;$script:activityElapsedBase=([string]$row.clock)+'  '+([string]$row.label)}
+   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#DCE6EF'}'thinking'{'#A9BCF5'}default{'#94A3B8'}}};if(!$row.equipment -and [string]$row.phase -in @('running','queued') -and $null -ne $row.at){$script:activityElapsedRow=$row;$script:activityElapsedNode=$line;$script:activityElapsedBase=([string]$row.clock)+'  '+([string]$row.label)}
   }
   foreach($id in @($script:activityNodes.Keys)){if(!$ids.ContainsKey($id)){$controls.AgentActivityRows.Children.Remove($script:activityNodes[$id]);$script:activityNodes.Remove($id)}}
   if(!$rows.Count){$line=New-Object Windows.Controls.TextBlock;$line.Text='等待新事件或下一步分析';$line.Foreground='#94A3B8';$line.FontSize=11;$line.TextWrapping='NoWrap';$line.TextTrimming='CharacterEllipsis';$controls.AgentActivityRows.Children.Clear();$controls.AgentActivityRows.Children.Add($line)|Out-Null}

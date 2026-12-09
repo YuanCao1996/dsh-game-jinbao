@@ -72,12 +72,15 @@ export function cloudContext(memory,game,match,{eventQuery=false,observationPlan
  return value;
 }
 export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgress=()=>{},capture,queryEvents,observationPlan,memoryTools,experienceTools,onObservation,
- getActivityEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000,longPoll=true,longPollWaitMs=4500,longPollPauseMs=80,taskStream=false}){
+ getActivityEnabled=()=>false,getThinkingEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000,longPoll=true,longPollWaitMs=4500,longPollPauseMs=80,taskStream=false}){
  if(!['/desktop/agent','/desktop/agent-preview'].includes(apiPrefix))throw Error('Invalid Agent route');
  const service=serviceUrl(serviceBaseUrl);const lifetime=new AbortController(),teardown=new AbortController();let busy=false,settled=Promise.resolve(),finish=()=>{},wireRevision=0,wireKey='',wireValue,waitForCancellation=false;
  function transportContext(memory,request){
   const value=cloudContext(memory,request.game,request.match,{eventQuery:!!queryEvents,observationPlan:!!observationPlan,userMemory:!!memoryTools,experience:!!experienceTools});
   if(getActivityEnabled()||(request.topic==='chat'&&request.priority==='manual'))value.client_context.capabilities.agent_activity_v1=true;
+  // 展示模型思考过程是独立开关：开启后服务端会让模型先写一句可展示的思考，
+  // 通过独立通道流式送到动态行（不落盘、不播报、不进上下文）。
+  if(getThinkingEnabled()===true)value.client_context.capabilities.agent_thinking_v1=true;
   value.client_context.task={automatic:request.automatic===true,topic:['advice','equipment','praise','chat'].includes(request.topic)?request.topic:'chat',time_critical:request.timeCritical===true}
     // 自动建议不带聊天区：OCR 出来的“champion/称号”是噪声，模型会当成阵容事实。
     if(request.automatic===true) delete value.client_context.team_chat;
@@ -131,7 +134,7 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
    // 否则一次提问要等三轮 20 秒（实测 2026-11-12 23:32 那条提问等了 61 秒才失败）。
    // 后台自动任务机会成本低，仍保留两次。
    const transientRetries=request.priority==='manual'||request.topic==='chat'?1:2;
-   let cursor=0,revision=context.current_match_state.revision,nextContextAt=0,pollFailures=0,activitySeq=0;const handled=new Set();
+   let cursor=0,revision=context.current_match_state.revision,nextContextAt=0,pollFailures=0,activitySeq=0,thinkingSeq=0;const handled=new Set();
    // Servers that understand `wait` hold the poll open until a task event or
    // streamed answer delta exists, so text reaches the overlay one local hop
    // after the model produces it. Older servers reject the query shape; we then
@@ -144,11 +147,14 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
     signal.throwIfAborted();if(!current())throw fail(409,'Match changed');
     if(!Number.isSafeInteger(update.cursor)||update.cursor<cursor)throw fail(502,'Invalid cursor');cursor=update.cursor;
     const terminalUpdate=['completed','failed','cancelled'].includes(update.status);
-    for(const event of (Array.isArray(update.activity)?update.activity:[]).slice(-8)){
+    for(const event of (Array.isArray(update.activity)?update.activity:[]).slice(-16)){
      // Long polls repeat the last known text; only forward unseen seq values.
      if(event.event==='public_text'&&typeof event.text==='string'&&event.text.length<=1800&&Number.isSafeInteger(event.seq)&&event.seq>activitySeq){
       activitySeq=event.seq;
       progress({event:'public_text',text:event.text,reset:true,seq:event.seq,channel:'activity'});
+     }else if(event.event==='thinking_text'&&typeof event.text==='string'&&event.text.length<=800&&Number.isSafeInteger(event.seq)&&event.seq>thinkingSeq){
+      thinkingSeq=event.seq;
+      progress({event:'thinking_text',text:event.text,reset:true,seq:event.seq,channel:'thinking'});
      }
     }
     for(const event of update.events??[]){

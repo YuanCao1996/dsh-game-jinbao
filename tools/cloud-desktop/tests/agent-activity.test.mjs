@@ -57,6 +57,7 @@ test('每一行智能体动态都会落盘，且不写草稿正文', async () =>
     send('tool_end', { name: 'query_match_events', index: 1, elapsed_ms: 432, success: true });
     send('model_end', { request_index: 1, status: 429, elapsed_ms: 100 });
     send('public_text', { text: '玩家原话不应该被写进日志。' });
+    send('thinking_text', { text: '思考原文也不应该被写进日志。' });
   } finally {
     await activity.close();
   }
@@ -76,6 +77,8 @@ test('每一行智能体动态都会落盘，且不写草稿正文', async () =>
     assert.equal(throttled.match, 'm1');
     assert.ok(lines.some(line => line.kind === 'enabled'), '开关变化也要留痕');
     assert.ok(!JSON.stringify(lines).includes('玩家原话'), '草稿正文绝不能落盘');
+    assert.ok(!JSON.stringify(lines).includes('思考原文'), '思考正文也不能落盘');
+    assert.ok(labels.some(label => /思考中/.test(label)), '思考行要落盘（只记状态不记正文）');
   } finally {
     await rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
   }
@@ -89,4 +92,20 @@ test('activity exposes a monotonic revision for the fast display channel',async 
  const next=f.a.revision();
  f.event('public_text',{text:'流式草稿'});
  assert.ok(f.a.revision()>next,'流式正文更新后修订号必须增长');
+});
+test('model thinking is display-only, throttled and cleared at task end',async t=>{
+ const f=await fixture(t);await f.a.setEnabled(true);
+ f.event('task_started');
+ f.event('thinking_text',{text:'先看对局状态，再决定怎么答。'});
+ const thinking=f.snapshot().rows.find(r=>r.phase==='thinking');
+ assert.ok(thinking,'思考事件要显示成一行');
+ assert.match(thinking.text,/先看对局状态/);
+ assert.equal(thinking.label,'思考中');
+ const revision=f.snapshot().revision;
+ f.event('thinking_text',{text:'补充一句。'});
+ assert.equal(f.snapshot().revision,revision,'350ms 内的思考更新不刷新，避免刷屏');
+ f.event('public_text',{text:'这是最终回答。'});
+ assert.ok(f.snapshot().rows.some(r=>r.phase==='thinking'),'思考行先留着，由展示层给足阅读时间');
+ f.event('task_completed');
+ assert.ok(!f.snapshot().rows.some(r=>r.phase==='thinking'));
 });
