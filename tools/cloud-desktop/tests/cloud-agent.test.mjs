@@ -133,3 +133,50 @@ test('long poll forwards only newly seen answer drafts',async()=>{
  assert.match(polls[3],/activity=2/);
  await agent.close();
 });
+test('SSE task stream delivers public text and the final answer without polling',async()=>{
+ const events=[];let polls=0,streams=0;
+ const frames=[
+  {status:'running',cursor:1,events:[],activity:[{seq:1,event:'public_text',text:'先',reset:true}]},
+  {status:'completed',cursor:1,events:[],reply:'先出重伤',activity:[{seq:2,event:'public_text',text:'先出重伤',reset:true}]},
+ ];
+ const body=new ReadableStream({start(controller){const encoder=new TextEncoder();for(const frame of frames)controller.enqueue(encoder.encode('data: '+JSON.stringify(frame)+'\n\n'));controller.close();}});
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,getActivityEnabled:()=>true,onProgress:event=>events.push(event),taskStream:true,pollMs:1,fetchImpl:async url=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks'))return Response.json({task_id:'a'.repeat(32)});
+  if(parsed.pathname.endsWith('/stream')){streams++;return new Response(body,{status:200,headers:{'Content-Type':'text/event-stream'}});}
+  polls++;return Response.json({status:'completed',cursor:1,events:[],reply:'不该走到轮询'});
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'怎么打'}),'先出重伤');
+ assert.equal(streams,1);assert.equal(polls,0,'SSE 成功后不再轮询');
+ assert.deepEqual(events.filter(event=>event.channel==='activity').map(event=>event.text),['先','先出重伤']);
+ await agent.close();
+});
+test('SSE stream falls back to long polling when the server does not support it',async()=>{
+ const polls=[];let streamCalls=0;
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,taskStream:true,longPollPauseMs:1,pollMs:1,fetchImpl:async url=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks'))return Response.json({task_id:'a'.repeat(32)});
+  if(parsed.pathname.endsWith('/stream')){streamCalls++;return Response.json({code:'desktop_agent_unavailable'},{status:404});}
+  polls.push(parsed.search);return Response.json({status:'completed',cursor:1,events:[],reply:'旧服务也能跑'});
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'hi'}),'旧服务也能跑');
+ assert.equal(streamCalls,1);assert.equal(polls.length,1);assert.match(polls[0],/wait=4500/);
+ await agent.close();
+});
+test('SSE reconnect resumes from the last cursor',async()=>{
+ const searches=[];let streams=0;
+ const agent=createCloudAgent({getToken:async()=>'token',getContext:async()=>memory,taskStream:true,longPollPauseMs:1,fetchImpl:async url=>{
+  const parsed=new URL(url);
+  if(parsed.pathname.endsWith('/tasks'))return Response.json({task_id:'a'.repeat(32)});
+  if(parsed.pathname.endsWith('/stream')){
+   streams++;searches.push(parsed.search);
+   const frame=streams===1?{status:'running',cursor:2,events:[]}:{status:'completed',cursor:2,events:[],reply:'续传完成'};
+   const body=new ReadableStream({start(controller){controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify(frame)+'\n\n'));controller.close();}});
+   return new Response(body,{status:200,headers:{'Content-Type':'text/event-stream'}});
+  }
+  throw Error('unexpected poll');
+ }});
+ assert.equal(await agent.ask({game:'lol',match:'one',question:'hi'}),'续传完成');
+ assert.equal(streams,2);assert.match(searches[0],/after=0/);assert.match(searches[1],/after=2/);
+ await agent.close();
+});

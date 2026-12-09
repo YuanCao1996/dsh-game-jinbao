@@ -1112,11 +1112,15 @@ $window.Add_Closing({param($sender,$eventArgs)
  }
  if(!$SelfTest){[IO.File]::WriteAllText((Join-Path $StateDir 'overlay-stopped'),'closed',[Text.UTF8Encoding]::new($false))}
 })
-$window.Add_Closed({$script:closing=$true;$script:stateTimer.Stop();$pointerTimer.Stop();if($script:stateWatchdog){$script:stateWatchdog.Stop()};if($script:hotkeyWatch){$script:hotkeyWatch.Stop()}})
+$window.Add_Closed({$script:closing=$true;$script:stateTimer.Stop();if($script:activityFastTimer){$script:activityFastTimer.Stop()};$pointerTimer.Stop();if($script:stateWatchdog){$script:stateWatchdog.Stop()};if($script:hotkeyWatch){$script:hotkeyWatch.Stop()}})
 . (Join-Path $PSScriptRoot 'confirmation-countdown.ps1')
 . (Join-Path $PSScriptRoot 'overlay-modes.ps1')
 . (Join-Path $PSScriptRoot 'overlay-ui.ps1')
 . (Join-Path $PSScriptRoot 'agent-activity.ps1')
+# 智能体动态快通道：50ms 只读一个小文件，正文草稿不必等整份状态刷新。
+$script:activityFastTimer=New-Object Windows.Threading.DispatcherTimer
+$script:activityFastTimer.Interval=[TimeSpan]::FromMilliseconds(50)
+$script:activityFastTimer.Add_Tick({try{Read-AgentActivityFast}catch{}})
 . (Join-Path $PSScriptRoot 'overlay-pet.ps1')
 # 直接查一次名字：控件注册表在某些启动顺序下会拿到 $null，这里兜底解析并记录诊断。
 $narrowPetImage=if($controls.NarrowPetImage){$controls.NarrowPetImage}else{$window.FindName('NarrowPetImage')}
@@ -1488,7 +1492,7 @@ try{
    }else{$script:shortcutHintAt=0}
    Save-ShortcutDiagnostics
   })
-  $script:stateTimer.Start();if(!$SelfTest){$pointerTimer.Start();$script:hotkeyWatch.Start()}
+  $script:stateTimer.Start();if(!$SelfTest){$pointerTimer.Start();$script:hotkeyWatch.Start();$script:activityFastTimer.Start()}
 # 看门狗：主刷新定时器一旦停摆（实测 21:27、22:25 各一次），界面会冻住但进程还活着。
 # 用独立定时器检测最后一次 tick；超过 12 秒没有 tick 就重启主定时器自愈，并落盘证据。
 $script:stateWatchdog=New-Object Windows.Threading.DispatcherTimer
@@ -1504,6 +1508,7 @@ $script:stateWatchdog.Add_Tick({
    $restartError=''
    try{$script:stateTimer.Stop()}catch{$restartError+=' stop:'+[string]$_.Exception.Message}
    try{$script:stateTimer=New-StateTimer;$script:stateTimer.Start()}catch{$restartError+=' new:'+[string]$_.Exception.Message}
+    try{$script:activityFastTimer.Stop();$script:activityFastTimer.Start()}catch{$restartError+=' fast:'+[string]$_.Exception.Message}
    if($restartError){try{Log-OverlayState 'watchdog-restart-error' @{error=$restartError}}catch{}}
    # 连续两次重建都不生效，说明 UI 定时器子系统已经坏了：整窗自杀，
    # 主进程的 overlay supervisor 会在几秒内自动重拉一个干净实例。

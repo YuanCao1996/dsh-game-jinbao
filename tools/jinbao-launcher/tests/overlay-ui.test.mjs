@@ -12,6 +12,6 @@ test('native overlay preserves input/scroll/resize and supports readable message
   const script=fileURLToPath(new URL('../../desktop-release/strategy-overlay.ps1',import.meta.url));
   const output=execFileSync(join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-STA','-ExecutionPolicy','Bypass','-File',script,'-StateDir',directory,'-SelfTest'],{encoding:'utf8',windowsHide:true,timeout:30000});
   const result=JSON.parse(output.trim());
-  for(const key of ['chatBubbles','fullChatMessage','richFontZoom','chatSendingFeedback','chatJumpVisible','chatJumpWorks','quickModePicker','quickModeSwitch'])assert.equal(result[key],true,key);
+  for(const key of ['chatBubbles','fullChatMessage','richFontZoom','chatSendingFeedback','chatJumpVisible','chatJumpWorks','quickModePicker','quickModeSwitch','activityFastRenders'])assert.equal(result[key],true,key);
  }finally{await rm(directory,{recursive:true,force:true});}
 });

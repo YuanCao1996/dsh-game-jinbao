@@ -67,6 +67,8 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
    return true;
   },
   isEnabled:()=>enabled&&!closed,
+  // 单调递增的内部修订号：悬浮窗快通道用它判断“这份快照是不是比整份状态文件更新”。
+  revision:()=>revision,
   status:()=>({supported:true,enabled}),
   async setEnabled(value){
    if(typeof value!=='boolean')throw Object.assign(Error('Invalid activity setting'),{status:400});

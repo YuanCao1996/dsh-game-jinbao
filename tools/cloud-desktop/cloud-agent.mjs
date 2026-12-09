@@ -72,7 +72,7 @@ export function cloudContext(memory,game,match,{eventQuery=false,observationPlan
  return value;
 }
 export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgress=()=>{},capture,queryEvents,observationPlan,memoryTools,experienceTools,onObservation,
- getActivityEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000,longPoll=true,longPollWaitMs=4500,longPollPauseMs=80}){
+ getActivityEnabled=()=>false,serviceBaseUrl='https://api.jinbaoai.top',apiPrefix='/desktop/agent',deviceId='default',fetchImpl=fetch,pollMs=800,timeoutMs=90000,longPoll=true,longPollWaitMs=4500,longPollPauseMs=80,taskStream=false}){
  if(!['/desktop/agent','/desktop/agent-preview'].includes(apiPrefix))throw Error('Invalid Agent route');
  const service=serviceUrl(serviceBaseUrl);const lifetime=new AbortController(),teardown=new AbortController();let busy=false,settled=Promise.resolve(),finish=()=>{},wireRevision=0,wireKey='',wireValue,waitForCancellation=false;
  function transportContext(memory,request){
@@ -137,17 +137,11 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
    // after the model produces it. Older servers reject the query shape; we then
    // fall back to the classic fixed-interval poll for the rest of the task.
    let longPollEnabled=longPoll===true;
-   while(true){
+   // SSE 任务流：服务端按微批推送增量，一条长连接即可；不支持时回退长轮询。
+   let streamEnabled=taskStream===true;
+   // 处理一帧任务更新（轮询与 SSE 共用）。返回最终回答表示任务结束。
+   const handleUpdate=async update=>{
     signal.throwIfAborted();if(!current())throw fail(409,'Match changed');
-    let update;
-    const pollPath='/tasks/'+task+(longPollEnabled?'?after='+cursor+'&activity='+activitySeq+'&wait='+longPollWaitMs:'?after='+cursor);
-    try{update=await call(pollPath,token,undefined,signal);if(pollFailures)progress({event:'connection_restored'});pollFailures=0;}
-    catch(error){
-     if(longPollEnabled&&(error.status===400||error.status===404)){longPollEnabled=false;continue;}
-     if(error.status===429){progress({event:'rate_limited'});await sleep(error.retryAfterMs,undefined,{signal});continue;}
-     if(!signal.aborted&&(!error.status||[502,503,504].includes(error.status))&&pollFailures++<transientRetries){progress({event:'connection_retry'});await sleep(250*pollFailures,undefined,{signal});continue;}
-     throw error;
-    }
     if(!Number.isSafeInteger(update.cursor)||update.cursor<cursor)throw fail(502,'Invalid cursor');cursor=update.cursor;
     const terminalUpdate=['completed','failed','cancelled'].includes(update.status);
     for(const event of (Array.isArray(update.activity)?update.activity:[]).slice(-8)){
@@ -224,6 +218,75 @@ export function createCloudAgent({getToken,getContext,isCurrent=()=>true,onProgr
       catch(error){if(error.status!==429)throw error;nextContextAt=Date.now()+error.retryAfterMs;progress({event:'rate_limited'});}
      }
     }
+    return null;
+   };
+   // SSE 长连接：读 `data:` 帧（每帧就是一次轮询快照），断流后用游标续传一次，
+   // 仍失败或服务端不支持（400/404/非 event-stream）时返回 null 回退长轮询。
+   const consumeTaskStream=async()=>{
+    for(let attempt=0;attempt<2;attempt++){
+     let response;
+     try{
+      response=await fetchImpl(new URL(apiPrefix+'/tasks/'+task+'/stream?after='+cursor+'&activity='+activitySeq,service),{method:'GET',redirect:'error',signal,
+       headers:{Authorization:'Bearer '+token,Accept:'text/event-stream'}});
+     }catch(error){
+      if(signal.aborted)throw error;
+      if(attempt===0)continue;
+      return null;
+     }
+     if(!response.ok){
+      try{await response.body?.cancel();}catch{}
+      if([400,404,405].includes(response.status))return null;
+      if(response.status===429){
+       progress({event:'rate_limited'});
+       await sleep(Math.min(30000,Math.max(1000,Number(response.headers.get('retry-after'))*1000||5000)),undefined,{signal});
+       continue;
+      }
+      throw fail(response.status,'Cloud Agent stream failed');
+     }
+     if(!String(response.headers.get('content-type')||'').includes('text/event-stream')){
+      try{await response.body?.cancel();}catch{}
+      return null;
+     }
+     const reader=response.body.getReader(),decoder=new TextDecoder();
+     let buffer='';
+     try{
+      while(true){
+       const {value,done}=await reader.read();
+       if(done)break;
+       buffer+=decoder.decode(value,{stream:true});
+       let index;
+       while((index=buffer.indexOf('\n\n'))>=0){
+        const frame=buffer.slice(0,index);buffer=buffer.slice(index+2);
+        const data=frame.split('\n').filter(line=>line.startsWith('data:')).map(line=>line.slice(5).trimStart()).join('\n');
+        if(!data)continue;
+        let update;try{update=JSON.parse(data);}catch{continue;}
+        const reply=await handleUpdate(update);
+        if(reply!==null)return reply;
+       }
+      }
+     }catch(error){if(signal.aborted)throw error;}
+     finally{try{await reader.cancel();}catch{}}
+    }
+    return null;
+   };
+   if(streamEnabled){
+    const reply=await consumeTaskStream();
+    if(reply!==null)return reply;
+    streamEnabled=false;
+   }
+   while(true){
+    signal.throwIfAborted();if(!current())throw fail(409,'Match changed');
+    let update;
+    const pollPath='/tasks/'+task+(longPollEnabled?'?after='+cursor+'&activity='+activitySeq+'&wait='+longPollWaitMs:'?after='+cursor);
+    try{update=await call(pollPath,token,undefined,signal);if(pollFailures)progress({event:'connection_restored'});pollFailures=0;}
+    catch(error){
+     if(longPollEnabled&&(error.status===400||error.status===404)){longPollEnabled=false;continue;}
+     if(error.status===429){progress({event:'rate_limited'});await sleep(error.retryAfterMs,undefined,{signal});continue;}
+     if(!signal.aborted&&(!error.status||[502,503,504].includes(error.status))&&pollFailures++<transientRetries){progress({event:'connection_retry'});await sleep(250*pollFailures,undefined,{signal});continue;}
+     throw error;
+    }
+    const reply=await handleUpdate(update);
+    if(reply!==null)return reply;
     // A long poll already waited for real data; the pause only coalesces bursts
     // so one answer sentence does not turn into dozens of round trips.
     await sleep(longPollEnabled?longPollPauseMs:(getActivityEnabled()?Math.min(pollMs,250):pollMs),undefined,{signal});

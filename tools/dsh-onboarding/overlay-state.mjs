@@ -1445,6 +1445,8 @@ export async function createOverlayService({ stateDir, agentChat, agentImage, se
   let staleForIdle=false;
   // 日志总量与最后一次增长时间：日志不再变长才是真的“没在对局里”。
   let logBytes=-1;let logGrewAt=Date.now();
+  // 智能体动态的展示行 + 单调修订号；快通道与整份状态共用同一份计算。
+  const activityView=()=>{const line=withEventFallback(activity?.snapshot?.(state),state);return activity&&typeof activity.revision==='function'?{...line,rev:activity.revision()}:line;};
   const view=()=>{
    const fp=[state.phase,state.gameSeconds,state.match,state.me?.champion,state.me?.level,state.me?.k,state.me?.d,state.me?.a,state.me?.gold].join('|');
    if(fp!==stateFingerprint){stateFingerprint=fp;stateChangedAt=Date.now();}
@@ -1452,7 +1454,7 @@ export async function createOverlayService({ stateDir, agentChat, agentImage, se
    const idle=idleLeaderboard();
    // 胜率页默认渲染的是英雄表格；空闲总榜是文本，需要显式告诉渲染层改用文本。
    const built=stripViewSources({...overlayView(state,knowledge),...(idle??{}),playersIsLeaderboard:!!idle?.players,
-    agentActivity:withEventFallback(activity?.snapshot?.(state),state)},state);
+    agentActivity:activityView()},state);
    // 正文开头的“对局 12:56 · 英雄 · Lv · KDA · 金币”这行已经并入智能体动态那条，
    // 再留在正文里就变成上下两行重复（实测被指出是重复占位）。
    if(built&&typeof built.advice==='string')built.advice=built.advice.replace(/^对局 [^\n]*\n+/,'');
@@ -1916,6 +1918,27 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
   }
   await scan();
   const timer = setInterval(scan, pollMs); timer.unref();
+  // 智能体动态快通道：整份 overlay-state 要等扫描周期，一行动态不该等。
+  // 单独写一个约 1KB 的 overlay-activity.json，悬浮窗用 50ms 定时器只读它；
+  // 整份状态文件仍是权威数据，快通道文件缺失/过期时悬浮窗自动回退。
+  const activityFastFile = join(stateDir, 'overlay-activity.json');
+  let activityFastRevision = null, activityFastWrites = Promise.resolve();
+  const writeActivityFast = () => {
+    if (closed || !activity || typeof activity.snapshot !== 'function') return;
+    let snapshot;
+    try { snapshot = activityView(); } catch { return; }
+    if (!snapshot || snapshot.revision === activityFastRevision) return;
+    activityFastRevision = snapshot.revision;
+    const payload = JSON.stringify({ ...snapshot, game: state.game ?? null, match: state.match ?? null, at: Date.now() });
+    activityFastWrites = activityFastWrites.catch(() => {}).then(async () => {
+      try {
+        const temp = activityFastFile + '.' + process.pid + '.tmp';
+        await writeFile(temp, payload, { mode: 0o600 });
+        await rename(temp, activityFastFile);
+      } catch {}
+    });
+  };
+  const activityFastTimer = setInterval(writeActivityFast, 50); activityFastTimer.unref();
   async function applyConfirmation({id,name,dismiss=false,timeoutDefault=false,historical=false}={},team=false){
     const accepted=team&&historical&&!dismiss&&!timeoutDefault?acceptedTeamRound(state,id,name):null;
     if(accepted?.confirmed?.length&&accepted.confirmationSource!=='countdown-default-confirmed'&&!accepted.confirmed.includes(name))throw Object.assign(Error('本轮已有不同的真实选择'),{status:409});
@@ -1981,6 +2004,6 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
         throw e;
       } finally { if(generation===askGeneration)busy = false; await flush(); }
     },
-    async close() { closed = true; search.close(); snapshotSearch?.close(); equipmentCoach.close(); clearInterval(timer); await writes.catch(() => {}); await memory.flush(); },
+    async close() { closed = true; search.close(); snapshotSearch?.close(); equipmentCoach.close(); clearInterval(timer); clearInterval(activityFastTimer); await activityFastWrites.catch(() => {}); await writes.catch(() => {}); await memory.flush(); },
   };
 }

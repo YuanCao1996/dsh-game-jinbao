@@ -16,6 +16,10 @@ function Select-AgentActivityRow($rows,[int]$stickyMs=5000){
 }
 foreach($name in @('AgentActivityPanel','AgentActivityScroll','AgentActivityRows','AgentActivityLatest')){$controls[$name]=$window.FindName($name)}
 $script:activityRevision=-1;$script:activityScope='';$script:activityNodes=@{};$script:activityFollow=$true;$script:activityRendering=$false;$script:activityJob=$null
+# 智能体动态快通道：主进程把一行动态单独写成小文件，悬浮窗用 50ms 定时器只读它，
+# 正文草稿不再等整份 overlay-state 的扫描周期。
+$script:activityFastFile=Join-Path $StateDir 'overlay-activity.json'
+$script:activityFastStamp=[long]0;$script:activityFastRev=-1
 $controls.ActivityMenuItem=New-Object Windows.Controls.MenuItem
 $controls.ActivityMenuItem.Header='显示智能体当前步骤';$controls.ActivityMenuItem.IsCheckable=$true
 $controls.ActivityMenuItem.ToolTip='在大框战况页单行显示智能体当前步骤，随进度替换；网页设置中也可以开启。'
@@ -80,6 +84,28 @@ function Get-AgentDraftPreview([string]$text){
  if($value -notmatch '[。！？.!?…”]$'){$value+='…'}
  return $value
 }
+function Apply-AgentActivityFast($payload){
+ if(!$payload -or !$script:snapshot){return $false}
+ $rev=if($null -ne $payload.rev){[long]$payload.rev}else{$null}
+ # 整份状态文件可能比快通道旧：修订号倒退的直接丢弃，避免正文闪回旧内容。
+ if($null -ne $rev -and $rev -lt [long]$script:activityFastRev){return $false}
+ if(([string]$payload.revision) -eq ([string]$script:activityRevision)){return $false}
+ $script:snapshot|Add-Member -Force NoteProperty agentActivity $payload
+ if($null -ne $rev){$script:activityFastRev=$rev}
+ Update-AgentActivity
+ return $true
+}
+function Read-AgentActivityFast {
+ if($script:closing){return}
+ try{
+  if(![IO.File]::Exists($script:activityFastFile)){return}
+  $stamp=[IO.File]::GetLastWriteTimeUtc($script:activityFastFile).Ticks
+  if($stamp -eq $script:activityFastStamp){return}
+  $script:activityFastStamp=$stamp
+  $payload=[IO.File]::ReadAllText($script:activityFastFile)|ConvertFrom-Json
+  Apply-AgentActivityFast $payload|Out-Null
+ }catch{}
+}
 function Update-AgentActivity {
  if($script:activityJob -and $script:activityJob.State -ne 'Running'){
   $result=Receive-Job $script:activityJob -ErrorAction SilentlyContinue;Remove-Job $script:activityJob -Force -ErrorAction SilentlyContinue;$script:activityJob=$null
@@ -87,7 +113,13 @@ function Update-AgentActivity {
  }
  $activity=$script:snapshot.agentActivity
  $scope=([string]$activity.instanceId)+'|'+([string]$script:snapshot.game)+'|'+([string]$script:snapshot.match)
- if($scope -ne $script:activityScope){$script:activityScope=$scope;$script:activityRevision=-1;$script:activityFollow=$true;$script:activityNodes=@{};$controls.AgentActivityRows.Children.Clear()}
+ if($scope -ne $script:activityScope){$script:activityScope=$scope;$script:activityRevision=-1;$script:activityFastRev=-1;$script:activityFollow=$true;$script:activityNodes=@{};$controls.AgentActivityRows.Children.Clear()}
+ $incomingRev=if($null -ne $activity.rev){[long]$activity.rev}else{$null}
+ if($null -ne $incomingRev){
+  # 快通道已经渲染过更新的修订号时，整份状态文件里的旧快照不再覆盖它。
+  if($incomingRev -lt [long]$script:activityFastRev){return}
+  $script:activityFastRev=$incomingRev
+ }
  $controls.ActivityMenuItem.IsEnabled=($activity.supported -eq $true -and !$script:activityJob)
  if(!$script:activityJob){$controls.ActivityMenuItem.IsChecked=$activity.enabled -eq $true}
  $visible=$activity.enabled -eq $true -and $script:tab -eq 'advice' -and $script:displayMode -eq 'large' -and !$script:collapsed
@@ -147,6 +179,14 @@ function Test-AgentActivitySurface {
    # 正文草稿要真的渲染到那一行（不是只有“话还没说完…”阶段）
    $activity.rows[0].phase='draft';$activity.rows[0].text='敌方打野在上路，先别压线。';$activity.revision++;Update-AgentActivity;$window.UpdateLayout()
    $script:testResult.activityDraftRenders=($node.Text.Contains('先别压线')) -and (-not $node.Text.Contains('读取阵容完成'))
+   # 快通道：独立小文件里的动态快照也要能直接驱动这一行。
+   $fast=@{supported=$true;enabled=$true;instanceId=$activity.instanceId;revision=([string]$activity.revision)+'-fast';rev=[long]999999;rows=@(@{id='fast-1';task='fast';topic='主动提醒';clock='08:32';label='快通道刷新';phase='done'})}
+   $script:activityRevision=-1;$script:activityFastRev=-1
+   $fastApplied=Apply-AgentActivityFast $fast
+   $window.UpdateLayout()
+   $script:testResult.activityFastRenders=($fastApplied -eq $true) -and ($controls.AgentActivityRows.Children.Count -ge 1) -and ([string]$controls.AgentActivityRows.Children[0].Text).Contains('快通道刷新')
+   $script:snapshot|Add-Member -Force NoteProperty agentActivity $activity
+   $script:activityRevision=-1;$script:activityFastRev=-1
    $activity.rows[0].phase='done';$activity.rows[0].text=$null;$activity.revision++;Update-AgentActivity
  $script:testResult.activityScrollHeld=$controls.AgentActivityScroll.ScrollableHeight -le 1 -and $controls.AgentActivityLatest.Visibility -eq 'Collapsed'
  $controls.AgentActivityLatest.RaiseEvent((New-Object Windows.RoutedEventArgs([Windows.Controls.Button]::ClickEvent)));$window.UpdateLayout()

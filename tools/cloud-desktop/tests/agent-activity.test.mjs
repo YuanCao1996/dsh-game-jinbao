@@ -80,3 +80,13 @@ test('每一行智能体动态都会落盘，且不写草稿正文', async () =>
     await rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
   }
 });
+
+test('activity exposes a monotonic revision for the fast display channel',async t=>{
+ const f=await fixture(t);await f.a.setEnabled(true);
+ const start=f.a.revision();
+ f.event('task_started');
+ assert.ok(f.a.revision()>start,'打开任务后修订号必须增长');
+ const next=f.a.revision();
+ f.event('public_text',{text:'流式草稿'});
+ assert.ok(f.a.revision()>next,'流式正文更新后修订号必须增长');
+});
