@@ -31,7 +31,10 @@ export function activityLine(base,state,now=Date.now()){
  if(!q.current||now>=q.until){q.current=q.pending.shift()??null;q.until=now+4000;}
  const steps=base.rows??[];
  const learn=steps.find(e=>e.topic==='我记点经验'&&Number.isFinite(e.at)&&now-e.at>=0&&now-e.at<5000);
- const step=steps.find(e=>['running','queued'].includes(e.phase))??steps[0];
+ // 正文流式草稿优先：它才是用户要看的“正在写的话”，别被“我想一想”阶段行挡住。
+ const draft=[...steps].reverse().find(e=>e.phase==='draft'&&e.text);
+ const step=draft??steps.find(e=>['running','queued'].includes(e.phase))??steps[0];
  const row=q.current??learn??step;
- return {...base,revision:JSON.stringify([base.revision,row?.id,row?.label,row?.phase,row?.elapsedMs]),rows:row?[row]:[]};
+ // revision 必须包含草稿文本，否则文本增长但 revision 不变，悬浮窗会跳过刷新。
+ return {...base,revision:JSON.stringify([base.revision,row?.id,row?.label,row?.phase,row?.elapsedMs,row?.text]),rows:row?[row]:[]};
 }

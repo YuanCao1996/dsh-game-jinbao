@@ -71,6 +71,15 @@ function Set-AgentActivityEquipment($line,$equipment){
  $line.Inlines.Add($container)
  $line.Inlines.Add((New-Object Windows.Documents.Run(' ')))
 }
+
+function Get-AgentDraftPreview([string]$text){
+ $value=([string]$text -replace '\s+',' ').Trim()
+ if(!$value){return ''}
+ # 单行只显示最新一段，避免正文撑成多行；完整草稿放 ToolTip。
+ if($value.Length -gt 46){$value='…'+$value.Substring($value.Length-45)}
+ if($value -notmatch '[。！？.!?…”]$'){$value+='…'}
+ return $value
+}
 function Update-AgentActivity {
  if($script:activityJob -and $script:activityJob.State -ne 'Running'){
   $result=Receive-Job $script:activityJob -ErrorAction SilentlyContinue;Remove-Job $script:activityJob -Force -ErrorAction SilentlyContinue;$script:activityJob=$null
@@ -100,14 +109,21 @@ function Update-AgentActivity {
    $phase=switch([string]$row.phase){'running'{'进行中'}'queued'{'等待'}'done'{'完成'}'failed'{'失败'}'unavailable'{'不可用'}'cancelled'{'已取消'}'draft'{'草稿'}default{''}}
    $duration=if($null -ne $row.elapsedMs){' · '+([Math]::Round([double]$row.elapsedMs/1000,1))+'秒'}else{''}
    $learn=([string]$row.topic -eq '我记点经验')
-   $line.ToolTip=([string]$row.clock)+'  '+([string]$row.label)+$(if($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})
-   $lineText=if($learn){'✔ '+([string]$row.label)}else{([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events'){''}elseif($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})}
+   $draft=if([string]$row.phase -eq 'draft'){Get-AgentDraftPreview ([string]$row.text)}else{''}
+   if($draft){
+    # 正文草稿只渲染一行预览；完整草稿放 ToolTip，仍然只做展示，不进上下文/语音。
+    $line.ToolTip=([string]$row.clock)+'  '+([string]$row.text)
+    $lineText=([string]$row.clock)+'  '+$draft
+   }else{
+    $line.ToolTip=([string]$row.clock)+'  '+([string]$row.label)+$(if($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})
+    $lineText=if($learn){'✔ '+([string]$row.label)}else{([string]$row.clock)+'  '+([string]$row.label)+$(if($row.task -eq 'events'){''}elseif($row.phase -in @('failed','unavailable','cancelled')){' · '+$phase+$duration}else{''})}
+   }
    if($row.equipment){
     Set-AgentActivityEquipment $line $row.equipment
     $line.Inlines.Add((New-Object Windows.Documents.Run($lineText)))
    }else{$line.Text=$lineText}
-   # row.text is deliberately not rendered: it is what made each entry several lines.
-   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#AEBECE'}default{'#94A3B8'}}}
+   # row.text 默认不渲染（会撑成多行）；只有 draft 行显示截断后的一行正文，完整内容放 ToolTip。
+   $line.Foreground=if($row.task -eq 'events'){switch -Regex ([string]$row.kind){'augment'{'#C8A6FF'}'inventory|purchase'{'#E7BE79'}'Ace|kill|Kill|Death|death'{'#F5AD91'}default{'#7FD1A0'}}}elseif($learn){'#7FD1A0'}else{switch([string]$row.phase){'running'{'#E7BE79'}'failed'{'#F5AD91'}'draft'{'#DCE6EF'}default{'#94A3B8'}}}
   }
   foreach($id in @($script:activityNodes.Keys)){if(!$ids.ContainsKey($id)){$controls.AgentActivityRows.Children.Remove($script:activityNodes[$id]);$script:activityNodes.Remove($id)}}
   if(!$rows.Count){$line=New-Object Windows.Controls.TextBlock;$line.Text='等待新事件或下一步分析';$line.Foreground='#94A3B8';$line.FontSize=11;$line.TextWrapping='NoWrap';$line.TextTrimming='CharacterEllipsis';$controls.AgentActivityRows.Children.Clear();$controls.AgentActivityRows.Children.Add($line)|Out-Null}
@@ -127,6 +143,11 @@ function Test-AgentActivitySurface {
  $node=$script:activityNodes['trace-1'];$controls.AgentActivityScroll.ScrollToTop();$window.UpdateLayout();$script:activityFollow=$false
  $activity.rows[0].label='读取阵容完成';$activity.revision++;Update-AgentActivity;$window.UpdateLayout()
  $script:testResult.activityIncremental=$node -eq $script:activityNodes['trace-1'] -and $node.Text.Contains('读取阵容完成')
+
+   # 正文草稿要真的渲染到那一行（不是只有“话还没说完…”阶段）
+   $activity.rows[0].phase='draft';$activity.rows[0].text='敌方打野在上路，先别压线。';$activity.revision++;Update-AgentActivity;$window.UpdateLayout()
+   $script:testResult.activityDraftRenders=($node.Text.Contains('先别压线')) -and (-not $node.Text.Contains('读取阵容完成'))
+   $activity.rows[0].phase='done';$activity.rows[0].text=$null;$activity.revision++;Update-AgentActivity
  $script:testResult.activityScrollHeld=$controls.AgentActivityScroll.ScrollableHeight -le 1 -and $controls.AgentActivityLatest.Visibility -eq 'Collapsed'
  $controls.AgentActivityLatest.RaiseEvent((New-Object Windows.RoutedEventArgs([Windows.Controls.Button]::ClickEvent)));$window.UpdateLayout()
  $script:testResult.activityLatestWorks=$controls.AgentActivityScroll.ScrollableHeight-$controls.AgentActivityScroll.VerticalOffset -lt 2
