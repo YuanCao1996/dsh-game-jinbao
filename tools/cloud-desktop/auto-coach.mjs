@@ -1,7 +1,7 @@
 import { humanizeChampions, lineupOf, adviceNameIssues, describeIssues } from '../dsh-coach-server/lib/advice-names.js';
 import { condenseAdvice, stripSources, noiseBroadcast, adviceSimilarity, fitPromptBudget } from './advice-text.mjs';
 import{mkdir,appendFile,writeFile,rename}from'node:fs/promises';import{join}from'node:path';
-import{fixItemNames,unknownItemMentions,ITEM_NAMES}from'./item-name-verify.mjs';
+import{fixItemNames,unknownItemMentions,ITEM_NAMES,sanitizeItemMentions}from'./item-name-verify.mjs';
 import{readFileSync}from'node:fs';
 import{stateCoachingTrigger,buildLolCoachingPlan,createAdviceValidity,adviceIsValid}from'../dsh-coach-server/lib/lol-coaching-plan.js';
 import{HIGH_THREAT_AUGMENTS}from'../dsh-onboarding/progress-events.mjs';
@@ -168,7 +168,7 @@ let deathTurns=0;
     if(!stillCurrent(v)||!current||!adviceIsValid(validity,current,now())){note(v,'reply_discarded','context_changed');return;}
     if(typeof answer!=='string'||!answer.trim())throw Error('Empty automatic reply');
     const situationTextRaw=condenseAdvice(stripSources(String(answer)));
-const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItemNames(current));
+let situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItemNames(current));
     if(noiseBroadcast(situationText)){note(v,'skip','roster_noise',{stage:'situation'});return;}
  const situationNameClean=stripUnknownChampionSentences(situationText,current);
  const situationNameProblem=championNameProblem(situationNameClean.text,current);
@@ -176,7 +176,11 @@ const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItem
  if(situationNameClean.stripped){note(v,'strip','champion_name_sentence',{stage:'situation',count:situationNameClean.stripped});situationText=situationNameClean.text;}
  if(!situationText.trim()){note(v,'skip','champion_name_all_stripped',{stage:'situation'});return;}
  const situationItemProblem=unknownItemMentions(situationText,contextItemNames(current));
- if(situationItemProblem){note(v,'skip','item_name_rejected',{stage:'situation',detail:situationItemProblem});return;}
+ if(situationItemProblem){
+  const repaired=sanitizeItemMentions(situationText,contextItemNames(current));
+  if(!repaired){note(v,'skip','item_name_rejected',{stage:'situation',detail:situationItemProblem});return;}
+  note(v,'strip','item_name_repaired',{stage:'situation',detail:situationItemProblem});situationText=repaired;
+ }
     await publish({at:new Date(now()).toISOString(),source:v.match,game:v.game,match:v.match,kind:'cloud-advice',key:'situation',dimension:'now',broadcast:situationText,validity});rememberAdvice(situationText,'situation');await published(v,{stage:'situation'});store={signature,lastAt:now(),lastValidity:validity};return;
    }
    const offerKey=JSON.stringify([c.augmentRounds?.at(-1)?.id,c.offers??[]]),ownedKey=JSON.stringify([c.ownedAugments??[],c.revealedAugments??[]]),selectionKey=JSON.stringify([c.phase,c.me?.champion,c.bench,c.allies]);
@@ -285,7 +289,11 @@ const situationText=fixItemNames(humanizeChampions(situationTextRaw),contextItem
  if(stagedNameClean.stripped){note(v,'strip','champion_name_sentence',{stage:plan.stage,count:stagedNameClean.stripped});stagedText=stagedNameClean.text;}
  if(!stagedText.trim()){note(v,'skip','champion_name_all_stripped',{stage:plan.stage});return;}
  const stagedItemProblem=unknownItemMentions(stagedText,contextItemNames(current));
- if(stagedItemProblem){note(v,'skip','item_name_rejected',{stage:plan.stage,detail:stagedItemProblem});return;}
+ if(stagedItemProblem){
+  const repaired=sanitizeItemMentions(stagedText,contextItemNames(current));
+  if(!repaired){note(v,'skip','item_name_rejected',{stage:plan.stage,detail:stagedItemProblem});return;}
+  note(v,'strip','item_name_repaired',{stage:plan.stage,detail:stagedItemProblem});stagedText=repaired;
+ }
    // 几乎逐字重复的兜底：提示词已经要求换说法，这里只拦「换个标点又播一遍」。
    const previousAdvice=recentAdvice(plan.stage),nextAdvice=stagedText.trim();if(previousAdvice.length>=16&&nextAdvice.length>=16&&adviceSimilarity(previousAdvice,nextAdvice)>=0.8){note(v,'skip','duplicate_advice',{stage:plan.stage});return;}
    await publish({at:new Date(now()).toISOString(),source:v.match,game:v.game,match:v.match,kind:'cloud-advice',key:plan.stage,priority:['ace','inhib','augment','death','purchase','enemyChange','objective','turret','coordination'].includes(plan.stage)?2:1,dimension:DIMENSION[plan.stage]??'now',broadcast:stagedText,validity,...(equipmentPlan?{equipmentPlan}:{})});rememberAdvice(stagedText,plan.stage);

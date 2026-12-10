@@ -2029,6 +2029,6 @@ const pick=tiebreakPick({answer,options,roll:event.roll});
         throw e;
       } finally { if(generation===askGeneration)busy = false; await flush(); }
     },
-    async close() { closed = true; search.close(); snapshotSearch?.close(); equipmentCoach.close(); clearInterval(timer); clearInterval(activityFastTimer); await activityFastWrites.catch(() => {}); await writes.catch(() => {}); await memory.flush(); },
+    async close() { closed = true; search.close(); snapshotSearch?.close(); equipmentCoach.close(); clearInterval(timer); clearInterval(activityFastTimer); await activityFastWrites.catch(() => {}); await equipmentLogWrites.catch(() => {}); await writes.catch(() => {}); await memory.flush(); },
   };
 }

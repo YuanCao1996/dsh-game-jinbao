@@ -141,3 +141,19 @@ const defaultVerifier = createItemNameVerifier();
 export function fixItemNames(text, contextNames = []) {
   return defaultVerifier.fix(text, contextNames);
 }
+// 播报出口的兜底：可疑装备名不再整条丢弃，而是先把名字修好；修不好就把可疑片段
+// 换成“装备”继续播报，避免玩家在对局里什么都听不到（实测误伤「拿莉莉娅和赛娜开刀」）。
+export function sanitizeItemMentions(text, contextNames = []) {
+ const original = String(text ?? '');
+ if (!original.trim()) return '';
+ let value = original;
+ for (let attempt = 0; attempt < 4; attempt += 1) {
+  const problem = unknownItemMentions(value, contextNames);
+  if (!problem) return value;
+  const fixed = fixItemNames(value, contextNames);
+  if (fixed && fixed !== value && !unknownItemMentions(fixed, contextNames)) return fixed;
+  if (problem.length < 2 || !value.includes(problem)) return '';
+  value = value.split(problem).join('装备');
+ }
+ return unknownItemMentions(value, contextNames) ? '' : value;
+}

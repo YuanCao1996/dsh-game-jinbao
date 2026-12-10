@@ -60,3 +60,19 @@ test('被抢占后的快速重试有次数上限，之后回到正常冷却',asy
  clock+=40000;coach.tick();await settle();assert.equal(calls,5,'冷却/退避结束后允许重试');
  coach.close();
 });
+
+test('确认后的 urgent 任务失败不会连续按 urgent 重试',async()=>{
+ let clock=10000;const calls=[];let state=view([{name:'残疫',completed:true}]);
+ const coach=createEquipmentCoach({getState:()=>state,now:()=>clock,debounceMs:0,cooldownMs:0,minGapMs:0,
+  agentChat:async request=>{calls.push(request);if(calls.length===1)return plan;throw Object.assign(Error('preempted'),{code:'agent_preempted'});},
+  save:async()=>{},onAdvice:async()=>({hasPlan:true})});
+ coach.tick();await settle();
+ assert.equal(calls.length,1);
+ state=view([{name:'残疫',completed:true}],['甲']);
+ coach.tick();await settle();
+ assert.equal(calls.length,2);assert.equal(calls[1].urgent,true,'海克斯确认要紧急刷新一次');
+ clock+=1000;coach.tick();await settle();
+ assert.ok(calls.length>=3,'被抢占后允许一次快速重试');
+ for(const request of calls.slice(2))assert.ok(request.urgent!==true,'确认已处理过，后续重试不能继续走 urgent');
+ coach.close();
+});

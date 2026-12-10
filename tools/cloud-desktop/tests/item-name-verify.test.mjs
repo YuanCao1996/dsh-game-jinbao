@@ -35,3 +35,14 @@ test('未知装备名与方向词会被判可疑，常见简称不误伤', async
  assert.equal(unknownItemMentions('先攒金币，下一件成装补个无尽之刃吧。', context), '');
  assert.equal(unknownItemMentions('复活后跟腕豪一起打，别硬吃凯尔的普攻嘛。', context), '');
 });
+test('可疑装备名不再整条丢弃：能修就修，修不了换成“装备”继续播报', async () => {
+ const { sanitizeItemMentions, unknownItemMentions } = await import('../item-name-verify.mjs');
+ const context = ['狂战士胫甲', '无尽之刃', '心之钢'];
+ assert.equal(sanitizeItemMentions('凯尔补了奥拉夫胫甲，走攻速流啦。', context), '凯尔补了狂战士胫甲，走攻速流啦。');
+ for (const text of ['先拿莉莉娅和赛娜开刀。', '下一件补个大棒吧。', '先做法穿刀。']) {
+  const repaired = sanitizeItemMentions(text, context);
+  assert.ok(repaired.length > 0, '不能整条丢弃: ' + text);
+  assert.equal(unknownItemMentions(repaired, context), '', '修完不能仍含可疑名: ' + repaired);
+ }
+ assert.equal(sanitizeItemMentions('先攒金币，下一件成装补个无尽之刃吧。', context), '先攒金币，下一件成装补个无尽之刃吧。');
+});

@@ -175,6 +175,8 @@ const oneShot=(reason,question,{onSuccess=()=>{},onFailure=()=>{}}={})=>{
       if(busy||key===lastDone||now()<retryAt||(!urgent&&(now()-since<need||now()-lastAt<cooldownMs)))return;
       if(!canRequest()&&!urgent){state.equipmentStatus=lastDone?'低频更新中，已有出装建议仍可参考':'等待低频自动分析';return;}
       busy=true;lastAt=now();lastAttemptAt=now();planRetryPending=false;matchTasks+=1;lastOwnKey=ownKey;resumePending=false;
+      // 确认事件从启动这一刻就算“已处理”：任务被抢占/拦截时不会因为 lastConfirmed 没更新而连续触发 urgent。
+      if(urgent)lastConfirmed=confirmedKey;
       log({action:'start',reason:urgent?'urgent':(planRetry?'plan-retry':(enemyOnly?'enemy-change':'own-change')),matchTasks,gap,urgent,enemyOnly,planRetry});
       const match=state.match,started=state.matchStartedAt;
       let question='【自动出装建议任务】请结合当前装备、facts.enemies 中敌方五人的英雄定位、技能、成装和已记录海克斯，以及自己所有已确认海克斯和下列明确标注为推测的强化，更新出装建议。优先说明装备与已选海克斯的联动，或针对敌方某英雄的克制理由；不要只报“下一件买X”。推测强化必须写成“暂按…考虑，待确认”，不得宣称已拥有；所有已确认强化都要参与取舍。没有可信排名时不要编造推测。播报不要提散件/组件装备，只讲成装，也不要播报购买散件；如果有成装已经拥有散件，不要重复提醒合成这件成装，直接讲下一件成装。不要重复列出敌方装备明细或购买事件。敌方海克斯只使用 facts 中已有的 OCR/聊天记录；没有记录就写未知，不得编造敌方已选。玩法与装备数值不确定时调用工具查证。最后必须附一行「六件顺序：1 名称 2 名称 3 名称 4 名称 5 名称 6 名称」，只列成装；海克斯会改变取舍时要按当前已确认海克斯和敌方阵容调整。播报句式优先使用“X 搭配你选择的 A 海克斯可发挥…效果”或“X 可针对敌方 Y 的…”，并点名依据。只用 coach_reply 提交不超过600字的最终建议。\n【装备决策事实 JSON】\n'+JSON.stringify(facts);
