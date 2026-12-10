@@ -81,10 +81,14 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
   accept(event){
    if(!enabled||closed||!event||!safeId(event.requestId)||!['lol','wzry','generic'].includes(event.game)||typeof event.match!=='string'||!allowed(event))return;
    const key=event.game+':'+event.match;if(scope!==key){scope=key;rows=[];tasks.clear();revision++;appendLog({at:Number(now()),kind:'scope',scope:key,game:event.game,match:event.match,revision});}
+   // 完成后的思考行只多留 1.2 秒给玩家读完；过期即清，避免顶住后续任务。
+   const stamp=Number(now());
+   if(rows.some(entry=>entry.phase==='thinking'&&Number.isFinite(entry.holdUntil)&&entry.holdUntil<=stamp))
+    rows=rows.filter(entry=>!(entry.phase==='thinking'&&Number.isFinite(entry.holdUntil)&&entry.holdUntil<=stamp));
    let task=tasks.get(event.requestId);
    // Only the local router may open a display task. A delayed remote event
    // cannot recreate a terminal task after its bounded cache entry was evicted.
-   if(!task){if(!['task_queued','task_started'].includes(event.event))return;const view=getView();task={id:event.requestId,topic:event.topic,clock:view?.gameTime??clock(view?.gameSeconds),at:now(),draft:'',thinking:'',thinkingAt:0,seq:{},tools:0};tasks.set(task.id,task);if(tasks.size>8){const oldest=tasks.keys().next().value;tasks.delete(oldest);rows=rows.filter(entry=>entry.task!==oldest);revision++;}}
+   if(!task){if(!['task_queued','task_started'].includes(event.event))return;const view=getView();task={id:event.requestId,topic:event.topic,clock:view?.gameTime??clock(view?.gameSeconds),at:now(),draft:'',thinking:'',thinkingAt:0,seq:{},tools:0};tasks.set(task.id,task);if(tasks.size>8){const oldest=tasks.keys().next().value;tasks.delete(oldest);rows=rows.filter(entry=>entry.task!==oldest);revision++;}if(rows.some(entry=>entry.phase==='thinking')){rows=rows.filter(entry=>entry.phase!=='thinking');revision++;}}
    if(task.terminal)return;
    const current=getView();task.clock=current?.gameTime??clock(current?.gameSeconds);
    if(Number.isSafeInteger(event.seq)){
@@ -138,7 +142,10 @@ export async function createAgentActivity({stateDir,getView=()=>null,now=Date.no
     }else if(draftRow){rows=rows.filter(entry=>entry.id!==draftId);revision++;}
    }else if(['task_completed','task_failed','task_cancelled','task_stale'].includes(type)){
     task.terminal=true;task.draft='';task.thinking='';
-    rows=rows.filter(entry=>entry.id!==id+':draft'&&entry.id!==id+':thinking');
+    rows=rows.filter(entry=>entry.id!==id+':draft');
+    // 思考刚出现就结束的任务也留 1.2 秒：否则玩家只看到“说完了”，思考一闪而过。
+    const thinkingRow=rows.find(entry=>entry.id===id+':thinking');
+    if(thinkingRow)thinkingRow.holdUntil=Number(now())+1200;
     for(const entry of rows)if(entry.task===id&&['running','queued'].includes(entry.phase))entry.phase=type==='task_completed'?'done':'cancelled';
     // 失败不上面板：用户明确不要看到「这回没看成」。失败照样进日志，排查时看 agent-activity.jsonl。
   if(type==='task_failed'){const detail={at:Number(now()),kind:'task_failed',task:id,code:String(event.code??event.reason??'')};

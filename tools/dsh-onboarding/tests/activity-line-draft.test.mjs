@@ -65,3 +65,15 @@ test('思考行优先于过程步骤，正文开始后让位给“我正在写�
  const withDraft=activityLine({enabled:true,revision:2,rows:[rows[0],rows[1],{id:'t:draft',task:'t',topic:'我提醒你',phase:'draft',label:'我在写这句',clock:'15:00',at:1400,text:'这是回答。'}]},state,2200);
  assert.equal(withDraft.rows[0].label,'我正在写这句','正文开始后思考行让位');
 });
+
+test('思考行在任务完成后保留到 holdUntil，再切终态行',()=>{
+ const state={match:'m5',events:[],activityEvents:[]};
+ const rows=[
+  {id:'t',task:'t',topic:'我提醒你',phase:'done',label:'我说完了',clock:'15:01',at:1000},
+  {id:'t:thinking',task:'t',topic:'我提醒你',phase:'thinking',label:'思考中',clock:'15:00',at:1500,text:'先看对局状态。',holdUntil:4000},
+ ];
+ const shown=activityLine({enabled:true,revision:1,rows},state,3000);
+ assert.equal(shown.rows[0].label,'思考中','holdUntil 内继续显示思考');
+ const after=activityLine({enabled:true,revision:2,rows},state,4200);
+ assert.equal(after.rows[0].label,'我说完了','hold 结束后显示终态行');
+});

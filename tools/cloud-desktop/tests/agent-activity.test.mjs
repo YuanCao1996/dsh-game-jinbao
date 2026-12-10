@@ -93,7 +93,7 @@ test('activity exposes a monotonic revision for the fast display channel',async 
  f.event('public_text',{text:'流式草稿'});
  assert.ok(f.a.revision()>next,'流式正文更新后修订号必须增长');
 });
-test('model thinking is display-only, throttled and cleared at task end',async t=>{
+test('model thinking is display-only, throttled and held briefly after task end',async t=>{
  const f=await fixture(t);await f.a.setEnabled(true);
  f.event('task_started');
  f.event('thinking_text',{text:'先看对局状态，再决定怎么答。'});
@@ -107,5 +107,8 @@ test('model thinking is display-only, throttled and cleared at task end',async t
  f.event('public_text',{text:'这是最终回答。'});
  assert.ok(f.snapshot().rows.some(r=>r.phase==='thinking'),'思考行先留着，由展示层给足阅读时间');
  f.event('task_completed');
- assert.ok(!f.snapshot().rows.some(r=>r.phase==='thinking'));
+ const held=f.snapshot().rows.find(r=>r.phase==='thinking');
+ assert.ok(held&&Number.isFinite(held.holdUntil),'完成后思考行要保留 1.2 秒');
+ f.event('task_started',{requestId:'next-task'});
+ assert.ok(!f.snapshot().rows.some(r=>r.phase==='thinking'),'下一个任务开始时清掉旧思考行');
 });

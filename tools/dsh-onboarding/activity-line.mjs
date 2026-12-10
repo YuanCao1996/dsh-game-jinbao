@@ -58,13 +58,15 @@ export function activityLine(base,state,now=Date.now()){
  // 也不随文本增长刷新 revision（否则一行会被每秒几十次覆盖，根本看不清）。
  const draft=[...steps].reverse().find(entry=>entry.phase==='draft'&&entry.text);
  const writing=!!draft&&!!anyRunning&&anyRunning.task===draft.task&&candidate.id===anyRunning.id;
- // 模型自述思考：先给至少 2.5 秒可读时间，之后正文开始就切“我正在写这句”；
- // 没有正文时思考行保留到任务结束（由 activity 模块清理）。
+ // 模型自述思考：先给至少 2.5 秒可读时间；任务结束时额外保留 1.2 秒（holdUntil），
+ // 避免“思考刚出现就说完了”。正文开始后由下一优先级接管。
  const thinking=[...steps].reverse().find(entry=>entry.phase==='thinking'&&entry.text);
  const thinkingFresh=!!thinking&&Number.isFinite(thinking.at)&&now-thinking.at<2500;
+ const holdActive=!!thinking&&Number.isFinite(thinking.holdUntil)&&thinking.holdUntil>now;
+ const thinkingVisible=thinkingFresh||holdActive;
  const writingRow=writing?{...candidate,label:'我正在写这句',phase:'running'}:null;
  const thinkingRow=thinking?{...thinking,label:'思考中'}:null;
  const step=writingRow??candidate;
- const row=q.current??learn??(thinkingFresh?thinkingRow:null)??writingRow??thinkingRow??step;
+ const row=q.current??learn??(thinkingVisible?thinkingRow:null)??writingRow??step;
  return {...base,revision:JSON.stringify([base.revision,row?.id,row?.label,row?.phase,row?.elapsedMs,writing?1:0]),rows:row?[row]:[]};
 }
