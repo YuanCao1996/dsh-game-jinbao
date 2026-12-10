@@ -1494,7 +1494,19 @@ export async function createOverlayService({ stateDir, agentChat, agentImage, se
   // 每局结束后异步归档一次：原始日志/抽样截图/可回放事件进入本机测试库。
   let archivedSessionMatch='';
   const flush = () => (writes = writes.catch(() => {}).then(save));
-  const equipmentCoach=createEquipmentCoach({getState:()=>state,canRequest:canAutoRequest,agentChat,save:flush,onAdvice:async(current,answer,reason)=>{
+  // 出装任务诊断：记录每次触发/被拦截的原因与间隔，下一局用来验证风暴是否被压住。
+  const equipmentTaskLog=join(logs,'equipment-task.jsonl');
+  let equipmentLogWrites=Promise.resolve();
+  const appendEquipmentTaskLog=entry=>{
+   equipmentLogWrites=equipmentLogWrites.catch(()=>{}).then(async()=>{
+    try{
+     const line=JSON.stringify({schema:1,at:Date.now(),game:state.game??null,match:state.match??null,...entry})+'\n';
+     try{const info=await stat(equipmentTaskLog);if(info.size>2*1024*1024)await rename(equipmentTaskLog,equipmentTaskLog+'.1');}catch{}
+     await appendFile(equipmentTaskLog,line,{mode:0o600});
+    }catch{}
+   });
+  };
+  const equipmentCoach=createEquipmentCoach({getState:()=>state,canRequest:canAutoRequest,agentChat,save:flush,onLog:appendEquipmentTaskLog,onAdvice:async(current,answer,reason)=>{
      const stage=reason==='opening'?'opening':reason==='death'?'death':'purchase';
      // 六件顺序回写到图标层：只更新文字不让图标变，玩家会以为没听进去。
      const planMatch=String(answer??'').match(/六件顺序[：:][^\n]*/);
@@ -1503,7 +1515,7 @@ export async function createOverlayService({ stateDir, agentChat, agentImage, se
     router.apply(event,'coach_broadcasts.jsonl');await appendFile(join(logs,'coach_broadcasts.jsonl'),JSON.stringify(event)+'\n',{mode:0o600});
     // 告诉装备教练这次回答有没有带六件顺序：没有就立刻重试，否则图标层会停在旧计划。
     return {hasPlan:Boolean(planMatch)};
-  },debounceMs:equipmentDebounceMs,cooldownMs:equipmentCooldownMs,openingRetryMs:equipmentOpeningRetryMs});
+  },debounceMs:equipmentDebounceMs,cooldownMs:equipmentCooldownMs,openingRetryMs:equipmentOpeningRetryMs,minGapMs:8000});
   function refresh(force = true) {
     if(closed)return Promise.resolve();
     if(force)search.clear();

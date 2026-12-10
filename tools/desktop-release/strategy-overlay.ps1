@@ -1492,7 +1492,7 @@ try{
    if(!$script:lastRawHotkey -and !$script:lastShortcutReceived){
     if($script:shortcutHintAt -eq 0){$script:shortcutHintAt=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()}
     elseif(([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()-$script:shortcutHintAt) -gt 60000)
-     {$controls.HintText.Text='快捷键未生效：点一下内容区或输入框即可直接输入 · 右下角拖动缩放'}
+     {if($controls.HintText.Text -ne '快捷键未生效：点一下内容区或输入框即可直接输入 · 右下角拖动缩放'){$controls.HintText.Text='快捷键未生效：点一下内容区或输入框即可直接输入 · 右下角拖动缩放'}}
    }else{$script:shortcutHintAt=0}
    Save-ShortcutDiagnostics
   })

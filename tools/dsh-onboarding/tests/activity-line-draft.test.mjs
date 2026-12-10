@@ -77,3 +77,14 @@ test('思考行在任务完成后保留到 holdUntil，再切终态行',()=>{
  const after=activityLine({enabled:true,revision:2,rows},state,4200);
  assert.equal(after.rows[0].label,'我说完了','hold 结束后显示终态行');
 });
+
+test('连续事件行也遵守最短停留，避免装备更新互相闪屏',()=>{
+ const state={match:'m6',events:[],activityEvents:[]};
+ const rows=[{id:'e1',task:'events',topic:'本局事件',phase:'done',label:'装备更新：甲 · 新增 残疫',clock:'15:00',at:1000}];
+ const first=activityLine({enabled:true,revision:1,rows},state,2000);
+ assert.equal(first.rows[0].id,'e1');
+ const second=activityLine({enabled:true,revision:2,rows:[...rows,{id:'e2',task:'events',topic:'本局事件',phase:'done',label:'装备更新：乙 · 新增 心之钢',clock:'15:00',at:1200}]},state,2200);
+ assert.equal(second.rows[0].id,'e1','900ms 内连续事件行不互相顶掉');
+ const third=activityLine({enabled:true,revision:3,rows:[...rows,{id:'e2',task:'events',topic:'本局事件',phase:'done',label:'装备更新：乙 · 新增 心之钢',clock:'15:00',at:1200}]},state,3100);
+ assert.equal(third.rows[0].id,'e2','超过最短停留后显示新事件');
+});

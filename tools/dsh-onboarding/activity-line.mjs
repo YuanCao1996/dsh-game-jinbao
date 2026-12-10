@@ -45,7 +45,8 @@ export function activityLine(base,state,now=Date.now()){
   const finished=[...steps].reverse().find(entry=>String(entry.id)===String(entry.task)&&['done','failed','cancelled','unavailable'].includes(entry.phase));
   candidate=finished??steps[steps.length-1];
  }
- const critical=!!q.current||!!learn||!candidate||!isRunning(candidate);
+ const isTerminalTask=entry=>!!entry&&String(entry.id)===String(entry.task)&&['done','cancelled','failed','unavailable'].includes(entry.phase);
+ const critical=!!q.current||!!learn||!candidate||isTerminalTask(candidate);
  if(!critical){
   if(q.stepId===candidate.id){q.stepRow=candidate;}
   else if(q.stepId&&q.stepUntil&&now<q.stepUntil){
