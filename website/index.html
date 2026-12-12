@@ -386,6 +386,12 @@
   @media (max-width:560px){.site-v2 .hero{min-height:0;padding:116px 0 48px}.site-v2 .hero h1{letter-spacing:-2px}.site-v2 .hero p.sub{font-size:15px}.site-v2 .hero-proof{flex-wrap:wrap}.site-v2 .harness-console{transform:none}.site-v2 .console-body{padding:20px 16px}.site-v2 .console-code{font-size:11px}.site-v2 .signal-grid{grid-template-columns:1fr;gap:18px}.site-v2 .signal-intro{grid-column:auto}.site-v2 section{padding:78px 0}.site-v2 .sec-head{margin-bottom:32px}.site-v2 .foot-grid{grid-template-columns:1fr 1fr}.site-v2 .orb-left{display:none}.site-v2 .hero-glass{display:block}.site-v2 .haze-one{width:340px;height:150px;right:-105px;top:100px;opacity:.42}.site-v2 .haze-two{display:none}.site-v2 .orb-right{width:430px;height:360px;right:-190px;top:-110px;opacity:.55}.site-v2 .particle-field{opacity:.78}}
 </style>
 <style>.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}.download-card{padding:24px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff08}.site-v2 .download-card h3{font-size:22px;color:#f5efdf}.site-v2 .download-card p{margin:12px 0 20px;line-height:1.7}.site-v2 .download-card .download-note,.site-v2 .download-card .download-help{font-size:13px;margin:14px 0 0}.download-help a{color:#bfd7ff;text-decoration:underline}@media(max-width:650px){.download-grid{grid-template-columns:1fr}}
+.learn-panel{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:42px 46px;border-radius:22px;background:linear-gradient(135deg,#132d51,#0a1a32);box-shadow:0 24px 60px rgba(24,49,83,.24);color:#e5eef9}
+.learn-panel h2{font-family:var(--sans);font-size:clamp(24px,3vw,34px);line-height:1.25;color:#f5f8ff;margin:0 0 14px;letter-spacing:-.8px}
+.learn-panel p{max-width:660px;color:rgba(229,238,250,.68);line-height:1.8;font-size:14px;margin:0}
+.learn-actions{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.learn-link{color:#bfd7ff;text-decoration:underline;font-size:13px;text-align:center}
+@media(max-width:760px){.learn-panel{flex-direction:column;align-items:flex-start;padding:28px}.learn-actions{width:100%;flex-direction:row;flex-wrap:wrap}.learn-link{text-align:left}}
 </style></head>
 <body class="site-v2">
 <div class="ambient"></div>
@@ -403,6 +409,7 @@
       <a href="#roles">AI 伙伴</a>
       <a href="#games">支持游戏</a>
       <a href="#screenshots">产品截图</a>
+      <a href="#learn">Agent 课程</a>
     </div>
     <a href="#download" class="btn btn-ink nav-cta">下载金宝</a>
     <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
@@ -636,6 +643,23 @@
   </div>
 </section>
 
+<!-- ============ 开源与课程 ============ -->
+<section id="learn" style="padding-top:0;">
+  <div class="wrap">
+    <div class="learn-panel">
+      <div>
+        <span class="sec-kicker" style="color:#9de4d1;">BUILT IN PUBLIC · AGENT COURSE</span>
+        <h2>金宝背后的 Agent 工程，<br>拆成了 22 章阅读课。</h2>
+        <p>从 DSH 插件、工具调用、上下文、记忆、RAG，到评测、安全与游戏 Agent。中英双语，附面试题和科研论文地图；所有章节都来自这个项目的真实实现与踩坑。</p>
+      </div>
+      <div class="learn-actions">
+        <a class="btn btn-gold-l" href="https://yuancao1996.github.io/dsh-agent-course/" target="_blank" rel="noopener">开始阅读 ↗</a>
+        <a class="learn-link" href="https://github.com/YuanCao1996/dsh-agent-course" target="_blank" rel="noopener">GitHub 课程仓库 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 下载 ============ -->
 <section id="download" style="padding-top:0;">
   <div class="wrap"><div class="download reveal">
@@ -673,6 +697,7 @@
         <a href="#roles">AI 伙伴</a>
         <a href="#games">支持游戏</a>
         <a href="#download">下载</a>
+        <a href="#learn">Agent 课程</a>
       </div>
       <div class="foot-col">
         <h4>条款</h4>
