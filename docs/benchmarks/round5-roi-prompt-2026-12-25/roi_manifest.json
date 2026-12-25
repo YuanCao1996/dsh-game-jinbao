@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "lol_cs01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\JinbaoData\\highlights\\select-1794667120332\\01-Ace.jpg",
+    "note": "ARAM champ select (clean capture) [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_cs01.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        12,
+        512,
+        276
+      ],
+      "out": [
+        512,
+        264
+      ]
+    }
+  },
+  {
+    "id": "lol_cs02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215504.jpg",
+    "note": "ARAM champ select (overlay capture) [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_cs02.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        12,
+        512,
+        276
+      ],
+      "out": [
+        512,
+        264
+      ]
+    }
+  },
+  {
+    "id": "lol_cs03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\jev-eval\\pics\\p04.jpg",
+    "note": "ARAM champ select from real match 2026-10-15 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_cs03.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        12,
+        512,
+        276
+      ],
+      "out": [
+        512,
+        264
+      ]
+    }
+  },
+  {
+    "id": "lol_cs04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\jev-eval\\pics\\p21.jpg",
+    "note": "Champ select from real match 2026-11-08 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_cs04.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        12,
+        512,
+        276
+      ],
+      "out": [
+        512,
+        264
+      ]
+    }
+  },
+  {
+    "id": "lol_dd01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162656.jpg",
+    "note": "Respawn countdown 12s, 06:05 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_dd01.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.12,
+        0.56,
+        0.88,
+        1.0
+      ],
+      "box_px": [
+        61,
+        161,
+        451,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "lol_dd02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162757.jpg",
+    "note": "Respawn countdown 8s, 07:06 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_dd02.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.12,
+        0.56,
+        0.88,
+        1.0
+      ],
+      "box_px": [
+        61,
+        161,
+        451,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "lol_dd03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-222946.jpg",
+    "note": "Respawn countdown 33s, 15:05 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_dd03.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.12,
+        0.56,
+        0.88,
+        1.0
+      ],
+      "box_px": [
+        61,
+        161,
+        451,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "lol_dd04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-223349.jpg",
+    "note": "Respawn countdown 19s, 19:08 [round1]",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lol_dd04.jpg",
+    "orig_size": [
+      512,
+      288
+    ],
+    "roi": {
+      "box_norm": [
+        0.12,
+        0.56,
+        0.88,
+        1.0
+      ],
+      "box_px": [
+        61,
+        161,
+        451,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "lolm_e062",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00063.png",
+    "note": "LOLM 2026-12-15 session, frame idx 62 (21:37:32)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e062.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e063",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00064.png",
+    "note": "LOLM 2026-12-15 session, frame idx 63 (21:37:37)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e063.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e064",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00065.png",
+    "note": "LOLM 2026-12-15 session, frame idx 64 (21:37:41)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e064.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e067",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00068.png",
+    "note": "LOLM 2026-12-15 session, frame idx 67 (21:37:53)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e067.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e276",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00277.png",
+    "note": "LOLM 2026-12-15 session, frame idx 276 (21:54:08)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e276.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e278",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00279.png",
+    "note": "LOLM 2026-12-15 session, frame idx 278 (21:54:16)",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e278.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "lolm_e410",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "dead",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00411.png",
+    "note": "LOLM 2026-12-15 session, frame idx 410 (22:04:44)；2026-12-21 标签复核：原标 laning，实为顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线，更正为 dead",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_lolm_e410.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "laning",
+        "to": "dead",
+        "reason": "顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线"
+      }
+    ],
+    "roi": {
+      "box_norm": [
+        0.2,
+        0.0,
+        0.8,
+        0.34
+      ],
+      "box_px": [
+        102,
+        0,
+        410,
+        78
+      ],
+      "out": [
+        512,
+        130
+      ]
+    }
+  },
+  {
+    "id": "wz_f061",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120380219_0000022.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 61",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f061.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "wz_f065",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120392217_0000026.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 65",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f065.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "wz_f070",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120407219_0000031.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 70",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f070.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "wz_f073",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120416219_0000034.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 73",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f073.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "wz_f079",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120434218_0000040.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 79",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f079.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.04,
+        1.0,
+        0.96
+      ],
+      "box_px": [
+        0,
+        9,
+        512,
+        221
+      ],
+      "out": [
+        512,
+        212
+      ]
+    }
+  },
+  {
+    "id": "wz_f129",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "dead",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121057095_0000040.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 129",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f129.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.18,
+        0.0,
+        0.82,
+        0.34
+      ],
+      "box_px": [
+        92,
+        0,
+        420,
+        78
+      ],
+      "out": [
+        512,
+        122
+      ]
+    }
+  },
+  {
+    "id": "wz_f130",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "dead",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121072093_0000041.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 130；2026-12-21 标签复核：原标 shop，实为顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店，更正为 dead",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_wz_f130.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "shop",
+        "to": "dead",
+        "reason": "顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店"
+      }
+    ],
+    "roi": {
+      "box_norm": [
+        0.18,
+        0.0,
+        0.82,
+        0.34
+      ],
+      "box_px": [
+        92,
+        0,
+        420,
+        78
+      ],
+      "out": [
+        512,
+        122
+      ]
+    }
+  },
+  {
+    "id": "jcc_s11",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\11_210438_210512.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 11",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s11.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcc_s13",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\13_210551_210703.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 13",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s13.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcc_s32",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\32_212302_212343.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 32",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s32.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcc_s14",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "carousel",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\14_210703_210738.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 14",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s14.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "roi": {
+      "box_norm": [
+        0.08,
+        0.06,
+        0.92,
+        0.94
+      ],
+      "box_px": [
+        41,
+        17,
+        471,
+        271
+      ],
+      "out": [
+        512,
+        302
+      ]
+    }
+  },
+  {
+    "id": "jcc_s28",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\28_212156_212206.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 28；2026-12-21 标签复核：原标 combat，实为备战阶段打开装备/物品说明浮层，无战斗，不是战斗，更正为 preparation",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s28.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战阶段打开装备/物品说明浮层，无战斗，不是战斗"
+      }
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcc_s10",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\10_210353_210438.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 10；2026-12-21 标签复核：原标 combat，实为备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗，更正为 preparation",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s10.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗"
+      }
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcc_s41",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\41_213032_213139.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 41；2026-12-21 标签复核：原标 combat，实为备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗，更正为 preparation",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcc_s41.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗"
+      }
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        121,
+        512,
+        288
+      ],
+      "out": [
+        512,
+        167
+      ]
+    }
+  },
+  {
+    "id": "jcca_prep_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085440354_0000035.jpg",
+    "note": "App 2026-09-22 session m_20260922_214305 frame 013",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        97,
+        512,
+        230
+      ],
+      "out": [
+        512,
+        133
+      ]
+    }
+  },
+  {
+    "id": "jcca_prep_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086739960_0000009.jpg",
+    "note": "App 2026-09-22 frame 187 calm prep board",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        97,
+        512,
+        230
+      ],
+      "out": [
+        512,
+        133
+      ]
+    }
+  },
+  {
+    "id": "jcca_prep_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865271084_0000014.jpg",
+    "note": "App 2026-09-20 frame 094 calm prep board",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.0,
+        0.42,
+        1.0,
+        1.0
+      ],
+      "box_px": [
+        0,
+        97,
+        512,
+        230
+      ],
+      "out": [
+        512,
+        133
+      ]
+    }
+  },
+  {
+    "id": "jcca_carousel_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085576596_0000049.jpg",
+    "note": "App 2026-09-22 frame 027 carousel 3-4",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.08,
+        0.06,
+        0.92,
+        0.94
+      ],
+      "box_px": [
+        41,
+        14,
+        471,
+        216
+      ],
+      "out": [
+        512,
+        241
+      ]
+    }
+  },
+  {
+    "id": "jcca_carousel_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086082847_0000040.jpg",
+    "note": "App 2026-09-22 frame 118 carousel 4-4",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.08,
+        0.06,
+        0.92,
+        0.94
+      ],
+      "box_px": [
+        41,
+        14,
+        471,
+        216
+      ],
+      "out": [
+        512,
+        241
+      ]
+    }
+  },
+  {
+    "id": "jcca_carousel_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789864878612_0000029.jpg",
+    "note": "App 2026-09-20 frame 009 carousel 2-4",
+    "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "roi": {
+      "box_norm": [
+        0.08,
+        0.06,
+        0.92,
+        0.94
+      ],
+      "box_px": [
+        41,
+        14,
+        471,
+        216
+      ],
+      "out": [
+        512,
+        241
+      ]
+    }
+  }
+]

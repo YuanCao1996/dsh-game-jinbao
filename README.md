@@ -45,6 +45,8 @@
 
 [🌐 在线交互看板（147 张逐图 Case Study）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round4-flash-luna-2026-12-25/REPORT.md) · [🖼 海报原图](docs/benchmarks/round4-flash-luna-2026-12-25/poster/poster.png) · [📕 PDF 打印版](docs/benchmarks/round4-flash-luna-2026-12-25/site/Round4-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round4-flash-luna-2026-12-25/site/index.html)
 
+**继续推进 · Round 5**：Prompt checklist 把 5 模型 pooled 从 **87.3% → 88.2%**、dead **22.9% → 31.4%**（GPT-6 Luna +3.4pt、Kimi +1.7pt），但 ended −4.5pt、成本 +30–35%；**ROI 裁剪 v1 反而 −3.7pt**（仅 Kimi/GLM 受益）→ [Round 5 报告](docs/benchmarks/round5-roi-prompt-2026-12-25/README.md)
+
 <sub>范围：单帧画面状态理解（13 状态），不含策略建议/主观 rubric；此前提示词探针与 ROI 裁剪情况见报告 §6.1。</sub>
 
 ---

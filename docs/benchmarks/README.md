@@ -7,6 +7,7 @@
 | 轮次 | 日期 | 主题 | 模型 | 入口 |
 |---|---|---|---|---|
 | **Round 4** | 2026-12-25 | **游戏理解能力（画面状态理解）· Flash + GPT-Luna** | OpenCode Go 全部 8 个 Flash + GPT-6 / GPT-5.6 Luna | [报告](round4-flash-luna-2026-12-25/README.md) · [完整 REPORT](round4-flash-luna-2026-12-25/REPORT.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [海报](round4-flash-luna-2026-12-25/poster/poster.png) |
+| **Round 5** | 2026-12-25 | **补充实验：Prompt checklist × ROI 裁剪 A/B** | Kimi / Qwen3.8 / GLM-5.3 / MiMo / GPT-6 Luna（5 个） | [报告](round5-roi-prompt-2026-12-25/README.md) · [完整 REPORT](round5-roi-prompt-2026-12-25/REPORT.md) · [ROI 裁剪图](round5-roi-prompt-2026-12-25/sheet_roi.jpg) |
 | Round 3 | 2026-12-20 | 四游戏五端细粒度状态识别（147 帧，含金铲铲 App） | qwen3.7 / qwen3.8 / DS-base / DS-fast / Gemini decision | 上一轮内部报告；R3 摘要见 [Round 4 的 raw/r3-reference-summary.json](round4-flash-luna-2026-12-25/raw/r3-reference-summary.json) |
 | Round 2 | 2026-12-20 | 四游戏 31 帧隐私补丁复测 | 同上 | 历史内部报告 |
 | Round 1 | 2026-12-19 | LoL 34 帧首轮 + dead/loading 提示词探针 | 同上 | 历史内部报告 |
@@ -14,6 +15,10 @@
 ## Round 4 一句话
 
 **Kimi K3.2 Flash 91.2% / 宏平均 90.3% 第一；Qwen3.8 与 MiMo 87.4%；GLM-5.3 86.4% 且 p50 868ms；GPT-6 Luna 84.0% 第 5，GPT-5.6 Luna 78.2% 第 9。dead 最高 57.1%、carousel 最高 75%，仍是全模型硬伤。**
+
+## Round 5 一句话（继续推进）
+
+**Prompt checklist 把 5 模型 pooled 从 87.3% 拉到 88.2%（+0.95pt）、dead 22.9%→31.4%（+8.6pt），GPT-6 Luna +3.4pt、Kimi +1.7pt；但 ended −4.5pt、成本 +30–35%。ROI 裁剪 v1 在 35 帧硬状态子集上反而 −3.7pt（仅 Kimi/GLM 受益），不能替换全图；下一步改“全图 + ROI inset”并补 ended 规则。**
 
 ## 复现原则
 
