@@ -2,9 +2,11 @@
 
 金宝对「游戏理解」的可复现评测档案。所有评测都公开数据集、标签、prompt、原始输出与脚本；结论只适用于对应版本与数据集，不把“画面状态理解”冒充成完整的策略建议能力。
 
+> 🌐 **在线评测看板**：<https://yuancao1996.github.io/dsh-game-jinbao/>（Round 4：总榜、状态热力、Pareto 图、147 张逐图 Case Study）
+
 | 轮次 | 日期 | 主题 | 模型 | 入口 |
 |---|---|---|---|---|
-| **Round 4** | 2026-12-25 | **游戏理解能力（画面状态理解）· Flash + GPT-Luna** | OpenCode Go 全部 8 个 Flash + GPT-6 / GPT-5.6 Luna | [报告](round4-flash-luna-2026-12-25/README.md) · [完整 REPORT](round4-flash-luna-2026-12-25/REPORT.md) · [交互看板](round4-flash-luna-2026-12-25/site/index.html) · [海报](round4-flash-luna-2026-12-25/poster/poster.png) |
+| **Round 4** | 2026-12-25 | **游戏理解能力（画面状态理解）· Flash + GPT-Luna** | OpenCode Go 全部 8 个 Flash + GPT-6 / GPT-5.6 Luna | [报告](round4-flash-luna-2026-12-25/README.md) · [完整 REPORT](round4-flash-luna-2026-12-25/REPORT.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [海报](round4-flash-luna-2026-12-25/poster/poster.png) |
 | Round 3 | 2026-12-20 | 四游戏五端细粒度状态识别（147 帧，含金铲铲 App） | qwen3.7 / qwen3.8 / DS-base / DS-fast / Gemini decision | 上一轮内部报告；R3 摘要见 [Round 4 的 raw/r3-reference-summary.json](round4-flash-luna-2026-12-25/raw/r3-reference-summary.json) |
 | Round 2 | 2026-12-20 | 四游戏 31 帧隐私补丁复测 | 同上 | 历史内部报告 |
 | Round 1 | 2026-12-19 | LoL 34 帧首轮 + dead/loading 提示词探针 | 同上 | 历史内部报告 |
