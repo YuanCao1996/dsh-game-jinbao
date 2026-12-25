@@ -4,6 +4,8 @@
 
 > 🌐 **在线交互看板**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **GitHub**：<https://github.com/YuanCao1996/dsh-game-jinbao>
 
+> **继续推进 · Round 5**：提示词清单 +0.95pt / dead +8.6pt，但 ended −4.5pt、成本 +30–35%；ROI 裁剪 v1 −3.7pt 不成立 → [Round 5 报告](../round5-roi-prompt-2026-12-25/README.md)
+
 ## 先看结论
 
 | # | 模型 | 类型 | 总准确率 | 五端宏平均 | LoL | LOLM | 王者 | JCC PC | JCC App | p50 / p90 / p95 | 每千张 |
