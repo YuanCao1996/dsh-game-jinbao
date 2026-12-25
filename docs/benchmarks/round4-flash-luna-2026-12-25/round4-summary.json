@@ -1,0 +1,6666 @@
+{
+  "created_utc": "2026-12-25T14:32:38.136674Z",
+  "round": "round4_flash_luna",
+  "dataset": {
+    "images": 147,
+    "passes": 2,
+    "calls_per_model": 294,
+    "games": {
+      "lol": 34,
+      "lolm": 42,
+      "wzry": 30,
+      "jcc": 21,
+      "jcca": 20
+    },
+    "labels_by_game": {
+      "lol": {
+        "champ_select": 4,
+        "loading": 1,
+        "laning": 6,
+        "teamfight": 8,
+        "shop": 5,
+        "augment": 6,
+        "dead": 4
+      },
+      "lolm": {
+        "lobby": 4,
+        "ready": 4,
+        "champ_select": 6,
+        "loading": 4,
+        "augment": 8,
+        "ended": 4,
+        "laning": 5,
+        "dead": 1,
+        "teamfight": 6
+      },
+      "wzry": {
+        "lobby": 3,
+        "ready": 4,
+        "champ_select": 5,
+        "loading": 2,
+        "laning": 6,
+        "teamfight": 6,
+        "dead": 2,
+        "ended": 2
+      },
+      "jcc": {
+        "lobby": 3,
+        "ready": 1,
+        "preparation": 6,
+        "augment": 3,
+        "carousel": 1,
+        "combat": 5,
+        "ended": 2
+      },
+      "jcca": {
+        "lobby": 2,
+        "ready": 2,
+        "loading": 1,
+        "preparation": 3,
+        "augment": 3,
+        "carousel": 3,
+        "combat": 3,
+        "ended": 3
+      }
+    },
+    "labels_total": {
+      "champ_select": 15,
+      "loading": 8,
+      "laning": 17,
+      "teamfight": 20,
+      "shop": 5,
+      "augment": 20,
+      "dead": 7,
+      "lobby": 12,
+      "ready": 11,
+      "ended": 11,
+      "preparation": 9,
+      "carousel": 4,
+      "combat": 8
+    }
+  },
+  "execution": {
+    "mode": "per-model serial, concurrent model threads",
+    "threads": 10,
+    "passes": 2,
+    "note": "latency under concurrent multi-model load; not isolated baseline"
+  },
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 294,
+      "correct": 245,
+      "acc": 0.8333,
+      "macro_endpoint_acc": 0.8313,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 53,
+          "acc": 0.7794
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 70,
+          "acc": 0.8333
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 56,
+          "acc": 0.9333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 33,
+          "acc": 0.7857
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 33,
+          "acc": 0.825
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 19,
+          "acc": 0.6333
+        },
+        "loading": {
+          "n": 16,
+          "correct": 8,
+          "acc": 0.5
+        },
+        "laning": {
+          "n": 34,
+          "correct": 34,
+          "acc": 1.0
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 34,
+          "acc": 0.85
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 6,
+          "acc": 0.4286
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 16,
+          "acc": 0.8889
+        },
+        "combat": {
+          "n": 16,
+          "correct": 10,
+          "acc": 0.625
+        },
+        "ended": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        }
+      },
+      "errors": {
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s25": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcc_s29": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "unknown",
+            "unknown"
+          ],
+          "n": 2
+        },
+        "lol_tf05": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf06": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf07": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e276": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e532": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "ended",
+            "ended"
+          ],
+          "n": 2
+        },
+        "jcc_s15": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcc_s20": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        },
+        "lolm_e063": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e064": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e067": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e278": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 1309,
+      "p90_ms": 1554,
+      "p95_ms": 1678,
+      "mean_ms": 1339,
+      "max_ms": 2167,
+      "pass_agree": 136,
+      "both_correct": 118,
+      "one_correct": 9,
+      "none_correct": 20,
+      "cost_total_usd": 0.028368,
+      "cost_per_call": 9.649e-05,
+      "cost_per_1k": 0.193,
+      "cost_per_100k": 19.3,
+      "cost_per_correct": 0.00011579,
+      "avg_in_tokens": 592.0,
+      "avg_out_tokens": 12.8,
+      "avg_attempts": 1.05,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "champ_select",
+          "pred": "lobby",
+          "n": 8
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 6
+        },
+        {
+          "gold": "teamfight",
+          "pred": "laning",
+          "n": 6
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 6
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 5
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 5
+        },
+        {
+          "gold": "carousel",
+          "pred": "preparation",
+          "n": 3
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 3
+        },
+        {
+          "gold": "dead",
+          "pred": "ended",
+          "n": 2
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 2
+        },
+        {
+          "gold": "loading",
+          "pred": "unknown",
+          "n": 2
+        },
+        {
+          "gold": "loading",
+          "pred": "lobby",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.889,
+      "wrong_conf_mean": 0.794,
+      "ece5": 0.0604,
+      "conf89_error": 9,
+      "rank_acc": 7,
+      "rank_macro": 6
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 294,
+      "correct": 246,
+      "acc": 0.8367,
+      "macro_endpoint_acc": 0.8326,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 51,
+          "acc": 0.75
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 73,
+          "acc": 0.869
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 56,
+          "acc": 0.9333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 33,
+          "acc": 0.7857
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 33,
+          "acc": 0.825
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 18,
+          "acc": 0.6
+        },
+        "loading": {
+          "n": 16,
+          "correct": 11,
+          "acc": 0.6875
+        },
+        "laning": {
+          "n": 34,
+          "correct": 34,
+          "acc": 1.0
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 32,
+          "acc": 0.8
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 7,
+          "acc": 0.5
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 17,
+          "acc": 0.9444
+        },
+        "combat": {
+          "n": 16,
+          "correct": 9,
+          "acc": 0.5625
+        },
+        "ended": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        }
+      },
+      "errors": {
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s15": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcc_s25": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcc_s29": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs04": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "unknown",
+            "unknown"
+          ],
+          "n": 2
+        },
+        "lol_tf03": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf05": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf06": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf07": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e064": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e276": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "jcc_s20": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lolm_e063": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e278": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 735,
+      "p90_ms": 936,
+      "p95_ms": 1062,
+      "mean_ms": 790,
+      "max_ms": 5845,
+      "pass_agree": 139,
+      "both_correct": 120,
+      "one_correct": 6,
+      "none_correct": 21,
+      "cost_total_usd": 0.056729,
+      "cost_per_call": 0.00019296,
+      "cost_per_1k": 0.3859,
+      "cost_per_100k": 38.59,
+      "cost_per_correct": 0.0002306,
+      "avg_in_tokens": 592.0,
+      "avg_out_tokens": 12.8,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "teamfight",
+          "pred": "laning",
+          "n": 8
+        },
+        {
+          "gold": "champ_select",
+          "pred": "lobby",
+          "n": 8
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 7
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 7
+        },
+        {
+          "gold": "carousel",
+          "pred": "preparation",
+          "n": 4
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 4
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 4
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 3
+        },
+        {
+          "gold": "loading",
+          "pred": "unknown",
+          "n": 2
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.892,
+      "wrong_conf_mean": 0.785,
+      "ece5": 0.0793,
+      "conf89_error": 8,
+      "rank_acc": 6,
+      "rank_macro": 5
+    },
+    "glm-5.3-flash": {
+      "n": 294,
+      "correct": 254,
+      "acc": 0.8639,
+      "macro_endpoint_acc": 0.8612,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 54,
+          "acc": 0.7941
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 76,
+          "acc": 0.9048
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 54,
+          "acc": 0.9
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 36,
+          "acc": 0.8571
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 34,
+          "acc": 0.85
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 21,
+          "acc": 0.9545
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 30,
+          "acc": 1.0
+        },
+        "loading": {
+          "n": 16,
+          "correct": 10,
+          "acc": 0.625
+        },
+        "laning": {
+          "n": 34,
+          "correct": 34,
+          "acc": 1.0
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 36,
+          "acc": 0.9
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "augment": {
+          "n": 40,
+          "correct": 38,
+          "acc": 0.95
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 2,
+          "acc": 0.25
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 16,
+          "acc": 0.8889
+        },
+        "combat": {
+          "n": 16,
+          "correct": 12,
+          "acc": 0.75
+        },
+        "ended": {
+          "n": 22,
+          "correct": 21,
+          "acc": 0.9545
+        }
+      },
+      "errors": {
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s20": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcc_s25": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_au06": {
+          "label": "augment",
+          "game": "lol",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "shop",
+            "shop"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_dd04": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf07": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_tf08": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e532": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "ended",
+            "ended"
+          ],
+          "n": 2
+        },
+        "wz_f046": {
+          "label": "ready",
+          "game": "wzry",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        },
+        "wz_f165": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 868,
+      "p90_ms": 1446,
+      "p95_ms": 1616,
+      "mean_ms": 967,
+      "max_ms": 2558,
+      "pass_agree": 143,
+      "both_correct": 126,
+      "one_correct": 2,
+      "none_correct": 19,
+      "cost_total_usd": 0.028137,
+      "cost_per_call": 9.571e-05,
+      "cost_per_1k": 0.1914,
+      "cost_per_100k": 19.14,
+      "cost_per_correct": 0.00011078,
+      "avg_in_tokens": 595.5,
+      "avg_out_tokens": 12.8,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 8
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 6
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 4
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 4
+        },
+        {
+          "gold": "teamfight",
+          "pred": "laning",
+          "n": 4
+        },
+        {
+          "gold": "dead",
+          "pred": "ended",
+          "n": 2
+        },
+        {
+          "gold": "augment",
+          "pred": "champ_select",
+          "n": 2
+        },
+        {
+          "gold": "carousel",
+          "pred": "preparation",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "shop",
+          "n": 2
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 2
+        },
+        {
+          "gold": "ready",
+          "pred": "champ_select",
+          "n": 1
+        },
+        {
+          "gold": "ended",
+          "pred": "champ_select",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.837,
+      "wrong_conf_mean": 0.736,
+      "ece5": 0.0303,
+      "conf89_error": 8,
+      "rank_acc": 4,
+      "rank_macro": 4
+    },
+    "hy4-flash": {
+      "n": 294,
+      "correct": 215,
+      "acc": 0.7313,
+      "macro_endpoint_acc": 0.7372,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 58,
+          "acc": 0.8529
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 56,
+          "acc": 0.6667
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 38,
+          "acc": 0.6333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 35,
+          "acc": 0.8333
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 28,
+          "acc": 0.7
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 8,
+          "acc": 0.2667
+        },
+        "loading": {
+          "n": 16,
+          "correct": 10,
+          "acc": 0.625
+        },
+        "laning": {
+          "n": 34,
+          "correct": 28,
+          "acc": 0.8235
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 7,
+          "acc": 0.3889
+        },
+        "combat": {
+          "n": 16,
+          "correct": 16,
+          "acc": 1.0
+        },
+        "ended": {
+          "n": 22,
+          "correct": 10,
+          "acc": 0.4545
+        }
+      },
+      "errors": {
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s41": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_01": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_03": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "augment",
+            "augment"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd04": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e063": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e064": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e067": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ended",
+            "ended"
+          ],
+          "n": 2
+        },
+        "lolm_e237": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e238": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e239": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e276": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e278": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e532": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e718": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "wz_f061": {
+          "label": "champ_select",
+          "game": "wzry",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "wz_f065": {
+          "label": "champ_select",
+          "game": "wzry",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "wz_f070": {
+          "label": "champ_select",
+          "game": "wzry",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "wz_f073": {
+          "label": "champ_select",
+          "game": "wzry",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "wz_f118": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "dead",
+            "dead"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "ended",
+            "ended"
+          ],
+          "n": 2
+        },
+        "wz_f134": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f140": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f163": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "wz_f165": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "jcc_s10": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 2450,
+      "p90_ms": 3531,
+      "p95_ms": 3982,
+      "mean_ms": 2601,
+      "max_ms": 6407,
+      "pass_agree": 146,
+      "both_correct": 107,
+      "one_correct": 1,
+      "none_correct": 39,
+      "cost_total_usd": 0.012478,
+      "cost_per_call": 4.244e-05,
+      "cost_per_1k": 0.0849,
+      "cost_per_100k": 8.49,
+      "cost_per_correct": 5.804e-05,
+      "avg_in_tokens": 551.1,
+      "avg_out_tokens": 13.8,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "champ_select",
+          "pred": "ready",
+          "n": 20
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 11
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 8
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 8
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 6
+        },
+        {
+          "gold": "ended",
+          "pred": "ready",
+          "n": 6
+        },
+        {
+          "gold": "laning",
+          "pred": "teamfight",
+          "n": 4
+        },
+        {
+          "gold": "ended",
+          "pred": "loading",
+          "n": 4
+        },
+        {
+          "gold": "champ_select",
+          "pred": "ended",
+          "n": 2
+        },
+        {
+          "gold": "ended",
+          "pred": "champ_select",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "ended",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "augment",
+          "n": 2
+        },
+        {
+          "gold": "laning",
+          "pred": "dead",
+          "n": 2
+        }
+      ],
+      "conf_mean": 0.943,
+      "wrong_conf_mean": 0.925,
+      "ece5": 0.2248,
+      "conf89_error": 69,
+      "rank_acc": 10,
+      "rank_macro": 10
+    },
+    "kimi-k3.2-flash": {
+      "n": 294,
+      "correct": 268,
+      "acc": 0.9116,
+      "macro_endpoint_acc": 0.9034,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 54,
+          "acc": 0.7941
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 84,
+          "acc": 1.0
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 58,
+          "acc": 0.9667
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 37,
+          "acc": 0.881
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 35,
+          "acc": 0.875
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 22,
+          "acc": 0.7333
+        },
+        "loading": {
+          "n": 16,
+          "correct": 14,
+          "acc": 0.875
+        },
+        "laning": {
+          "n": 34,
+          "correct": 34,
+          "acc": 1.0
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 8,
+          "acc": 0.5714
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 6,
+          "acc": 0.75
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 14,
+          "acc": 0.7778
+        },
+        "combat": {
+          "n": 16,
+          "correct": 12,
+          "acc": 0.75
+        },
+        "ended": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        }
+      },
+      "errors": {
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s29": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs04": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "unknown",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "shop",
+            "laning"
+          ],
+          "n": 2
+        },
+        "jcc_s20": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcca_combat_03": {
+          "label": "combat",
+          "game": "jcca",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 1859,
+      "p90_ms": 2674,
+      "p95_ms": 2864,
+      "mean_ms": 1932,
+      "max_ms": 6480,
+      "pass_agree": 142,
+      "both_correct": 133,
+      "one_correct": 2,
+      "none_correct": 12,
+      "cost_total_usd": 0.050704,
+      "cost_per_call": 0.00017246,
+      "cost_per_1k": 0.3449,
+      "cost_per_100k": 34.49,
+      "cost_per_correct": 0.00018919,
+      "avg_in_tokens": 487.8,
+      "avg_out_tokens": 21.8,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 8
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 4
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 4
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 4
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "shop",
+          "n": 1
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 1
+        },
+        {
+          "gold": "loading",
+          "pred": "unknown",
+          "n": 1
+        },
+        {
+          "gold": "loading",
+          "pred": "laning",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.958,
+      "wrong_conf_mean": 0.877,
+      "ece5": 0.0483,
+      "conf89_error": 19,
+      "rank_acc": 1,
+      "rank_macro": 1
+    },
+    "mimo-v2.6-flash": {
+      "n": 294,
+      "correct": 257,
+      "acc": 0.8741,
+      "macro_endpoint_acc": 0.8683,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 53,
+          "acc": 0.7794
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 82,
+          "acc": 0.9762
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 50,
+          "acc": 0.8333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 40,
+          "acc": 0.9524
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 32,
+          "acc": 0.8
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 24,
+          "acc": 0.8
+        },
+        "loading": {
+          "n": 16,
+          "correct": 16,
+          "acc": 1.0
+        },
+        "laning": {
+          "n": 34,
+          "correct": 29,
+          "acc": 0.8529
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 2,
+          "acc": 0.25
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 14,
+          "acc": 0.7778
+        },
+        "combat": {
+          "n": 16,
+          "correct": 16,
+          "acc": 1.0
+        },
+        "ended": {
+          "n": 22,
+          "correct": 20,
+          "acc": 0.9091
+        }
+      },
+      "errors": {
+        "jcc_s41": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "shop",
+            "shop"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_dd04": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "shop",
+            "shop"
+          ],
+          "n": 2
+        },
+        "wz_f134": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f140": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f165": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lol_ln03": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 2300,
+      "p90_ms": 3199,
+      "p95_ms": 3709,
+      "mean_ms": 2535,
+      "max_ms": 15438,
+      "pass_agree": 145,
+      "both_correct": 128,
+      "one_correct": 1,
+      "none_correct": 18,
+      "cost_total_usd": 0.023527,
+      "cost_per_call": 8.002e-05,
+      "cost_per_1k": 0.16,
+      "cost_per_100k": 16.0,
+      "cost_per_correct": 9.154e-05,
+      "avg_in_tokens": 544.6,
+      "avg_out_tokens": 13.5,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 7
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 6
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 6
+        },
+        {
+          "gold": "laning",
+          "pred": "teamfight",
+          "n": 5
+        },
+        {
+          "gold": "dead",
+          "pred": "shop",
+          "n": 4
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 4
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 3
+        },
+        {
+          "gold": "ended",
+          "pred": "champ_select",
+          "n": 2
+        }
+      ],
+      "conf_mean": 0.925,
+      "wrong_conf_mean": 0.894,
+      "ece5": 0.0512,
+      "conf89_error": 22,
+      "rank_acc": 3,
+      "rank_macro": 3
+    },
+    "minimax-m3.1-flash": {
+      "n": 294,
+      "correct": 234,
+      "acc": 0.7959,
+      "macro_endpoint_acc": 0.7904,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 50,
+          "acc": 0.7353
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 73,
+          "acc": 0.869
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 46,
+          "acc": 0.7667
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 37,
+          "acc": 0.881
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 28,
+          "acc": 0.7
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 21,
+          "acc": 0.875
+        },
+        "ready": {
+          "n": 22,
+          "correct": 20,
+          "acc": 0.9091
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 24,
+          "acc": 0.8
+        },
+        "loading": {
+          "n": 16,
+          "correct": 12,
+          "acc": 0.75
+        },
+        "laning": {
+          "n": 34,
+          "correct": 28,
+          "acc": 0.8235
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 37,
+          "acc": 0.925
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 1,
+          "acc": 0.0714
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 1,
+          "acc": 0.125
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 11,
+          "acc": 0.6111
+        },
+        "combat": {
+          "n": 16,
+          "correct": 15,
+          "acc": 0.9375
+        },
+        "ended": {
+          "n": 22,
+          "correct": 14,
+          "acc": 0.6364
+        }
+      },
+      "errors": {
+        "jcc_s10": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "preparation"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "preparation",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_01": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "augment",
+            "carousel"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_dd04": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "shop",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e238": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e532": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "lobby",
+            "shop"
+          ],
+          "n": 2
+        },
+        "wz_f118": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f134": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f163": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "champ_select",
+            "loading"
+          ],
+          "n": 2
+        },
+        "wz_f165": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "jcc_s00": {
+          "label": "lobby",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "jcc_s20": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcca_lobby_room": {
+          "label": "lobby",
+          "game": "jcca",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcca_prep_03": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lol_cs04": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "ended"
+          ],
+          "n": 1
+        },
+        "lol_ln01": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        },
+        "lol_ln03": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        },
+        "lol_tf01": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lol_tf03": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lol_tf06": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lolm_e044": {
+          "label": "lobby",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "augment"
+          ],
+          "n": 1
+        },
+        "lolm_e237": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lolm_e718": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "lobby"
+          ],
+          "n": 1
+        },
+        "wz_f046": {
+          "label": "ready",
+          "game": "wzry",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        },
+        "wz_f052": {
+          "label": "ready",
+          "game": "wzry",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 2571,
+      "p90_ms": 4376,
+      "p95_ms": 5706,
+      "mean_ms": 2838,
+      "max_ms": 14534,
+      "pass_agree": 117,
+      "both_correct": 106,
+      "one_correct": 22,
+      "none_correct": 19,
+      "cost_total_usd": 0.04924,
+      "cost_per_call": 0.00016748,
+      "cost_per_1k": 0.335,
+      "cost_per_100k": 33.5,
+      "cost_per_correct": 0.00021043,
+      "avg_in_tokens": 737.0,
+      "avg_out_tokens": 94.9,
+      "avg_attempts": 1.02,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 274,
+      "confusion": [
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 7
+        },
+        {
+          "gold": "laning",
+          "pred": "teamfight",
+          "n": 6
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 5
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 5
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 5
+        },
+        {
+          "gold": "champ_select",
+          "pred": "lobby",
+          "n": 3
+        },
+        {
+          "gold": "teamfight",
+          "pred": "laning",
+          "n": 3
+        },
+        {
+          "gold": "ended",
+          "pred": "champ_select",
+          "n": 3
+        },
+        {
+          "gold": "ended",
+          "pred": "loading",
+          "n": 3
+        },
+        {
+          "gold": "carousel",
+          "pred": "preparation",
+          "n": 2
+        },
+        {
+          "gold": "ready",
+          "pred": "loading",
+          "n": 2
+        },
+        {
+          "gold": "loading",
+          "pred": "lobby",
+          "n": 2
+        },
+        {
+          "gold": "ended",
+          "pred": "lobby",
+          "n": 2
+        },
+        {
+          "gold": "lobby",
+          "pred": "preparation",
+          "n": 2
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 1
+        },
+        {
+          "gold": "preparation",
+          "pred": "augment",
+          "n": 1
+        },
+        {
+          "gold": "lobby",
+          "pred": "champ_select",
+          "n": 1
+        },
+        {
+          "gold": "dead",
+          "pred": "shop",
+          "n": 1
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 1
+        },
+        {
+          "gold": "loading",
+          "pred": "shop",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.906,
+      "wrong_conf_mean": 0.828,
+      "ece5": 0.1098,
+      "conf89_error": 25,
+      "rank_acc": 8,
+      "rank_macro": 8
+    },
+    "qwen3.8-flash": {
+      "n": 294,
+      "correct": 257,
+      "acc": 0.8741,
+      "macro_endpoint_acc": 0.8814,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 57,
+          "acc": 0.8382
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 70,
+          "acc": 0.8333
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 56,
+          "acc": 0.9333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 40,
+          "acc": 0.9524
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 34,
+          "acc": 0.85
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 21,
+          "acc": 0.7
+        },
+        "loading": {
+          "n": 16,
+          "correct": 10,
+          "acc": 0.625
+        },
+        "laning": {
+          "n": 34,
+          "correct": 34,
+          "acc": 1.0
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 39,
+          "acc": 0.975
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 2,
+          "acc": 0.1429
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 3,
+          "acc": 0.375
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 15,
+          "acc": 0.8333
+        },
+        "combat": {
+          "n": 16,
+          "correct": 16,
+          "acc": 1.0
+        },
+        "ended": {
+          "n": 22,
+          "correct": 21,
+          "acc": 0.9545
+        }
+      },
+      "errors": {
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_03": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "lobby",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lol_dd01": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "unknown",
+            "unknown"
+          ],
+          "n": 2
+        },
+        "lolm_e067": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e276": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e297": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select",
+            "champ_select"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "ended",
+            "ended"
+          ],
+          "n": 2
+        },
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "lol_tf07": {
+          "label": "teamfight",
+          "game": "lol",
+          "preds": [
+            "laning"
+          ],
+          "n": 1
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready"
+          ],
+          "n": 1
+        },
+        "lolm_e063": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "ready"
+          ],
+          "n": 1
+        },
+        "lolm_e064": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        },
+        "lolm_e239": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        },
+        "lolm_e295": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        },
+        "lolm_e532": {
+          "label": "loading",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 2273,
+      "p90_ms": 3017,
+      "p95_ms": 3497,
+      "mean_ms": 2418,
+      "max_ms": 6762,
+      "pass_agree": 137,
+      "both_correct": 124,
+      "one_correct": 9,
+      "none_correct": 14,
+      "cost_total_usd": 0.025329,
+      "cost_per_call": 8.615e-05,
+      "cost_per_1k": 0.1723,
+      "cost_per_100k": 17.23,
+      "cost_per_correct": 9.856e-05,
+      "avg_in_tokens": 529.6,
+      "avg_out_tokens": 14.3,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 7
+        },
+        {
+          "gold": "champ_select",
+          "pred": "ready",
+          "n": 6
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 4
+        },
+        {
+          "gold": "loading",
+          "pred": "champ_select",
+          "n": 4
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 3
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 3
+        },
+        {
+          "gold": "champ_select",
+          "pred": "lobby",
+          "n": 2
+        },
+        {
+          "gold": "dead",
+          "pred": "ended",
+          "n": 2
+        },
+        {
+          "gold": "loading",
+          "pred": "unknown",
+          "n": 2
+        },
+        {
+          "gold": "carousel",
+          "pred": "preparation",
+          "n": 1
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 1
+        },
+        {
+          "gold": "teamfight",
+          "pred": "laning",
+          "n": 1
+        },
+        {
+          "gold": "ended",
+          "pred": "loading",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.951,
+      "wrong_conf_mean": 0.936,
+      "ece5": 0.0844,
+      "conf89_error": 33,
+      "rank_acc": 2,
+      "rank_macro": 2
+    },
+    "gpt-6-luna": {
+      "n": 294,
+      "correct": 247,
+      "acc": 0.8401,
+      "macro_endpoint_acc": 0.8303,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 52,
+          "acc": 0.7647
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 76,
+          "acc": 0.9048
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 54,
+          "acc": 0.9
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 36,
+          "acc": 0.8571
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 29,
+          "acc": 0.725
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 22,
+          "acc": 0.7333
+        },
+        "loading": {
+          "n": 16,
+          "correct": 14,
+          "acc": 0.875
+        },
+        "laning": {
+          "n": 34,
+          "correct": 23,
+          "acc": 0.6765
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 6,
+          "acc": 0.4286
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 10,
+          "acc": 0.5556
+        },
+        "combat": {
+          "n": 16,
+          "correct": 15,
+          "acc": 0.9375
+        },
+        "ended": {
+          "n": 22,
+          "correct": 21,
+          "acc": 0.9545
+        }
+      },
+      "errors": {
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_01": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs04": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "unknown",
+            "unknown"
+          ],
+          "n": 2
+        },
+        "lol_ln01": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_ln03": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e544": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lolm_e557": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f134": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "jcc_s10": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "jcc_s25": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "jcca_prep_03": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "lolm_e230": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        },
+        "lolm_e718": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "champ_select"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 1121,
+      "p90_ms": 1464,
+      "p95_ms": 1672,
+      "mean_ms": 1201,
+      "max_ms": 3479,
+      "pass_agree": 142,
+      "both_correct": 121,
+      "one_correct": 5,
+      "none_correct": 21,
+      "cost_total_usd": 0.020192,
+      "cost_per_call": 6.868e-05,
+      "cost_per_1k": 0.1374,
+      "cost_per_100k": 13.74,
+      "cost_per_correct": 8.175e-05,
+      "avg_in_tokens": 609.4,
+      "avg_out_tokens": 15.5,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "laning",
+          "pred": "teamfight",
+          "n": 11
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 8
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 8
+        },
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 8
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 4
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 4
+        },
+        {
+          "gold": "loading",
+          "pred": "unknown",
+          "n": 2
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 1
+        },
+        {
+          "gold": "ended",
+          "pred": "champ_select",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.967,
+      "wrong_conf_mean": 0.922,
+      "ece5": 0.1266,
+      "conf89_error": 31,
+      "rank_acc": 5,
+      "rank_macro": 7
+    },
+    "gpt-5.6-luna": {
+      "n": 294,
+      "correct": 230,
+      "acc": 0.7823,
+      "macro_endpoint_acc": 0.775,
+      "per_game": {
+        "lol": {
+          "n": 68,
+          "correct": 54,
+          "acc": 0.7941
+        },
+        "lolm": {
+          "n": 84,
+          "correct": 66,
+          "acc": 0.7857
+        },
+        "wzry": {
+          "n": 60,
+          "correct": 50,
+          "acc": 0.8333
+        },
+        "jcc": {
+          "n": 42,
+          "correct": 32,
+          "acc": 0.7619
+        },
+        "jcca": {
+          "n": 40,
+          "correct": 28,
+          "acc": 0.7
+        }
+      },
+      "per_state": {
+        "lobby": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0
+        },
+        "ready": {
+          "n": 22,
+          "correct": 22,
+          "acc": 1.0
+        },
+        "champ_select": {
+          "n": 30,
+          "correct": 15,
+          "acc": 0.5
+        },
+        "loading": {
+          "n": 16,
+          "correct": 14,
+          "acc": 0.875
+        },
+        "laning": {
+          "n": 34,
+          "correct": 22,
+          "acc": 0.6471
+        },
+        "teamfight": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "shop": {
+          "n": 10,
+          "correct": 10,
+          "acc": 1.0
+        },
+        "dead": {
+          "n": 14,
+          "correct": 5,
+          "acc": 0.3571
+        },
+        "augment": {
+          "n": 40,
+          "correct": 40,
+          "acc": 1.0
+        },
+        "carousel": {
+          "n": 8,
+          "correct": 0,
+          "acc": 0.0
+        },
+        "preparation": {
+          "n": 18,
+          "correct": 5,
+          "acc": 0.2778
+        },
+        "combat": {
+          "n": 16,
+          "correct": 15,
+          "acc": 0.9375
+        },
+        "ended": {
+          "n": 22,
+          "correct": 18,
+          "acc": 0.8182
+        }
+      },
+      "errors": {
+        "jcc_s10": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s14": {
+          "label": "carousel",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s28": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcc_s41": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_01": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_02": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_carousel_03": {
+          "label": "carousel",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_01": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_02": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "jcca_prep_03": {
+          "label": "preparation",
+          "game": "jcca",
+          "preds": [
+            "combat",
+            "combat"
+          ],
+          "n": 2
+        },
+        "lol_cs01": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs02": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs03": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_cs04": {
+          "label": "champ_select",
+          "game": "lol",
+          "preds": [
+            "loading",
+            "loading"
+          ],
+          "n": 2
+        },
+        "lol_dd03": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lol_ld01": {
+          "label": "loading",
+          "game": "lol",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e063": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "augment",
+            "augment"
+          ],
+          "n": 2
+        },
+        "lolm_e064": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "augment",
+            "lobby"
+          ],
+          "n": 2
+        },
+        "lolm_e237": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "ready",
+            "ready"
+          ],
+          "n": 2
+        },
+        "lolm_e278": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "augment",
+            "augment"
+          ],
+          "n": 2
+        },
+        "lolm_e410": {
+          "label": "dead",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "laning"
+          ],
+          "n": 2
+        },
+        "lolm_e544": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lolm_e557": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "lolm_e610": {
+          "label": "laning",
+          "game": "lolm",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f129": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f130": {
+          "label": "dead",
+          "game": "wzry",
+          "preds": [
+            "laning",
+            "laning"
+          ],
+          "n": 2
+        },
+        "wz_f134": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "wz_f140": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight",
+            "teamfight"
+          ],
+          "n": 2
+        },
+        "jcc_s13": {
+          "label": "preparation",
+          "game": "jcc",
+          "preds": [
+            "combat"
+          ],
+          "n": 1
+        },
+        "jcc_s15": {
+          "label": "combat",
+          "game": "jcc",
+          "preds": [
+            "preparation"
+          ],
+          "n": 1
+        },
+        "lol_dd02": {
+          "label": "dead",
+          "game": "lol",
+          "preds": [
+            "shop"
+          ],
+          "n": 1
+        },
+        "lol_ln01": {
+          "label": "laning",
+          "game": "lol",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        },
+        "lolm_e062": {
+          "label": "champ_select",
+          "game": "lolm",
+          "preds": [
+            "augment"
+          ],
+          "n": 1
+        },
+        "lolm_e238": {
+          "label": "ended",
+          "game": "lolm",
+          "preds": [
+            "ready"
+          ],
+          "n": 1
+        },
+        "wz_f124": {
+          "label": "laning",
+          "game": "wzry",
+          "preds": [
+            "teamfight"
+          ],
+          "n": 1
+        },
+        "wz_f165": {
+          "label": "ended",
+          "game": "wzry",
+          "preds": [
+            "loading"
+          ],
+          "n": 1
+        }
+      },
+      "p50_ms": 1163,
+      "p90_ms": 1442,
+      "p95_ms": 1623,
+      "mean_ms": 1215,
+      "max_ms": 2429,
+      "pass_agree": 137,
+      "both_correct": 111,
+      "one_correct": 8,
+      "none_correct": 28,
+      "cost_total_usd": 0.041282,
+      "cost_per_call": 0.00014041,
+      "cost_per_1k": 0.2808,
+      "cost_per_100k": 28.08,
+      "cost_per_correct": 0.00017949,
+      "avg_in_tokens": 609.4,
+      "avg_out_tokens": 15.4,
+      "avg_attempts": 1,
+      "invalid_json": 0,
+      "http_errors": 0,
+      "empty_content": 0,
+      "length_finish": 0,
+      "reasoning_calls": 0,
+      "confusion": [
+        {
+          "gold": "preparation",
+          "pred": "combat",
+          "n": 13
+        },
+        {
+          "gold": "laning",
+          "pred": "teamfight",
+          "n": 12
+        },
+        {
+          "gold": "carousel",
+          "pred": "combat",
+          "n": 8
+        },
+        {
+          "gold": "champ_select",
+          "pred": "loading",
+          "n": 8
+        },
+        {
+          "gold": "champ_select",
+          "pred": "augment",
+          "n": 6
+        },
+        {
+          "gold": "dead",
+          "pred": "teamfight",
+          "n": 5
+        },
+        {
+          "gold": "dead",
+          "pred": "laning",
+          "n": 3
+        },
+        {
+          "gold": "ended",
+          "pred": "ready",
+          "n": 3
+        },
+        {
+          "gold": "loading",
+          "pred": "laning",
+          "n": 2
+        },
+        {
+          "gold": "combat",
+          "pred": "preparation",
+          "n": 1
+        },
+        {
+          "gold": "dead",
+          "pred": "shop",
+          "n": 1
+        },
+        {
+          "gold": "ended",
+          "pred": "loading",
+          "n": 1
+        },
+        {
+          "gold": "champ_select",
+          "pred": "lobby",
+          "n": 1
+        }
+      ],
+      "conf_mean": 0.976,
+      "wrong_conf_mean": 0.954,
+      "ece5": 0.1934,
+      "conf89_error": 61,
+      "rank_acc": 9,
+      "rank_macro": 9
+    }
+  },
+  "ranking_acc": [
+    "kimi-k3.2-flash",
+    "qwen3.8-flash",
+    "mimo-v2.6-flash",
+    "glm-5.3-flash",
+    "gpt-6-luna",
+    "deepseek-v4.1-flash-fast",
+    "deepseek-v4.1-flash",
+    "minimax-m3.1-flash",
+    "gpt-5.6-luna",
+    "hy4-flash"
+  ],
+  "ranking_macro": [
+    "kimi-k3.2-flash",
+    "qwen3.8-flash",
+    "mimo-v2.6-flash",
+    "glm-5.3-flash",
+    "deepseek-v4.1-flash-fast",
+    "deepseek-v4.1-flash",
+    "gpt-6-luna",
+    "minimax-m3.1-flash",
+    "gpt-5.6-luna",
+    "hy4-flash"
+  ],
+  "matrix": {
+    "lol": {
+      "champ_select": {
+        "n": 80,
+        "correct": 34,
+        "acc": 0.425,
+        "n_images": 4
+      },
+      "loading": {
+        "n": 20,
+        "correct": 8,
+        "acc": 0.4,
+        "n_images": 1
+      },
+      "laning": {
+        "n": 120,
+        "correct": 112,
+        "acc": 0.9333,
+        "n_images": 6
+      },
+      "teamfight": {
+        "n": 160,
+        "correct": 138,
+        "acc": 0.8625,
+        "n_images": 8
+      },
+      "shop": {
+        "n": 100,
+        "correct": 100,
+        "acc": 1.0,
+        "n_images": 5
+      },
+      "dead": {
+        "n": 80,
+        "correct": 26,
+        "acc": 0.325,
+        "n_images": 4
+      },
+      "augment": {
+        "n": 120,
+        "correct": 118,
+        "acc": 0.9833,
+        "n_images": 6
+      }
+    },
+    "lolm": {
+      "lobby": {
+        "n": 80,
+        "correct": 79,
+        "acc": 0.9875,
+        "n_images": 4
+      },
+      "ready": {
+        "n": 80,
+        "correct": 80,
+        "acc": 1.0,
+        "n_images": 4
+      },
+      "champ_select": {
+        "n": 120,
+        "correct": 77,
+        "acc": 0.6417,
+        "n_images": 6
+      },
+      "loading": {
+        "n": 80,
+        "correct": 51,
+        "acc": 0.6375,
+        "n_images": 4
+      },
+      "laning": {
+        "n": 100,
+        "correct": 89,
+        "acc": 0.89,
+        "n_images": 5
+      },
+      "teamfight": {
+        "n": 120,
+        "correct": 120,
+        "acc": 1.0,
+        "n_images": 6
+      },
+      "dead": {
+        "n": 20,
+        "correct": 7,
+        "acc": 0.35,
+        "n_images": 1
+      },
+      "augment": {
+        "n": 160,
+        "correct": 160,
+        "acc": 1.0,
+        "n_images": 8
+      },
+      "ended": {
+        "n": 80,
+        "correct": 63,
+        "acc": 0.7875,
+        "n_images": 4
+      }
+    },
+    "wzry": {
+      "lobby": {
+        "n": 60,
+        "correct": 60,
+        "acc": 1.0,
+        "n_images": 3
+      },
+      "ready": {
+        "n": 80,
+        "correct": 77,
+        "acc": 0.9625,
+        "n_images": 4
+      },
+      "champ_select": {
+        "n": 100,
+        "correct": 92,
+        "acc": 0.92,
+        "n_images": 5
+      },
+      "loading": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0,
+        "n_images": 2
+      },
+      "laning": {
+        "n": 120,
+        "correct": 99,
+        "acc": 0.825,
+        "n_images": 6
+      },
+      "teamfight": {
+        "n": 120,
+        "correct": 120,
+        "acc": 1.0,
+        "n_images": 6
+      },
+      "dead": {
+        "n": 40,
+        "correct": 2,
+        "acc": 0.05,
+        "n_images": 2
+      },
+      "ended": {
+        "n": 40,
+        "correct": 28,
+        "acc": 0.7,
+        "n_images": 2
+      }
+    },
+    "jcc": {
+      "lobby": {
+        "n": 60,
+        "correct": 59,
+        "acc": 0.9833,
+        "n_images": 3
+      },
+      "ready": {
+        "n": 20,
+        "correct": 20,
+        "acc": 1.0,
+        "n_images": 1
+      },
+      "augment": {
+        "n": 60,
+        "correct": 60,
+        "acc": 1.0,
+        "n_images": 3
+      },
+      "carousel": {
+        "n": 20,
+        "correct": 6,
+        "acc": 0.3,
+        "n_images": 1
+      },
+      "preparation": {
+        "n": 120,
+        "correct": 97,
+        "acc": 0.8083,
+        "n_images": 6
+      },
+      "combat": {
+        "n": 100,
+        "correct": 77,
+        "acc": 0.77,
+        "n_images": 5
+      },
+      "ended": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0,
+        "n_images": 2
+      }
+    },
+    "jcca": {
+      "lobby": {
+        "n": 40,
+        "correct": 39,
+        "acc": 0.975,
+        "n_images": 2
+      },
+      "ready": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0,
+        "n_images": 2
+      },
+      "loading": {
+        "n": 20,
+        "correct": 20,
+        "acc": 1.0,
+        "n_images": 1
+      },
+      "augment": {
+        "n": 60,
+        "correct": 60,
+        "acc": 1.0,
+        "n_images": 3
+      },
+      "carousel": {
+        "n": 60,
+        "correct": 8,
+        "acc": 0.1333,
+        "n_images": 3
+      },
+      "preparation": {
+        "n": 60,
+        "correct": 28,
+        "acc": 0.4667,
+        "n_images": 3
+      },
+      "combat": {
+        "n": 60,
+        "correct": 59,
+        "acc": 0.9833,
+        "n_images": 3
+      },
+      "ended": {
+        "n": 60,
+        "correct": 60,
+        "acc": 1.0,
+        "n_images": 3
+      }
+    }
+  },
+  "model_state": {
+    "deepseek-v4.1-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 19,
+        "acc": 0.6333
+      },
+      "loading": {
+        "n": 16,
+        "correct": 8,
+        "acc": 0.5
+      },
+      "laning": {
+        "n": 34,
+        "correct": 34,
+        "acc": 1.0
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 34,
+        "acc": 0.85
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 6,
+        "acc": 0.4286
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 16,
+        "acc": 0.8889
+      },
+      "combat": {
+        "n": 16,
+        "correct": 10,
+        "acc": 0.625
+      },
+      "ended": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      }
+    },
+    "deepseek-v4.1-flash-fast": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 18,
+        "acc": 0.6
+      },
+      "loading": {
+        "n": 16,
+        "correct": 11,
+        "acc": 0.6875
+      },
+      "laning": {
+        "n": 34,
+        "correct": 34,
+        "acc": 1.0
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 32,
+        "acc": 0.8
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 7,
+        "acc": 0.5
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 17,
+        "acc": 0.9444
+      },
+      "combat": {
+        "n": 16,
+        "correct": 9,
+        "acc": 0.5625
+      },
+      "ended": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      }
+    },
+    "glm-5.3-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 21,
+        "acc": 0.9545
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 30,
+        "acc": 1.0
+      },
+      "loading": {
+        "n": 16,
+        "correct": 10,
+        "acc": 0.625
+      },
+      "laning": {
+        "n": 34,
+        "correct": 34,
+        "acc": 1.0
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 36,
+        "acc": 0.9
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "augment": {
+        "n": 40,
+        "correct": 38,
+        "acc": 0.95
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 2,
+        "acc": 0.25
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 16,
+        "acc": 0.8889
+      },
+      "combat": {
+        "n": 16,
+        "correct": 12,
+        "acc": 0.75
+      },
+      "ended": {
+        "n": 22,
+        "correct": 21,
+        "acc": 0.9545
+      }
+    },
+    "hy4-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 8,
+        "acc": 0.2667
+      },
+      "loading": {
+        "n": 16,
+        "correct": 10,
+        "acc": 0.625
+      },
+      "laning": {
+        "n": 34,
+        "correct": 28,
+        "acc": 0.8235
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 7,
+        "acc": 0.3889
+      },
+      "combat": {
+        "n": 16,
+        "correct": 16,
+        "acc": 1.0
+      },
+      "ended": {
+        "n": 22,
+        "correct": 10,
+        "acc": 0.4545
+      }
+    },
+    "kimi-k3.2-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 22,
+        "acc": 0.7333
+      },
+      "loading": {
+        "n": 16,
+        "correct": 14,
+        "acc": 0.875
+      },
+      "laning": {
+        "n": 34,
+        "correct": 34,
+        "acc": 1.0
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 8,
+        "acc": 0.5714
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 6,
+        "acc": 0.75
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 14,
+        "acc": 0.7778
+      },
+      "combat": {
+        "n": 16,
+        "correct": 12,
+        "acc": 0.75
+      },
+      "ended": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      }
+    },
+    "mimo-v2.6-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 24,
+        "acc": 0.8
+      },
+      "loading": {
+        "n": 16,
+        "correct": 16,
+        "acc": 1.0
+      },
+      "laning": {
+        "n": 34,
+        "correct": 29,
+        "acc": 0.8529
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 2,
+        "acc": 0.25
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 14,
+        "acc": 0.7778
+      },
+      "combat": {
+        "n": 16,
+        "correct": 16,
+        "acc": 1.0
+      },
+      "ended": {
+        "n": 22,
+        "correct": 20,
+        "acc": 0.9091
+      }
+    },
+    "minimax-m3.1-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 21,
+        "acc": 0.875
+      },
+      "ready": {
+        "n": 22,
+        "correct": 20,
+        "acc": 0.9091
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 24,
+        "acc": 0.8
+      },
+      "loading": {
+        "n": 16,
+        "correct": 12,
+        "acc": 0.75
+      },
+      "laning": {
+        "n": 34,
+        "correct": 28,
+        "acc": 0.8235
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 37,
+        "acc": 0.925
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 1,
+        "acc": 0.0714
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 1,
+        "acc": 0.125
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 11,
+        "acc": 0.6111
+      },
+      "combat": {
+        "n": 16,
+        "correct": 15,
+        "acc": 0.9375
+      },
+      "ended": {
+        "n": 22,
+        "correct": 14,
+        "acc": 0.6364
+      }
+    },
+    "qwen3.8-flash": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 21,
+        "acc": 0.7
+      },
+      "loading": {
+        "n": 16,
+        "correct": 10,
+        "acc": 0.625
+      },
+      "laning": {
+        "n": 34,
+        "correct": 34,
+        "acc": 1.0
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 39,
+        "acc": 0.975
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 2,
+        "acc": 0.1429
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 3,
+        "acc": 0.375
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 15,
+        "acc": 0.8333
+      },
+      "combat": {
+        "n": 16,
+        "correct": 16,
+        "acc": 1.0
+      },
+      "ended": {
+        "n": 22,
+        "correct": 21,
+        "acc": 0.9545
+      }
+    },
+    "gpt-6-luna": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 22,
+        "acc": 0.7333
+      },
+      "loading": {
+        "n": 16,
+        "correct": 14,
+        "acc": 0.875
+      },
+      "laning": {
+        "n": 34,
+        "correct": 23,
+        "acc": 0.6765
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 6,
+        "acc": 0.4286
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 10,
+        "acc": 0.5556
+      },
+      "combat": {
+        "n": 16,
+        "correct": 15,
+        "acc": 0.9375
+      },
+      "ended": {
+        "n": 22,
+        "correct": 21,
+        "acc": 0.9545
+      }
+    },
+    "gpt-5.6-luna": {
+      "lobby": {
+        "n": 24,
+        "correct": 24,
+        "acc": 1.0
+      },
+      "ready": {
+        "n": 22,
+        "correct": 22,
+        "acc": 1.0
+      },
+      "champ_select": {
+        "n": 30,
+        "correct": 15,
+        "acc": 0.5
+      },
+      "loading": {
+        "n": 16,
+        "correct": 14,
+        "acc": 0.875
+      },
+      "laning": {
+        "n": 34,
+        "correct": 22,
+        "acc": 0.6471
+      },
+      "teamfight": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "shop": {
+        "n": 10,
+        "correct": 10,
+        "acc": 1.0
+      },
+      "dead": {
+        "n": 14,
+        "correct": 5,
+        "acc": 0.3571
+      },
+      "augment": {
+        "n": 40,
+        "correct": 40,
+        "acc": 1.0
+      },
+      "carousel": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0
+      },
+      "preparation": {
+        "n": 18,
+        "correct": 5,
+        "acc": 0.2778
+      },
+      "combat": {
+        "n": 16,
+        "correct": 15,
+        "acc": 0.9375
+      },
+      "ended": {
+        "n": 22,
+        "correct": 18,
+        "acc": 0.8182
+      }
+    }
+  },
+  "best_by_game": {
+    "lol": [
+      "hy4-flash",
+      "qwen3.8-flash",
+      "glm-5.3-flash",
+      "gpt-5.6-luna",
+      "kimi-k3.2-flash",
+      "deepseek-v4.1-flash",
+      "mimo-v2.6-flash",
+      "gpt-6-luna",
+      "deepseek-v4.1-flash-fast",
+      "minimax-m3.1-flash"
+    ],
+    "lolm": [
+      "kimi-k3.2-flash",
+      "mimo-v2.6-flash",
+      "glm-5.3-flash",
+      "gpt-6-luna",
+      "deepseek-v4.1-flash-fast",
+      "minimax-m3.1-flash",
+      "deepseek-v4.1-flash",
+      "qwen3.8-flash",
+      "gpt-5.6-luna",
+      "hy4-flash"
+    ],
+    "wzry": [
+      "kimi-k3.2-flash",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-fast",
+      "qwen3.8-flash",
+      "glm-5.3-flash",
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "mimo-v2.6-flash",
+      "minimax-m3.1-flash",
+      "hy4-flash"
+    ],
+    "jcc": [
+      "mimo-v2.6-flash",
+      "qwen3.8-flash",
+      "kimi-k3.2-flash",
+      "minimax-m3.1-flash",
+      "glm-5.3-flash",
+      "gpt-6-luna",
+      "hy4-flash",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-fast",
+      "gpt-5.6-luna"
+    ],
+    "jcca": [
+      "kimi-k3.2-flash",
+      "glm-5.3-flash",
+      "qwen3.8-flash",
+      "deepseek-v4.1-flash",
+      "deepseek-v4.1-flash-fast",
+      "mimo-v2.6-flash",
+      "gpt-6-luna",
+      "gpt-5.6-luna",
+      "hy4-flash",
+      "minimax-m3.1-flash"
+    ]
+  },
+  "best_by_state": {
+    "lobby": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        1.0
+      ],
+      [
+        "gpt-6-luna",
+        1.0
+      ],
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.875
+      ]
+    ],
+    "ready": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        1.0
+      ],
+      [
+        "gpt-6-luna",
+        1.0
+      ],
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        0.9545
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.9091
+      ]
+    ],
+    "champ_select": [
+      [
+        "glm-5.3-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.8
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.8
+      ],
+      [
+        "gpt-6-luna",
+        0.7333
+      ],
+      [
+        "kimi-k3.2-flash",
+        0.7333
+      ],
+      [
+        "qwen3.8-flash",
+        0.7
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.6333
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.6
+      ],
+      [
+        "gpt-5.6-luna",
+        0.5
+      ],
+      [
+        "hy4-flash",
+        0.2667
+      ]
+    ],
+    "loading": [
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        0.875
+      ],
+      [
+        "gpt-6-luna",
+        0.875
+      ],
+      [
+        "kimi-k3.2-flash",
+        0.875
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.75
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.6875
+      ],
+      [
+        "glm-5.3-flash",
+        0.625
+      ],
+      [
+        "hy4-flash",
+        0.625
+      ],
+      [
+        "qwen3.8-flash",
+        0.625
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.5
+      ]
+    ],
+    "laning": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.8529
+      ],
+      [
+        "hy4-flash",
+        0.8235
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.8235
+      ],
+      [
+        "gpt-6-luna",
+        0.6765
+      ],
+      [
+        "gpt-5.6-luna",
+        0.6471
+      ]
+    ],
+    "teamfight": [
+      [
+        "gpt-5.6-luna",
+        1.0
+      ],
+      [
+        "gpt-6-luna",
+        1.0
+      ],
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        0.975
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.925
+      ],
+      [
+        "glm-5.3-flash",
+        0.9
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.85
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.8
+      ]
+    ],
+    "shop": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        1.0
+      ],
+      [
+        "gpt-6-luna",
+        1.0
+      ],
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "minimax-m3.1-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ]
+    ],
+    "dead": [
+      [
+        "kimi-k3.2-flash",
+        0.5714
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.5
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.4286
+      ],
+      [
+        "gpt-6-luna",
+        0.4286
+      ],
+      [
+        "gpt-5.6-luna",
+        0.3571
+      ],
+      [
+        "qwen3.8-flash",
+        0.1429
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.0714
+      ],
+      [
+        "glm-5.3-flash",
+        0.0
+      ],
+      [
+        "hy4-flash",
+        0.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.0
+      ]
+    ],
+    "augment": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        1.0
+      ],
+      [
+        "gpt-6-luna",
+        1.0
+      ],
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "minimax-m3.1-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        0.95
+      ]
+    ],
+    "carousel": [
+      [
+        "kimi-k3.2-flash",
+        0.75
+      ],
+      [
+        "qwen3.8-flash",
+        0.375
+      ],
+      [
+        "glm-5.3-flash",
+        0.25
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.25
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.125
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.0
+      ],
+      [
+        "gpt-5.6-luna",
+        0.0
+      ],
+      [
+        "gpt-6-luna",
+        0.0
+      ],
+      [
+        "hy4-flash",
+        0.0
+      ]
+    ],
+    "preparation": [
+      [
+        "deepseek-v4.1-flash-fast",
+        0.9444
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.8889
+      ],
+      [
+        "glm-5.3-flash",
+        0.8889
+      ],
+      [
+        "qwen3.8-flash",
+        0.8333
+      ],
+      [
+        "kimi-k3.2-flash",
+        0.7778
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.7778
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.6111
+      ],
+      [
+        "gpt-6-luna",
+        0.5556
+      ],
+      [
+        "hy4-flash",
+        0.3889
+      ],
+      [
+        "gpt-5.6-luna",
+        0.2778
+      ]
+    ],
+    "combat": [
+      [
+        "hy4-flash",
+        1.0
+      ],
+      [
+        "mimo-v2.6-flash",
+        1.0
+      ],
+      [
+        "qwen3.8-flash",
+        1.0
+      ],
+      [
+        "gpt-5.6-luna",
+        0.9375
+      ],
+      [
+        "gpt-6-luna",
+        0.9375
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.9375
+      ],
+      [
+        "glm-5.3-flash",
+        0.75
+      ],
+      [
+        "kimi-k3.2-flash",
+        0.75
+      ],
+      [
+        "deepseek-v4.1-flash",
+        0.625
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        0.5625
+      ]
+    ],
+    "ended": [
+      [
+        "deepseek-v4.1-flash",
+        1.0
+      ],
+      [
+        "deepseek-v4.1-flash-fast",
+        1.0
+      ],
+      [
+        "kimi-k3.2-flash",
+        1.0
+      ],
+      [
+        "glm-5.3-flash",
+        0.9545
+      ],
+      [
+        "gpt-6-luna",
+        0.9545
+      ],
+      [
+        "qwen3.8-flash",
+        0.9545
+      ],
+      [
+        "mimo-v2.6-flash",
+        0.9091
+      ],
+      [
+        "gpt-5.6-luna",
+        0.8182
+      ],
+      [
+        "minimax-m3.1-flash",
+        0.6364
+      ],
+      [
+        "hy4-flash",
+        0.4545
+      ]
+    ]
+  },
+  "hard_images": [
+    {
+      "id": "jcca_carousel_03",
+      "label": "carousel",
+      "game": "jcca",
+      "n": 20,
+      "ok": 0,
+      "acc": 0.0,
+      "pred_counts": {
+        "preparation": 6,
+        "combat": 14
+      }
+    },
+    {
+      "id": "wz_f130",
+      "label": "dead",
+      "game": "wzry",
+      "n": 20,
+      "ok": 0,
+      "acc": 0.0,
+      "pred_counts": {
+        "laning": 9,
+        "ended": 8,
+        "shop": 3
+      }
+    },
+    {
+      "id": "wz_f129",
+      "label": "dead",
+      "game": "wzry",
+      "n": 20,
+      "ok": 2,
+      "acc": 0.1,
+      "pred_counts": {
+        "laning": 6,
+        "teamfight": 12,
+        "dead": 2
+      }
+    },
+    {
+      "id": "lol_dd02",
+      "label": "dead",
+      "game": "lol",
+      "n": 20,
+      "ok": 3,
+      "acc": 0.15,
+      "pred_counts": {
+        "laning": 7,
+        "shop": 5,
+        "dead": 3,
+        "teamfight": 3,
+        "augment": 2
+      }
+    },
+    {
+      "id": "jcca_carousel_01",
+      "label": "carousel",
+      "game": "jcca",
+      "n": 20,
+      "ok": 4,
+      "acc": 0.2,
+      "pred_counts": {
+        "combat": 15,
+        "carousel": 4,
+        "preparation": 1
+      }
+    },
+    {
+      "id": "jcca_carousel_02",
+      "label": "carousel",
+      "game": "jcca",
+      "n": 20,
+      "ok": 4,
+      "acc": 0.2,
+      "pred_counts": {
+        "combat": 15,
+        "carousel": 4,
+        "preparation": 1
+      }
+    },
+    {
+      "id": "jcca_prep_02",
+      "label": "preparation",
+      "game": "jcca",
+      "n": 20,
+      "ok": 4,
+      "acc": 0.2,
+      "pred_counts": {
+        "combat": 14,
+        "preparation": 4,
+        "augment": 1,
+        "carousel": 1
+      }
+    },
+    {
+      "id": "lol_cs02",
+      "label": "champ_select",
+      "game": "lol",
+      "n": 20,
+      "ok": 4,
+      "acc": 0.2,
+      "pred_counts": {
+        "loading": 12,
+        "champ_select": 4,
+        "lobby": 4
+      }
+    },
+    {
+      "id": "lol_dd03",
+      "label": "dead",
+      "game": "lol",
+      "n": 20,
+      "ok": 4,
+      "acc": 0.2,
+      "pred_counts": {
+        "dead": 4,
+        "teamfight": 9,
+        "laning": 7
+      }
+    },
+    {
+      "id": "jcc_s14",
+      "label": "carousel",
+      "game": "jcc",
+      "n": 20,
+      "ok": 6,
+      "acc": 0.3,
+      "pred_counts": {
+        "preparation": 4,
+        "combat": 10,
+        "carousel": 6
+      }
+    },
+    {
+      "id": "lol_dd01",
+      "label": "dead",
+      "game": "lol",
+      "n": 20,
+      "ok": 7,
+      "acc": 0.35,
+      "pred_counts": {
+        "laning": 13,
+        "dead": 7
+      }
+    },
+    {
+      "id": "lolm_e410",
+      "label": "dead",
+      "game": "lolm",
+      "n": 20,
+      "ok": 7,
+      "acc": 0.35,
+      "pred_counts": {
+        "dead": 7,
+        "laning": 12,
+        "teamfight": 1
+      }
+    },
+    {
+      "id": "lol_ld01",
+      "label": "loading",
+      "game": "lol",
+      "n": 20,
+      "ok": 8,
+      "acc": 0.4,
+      "pred_counts": {
+        "unknown": 9,
+        "loading": 8,
+        "laning": 3
+      }
+    },
+    {
+      "id": "lol_cs03",
+      "label": "champ_select",
+      "game": "lol",
+      "n": 20,
+      "ok": 9,
+      "acc": 0.45,
+      "pred_counts": {
+        "champ_select": 9,
+        "loading": 8,
+        "ready": 2,
+        "lobby": 1
+      }
+    },
+    {
+      "id": "jcc_s28",
+      "label": "preparation",
+      "game": "jcc",
+      "n": 20,
+      "ok": 10,
+      "acc": 0.5,
+      "pred_counts": {
+        "preparation": 10,
+        "combat": 10
+      }
+    },
+    {
+      "id": "lol_cs01",
+      "label": "champ_select",
+      "game": "lol",
+      "n": 20,
+      "ok": 10,
+      "acc": 0.5,
+      "pred_counts": {
+        "champ_select": 10,
+        "loading": 10
+      }
+    },
+    {
+      "id": "lolm_e295",
+      "label": "loading",
+      "game": "lolm",
+      "n": 20,
+      "ok": 10,
+      "acc": 0.5,
+      "pred_counts": {
+        "champ_select": 10,
+        "loading": 10
+      }
+    },
+    {
+      "id": "lolm_e297",
+      "label": "loading",
+      "game": "lolm",
+      "n": 20,
+      "ok": 10,
+      "acc": 0.5,
+      "pred_counts": {
+        "champ_select": 8,
+        "loading": 10,
+        "lobby": 2
+      }
+    },
+    {
+      "id": "wz_f134",
+      "label": "laning",
+      "game": "wzry",
+      "n": 20,
+      "ok": 10,
+      "acc": 0.5,
+      "pred_counts": {
+        "laning": 10,
+        "teamfight": 10
+      }
+    },
+    {
+      "id": "lol_cs04",
+      "label": "champ_select",
+      "game": "lol",
+      "n": 20,
+      "ok": 11,
+      "acc": 0.55,
+      "pred_counts": {
+        "loading": 8,
+        "champ_select": 11,
+        "ended": 1
+      }
+    },
+    {
+      "id": "lolm_e062",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 11,
+      "acc": 0.55,
+      "pred_counts": {
+        "lobby": 4,
+        "champ_select": 11,
+        "ready": 3,
+        "augment": 2
+      }
+    },
+    {
+      "id": "lolm_e532",
+      "label": "loading",
+      "game": "lolm",
+      "n": 20,
+      "ok": 11,
+      "acc": 0.55,
+      "pred_counts": {
+        "loading": 11,
+        "champ_select": 7,
+        "lobby": 1,
+        "shop": 1
+      }
+    },
+    {
+      "id": "jcca_prep_01",
+      "label": "preparation",
+      "game": "jcca",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "preparation": 12,
+        "combat": 8
+      }
+    },
+    {
+      "id": "jcca_prep_03",
+      "label": "preparation",
+      "game": "jcca",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "preparation": 12,
+        "combat": 8
+      }
+    },
+    {
+      "id": "lol_dd04",
+      "label": "dead",
+      "game": "lol",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "dead": 12,
+        "laning": 7,
+        "shop": 1
+      }
+    },
+    {
+      "id": "lolm_e064",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "lobby": 4,
+        "champ_select": 12,
+        "augment": 1,
+        "loading": 1,
+        "ready": 2
+      }
+    },
+    {
+      "id": "lolm_e276",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "lobby": 4,
+        "champ_select": 12,
+        "ready": 4
+      }
+    },
+    {
+      "id": "wz_f165",
+      "label": "ended",
+      "game": "wzry",
+      "n": 20,
+      "ok": 12,
+      "acc": 0.6,
+      "pred_counts": {
+        "ended": 12,
+        "champ_select": 3,
+        "loading": 5
+      }
+    },
+    {
+      "id": "jcc_s25",
+      "label": "combat",
+      "game": "jcc",
+      "n": 20,
+      "ok": 13,
+      "acc": 0.65,
+      "pred_counts": {
+        "preparation": 7,
+        "combat": 13
+      }
+    },
+    {
+      "id": "lol_tf07",
+      "label": "teamfight",
+      "game": "lol",
+      "n": 20,
+      "ok": 13,
+      "acc": 0.65,
+      "pred_counts": {
+        "laning": 7,
+        "teamfight": 13
+      }
+    },
+    {
+      "id": "lolm_e063",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 13,
+      "acc": 0.65,
+      "pred_counts": {
+        "lobby": 2,
+        "champ_select": 13,
+        "augment": 2,
+        "ready": 3
+      }
+    },
+    {
+      "id": "jcc_s10",
+      "label": "preparation",
+      "game": "jcc",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "preparation": 14,
+        "combat": 6
+      }
+    },
+    {
+      "id": "jcc_s20",
+      "label": "combat",
+      "game": "jcc",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "combat": 14,
+        "preparation": 6
+      }
+    },
+    {
+      "id": "jcc_s29",
+      "label": "combat",
+      "game": "jcc",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "preparation": 6,
+        "combat": 14
+      }
+    },
+    {
+      "id": "jcc_s41",
+      "label": "preparation",
+      "game": "jcc",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "preparation": 14,
+        "combat": 6
+      }
+    },
+    {
+      "id": "lolm_e278",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "lobby": 2,
+        "champ_select": 14,
+        "augment": 2,
+        "ready": 2
+      }
+    },
+    {
+      "id": "wz_f140",
+      "label": "laning",
+      "game": "wzry",
+      "n": 20,
+      "ok": 14,
+      "acc": 0.7,
+      "pred_counts": {
+        "laning": 14,
+        "teamfight": 6
+      }
+    },
+    {
+      "id": "lol_tf06",
+      "label": "teamfight",
+      "game": "lol",
+      "n": 20,
+      "ok": 15,
+      "acc": 0.75,
+      "pred_counts": {
+        "laning": 5,
+        "teamfight": 15
+      }
+    },
+    {
+      "id": "lolm_e067",
+      "label": "champ_select",
+      "game": "lolm",
+      "n": 20,
+      "ok": 15,
+      "acc": 0.75,
+      "pred_counts": {
+        "champ_select": 15,
+        "lobby": 1,
+        "ended": 2,
+        "ready": 2
+      }
+    },
+    {
+      "id": "lolm_e237",
+      "label": "ended",
+      "game": "lolm",
+      "n": 20,
+      "ok": 15,
+      "acc": 0.75,
+      "pred_counts": {
+        "ended": 15,
+        "ready": 4,
+        "champ_select": 1
+      }
+    }
+  ],
+  "r3_reference": {
+    "deepseek-v4.1-flash": {
+      "r3_acc": 0.8639,
+      "r3_macro": 0.8649,
+      "r3_per_game": {
+        "lol": 0.7794,
+        "lolm": 0.881,
+        "wzry": 0.9333,
+        "jcc": 0.881,
+        "jcca": 0.85
+      },
+      "note": "R3 OpenCode Go"
+    },
+    "deepseek-v4.1-flash-fast": {
+      "r3_acc": 0.8401,
+      "r3_macro": 0.8374,
+      "r3_per_game": {
+        "lol": 0.75,
+        "lolm": 0.869,
+        "wzry": 0.9333,
+        "jcc": 0.8095,
+        "jcca": 0.825
+      },
+      "note": "R3 OpenCode Go"
+    },
+    "qwen3.8-flash": {
+      "r3_acc": 0.8741,
+      "r3_macro": 0.8809,
+      "r3_per_game": {
+        "lol": 0.8235,
+        "lolm": 0.8452,
+        "wzry": 0.9333,
+        "jcc": 0.9524,
+        "jcca": 0.85
+      },
+      "note": "R3 DashScope provider"
+    }
+  },
+  "model_configs": {
+    "deepseek-v4.1-flash": {
+      "model": "deepseek-v4.1-flash",
+      "in_price": 0.15,
+      "out_price": 0.6,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reasoning_mode": "thinking disabled",
+      "family": "flash"
+    },
+    "deepseek-v4.1-flash-fast": {
+      "model": "deepseek-v4.1-flash-fast",
+      "in_price": 0.3,
+      "out_price": 1.2,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reasoning_mode": "thinking disabled",
+      "family": "flash"
+    },
+    "glm-5.3-flash": {
+      "model": "glm-5.3-flash",
+      "in_price": 0.15,
+      "out_price": 0.5,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reasoning_mode": "thinking disabled",
+      "family": "flash"
+    },
+    "hy4-flash": {
+      "model": "hy4-flash",
+      "in_price": 0.07,
+      "out_price": 0.281,
+      "temperature": 0.0,
+      "extra": {
+        "reasoning_effort": "none"
+      },
+      "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)",
+      "family": "flash"
+    },
+    "kimi-k3.2-flash": {
+      "model": "kimi-k3.2-flash",
+      "in_price": 0.3,
+      "out_price": 1.2,
+      "temperature": 0.6,
+      "extra": {
+        "reasoning_effort": "none"
+      },
+      "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)",
+      "family": "flash"
+    },
+    "mimo-v2.6-flash": {
+      "model": "mimo-v2.6-flash",
+      "in_price": 0.14,
+      "out_price": 0.28,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": "none"
+      },
+      "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)",
+      "family": "flash"
+    },
+    "minimax-m3.1-flash": {
+      "model": "minimax-m3.1-flash",
+      "in_price": 0.15,
+      "out_price": 0.6,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)",
+      "family": "flash"
+    },
+    "qwen3.8-flash": {
+      "model": "qwen3.8-flash",
+      "in_price": 0.15,
+      "out_price": 0.47,
+      "temperature": 0.0,
+      "extra": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reasoning_mode": "thinking disabled",
+      "family": "flash"
+    },
+    "gpt-6-luna": {
+      "model": "gpt-6-luna",
+      "in_price": 0.1,
+      "out_price": 0.5,
+      "temperature": 0.0,
+      "extra": {
+        "reasoning_effort": "none"
+      },
+      "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+      "family": "gpt-luna"
+    },
+    "gpt-5.6-luna": {
+      "model": "gpt-5.6-luna",
+      "in_price": 0.2,
+      "out_price": 1.2,
+      "temperature": 0.0,
+      "extra": {
+        "reasoning_effort": "none"
+      },
+      "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+      "family": "gpt-luna"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-12-25T13:35:00Z",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+  "catalog_endpoint": "https://opencode.ai/zen/go/v1/models",
+  "catalog_count": 42,
+  "included": [
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
+    "glm-5.3-flash",
+    "hy4-flash",
+    "kimi-k3.2-flash",
+    "mimo-v2.6-flash",
+    "minimax-m3.1-flash",
+    "qwen3.8-flash",
+    "gpt-6-luna",
+    "gpt-5.6-luna"
+  ],
+  "excluded": [
+    {
+      "model": "gpt-6-luna-decision",
+      "reason": "HTTP 403 RegionError: This model is not available in your country (all probe variants)"
+    },
+    {
+      "model": "glm-5.3-fast",
+      "reason": "not a flash model; catalog modalities.input = ['text'] only (cannot do screenshot task)"
+    },
+    {
+      "model": "kimi-k3.1-pro-fast",
+      "reason": "not a flash model (fast-only pro tier; not in requested 'flash' set)"
+    },
+    {
+      "model": "qwen3.7-flash",
+      "reason": "not present in OpenCode Go catalog (previously evaluated via DashScope in R3; DashScope temporarily closed)"
+    }
+  ],
+  "model_quirks_observed_in_probe": {
+    "hy4-flash": "thinking:{type:'disabled'} yields empty content / finish_reason=length; reasoning_effort:'none' works",
+    "kimi-k3.2-flash": "temperature must be 0.6 (0 rejected); reasoning_effort:'none' works",
+    "gpt-6-luna": "thinking field rejected by openai-responses; reasoning_effort:'none' works",
+    "gpt-5.6-luna": "thinking field rejected by openai-responses; reasoning_effort:'none' works",
+    "minimax-m3.1-flash": "still emits reasoning_content with thinking disabled; 274/294 calls had reasoning_content",
+    "mimo-v2.6-flash": "thinking disabled alone can leave hidden reasoning (8-15s); adding reasoning_effort:'none' removes it",
+    "qwen3.8-flash": "thinking:{type:'disabled'} works",
+    "deepseek-v4.1-flash": "thinking:{type:'disabled'} works",
+    "deepseek-v4.1-flash-fast": "thinking:{type:'disabled'} works",
+    "glm-5.3-flash": "thinking:{type:'disabled'} works"
+  }
+}

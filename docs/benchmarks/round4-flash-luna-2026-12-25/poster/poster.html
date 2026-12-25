@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>游戏理解能力评测 · Round 04 · 海报</title>
+<style>
+:root{--ink:#0b1322;--paper:#f5f1e7;--gold:#d8bc84;--gold2:#ad874a;--teal:#22b3a0;--muted:#aeb9c8;--luna:#a88bdc}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0b1322}
+.poster{width:1200px;height:1800px;position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% 4%,rgba(34,179,160,.25),transparent 64%),
+  radial-gradient(720px 420px at 2% 30%,rgba(173,135,74,.22),transparent 64%),
+  linear-gradient(145deg,#08101d 0%,#111d31 58%,#0b1525 100%);
+  color:#f8f3e8;padding:52px 64px 40px;display:flex;flex-direction:column;gap:22px;font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.poster:before{content:"";position:absolute;inset:0;opacity:.24;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 86%);pointer-events:none}
+.poster>*{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.brand{display:flex;align-items:center;gap:13px;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:700;letter-spacing:.1em;font-size:22px}
+.brand i{width:12px;height:12px;background:var(--gold);display:inline-block;transform:rotate(45deg);box-shadow:0 0 0 5px rgba(216,188,132,.12)}
+.topbar .meta{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;letter-spacing:.14em;color:#b8c3d2;text-align:right;line-height:1.7}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;letter-spacing:.18em;color:var(--gold);display:flex;align-items:center;gap:12px;margin-top:4px}
+.eyebrow:before{content:"";width:36px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:700;font-size:86px;line-height:1.16;letter-spacing:.01em;margin:0;color:#fff8ea}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{font-size:21px;line-height:1.7;color:#c7d1df;margin:0;max-width:960px}
+.lede b{color:#fff4df;font-weight:600}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:stretch;margin-top:2px}
+.hero-main{border:1px solid rgba(255,255,255,.16);background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-radius:18px;padding:22px 28px 20px;position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-main .k{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.hero-main .big{font-family:"Noto Serif SC","Songti SC",serif;font-size:154px;font-weight:700;line-height:1;color:#fff8ea;letter-spacing:-.02em;margin:8px 0 2px}
+.hero-main .big small{font-family:"Inter","Noto Sans SC",sans-serif;font-size:24px;color:var(--gold);font-weight:500;margin-left:10px;letter-spacing:0}
+.hero-main .who{font-size:24px;font-weight:700;color:#fff8ea;margin-top:2px}
+.hero-main .who span{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;font-weight:400;color:#9dabbf;margin-left:8px}
+.hero-main .d{font-size:13px;color:#b9c5d5;line-height:1.75;margin-top:8px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hs{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);border-radius:14px;padding:15px 17px;display:flex;flex-direction:column;justify-content:center}
+.hs .n{font-family:"Noto Serif SC","Songti SC",serif;font-size:40px;font-weight:700;color:#fff8ea;line-height:1.15}
+.hs .t{font-size:12px;color:#aeb9c8;margin-top:4px;line-height:1.5}
+.hs .t b{color:#e8dfcb;font-weight:600}
+.board{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch}
+.board-main{border:1px solid rgba(255,255,255,.14);background:rgba(9,16,29,.55);border-radius:16px;padding:16px 20px 14px}
+.bt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.bt .title{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;font-weight:700;color:#fff8ea}
+.bt .sub{font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;color:#9dabbf;letter-spacing:.06em}
+.row{display:grid;grid-template-columns:34px 195px 1fr 66px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row .r{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:#8795a9}
+.row .r.top{color:var(--gold);font-weight:700}
+.row .m{font-size:14px;font-weight:600;color:#eef3fa;white-space:nowrap}
+.row .m small{font-family:"JetBrains Mono",Consolas,monospace;font-size:9px;font-weight:400;color:#8795a9;margin-left:5px}
+.row .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.11);overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0f7b6e,#32c0ae)}
+.row.luna .bar i{background:linear-gradient(90deg,#6b4aa4,#b396e8)}
+.row .v{font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;font-weight:700;text-align:right;color:#fff8ea}
+.row.luna .v{color:#d9c7fb}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .card{flex:1;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 18px;background:linear-gradient(155deg,rgba(255,255,255,.065),rgba(255,255,255,.02));display:flex;flex-direction:column;justify-content:center}
+.side .card .tag{font-family:"JetBrains Mono",Consolas,monospace;font-size:9.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.side .card .h{font-size:16px;font-weight:700;color:#fff8ea;line-height:1.4}
+.side .card .h em{font-style:normal;color:var(--gold)}
+.side .card .d{font-size:12px;color:#aeb9c8;line-height:1.65;margin-top:5px}
+.side .card.luna-card{background:linear-gradient(155deg,rgba(107,74,164,.30),rgba(255,255,255,.03))}
+.side .card.warn{background:linear-gradient(155deg,rgba(180,72,62,.23),rgba(255,255,255,.03))}
+.winners{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.win{border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:9px 12px 10px;background:rgba(255,255,255,.04)}
+.win .g{font-family:"JetBrains Mono",Consolas,monospace;font-size:8.5px;letter-spacing:.1em;color:#9dabbf;text-transform:uppercase}
+.win .w{font-size:12.5px;font-weight:700;color:#eef3fa;margin:2px 0 1px;white-space:nowrap}
+.win .v{font-family:"Noto Serif SC","Songti SC",serif;font-size:25px;font-weight:700;color:var(--gold);line-height:1.15}
+.qr-card{margin-top:auto;background:#f6f1e6;color:#101827;border-radius:20px;padding:18px 24px;display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center;box-shadow:0 22px 55px rgba(0,0,0,.28)}
+.qr-box{background:#fff;border-radius:12px;padding:10px;width:210px;height:210px;display:flex;align-items:center;justify-content:center}
+.qr-box svg{width:100%;height:100%;display:block}
+.qr-copy .k{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;color:#0d6e64;text-transform:uppercase;margin-bottom:5px}
+.qr-copy h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;margin:0 0 5px;color:#111827;letter-spacing:.01em}
+.qr-copy p{margin:0 0 9px;font-size:13.5px;line-height:1.65;color:#4a5567}
+.qr-copy .url{font-family:"JetBrains Mono",Consolas,monospace;font-size:14.5px;font-weight:700;color:#0d6e64;word-break:break-all;line-height:1.45}
+.qr-copy .path{font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;color:#6b7484;margin-top:4px;line-height:1.55}
+.qr-copy .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.qr-copy .pill{font-size:10.5px;background:#e8e1d1;color:#3d4655;border-radius:99px;padding:3px 9px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#8795a9;font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;letter-spacing:.03em;padding-top:2px}
+.foot b{color:#d8bc84;font-weight:600}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="topbar">
+    <div class="brand"><i></i>金宝 · JINBAO.AI</div>
+    <div class="meta">GAME UNDERSTANDING BENCHMARK<br>ROUND 04 / 2026.12.25</div>
+  </div>
+  <div class="eyebrow">游戏理解能力评测 · 对外发布版</div>
+  <h1>游戏理解，<br><em>谁更懂这一局？</em></h1>
+  <p class="lede"><b>OpenCode Go 全部 8 个 Flash 模型 × GPT-Luna 两档</b>，沿用 Round-3 的四游戏五端细粒度画面状态理解评测：<b>147 帧、13 种状态、2 轮、2,940 次计分调用</b>。</p>
+
+  <div class="hero">
+    <div class="hero-main">
+      <div class="k">TOP MODEL · OVERALL ACCURACY</div>
+      <div class="big">91.2<small>%</small></div>
+      <div class="who">Kimi K3.2 Flash <span>总榜第一</span></div>
+      <div class="d">五端宏平均 <b>90.3%</b> · LOLM <b>100%</b>（84/84）· 王者 <b>96.7%</b><br>比 Qwen3.8 / MiMo 高 3.8pt；但 LoL 79.4%，不是每个端都第一。</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="n">147</div><div class="t"><b>帧</b> · 5 端 · 13 状态</div></div>
+      <div class="hs"><div class="n">2,940</div><div class="t"><b>次计分调用</b> · 0 无效 JSON</div></div>
+      <div class="hs"><div class="n">84.0%</div><div class="t"><b>GPT-6 Luna</b> · 总榜第 5</div></div>
+      <div class="hs"><div class="n">868<span style="font-size:19px">ms</span></div><div class="t"><b>GLM-5.3</b> · 第一梯队最快 p50</div></div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="board-main">
+      <div class="bt"><div class="title">总榜 · Top 4 + GPT-Luna</div><div class="sub">147 帧 × 2 轮 / 模型 · 并发负载下</div></div>
+      <div class="row"><div class="r top">01</div><div class="m">Kimi K3.2 Flash<small>kimi-k3.2-flash</small></div><div class="bar"><i style="width:91.2%"></i></div><div class="v">91.2%</div></div>
+      <div class="row"><div class="r">02</div><div class="m">Qwen3.8 Flash<small>qwen3.8-flash</small></div><div class="bar"><i style="width:87.4%"></i></div><div class="v">87.4%</div></div>
+      <div class="row"><div class="r">03</div><div class="m">MiMo V2.6 Flash<small>mimo-v2.6-flash</small></div><div class="bar"><i style="width:87.4%"></i></div><div class="v">87.4%</div></div>
+      <div class="row"><div class="r">04</div><div class="m">GLM-5.3 Flash<small>glm-5.3-flash</small></div><div class="bar"><i style="width:86.4%"></i></div><div class="v">86.4%</div></div>
+      <div class="row luna"><div class="r">05</div><div class="m">GPT-6 Luna<small>gpt-6-luna</small></div><div class="bar"><i style="width:84.0%"></i></div><div class="v">84.0%</div></div>
+      <div class="row luna"><div class="r">09</div><div class="m">GPT-5.6 Luna<small>gpt-5.6-luna</small></div><div class="bar"><i style="width:78.2%"></i></div><div class="v">78.2%</div></div>
+    </div>
+    <div class="side">
+      <div class="card luna-card"><div class="tag">GPT-LUNA · NOT THE ANSWER</div><div class="h">GPT-6 Luna <em>84.0% · 第 5</em></div><div class="d">GPT-5.6 Luna 78.2% · 第 9；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。</div></div>
+      <div class="card"><div class="tag">EFFICIENCY</div><div class="h">GLM-5.3 <em>868ms</em> 最快第一梯队</div><div class="d">86.4% · p95 1616ms · $0.1914/千张；MiMo 87.4% / $0.1600。</div></div>
+      <div class="card warn"><div class="tag">STILL HARD</div><div class="h">dead <em>57.1%</em> / carousel <em>75%</em></div><div class="d">所有模型的共同短板；生产必须配规则 / OCR / 多帧，不能裸判。</div></div>
+    </div>
+  </div>
+
+  <div class="winners">
+    <div class="win"><div class="g">LoL PC</div><div class="w">Hy4.1 Flash</div><div class="v">85.3%</div></div>
+    <div class="win"><div class="g">LOLM</div><div class="w">Kimi K3.2 Flash</div><div class="v">100.0%</div></div>
+    <div class="win"><div class="g">王者荣耀</div><div class="w">Kimi K3.2 Flash</div><div class="v">96.7%</div></div>
+    <div class="win"><div class="g">金铲铲 PC</div><div class="w">MiMo 2.6 / Qwen3.8</div><div class="v">95.2%</div></div>
+    <div class="win"><div class="g">金铲铲 App</div><div class="w">Kimi K3.2 Flash</div><div class="v">87.5%</div></div>
+  </div>
+
+  <div class="qr-card">
+    <div class="qr-box" id="qr"></div>
+    <div class="qr-copy">
+      <div class="k">OPEN SOURCE · READ THE FULL REPORT</div>
+      <h3>完整评测 · 147 张逐图 Case Study</h3>
+      <p>10 个模型 × 每图 2 轮的预测 / 置信度 / 耗时全部可查；<br>报告、数据、脚本、交互看板与 PDF 都在仓库。</p>
+      <div class="url">github.com/YuanCao1996/dsh-game-jinbao</div>
+      <div class="path">docs/benchmarks/round4-flash-luna-2026-12-25/</div>
+      <div class="pills"><span class="pill">OpenCode Go</span><span class="pill">8 Flash + 2 GPT-Luna</span><span class="pill">147 帧 · 5 端 · 13 状态</span><span class="pill">MIT</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>数据：OpenCode Go 2026-12-25 列表价 · max_tokens=512 · Kimi temperature=0.6 · 0 无效 JSON · 14 次重试成功</span><span><b>金宝 · 游戏教练</b> / JINBAO.AI</span></div>
+</div>
+<script src="qrcode-generator.js"></script>
+<script>
+(function(){
+  var url='https://github.com/YuanCao1996/dsh-game-jinbao';
+  var qr=qrcode(0,'M'); qr.addData(url); qr.make();
+  document.getElementById('qr').innerHTML=qr.createSvgTag(8, 2, 'dsh-game-jinbao GitHub QR', 'dsh-game-jinbao GitHub repository');
+})();
+</script>
+</body>
+</html>
