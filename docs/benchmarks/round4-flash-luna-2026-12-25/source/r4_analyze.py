@@ -157,7 +157,7 @@ def main():
                 o = old["models"][k]
                 r3[k] = {"r3_acc": o.get("acc"), "r3_macro": o.get("macro_endpoint_acc"),
                          "r3_per_game": {g: v.get("acc") for g, v in (o.get("per_game") or {}).items()},
-                         "note": "R3 DashScope provider" if k.startswith("qwen") else "R3 OpenCode Go"}
+                         "note": "R3 DashScope provider" if k.startswith("qwen") else "R3 模型网关"}
     except Exception as e:
         r3["_error"] = str(e)
     summary = {

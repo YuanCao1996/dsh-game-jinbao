@@ -299,17 +299,17 @@ def hero_html():
 <section class="hero" id="top"><div class="wrap">
   <div class="eyebrow">Jinbao Game Intelligence · Round 04 · 2026.12.25</div>
   <h1>游戏理解，<br><em>谁更懂这一局？</em></h1>
-  <p class="lede">OpenCode Go 全部 <b>8 个 Flash 模型</b> × <b>GPT-Luna 两档</b>，沿用 Round-3 的四游戏五端细粒度画面状态理解评测：<b>147 帧、13 种状态、2 轮、2,940 次计分调用</b>。从“看得见”到“判得准”，一次看清每个模型的能力边界与代价。</p>
+  <p class="lede">模型网关 全部 <b>8 个 Flash 模型</b> × <b>GPT-Luna 两档</b>，沿用 Round-3 的四游戏五端细粒度画面状态理解评测：<b>147 帧、13 种状态、2 轮、2,940 次计分调用</b>。从“看得见”到“判得准”，一次看清每个模型的能力边界与代价。</p>
   <div class="hero-meta">
     <span class="chip gold">ROUND 04 · 对外发布版</span>
     <span class="chip">147 帧 / 5 端 / 13 状态</span>
     <span class="chip">2 轮 × 10 模型</span>
     <span class="chip">0 无效 JSON</span>
-    <span class="chip">OpenCode Go · 2026-12-25</span>
+    <span class="chip">模型网关 · 2026-12-25</span>
   </div>
   <div class="hero-grid">
     <div class="hstat"><div class="k">Top model · accuracy</div><div class="v">%s<small>%s</small></div><div class="d">总准确率 %s · 五端宏平均 %s<br>LOLM 100%% · 王者 96.7%%</div></div>
-    <div class="hstat"><div class="k">8 Flash + 2 GPT-Luna</div><div class="v">10<small>models</small></div><div class="d">全部 OpenCode Go 当前 Flash<br>+ GPT-6 / GPT-5.6 Luna</div></div>
+    <div class="hstat"><div class="k">8 Flash + 2 GPT-Luna</div><div class="v">10<small>models</small></div><div class="d">全部 模型网关 当前 Flash<br>+ GPT-6 / GPT-5.6 Luna</div></div>
     <div class="hstat"><div class="k">Scored calls</div><div class="v">2,940</div><div class="d">147 帧 × 2 轮 × 10 模型<br>另有 10 次 warmup（不计分）</div></div>
     <div class="hstat"><div class="k">GPT-6 Luna · rank</div><div class="v">#%d<small>%s</small></div><div class="d">总准确率 %s · 宏平均 %s<br>低于 Kimi / Qwen / MiMo / GLM</div></div>
   </div>
@@ -374,7 +374,7 @@ def leaderboard_html():
     return """
 <section class="section" id="leaderboard"><div class="wrap">
   <div class="section-head"><div><div class="kicker">01 — Leaderboard</div><h2>总榜 <small>147 帧 × 2 轮 / 294 次每模型</small></h2>
-  <p class="section-sub">按总准确率排序；宏平均为五端等权平均。R4 全部走 OpenCode Go、<code>max_tokens=512</code>、Kimi temperature=0.6；与 R3 的同模型差值仅作参考（详见报告 §1）。</p></div>
+  <p class="section-sub">按总准确率排序；宏平均为五端等权平均。R4 全部走 模型网关、<code>max_tokens=512</code>、Kimi temperature=0.6；与 R3 的同模型差值仅作参考（详见报告 §1）。</p></div>
   <div class="side">2,940 scored calls<br>0 invalid JSON · 14 retries</div></div>
   <div class="panel"><div class="leaderboard-wrap"><table class="lb"><thead><tr>
     <th>#</th><th>模型</th><th>类型</th><th>准确率</th><th>宏平均</th><th>LoL</th><th>LOLM</th><th>王者</th><th>JCC PC</th><th>JCC App</th><th>p50 / p90 / p95</th><th>$/千张</th>
@@ -568,8 +568,8 @@ def page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>游戏理解，谁更懂这一局？· OpenCode Go Flash + GPT-Luna · Round 04</title>
-<meta name="description" content="OpenCode Go 全部 8 个 Flash 模型 + GPT-Luna 的游戏理解（画面状态理解）评测：147 帧、5 端、13 状态、2 轮、2940 次调用。Kimi K3.2 Flash 91.2%% 第一；GPT-6 Luna 84.0%% 第五。">
+<title>游戏理解，谁更懂这一局？· 模型网关 Flash + GPT-Luna · Round 04</title>
+<meta name="description" content="模型网关 全部 8 个 Flash 模型 + GPT-Luna 的游戏理解（画面状态理解）评测：147 帧、5 端、13 状态、2 轮、2940 次调用。Kimi K3.2 Flash 91.2%% 第一；GPT-6 Luna 84.0%% 第五。">
 <meta property="og:title" content="游戏理解，谁更懂这一局？· Round 04">
 <meta property="og:description" content="8 Flash + 2 GPT-Luna · 147 帧 · 5 端 · 13 状态 · 逐图 Case Study">
 <style>%s</style>
@@ -585,7 +585,7 @@ def page():
 %s
 %s
 %s
-<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 04 · OpenCode Go Flash + GPT-Luna · 2026-12-25<br>数据：147 帧 / 5 端 / 13 状态 / 10 模型 / 2 轮 · 2,940 次计分调用</div><div class="fine">本报告为对外发布版：图片为 R3 已脱敏 512px 宽截图，不含玩家昵称/聊天/账号信息；逐图结果与脚本可复现。指标与结论仅适用于本轮数据集与 2026-12-25 的模型版本，不构成对策略建议/主观游戏理解的完整评估。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="Round4-Report.pdf">PDF 打印版</a> · <a href="../round4-summary.json">round4-summary.json</a> · <a href="../raw/round4_results.json">raw/round4_results.json</a> · <a href="../README.md">README</a></div></div></footer>
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 04 · 模型网关 Flash + GPT-Luna · 2026-12-25<br>数据：147 帧 / 5 端 / 13 状态 / 10 模型 / 2 轮 · 2,940 次计分调用</div><div class="fine">本报告为对外发布版：图片为 R3 已脱敏 512px 宽截图，不含玩家昵称/聊天/账号信息；逐图结果与脚本可复现。指标与结论仅适用于本轮数据集与 2026-12-25 的模型版本，不构成对策略建议/主观游戏理解的完整评估。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="Round4-Report.pdf">PDF 打印版</a> · <a href="../round4-summary.json">round4-summary.json</a> · <a href="../raw/round4_results.json">raw/round4_results.json</a> · <a href="../README.md">README</a></div></div></footer>
 <script src="data.js"></script>
 <script>%s</script>
 </body></html>""" % (CSS, hero_html(), findings_html(), leaderboard_html(), heatmap_html(), charts_html(), luna_html(), hard_cases_html(), case_section_html(), method_html(), JS)

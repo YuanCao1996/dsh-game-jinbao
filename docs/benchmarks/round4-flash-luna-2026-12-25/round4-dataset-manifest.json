@@ -1695,7 +1695,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "lobby",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000005.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000005.jpg",
   "note": "App 2026-09-16 root 0000005 main lobby",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_lobby_menu.jpg",
   "orig_size": [
@@ -1708,7 +1708,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "lobby",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000008.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000008.jpg",
   "note": "App 2026-09-20 root 0000008 team room",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_lobby_room.jpg",
   "orig_size": [
@@ -1721,7 +1721,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "ready",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000008.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000008.jpg",
   "note": "App 2026-09-16 root 0000008 对局已找到",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_ready_01.jpg",
   "orig_size": [
@@ -1734,7 +1734,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "ready",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000009.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000009.jpg",
   "note": "App 2026-09-20 root 0000009 对局已找到",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_ready_02.jpg",
   "orig_size": [
@@ -1747,7 +1747,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "loading",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000049.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000049.jpg",
   "note": "App 2026-09-20 root 0000049 loading tip/progress",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_loading_01.jpg",
   "orig_size": [
@@ -1760,7 +1760,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "preparation",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085440354_0000035.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085440354_0000035.jpg",
   "note": "App 2026-09-22 session m_20260922_214305 frame 013",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_01.jpg",
   "orig_size": [
@@ -1773,7 +1773,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "preparation",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086739960_0000009.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086739960_0000009.jpg",
   "note": "App 2026-09-22 frame 187 calm prep board",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_02.jpg",
   "orig_size": [
@@ -1786,7 +1786,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "preparation",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865271084_0000014.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865271084_0000014.jpg",
   "note": "App 2026-09-20 frame 094 calm prep board",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_prep_03.jpg",
   "orig_size": [
@@ -1799,7 +1799,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "augment",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085400158_0000023.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085400158_0000023.jpg",
   "note": "App 2026-09-22 frame 001 augment 3 cards",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_augment_01.jpg",
   "orig_size": [
@@ -1812,7 +1812,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "augment",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789477994489_0000019.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789477994489_0000019.jpg",
   "note": "App 2026-09-15 frame 058 augment 3 cards",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_augment_02.jpg",
   "orig_size": [
@@ -1825,7 +1825,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "augment",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865174458_0000032.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865174458_0000032.jpg",
   "note": "App 2026-09-20 frame 062 augment 3 cards",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_augment_03.jpg",
   "orig_size": [
@@ -1838,7 +1838,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "carousel",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085576596_0000049.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085576596_0000049.jpg",
   "note": "App 2026-09-22 frame 027 carousel 3-4",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_01.jpg",
   "orig_size": [
@@ -1851,7 +1851,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "carousel",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086082847_0000040.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086082847_0000040.jpg",
   "note": "App 2026-09-22 frame 118 carousel 4-4",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_02.jpg",
   "orig_size": [
@@ -1864,7 +1864,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "carousel",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789864878612_0000029.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789864878612_0000029.jpg",
   "note": "App 2026-09-20 frame 009 carousel 2-4",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_carousel_03.jpg",
   "orig_size": [
@@ -1877,7 +1877,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "combat",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085648724_0000009.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085648724_0000009.jpg",
   "note": "App 2026-09-22 frame 037 active combat",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_combat_01.jpg",
   "orig_size": [
@@ -1890,7 +1890,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "combat",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085851124_0000042.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085851124_0000042.jpg",
   "note": "App 2026-09-22 frame 070 active combat",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_combat_02.jpg",
   "orig_size": [
@@ -1903,7 +1903,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "combat",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479182158_0000039.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479182158_0000039.jpg",
   "note": "App 2026-09-15 frame 228 active combat",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_combat_03.jpg",
   "orig_size": [
@@ -1916,7 +1916,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "ended",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790087111524_0000008.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790087111524_0000008.jpg",
   "note": "App 2026-09-22 frame 236 第1名",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_ended_01.jpg",
   "orig_size": [
@@ -1929,7 +1929,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "ended",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789866203229_0000010.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789866203229_0000010.jpg",
   "note": "App 2026-09-20 frame 240 第五名",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_ended_02.jpg",
   "orig_size": [
@@ -1942,7 +1942,7 @@
   "game": "jcca",
   "game_cn": "金铲铲之战 App 版",
   "label": "ended",
-  "source": "D:\\tools\\OpenCode\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479382493_0000001.jpg",
+  "source": "D:\\tools\\模型网关\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479382493_0000001.jpg",
   "note": "App 2026-09-15 frame 240 第二名",
   "image": "D:\\work\\DSH\\.tmp\\jev-eval\\round3\\images\\r3_jcca_ended_03.jpg",
   "orig_size": [
