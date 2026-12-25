@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏理解，谁更懂这一局？· OpenCode Go Flash + GPT-Luna · Round 04</title>
+<meta name="description" content="OpenCode Go 全部 8 个 Flash 模型 + GPT-Luna 的游戏理解（画面状态理解）评测：147 帧、5 端、13 状态、2 轮、2940 次调用。Kimi K3.2 Flash 91.2% 第一；GPT-6 Luna 84.0% 第五。">
+<meta property="og:title" content="游戏理解，谁更懂这一局？· Round 04">
+<meta property="og:description" content="8 Flash + 2 GPT-Luna · 147 帧 · 5 端 · 13 状态 · 逐图 Case Study">
+<style>:root{
+  --paper:#f3f0e9;--paper-2:#faf8f3;--white:#fffdf8;--ink:#111827;--ink-2:#253044;--muted:#6b7484;
+  --line:#ded8ca;--line-2:#ebe6da;--teal:#0d6e64;--teal-2:#159688;--gold:#ad874a;--gold-2:#d8bc84;
+  --red:#b4483e;--luna:#6b4aa4;--blue:#315b9a;--green:#1d7658;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  --shadow:0 18px 50px rgba(17,24,39,.07);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1200px 500px at 85% -5%,rgba(173,135,74,.09),transparent 60%),
+  radial-gradient(900px 500px at 0% 30%,rgba(13,110,100,.06),transparent 55%),var(--paper);
+  color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:#e7d7b6;color:#111827}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:.88em;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+
+/* top nav */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09);color:#f7f1e5}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:#f7f1e5;text-decoration:none;font-family:var(--serif);font-weight:700;letter-spacing:.08em;font-size:15px;white-space:nowrap}
+.brand i{width:9px;height:9px;background:var(--gold-2);display:inline-block;transform:rotate(45deg);box-shadow:0 0 0 4px rgba(216,188,132,.14)}
+.brand small{font-family:var(--mono);font-weight:400;color:#a9b4c5;letter-spacing:.06em;font-size:10px;border-left:1px solid rgba(255,255,255,.18);padding-left:12px}
+.nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:#c8d0dd;font-size:12px;letter-spacing:.06em;text-decoration:none}
+.nav a:hover{color:var(--gold-2)}
+.nav .nav-cta{color:#101827;background:var(--gold-2);padding:6px 13px;border-radius:99px;font-weight:700;letter-spacing:.02em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#0b1322;color:#f8f3e8;padding:86px 0 64px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(800px 420px at 85% 10%,rgba(21,150,136,.32),transparent 62%),
+  radial-gradient(620px 380px at 8% 18%,rgba(173,135,74,.22),transparent 62%),
+  linear-gradient(135deg,#0a1120 0%,#111c30 58%,#0d1828 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 82%)}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold-2);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold-2);display:inline-block}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.12;letter-spacing:.01em;margin:0 0 22px;max-width:1000px}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero .lede{font-size:17px;line-height:1.8;color:#c9d2df;max-width:820px;margin:0 0 26px}
+.hero .lede b{color:#fff4df;font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#d9e1ec;border-radius:99px;padding:5px 12px;font-size:11.5px;letter-spacing:.02em}
+.chip.gold{border-color:rgba(216,188,132,.45);color:#f2dfbb;background:rgba(216,188,132,.08)}
+.hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0 28px}
+.hstat{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border-radius:14px;padding:18px 18px 16px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.hstat:after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(216,188,132,.65),transparent)}
+.hstat .k{font-size:11px;color:#aeb9c8;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+.hstat .v{font-family:var(--serif);font-size:37px;line-height:1.15;font-weight:700;margin:6px 0 2px;color:#fff8ea}
+.hstat .v small{font-family:var(--sans);font-size:14px;color:#b7c2d0;font-weight:400;margin-left:4px}
+.hstat .d{font-size:12px;color:#b8c3d2;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700;border:1px solid transparent;text-decoration:none;transition:transform .18s ease,background .18s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-gold{background:var(--gold-2);color:#111827}
+.btn-ghost{border-color:rgba(255,255,255,.22);color:#edf2f8;background:rgba(255,255,255,.04)}
+.btn-teal{background:var(--teal);color:#fff}
+
+/* sections */
+.section{padding:76px 0 10px;position:relative}
+.section.tight{padding-top:52px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--teal);text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:24px;height:1px;background:var(--teal);display:inline-block}
+h2{font-family:var(--serif);font-size:clamp(27px,3.2vw,40px);line-height:1.25;margin:0 0 8px;letter-spacing:.005em}
+h2 small{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--muted);margin-left:10px;letter-spacing:0}
+.section-sub{color:var(--muted);max-width:850px;margin:0;font-size:13.5px;line-height:1.8}
+.section-head .side{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;line-height:1.7;white-space:nowrap}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px 24px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink-2)}
+
+/* executive strip */
+.findings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.finding{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.finding:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+.finding.warn:before{background:var(--gold)}
+.finding.red:before{background:var(--red)}
+.finding .n{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em}
+.finding .big{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.2;margin:6px 0 4px}
+.finding .t{font-weight:700;font-size:13px;margin-bottom:3px}
+.finding .d{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* leaderboard */
+.leaderboard-wrap{overflow-x:auto}
+.lb{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1080px}
+.lb th{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lb th:first-child,.lb td:first-child{text-align:left;padding-left:22px}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb td{padding:12px 10px;border-bottom:1px solid var(--line-2);text-align:right;vertical-align:middle;white-space:nowrap}
+.lb tr:last-child td{border-bottom:0}
+.lb tbody tr{transition:background .15s ease}
+.lb tbody tr:hover{background:#f7f3ea}
+.lb tr.top1{background:linear-gradient(90deg,rgba(216,188,132,.20),rgba(216,188,132,.04) 60%,transparent)}
+.lb tr.top2{background:linear-gradient(90deg,rgba(13,110,100,.08),transparent 60%)}
+.lb tr.top3{background:linear-gradient(90deg,rgba(13,110,100,.05),transparent 60%)}
+.lb tr.luna-row{background:linear-gradient(90deg,rgba(107,74,164,.08),transparent 55%)}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.rank.r1{background:#d9bd84;color:#2b2111;border-color:#d9bd84;box-shadow:0 4px 12px rgba(173,135,74,.35)}
+.rank.r2{background:#dbe1e8;color:#303b4c;border-color:#cfd7e0}
+.rank.r3{background:#e8cfc0;color:#5a3b2a;border-color:#e0c2ae}
+.model-cell{display:flex;align-items:center;gap:10px}
+.model-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:var(--teal)}
+.model-dot.luna{background:var(--luna)}
+.model-name{font-weight:700;font-size:13px;color:var(--ink);line-height:1.35}
+.model-id{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10px;letter-spacing:.03em;background:#e5f0ec;color:var(--teal);font-weight:600}
+.pill.luna{background:#eee8f7;color:var(--luna)}
+.acc-cell{min-width:150px}
+.acc-top{display:flex;align-items:baseline;justify-content:flex-end;gap:6px}
+.acc-num{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1}
+.acc-count{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.acc-bar{height:4px;border-radius:4px;background:#ece7dc;overflow:hidden;margin-top:6px}
+.acc-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal-2))}
+.luna-row .acc-bar i{background:linear-gradient(90deg,#6b4aa4,#9a7ccc)}
+.macro-num{font-weight:700}
+.end-mini{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.end-mini.low{color:var(--red)}
+.end-mini.high{color:var(--green);font-weight:700}
+.lat-cell{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.lat-cell b{font-weight:700}
+.cost-cell{font-family:var(--mono);font-size:11px}
+.lb-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);margin-top:12px}
+.lb-legend span{display:inline-flex;align-items:center;gap:6px}
+.lb-legend i{width:16px;height:3px;border-radius:2px;background:var(--teal);display:inline-block}
+
+.end-winners{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.ew{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ew .g{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.ew .w{font-weight:700;font-size:13.5px;margin:5px 0 2px;line-height:1.35}
+.ew .v{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--teal);line-height:1.2}
+.ew .d{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* heatmap */
+.heat-wrap{overflow-x:auto;padding:6px 6px 14px}
+.hm{border-collapse:separate;border-spacing:4px;width:100%;min-width:1150px;font-size:11.5px}
+.hm th{font-weight:600;font-size:10px;color:var(--muted);padding:8px 6px 10px;text-align:center;line-height:1.35;white-space:nowrap}
+.hm th:first-child{text-align:left;padding-left:12px}
+.hm th .mid{display:block;font-family:var(--mono);font-weight:400;font-size:9px;color:#98a1ae;letter-spacing:.01em}
+.hm td{padding:9px 5px;border-radius:7px;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:600;white-space:nowrap;transition:transform .12s ease,filter .12s ease}
+.hm td:hover{filter:brightness(1.06);transform:scale(1.035)}
+.hm td.state{text-align:left;background:transparent!important;color:var(--ink);font-family:var(--sans);font-weight:700;padding-left:12px;font-size:12px}
+.hm td.state small{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;margin-top:1px}
+.hm td.best{box-shadow:inset 0 0 0 2px var(--gold);position:relative}
+.hm td.best:after{content:"★";position:absolute;top:-6px;right:-4px;font-size:9px;color:var(--gold);background:var(--white);border-radius:50%;width:13px;height:13px;line-height:13px}
+.hm-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:2px 12px 0}
+.hm-scale{display:flex;height:10px;border-radius:99px;overflow:hidden;width:180px}
+.hm-scale i{flex:1}
+.hm-note{font-size:11.5px;color:var(--muted);margin-top:8px;padding:0 12px 12px;line-height:1.75}
+
+/* charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-card{padding:20px 20px 14px;min-width:0}
+.chart-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:2px}
+.chart-title{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.35}
+.chart-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.chart-sub{font-size:11.5px;color:var(--muted);margin:2px 0 6px;line-height:1.65}
+.chart-card svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-wide{grid-column:1/-1}
+.chart-foot{font-size:10.5px;color:var(--muted);border-top:1px solid var(--line-2);padding-top:9px;margin-top:2px;line-height:1.7}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin:4px 0 2px}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.chart-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pareto-note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.pn{background:rgba(13,110,100,.055);border:1px solid rgba(13,110,100,.16);border-radius:10px;padding:12px 14px}
+.pn .h{font-weight:700;font-size:12px;color:var(--teal)}
+.pn .b{font-size:11.5px;color:var(--ink-2);line-height:1.65;margin-top:3px}
+
+/* luna */
+.luna-band{background:#0d1627;color:#eef2f8;border-radius:22px;padding:38px 38px 30px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(10,16,28,.25)}
+.luna-band:before{content:"";position:absolute;right:-120px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(107,74,164,.42),transparent 66%);pointer-events:none}
+.luna-band:after{content:"";position:absolute;left:-100px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(21,150,136,.25),transparent 66%);pointer-events:none}
+.luna-band .kicker{color:var(--gold-2)}
+.luna-band .kicker:before{background:var(--gold-2)}
+.luna-band h2{color:#fff8ea}
+.luna-band .section-sub{color:#b9c5d5}
+.luna-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;position:relative;z-index:1}
+.luna-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;position:relative;z-index:1}
+.lcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:18px 20px;backdrop-filter:blur(8px)}
+.lcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold-2);text-transform:uppercase}
+.lcard .name{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff8ea;margin:4px 0 2px}
+.lcard .id{font-family:var(--mono);font-size:10px;color:#9dabbf}
+.lcard .big{font-family:var(--serif);font-size:45px;font-weight:700;line-height:1.1;color:#fff8ea;margin:12px 0 2px}
+.lcard .big small{font-size:14px;color:#b8c4d4;font-weight:400;margin-left:4px}
+.lcard .sub{font-size:12px;color:#b9c5d5}
+.lcard .mini{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:11px}
+.lcard .mini div{font-size:11px;color:#aebbd0}
+.lcard .mini b{display:block;font-family:var(--mono);font-size:13px;color:#f5ecda;margin-top:2px}
+.lcard ul{margin:8px 0 0;padding-left:17px;font-size:12px;color:#cbd5e2;line-height:1.8}
+.lcard ul li::marker{color:var(--gold-2)}
+.lcard.luna-strong{background:linear-gradient(160deg,rgba(107,74,164,.32),rgba(255,255,255,.045))}
+.lcard.luna-weak{background:linear-gradient(160deg,rgba(180,72,62,.20),rgba(255,255,255,.04))}
+.luna-compare{grid-column:1/-1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;overflow-x:auto}
+.luna-compare table{border-collapse:collapse;width:100%;font-size:11.5px;min-width:500px}
+.luna-compare th{text-align:right;color:#9eacc0;font-weight:500;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.13);font-size:10px;letter-spacing:.04em}
+.luna-compare th:first-child,.luna-compare td:first-child{text-align:left}
+.luna-compare td{text-align:right;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--mono);font-size:11px;color:#dce5ef}
+.luna-compare tr:last-child td{border-bottom:0}
+.luna-compare td:first-child{font-family:var(--sans);font-size:11.5px;color:#cdd7e4}
+.luna-compare .good{color:#7de0c2;font-weight:700}
+.luna-compare .bad{color:#f0a59c}
+.luna-conclusion{margin-top:16px;padding:13px 16px;border-left:2px solid var(--gold-2);background:rgba(216,188,132,.08);border-radius:0 8px 8px 0;font-size:12.5px;color:#e8e0cf;line-height:1.8;position:relative;z-index:1}
+.luna-conclusion b{color:#fff8ea}
+
+/* hard cases */
+.hard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.hard-card{padding:0;background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:left;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+.hard-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(17,24,39,.12)}
+.hard-card .img{position:relative;background:#0c1320;aspect-ratio:16/9;overflow:hidden}
+.hard-card img{width:100%;height:100%;object-fit:cover;display:block}
+.hard-card .score{position:absolute;top:8px;right:8px;background:rgba(11,18,32,.82);color:#fff4df;font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:99px;backdrop-filter:blur(6px)}
+.hard-card .meta{padding:11px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.hard-card .id{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.hard-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hard-card .gold{font-weight:700;font-size:13px}
+.hard-card .game{font-size:10.5px;color:var(--muted)}
+.hard-card .preds{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.hard-card .cta{font-size:10.5px;color:var(--teal);font-weight:700;margin-top:5px}
+
+/* case study */
+.cases-shell{display:grid;grid-template-columns:430px minmax(0,1fr);gap:16px;align-items:start}
+.case-controls{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.controls-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.controls-row:last-child{margin-bottom:0}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:11px;padding:4px 9px;border-radius:99px;transition:all .15s ease}
+.seg button:hover{border-color:var(--teal);color:var(--teal)}
+.seg button.on{background:var(--ink);color:#f8f3e8;border-color:var(--ink)}
+.case-controls select,.case-controls input[type=search]{border:1px solid var(--line);background:#fdfbf6;border-radius:8px;padding:6px 9px;font-size:11.5px;color:var(--ink);min-width:0}
+.case-controls select:focus,.case-controls input:focus{outline:2px solid rgba(13,110,100,.22);border-color:var(--teal)}
+.case-controls input[type=search]{flex:1 1 120px}
+.case-controls label.chk{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}
+.case-count{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.case-list{margin-top:10px;max-height:760px;overflow:auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:#c8c0af transparent}
+.case-list::-webkit-scrollbar{width:6px}.case-list::-webkit-scrollbar-thumb{background:#c8c0af;border-radius:99px}
+.case-row{display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;width:100%;padding:8px;border:1px solid transparent;border-bottom:1px solid var(--line-2);background:transparent;text-align:left;border-radius:8px;align-items:center}
+.case-row:hover{background:#f7f3ea}
+.case-row.selected{background:#f4efe3;border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.case-row .thumb{width:94px;height:53px;border-radius:5px;object-fit:cover;background:#0c1320;display:block}
+.case-row .info{min-width:0}
+.case-row .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.case-row .cid{font-family:var(--mono);font-size:10px;color:var(--ink-2);font-weight:600}
+.case-row .g{font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
+.case-row .st{font-size:10px;font-weight:700;color:var(--teal)}
+.case-row .scoreline{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:10px;color:var(--muted)}
+.case-row .scoreline b{font-family:var(--mono);color:var(--ink);font-weight:700}
+.case-row .dots{display:flex;gap:3px;margin-top:4px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#c7c1b4}
+.dot.ok{background:#2e8b6b}.dot.part{background:#d7a748}.dot.no{background:#c25c51}
+.dot.focus{box-shadow:0 0 0 2px #f3f0e9,0 0 0 3.5px var(--gold);width:8px;height:8px}
+.case-detail{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:sticky;top:78px}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 20px 10px}
+.detail-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.detail-title .cid{font-family:var(--mono);font-size:14px;font-weight:700}
+.detail-title .g{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.detail-title .st{background:var(--ink);color:#f8f3e8;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700}
+.detail-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.6}
+.detail-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini-btn{border:1px solid var(--line);background:#fdfbf6;color:var(--ink-2);border-radius:7px;padding:5px 9px;font-size:11px;white-space:nowrap}
+.mini-btn:hover{border-color:var(--teal);color:var(--teal)}
+.detail-body{padding:0 20px 18px}
+.case-figure{position:relative;border-radius:10px;overflow:hidden;background:#0a111e;cursor:zoom-in;border:1px solid var(--line)}
+.case-figure img{display:block;width:100%;height:auto}
+.case-figure .hint{position:absolute;right:8px;bottom:8px;background:rgba(10,16,28,.76);color:#e9edf4;font-size:10px;border-radius:99px;padding:3px 8px;backdrop-filter:blur(5px)}
+.case-summary{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:11px 0 8px}
+.case-summary .metric{font-size:11px;color:var(--muted)}
+.case-summary .metric b{font-family:var(--serif);font-size:19px;color:var(--ink);margin-right:3px}
+.pred-dist{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 11px}
+.pd-chip{font-size:10px;background:#f1ede3;border-radius:99px;padding:2px 7px;color:var(--ink-2)}
+.pd-chip.gold{background:#e8dcc4;color:#5a4523}
+.case-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.case-table th{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.case-table td{padding:8px 6px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.case-table tr:last-child td{border-bottom:0}
+.case-table tr.focus{background:#fbf5e8}
+.case-table .mname{font-weight:700;font-size:11.5px;line-height:1.35;white-space:nowrap}
+.case-table .mid{font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:400;display:block}
+.pred{display:inline-block;border-radius:5px;padding:2px 5px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+.pred.ok{background:#e4f1eb;color:#166247;font-weight:700}
+.pred.no{background:#f8e7e4;color:#96382f}
+.pred code{font-family:var(--mono);font-size:9px;opacity:.7;margin-left:2px}
+.pass-cell{white-space:nowrap}
+.cf{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.score-badge{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:22px;border-radius:6px;font-family:var(--mono);font-size:10px;font-weight:700}
+.score-badge.s2{background:#e4f1eb;color:#166247}
+.score-badge.s1{background:#f8eed8;color:#8a5b17}
+.score-badge.s0{background:#f8e7e4;color:#96382f}
+.detail-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pager{display:flex;gap:6px;align-items:center}
+.pager .idx{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:12.5px}
+.zoom{position:fixed;inset:0;z-index:100;background:rgba(6,10,18,.93);display:none;align-items:center;justify-content:center;padding:26px;cursor:zoom-out;backdrop-filter:blur(8px)}
+.zoom.on{display:flex}
+.zoom img{max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.zoom .cap{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#e8eef7;font-size:12px;background:rgba(0,0,0,.45);padding:5px 12px;border-radius:99px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:#111827;color:#f8f3e8;border-radius:99px;padding:9px 16px;font-size:12px;opacity:0;pointer-events:none;transition:all .22s ease;z-index:120}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* method */
+.method-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.method-card{padding:22px 24px}
+.method-card h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+.method-card p,.method-card li{font-size:12.5px;color:var(--ink-2);line-height:1.85}
+.method-card ul{padding-left:18px;margin:6px 0}
+.method-card li::marker{color:var(--gold)}
+.metric-defs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mdef{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fdfbf6}
+.mdef b{display:block;font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:2px}
+.mdef span{font-size:11.5px;color:var(--muted);line-height:1.65;display:block}
+.prior{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.prior .pcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fdfbf6}
+.prior .pcard .tag{font-family:var(--mono);font-size:9.5px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.prior .pcard b{display:block;font-size:12.5px;margin:3px 0 4px}
+.prior .pcard p{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0}
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#0d1627,#15243b);color:#f8f3e8;border-radius:18px;padding:26px 30px;margin:60px 0 10px}
+.cta-band h3{font-family:var(--serif);font-size:25px;margin:0 0 4px;color:#fff8ea}
+.cta-band p{margin:0;color:#b8c4d4;font-size:12.5px}
+.cta-band .links{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:#0b1322;color:#8f9db2;padding:34px 0 40px;margin-top:52px;font-size:11.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#e8eef7;font-family:var(--serif);font-size:15px;display:block;margin-bottom:4px}
+footer a{color:#c9d3e0}
+footer .fine{max-width:720px;line-height:1.8}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:repeat(2,1fr)}
+  .findings{grid-template-columns:repeat(2,1fr)}
+  .end-winners{grid-template-columns:repeat(3,1fr)}
+  .luna-grid{grid-template-columns:1fr 1fr}
+  .luna-compare{grid-column:1/-1}
+  .hard-grid{grid-template-columns:repeat(2,1fr)}
+  .cases-shell{grid-template-columns:1fr}
+  .case-detail{position:static}
+  .case-list{max-height:520px}
+  .method-grid{grid-template-columns:1fr}
+  .chart-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .wrap{padding:0 18px}
+  .nav{display:none}
+  .hero{padding:56px 0 44px}
+  .hero-grid,.findings,.end-winners,.hard-grid,.luna-grid,.pareto-note,.metric-defs,.prior{grid-template-columns:1fr}
+  .section{padding:52px 0 6px}
+  .section-head{flex-direction:column;align-items:flex-start}
+  .section-head .side{text-align:left}
+  .luna-band{padding:24px 18px 20px;border-radius:16px}
+  .cases-shell{gap:12px}
+  .case-table{font-size:10.5px}
+  .case-table th:nth-child(4),.case-table td:nth-child(4){display:none}
+  .topbar .wrap{height:56px}
+  .brand small{display:none}
+  .cta-band{padding:20px 18px}
+  .case-row{grid-template-columns:78px minmax(0,1fr)}
+  .case-row .thumb{width:78px;height:44px}
+}
+@media print{
+  @page{size:A4;margin:11mm 9mm}
+  .topbar,.hero-cta,.nav,.zoom,.toast,.case-controls,.pager,.detail-actions{display:none!important}
+  body{background:#fff}
+  .hero{background:#111827!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .luna-band,.cta-band,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .luna-band{background:#0d1627!important}
+  .cta-band{background:#0d1627!important}
+  footer{background:#0b1322!important}
+  .section{padding-top:28px}
+  .section-head,h2,h3,.chart-title{break-after:avoid}
+  .panel,.chart-card,.hard-card,.lcard,.pn,.mdef,.pcard,.luna-compare{break-inside:avoid}
+  thead{display:table-header-group}
+  .cases-shell{display:block}
+  .case-list{display:none}
+  .case-detail{box-shadow:none;border:0;position:static;break-inside:avoid}
+  .case-figure{max-width:620px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 游戏理解评测<small>ROUND 04 / 2026.12.25</small></a><nav class="nav"><a href="#leaderboard">总榜</a><a href="#states">状态矩阵</a><a href="#efficiency">效率前沿</a><a href="#luna">GPT-Luna</a><a href="#hard">难样本</a><a href="#cases">Case Study</a><a href="#method">口径</a><a class="nav-cta" href="../REPORT.md">报告 ↗</a></nav></div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Jinbao Game Intelligence · Round 04 · 2026.12.25</div>
+  <h1>游戏理解，<br><em>谁更懂这一局？</em></h1>
+  <p class="lede">OpenCode Go 全部 <b>8 个 Flash 模型</b> × <b>GPT-Luna 两档</b>，沿用 Round-3 的四游戏五端细粒度画面状态理解评测：<b>147 帧、13 种状态、2 轮、2,940 次计分调用</b>。从“看得见”到“判得准”，一次看清每个模型的能力边界与代价。</p>
+  <div class="hero-meta">
+    <span class="chip gold">ROUND 04 · 对外发布版</span>
+    <span class="chip">147 帧 / 5 端 / 13 状态</span>
+    <span class="chip">2 轮 × 10 模型</span>
+    <span class="chip">0 无效 JSON</span>
+    <span class="chip">OpenCode Go · 2026-12-25</span>
+  </div>
+  <div class="hero-grid">
+    <div class="hstat"><div class="k">Top model · accuracy</div><div class="v">91.2%<small>Kimi K3.2</small></div><div class="d">总准确率 91.2% · 五端宏平均 90.3%<br>LOLM 100% · 王者 96.7%</div></div>
+    <div class="hstat"><div class="k">8 Flash + 2 GPT-Luna</div><div class="v">10<small>models</small></div><div class="d">全部 OpenCode Go 当前 Flash<br>+ GPT-6 / GPT-5.6 Luna</div></div>
+    <div class="hstat"><div class="k">Scored calls</div><div class="v">2,940</div><div class="d">147 帧 × 2 轮 × 10 模型<br>另有 10 次 warmup（不计分）</div></div>
+    <div class="hstat"><div class="k">GPT-6 Luna · rank</div><div class="v">#5<small>GPT-6 Luna</small></div><div class="d">总准确率 84.0% · 宏平均 83.0%<br>低于 Kimi / Qwen / MiMo / GLM</div></div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-gold" href="#leaderboard">查看总榜 →</a>
+    <a class="btn btn-ghost" href="#cases">进入 Case Study · 147 张逐图对照</a>
+    <a class="btn btn-ghost" href="../REPORT.md">阅读完整报告 ↗</a>
+  </div>
+</div></section>
+
+
+<section class="section tight"><div class="wrap">
+  <div class="findings">
+    <div class="finding"><div class="n">01 / QUALITY</div><div class="big">91.2%</div><div class="t">Kimi K3.2 Flash 第一</div><div class="d">宏平均 90.3%，比 Qwen3.8 高 3.8pt；LOLM 84/84 全对、王者 96.7%。但 LoL 79.4%。</div></div>
+    <div class="finding warn"><div class="n">02 / GPT-LUNA</div><div class="big">84.0%</div><div class="t">GPT-6 Luna 仅第 5</div><div class="d">GPT-5.6 Luna 78.2% 第 9；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。</div></div>
+    <div class="finding"><div class="n">03 / BALANCE</div><div class="big">868ms</div><div class="t">GLM-5.3 Flash 最快第一梯队</div><div class="d">86.4%、p50 868ms、p95 1616ms、$0.1914/千张；准确率 ≥86% 的模型里最快。</div></div>
+    <div class="finding red"><div class="n">04 / HARD STATES</div><div class="big">57% / 75%</div><div class="t">dead / carousel 仍无可靠解</div><div class="d">dead 最高 Kimi 57.1%，carousel 最高 Kimi 75%；多数模型 dead 0–50%、carousel 0–37.5%。</div></div>
+  </div>
+</div></section>
+
+
+<section class="section" id="leaderboard"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 — Leaderboard</div><h2>总榜 <small>147 帧 × 2 轮 / 294 次每模型</small></h2>
+  <p class="section-sub">按总准确率排序；宏平均为五端等权平均。R4 全部走 OpenCode Go、<code>max_tokens=512</code>、Kimi temperature=0.6；与 R3 的同模型差值仅作参考（详见报告 §1）。</p></div>
+  <div class="side">2,940 scored calls<br>0 invalid JSON · 14 retries</div></div>
+  <div class="panel"><div class="leaderboard-wrap"><table class="lb"><thead><tr>
+    <th>#</th><th>模型</th><th>类型</th><th>准确率</th><th>宏平均</th><th>LoL</th><th>LOLM</th><th>王者</th><th>JCC PC</th><th>JCC App</th><th>p50 / p90 / p95</th><th>$/千张</th>
+  </tr></thead><tbody><tr class="top1"><td><span class="rank r1">1</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">Kimi K3.2 Flash</div><div class="model-id">kimi-k3.2-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">91.2%</span><span class="acc-count">268/294</span></div><div class="acc-bar"><i style="width:91.2%"></i></div></td><td class="macro-num">90.3%</td><td><span class="end-mini ">79.4%</span></td><td><span class="end-mini high">100.0%</span></td><td><span class="end-mini high">96.7%</span></td><td><span class="end-mini ">88.1%</span></td><td><span class="end-mini ">87.5%</span></td><td class="lat-cell"><b>1859</b> / 2674 / 2864</td><td class="cost-cell">$0.3449</td></tr><tr class="top2"><td><span class="rank r2">2</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">Qwen3.8 Flash</div><div class="model-id">qwen3.8-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">87.4%</span><span class="acc-count">257/294</span></div><div class="acc-bar"><i style="width:87.4%"></i></div></td><td class="macro-num">88.1%</td><td><span class="end-mini ">83.8%</span></td><td><span class="end-mini ">83.3%</span></td><td><span class="end-mini high">93.3%</span></td><td><span class="end-mini high">95.2%</span></td><td><span class="end-mini ">85.0%</span></td><td class="lat-cell"><b>2273</b> / 3017 / 3497</td><td class="cost-cell">$0.1723</td></tr><tr class="top3"><td><span class="rank r3">3</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">MiMo V2.6 Flash</div><div class="model-id">mimo-v2.6-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">87.4%</span><span class="acc-count">257/294</span></div><div class="acc-bar"><i style="width:87.4%"></i></div></td><td class="macro-num">86.8%</td><td><span class="end-mini ">77.9%</span></td><td><span class="end-mini high">97.6%</span></td><td><span class="end-mini ">83.3%</span></td><td><span class="end-mini high">95.2%</span></td><td><span class="end-mini ">80.0%</span></td><td class="lat-cell"><b>2300</b> / 3199 / 3709</td><td class="cost-cell">$0.1600</td></tr><tr class=""><td><span class="rank ">4</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">GLM-5.3 Flash</div><div class="model-id">glm-5.3-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">86.4%</span><span class="acc-count">254/294</span></div><div class="acc-bar"><i style="width:86.4%"></i></div></td><td class="macro-num">86.1%</td><td><span class="end-mini ">79.4%</span></td><td><span class="end-mini high">90.5%</span></td><td><span class="end-mini high">90.0%</span></td><td><span class="end-mini ">85.7%</span></td><td><span class="end-mini ">85.0%</span></td><td class="lat-cell"><b>868</b> / 1446 / 1616</td><td class="cost-cell">$0.1914</td></tr><tr class="luna-row"><td><span class="rank ">5</span></td><td><div class="model-cell"><span class="model-dot luna"></span><div><div class="model-name">GPT-6 Luna</div><div class="model-id">gpt-6-luna</div></div></div></td><td><span class="pill luna">GPT-Luna</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">84.0%</span><span class="acc-count">247/294</span></div><div class="acc-bar"><i style="width:84.0%"></i></div></td><td class="macro-num">83.0%</td><td><span class="end-mini ">76.5%</span></td><td><span class="end-mini high">90.5%</span></td><td><span class="end-mini high">90.0%</span></td><td><span class="end-mini ">85.7%</span></td><td><span class="end-mini low">72.5%</span></td><td class="lat-cell"><b>1121</b> / 1464 / 1672</td><td class="cost-cell">$0.1374</td></tr><tr class=""><td><span class="rank ">6</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">DeepSeek V4.1 Flash Fast</div><div class="model-id">deepseek-v4.1-flash-fast</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">83.7%</span><span class="acc-count">246/294</span></div><div class="acc-bar"><i style="width:83.7%"></i></div></td><td class="macro-num">83.3%</td><td><span class="end-mini ">75.0%</span></td><td><span class="end-mini ">86.9%</span></td><td><span class="end-mini high">93.3%</span></td><td><span class="end-mini ">78.6%</span></td><td><span class="end-mini ">82.5%</span></td><td class="lat-cell"><b>735</b> / 936 / 1062</td><td class="cost-cell">$0.3859</td></tr><tr class=""><td><span class="rank ">7</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">DeepSeek V4.1 Flash</div><div class="model-id">deepseek-v4.1-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">83.3%</span><span class="acc-count">245/294</span></div><div class="acc-bar"><i style="width:83.3%"></i></div></td><td class="macro-num">83.1%</td><td><span class="end-mini ">77.9%</span></td><td><span class="end-mini ">83.3%</span></td><td><span class="end-mini high">93.3%</span></td><td><span class="end-mini ">78.6%</span></td><td><span class="end-mini ">82.5%</span></td><td class="lat-cell"><b>1309</b> / 1554 / 1678</td><td class="cost-cell">$0.1930</td></tr><tr class=""><td><span class="rank ">8</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">MiniMax M3.1 Flash</div><div class="model-id">minimax-m3.1-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">79.6%</span><span class="acc-count">234/294</span></div><div class="acc-bar"><i style="width:79.6%"></i></div></td><td class="macro-num">79.0%</td><td><span class="end-mini low">73.5%</span></td><td><span class="end-mini ">86.9%</span></td><td><span class="end-mini ">76.7%</span></td><td><span class="end-mini ">88.1%</span></td><td><span class="end-mini low">70.0%</span></td><td class="lat-cell"><b>2571</b> / 4376 / 5706</td><td class="cost-cell">$0.3350</td></tr><tr class="luna-row"><td><span class="rank ">9</span></td><td><div class="model-cell"><span class="model-dot luna"></span><div><div class="model-name">GPT-5.6 Luna</div><div class="model-id">gpt-5.6-luna</div></div></div></td><td><span class="pill luna">GPT-Luna</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">78.2%</span><span class="acc-count">230/294</span></div><div class="acc-bar"><i style="width:78.2%"></i></div></td><td class="macro-num">77.5%</td><td><span class="end-mini ">79.4%</span></td><td><span class="end-mini ">78.6%</span></td><td><span class="end-mini ">83.3%</span></td><td><span class="end-mini ">76.2%</span></td><td><span class="end-mini low">70.0%</span></td><td class="lat-cell"><b>1163</b> / 1442 / 1623</td><td class="cost-cell">$0.2808</td></tr><tr class=""><td><span class="rank ">10</span></td><td><div class="model-cell"><span class="model-dot"></span><div><div class="model-name">Hy4.1 Flash</div><div class="model-id">hy4-flash</div></div></div></td><td><span class="pill">Flash</span></td><td class="acc-cell"><div class="acc-top"><span class="acc-num">73.1%</span><span class="acc-count">215/294</span></div><div class="acc-bar"><i style="width:73.1%"></i></div></td><td class="macro-num">73.7%</td><td><span class="end-mini ">85.3%</span></td><td><span class="end-mini low">66.7%</span></td><td><span class="end-mini low">63.3%</span></td><td><span class="end-mini ">83.3%</span></td><td><span class="end-mini low">70.0%</span></td><td class="lat-cell"><b>2450</b> / 3531 / 3982</td><td class="cost-cell">$0.0849</td></tr></tbody></table></div>
+  <div class="pad" style="padding-top:12px;padding-bottom:16px"><div class="lb-legend"><span><i></i> Flash 模型</span><span><i style="background:#6b4aa4"></i> GPT-Luna</span><span>准确率条长 = 总准确率</span><span>p50 / p90 / p95 = 延迟分位（并发负载下）</span><span>★ 金框 = 该状态最高</span></div></div></div>
+  <div class="end-winners"><div class="ew"><div class="g">LoL PC</div><div class="w">Hy4.1 Flash</div><div class="v">85.3%</div><div class="d">73.1% · 宏平均 73.7%</div></div><div class="ew"><div class="g">LOLM</div><div class="w">Kimi K3.2 Flash</div><div class="v">100.0%</div><div class="d">91.2% · 宏平均 90.3%</div></div><div class="ew"><div class="g">王者荣耀</div><div class="w">Kimi K3.2 Flash</div><div class="v">96.7%</div><div class="d">91.2% · 宏平均 90.3%</div></div><div class="ew"><div class="g">金铲铲 PC</div><div class="w">MiMo V2.6 Flash</div><div class="v">95.2%</div><div class="d">87.4% · 宏平均 86.8%</div></div><div class="ew"><div class="g">金铲铲 App</div><div class="w">Kimi K3.2 Flash</div><div class="v">87.5%</div><div class="d">91.2% · 宏平均 90.3%</div></div></div>
+</div></section>
+
+
+<section class="section" id="states"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 — State heatmap</div><h2>状态 × 模型 <small>13 状态 · 10 模型</small></h2>
+  <p class="section-sub">颜色越深越准；金框 = 该行最高。每格为该状态 2 轮合并准确率。括号内为“图/调用”样本量，小格（carousel 4 帧、dead 7 帧、shop 5 帧）请勿过度解读。</p></div>
+  <div class="side">★ 该状态第一<br>dead / carousel 仅 Kimi &gt;50%</div></div>
+  <div class="panel"><div class="heat-wrap"><table class="hm"><thead><tr><th>状态 / 样本</th><th title="kimi-k3.2-flash">Kimi K3.2<span class="mid">flash</span></th><th title="qwen3.8-flash">Qwen3.8<span class="mid">flash</span></th><th title="mimo-v2.6-flash">MiMo 2.6<span class="mid">flash</span></th><th title="glm-5.3-flash">GLM-5.3<span class="mid">flash</span></th><th title="gpt-6-luna">GPT-6 Luna<span class="mid">luna</span></th><th title="deepseek-v4.1-flash-fast">DS Fast<span class="mid">flash</span></th><th title="deepseek-v4.1-flash">DS Base<span class="mid">flash</span></th><th title="minimax-m3.1-flash">MiniMax 3.1<span class="mid">flash</span></th><th title="gpt-5.6-luna">GPT-5.6 Luna<span class="mid">luna</span></th><th title="hy4-flash">Hy4<span class="mid">flash</span></th></tr></thead><tbody><tr><td class="state">大厅<small>lobby</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · lobby: 100.0% (24/24)">100.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="MiniMax M3.1 Flash · lobby: 87.5% (21/24)">87.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · lobby: 100.0% (24/24)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · lobby: 100.0% (24/24)">100.0%</td></tr><tr><td class="state">准备确认<small>ready</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · ready: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · ready: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · ready: 100.0% (22/22)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · ready: 95.5% (21/22)">95.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · ready: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · ready: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · ready: 100.0% (22/22)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="MiniMax M3.1 Flash · ready: 90.9% (20/22)">90.9%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · ready: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · ready: 100.0% (22/22)">100.0%</td></tr><tr><td class="state">选人<small>champ_select</small></td><td class="" style="background:#b8d8ca;color:#1c2535" title="Kimi K3.2 Flash · champ_select: 73.3% (22/30)">73.3%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="Qwen3.8 Flash · champ_select: 70.0% (21/30)">70.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="MiMo V2.6 Flash · champ_select: 80.0% (24/30)">80.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · champ_select: 100.0% (30/30)">100.0%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="GPT-6 Luna · champ_select: 73.3% (22/30)">73.3%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash Fast · champ_select: 60.0% (18/30)">60.0%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash · champ_select: 63.3% (19/30)">63.3%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="MiniMax M3.1 Flash · champ_select: 80.0% (24/30)">80.0%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="GPT-5.6 Luna · champ_select: 50.0% (15/30)">50.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Hy4.1 Flash · champ_select: 26.7% (8/30)">26.7%</td></tr><tr><td class="state">加载<small>loading</small></td><td class="" style="background:#4a9a86;color:#fffdf8" title="Kimi K3.2 Flash · loading: 87.5% (14/16)">87.5%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="Qwen3.8 Flash · loading: 62.5% (10/16)">62.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · loading: 100.0% (16/16)">100.0%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="GLM-5.3 Flash · loading: 62.5% (10/16)">62.5%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="GPT-6 Luna · loading: 87.5% (14/16)">87.5%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="DeepSeek V4.1 Flash Fast · loading: 68.8% (11/16)">68.8%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash · loading: 50.0% (8/16)">50.0%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="MiniMax M3.1 Flash · loading: 75.0% (12/16)">75.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="GPT-5.6 Luna · loading: 87.5% (14/16)">87.5%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="Hy4.1 Flash · loading: 62.5% (10/16)">62.5%</td></tr><tr><td class="state">对线/发育<small>laning</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · laning: 100.0% (34/34)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · laning: 100.0% (34/34)">100.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="MiMo V2.6 Flash · laning: 85.3% (29/34)">85.3%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · laning: 100.0% (34/34)">100.0%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="GPT-6 Luna · laning: 67.7% (23/34)">67.7%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · laning: 100.0% (34/34)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · laning: 100.0% (34/34)">100.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="MiniMax M3.1 Flash · laning: 82.3% (28/34)">82.3%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="GPT-5.6 Luna · laning: 64.7% (22/34)">64.7%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="Hy4.1 Flash · laning: 82.3% (28/34)">82.3%</td></tr><tr><td class="state">团战<small>teamfight</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · teamfight: 100.0% (40/40)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · teamfight: 97.5% (39/40)">97.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · teamfight: 100.0% (40/40)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · teamfight: 90.0% (36/40)">90.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · teamfight: 100.0% (40/40)">100.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · teamfight: 80.0% (32/40)">80.0%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="DeepSeek V4.1 Flash · teamfight: 85.0% (34/40)">85.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="MiniMax M3.1 Flash · teamfight: 92.5% (37/40)">92.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · teamfight: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · teamfight: 100.0% (40/40)">100.0%</td></tr><tr><td class="state">商店<small>shop</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiniMax M3.1 Flash · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · shop: 100.0% (10/10)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · shop: 100.0% (10/10)">100.0%</td></tr><tr><td class="state">阵亡<small>dead</small></td><td class="best" style="background:#f0d7a8;color:#1c2535" title="Kimi K3.2 Flash · dead: 57.1% (8/14)">57.1%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Qwen3.8 Flash · dead: 14.3% (2/14)">14.3%</td><td class="" style="background:#efb3aa;color:#1c2535" title="MiMo V2.6 Flash · dead: 0.0% (0/14)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GLM-5.3 Flash · dead: 0.0% (0/14)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GPT-6 Luna · dead: 42.9% (6/14)">42.9%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash Fast · dead: 50.0% (7/14)">50.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="DeepSeek V4.1 Flash · dead: 42.9% (6/14)">42.9%</td><td class="" style="background:#efb3aa;color:#1c2535" title="MiniMax M3.1 Flash · dead: 7.1% (1/14)">7.1%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GPT-5.6 Luna · dead: 35.7% (5/14)">35.7%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Hy4.1 Flash · dead: 0.0% (0/14)">0.0%</td></tr><tr><td class="state">强化选择<small>augment</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · augment: 100.0% (40/40)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · augment: 95.0% (38/40)">95.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiniMax M3.1 Flash · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · augment: 100.0% (40/40)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · augment: 100.0% (40/40)">100.0%</td></tr><tr><td class="state">共享选秀<small>carousel</small></td><td class="best" style="background:#b8d8ca;color:#1c2535" title="Kimi K3.2 Flash · carousel: 75.0% (6/8)">75.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Qwen3.8 Flash · carousel: 37.5% (3/8)">37.5%</td><td class="" style="background:#efb3aa;color:#1c2535" title="MiMo V2.6 Flash · carousel: 25.0% (2/8)">25.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GLM-5.3 Flash · carousel: 25.0% (2/8)">25.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GPT-6 Luna · carousel: 0.0% (0/8)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="DeepSeek V4.1 Flash Fast · carousel: 0.0% (0/8)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="DeepSeek V4.1 Flash · carousel: 0.0% (0/8)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="MiniMax M3.1 Flash · carousel: 12.5% (1/8)">12.5%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GPT-5.6 Luna · carousel: 0.0% (0/8)">0.0%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Hy4.1 Flash · carousel: 0.0% (0/8)">0.0%</td></tr><tr><td class="state">备战/布阵<small>preparation</small></td><td class="" style="background:#b8d8ca;color:#1c2535" title="Kimi K3.2 Flash · preparation: 77.8% (14/18)">77.8%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="Qwen3.8 Flash · preparation: 83.3% (15/18)">83.3%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="MiMo V2.6 Flash · preparation: 77.8% (14/18)">77.8%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="GLM-5.3 Flash · preparation: 88.9% (16/18)">88.9%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="GPT-6 Luna · preparation: 55.6% (10/18)">55.6%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · preparation: 94.4% (17/18)">94.4%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="DeepSeek V4.1 Flash · preparation: 88.9% (16/18)">88.9%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="MiniMax M3.1 Flash · preparation: 61.1% (11/18)">61.1%</td><td class="" style="background:#efb3aa;color:#1c2535" title="GPT-5.6 Luna · preparation: 27.8% (5/18)">27.8%</td><td class="" style="background:#efb3aa;color:#1c2535" title="Hy4.1 Flash · preparation: 38.9% (7/18)">38.9%</td></tr><tr><td class="state">自动战斗<small>combat</small></td><td class="" style="background:#b8d8ca;color:#1c2535" title="Kimi K3.2 Flash · combat: 75.0% (12/16)">75.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · combat: 100.0% (16/16)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · combat: 100.0% (16/16)">100.0%</td><td class="" style="background:#b8d8ca;color:#1c2535" title="GLM-5.3 Flash · combat: 75.0% (12/16)">75.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · combat: 93.8% (15/16)">93.8%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash Fast · combat: 56.2% (9/16)">56.2%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="DeepSeek V4.1 Flash · combat: 62.5% (10/16)">62.5%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="MiniMax M3.1 Flash · combat: 93.8% (15/16)">93.8%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GPT-5.6 Luna · combat: 93.8% (15/16)">93.8%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Hy4.1 Flash · combat: 100.0% (16/16)">100.0%</td></tr><tr><td class="state">结算<small>ended</small></td><td class="best" style="background:#0d6e64;color:#fffdf8" title="Kimi K3.2 Flash · ended: 100.0% (22/22)">100.0%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="Qwen3.8 Flash · ended: 95.5% (21/22)">95.5%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="MiMo V2.6 Flash · ended: 90.9% (20/22)">90.9%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GLM-5.3 Flash · ended: 95.5% (21/22)">95.5%</td><td class="" style="background:#0d6e64;color:#fffdf8" title="GPT-6 Luna · ended: 95.5% (21/22)">95.5%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash Fast · ended: 100.0% (22/22)">100.0%</td><td class="best" style="background:#0d6e64;color:#fffdf8" title="DeepSeek V4.1 Flash · ended: 100.0% (22/22)">100.0%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="MiniMax M3.1 Flash · ended: 63.6% (14/22)">63.6%</td><td class="" style="background:#4a9a86;color:#fffdf8" title="GPT-5.6 Luna · ended: 81.8% (18/22)">81.8%</td><td class="" style="background:#f0d7a8;color:#1c2535" title="Hy4.1 Flash · ended: 45.5% (10/22)">45.5%</td></tr></tbody></table></div>
+  <div class="hm-legend"><span>低</span><span class="hm-scale"><i style="background:#efb3aa"></i><i style="background:#f0d7a8"></i><i style="background:#b8d8ca"></i><i style="background:#4a9a86"></i><i style="background:#0d6e64"></i></span><span>高</span><span style="margin-left:10px">金框 = 行内最佳</span></div>
+  <div class="hm-note"><b>读表：</b>lobby / ready / shop / augment 几乎全对；teamfight 多数 ≥92.5%；<b>dead</b> 仅 Kimi 57.1%（8/14），GLM / MiMo / Hy4 0%；<b>carousel</b> 仅 Kimi 75%（6/8），其余 0–37.5%；<b>preparation</b> 从 GPT-5.6 的 27.8% 到 DS-fast 的 94.4%，边界分裂明显。</div>
+  </div>
+</div></section>
+
+
+<section class="section" id="efficiency"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">03 — Efficiency frontier</div><h2>准确率、延迟与成本 <small>没有单一赢家，只有取舍</small></h2>
+  <p class="section-sub">左：准确率 × p50 延迟（越靠右上越好）；右：准确率 × 每千张成本（越靠左上越好）。虚线为对应维度的 Pareto 前沿；气泡颜色区分 Flash / GPT-Luna。</p></div>
+  <div class="side">p50 中位数 / p90 90分位 / p95 95分位<br>10 模型并发负载，模型内串行</div></div>
+  <div class="chart-grid">
+    <div class="panel chart-card"><div class="chart-head"><div><div class="chart-kicker">Speed vs accuracy</div><div class="chart-title">准确率 × p50 延迟</div><div class="chart-sub">越靠右上：更准、更快。前沿：DS-fast → GLM → Kimi</div></div></div><svg viewBox="0 0 660 400" role="img" aria-label="准确率与 p50 延迟散点图"><rect x="394.0" y="34.0" width="242.0" height="140.5" fill="#0d6e64" opacity=".045" rx="6"/><text x="632.0" y="51.0" font-size="10" fill="#ad874a" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >更快 · 更准</text><line x1="138.7" y1="34" x2="138.7" y2="352" stroke="#ebe5d9"/><text x="138.7" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >75%</text><line x1="273.1" y1="34" x2="273.1" y2="352" stroke="#ebe5d9"/><text x="273.1" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >80%</text><line x1="407.5" y1="34" x2="407.5" y2="352" stroke="#ebe5d9"/><text x="407.5" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >85%</text><line x1="541.9" y1="34" x2="541.9" y2="352" stroke="#ebe5d9"/><text x="541.9" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >90%</text><line x1="58" y1="56.2" x2="636.0" y2="56.2" stroke="#ebe5d9"/><text x="49.0" y="59.7" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >800</text><line x1="58" y1="115.3" x2="636.0" y2="115.3" stroke="#ebe5d9"/><text x="49.0" y="118.8" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >1200</text><line x1="58" y1="174.5" x2="636.0" y2="174.5" stroke="#ebe5d9"/><text x="49.0" y="178.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >1600</text><line x1="58" y1="233.7" x2="636.0" y2="233.7" stroke="#ebe5d9"/><text x="49.0" y="237.2" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >2000</text><line x1="58" y1="292.8" x2="636.0" y2="292.8" stroke="#ebe5d9"/><text x="49.0" y="296.3" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >2400</text><text x="347.0" y="398.0" font-size="10" fill="#7c8798" font-weight="600" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >总准确率 →</text><text transform="translate(13 193.0) rotate(-90)" font-size="10" fill="#7c8798" font-weight="600" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">p50 延迟 (ms，越低越好) →</text><polyline fill="none" stroke="#ad874a" stroke-width="1.4" stroke-dasharray="4 5" opacity=".8" points="371.7,46.6 444.9,66.2 573.1,212.8"/><circle cx="573.1" cy="212.8" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>kimi-k3.2-flash · 91.2% · p50 1859ms</title></circle><text x="562.1" y="199.8" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Kimi K3.2</text><circle cx="472.3" cy="274.1" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>qwen3.8-flash · 87.4% · p50 2273ms</title></circle><text x="462.3" y="293.1" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Qwen3.8</text><circle cx="472.3" cy="278.0" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>mimo-v2.6-flash · 87.4% · p50 2300ms</title></circle><text x="484.3" y="300.0" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >MiMo 2.6</text><circle cx="444.9" cy="66.2" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>glm-5.3-flash · 86.4% · p50 868ms</title></circle><text x="456.9" y="55.2" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GLM-5.3</text><circle cx="380.9" cy="103.7" r="7.0" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>gpt-6-luna · 84.0% · p50 1121ms</title></circle><text x="392.9" y="92.7" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GPT-6 Luna</text><circle cx="371.7" cy="46.6" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>deepseek-v4.1-flash-fast · 83.7% · p50 735ms</title></circle><text x="383.7" y="36.6" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >DS Fast</text><circle cx="362.6" cy="131.5" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>deepseek-v4.1-flash · 83.3% · p50 1309ms</title></circle><text x="374.6" y="149.5" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >DS Base</text><circle cx="262.0" cy="318.1" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>minimax-m3.1-flash · 79.6% · p50 2571ms</title></circle><text x="274.0" y="308.1" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >MiniMax 3.1</text><circle cx="225.5" cy="109.9" r="7.0" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>gpt-5.6-luna · 78.2% · p50 1163ms</title></circle><text x="214.5" y="99.9" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GPT-5.6 Luna</text><circle cx="88.4" cy="300.2" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>hy4-flash · 73.1% · p50 2450ms</title></circle><text x="100.4" y="290.2" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Hy4</text><circle cx="66.0" cy="36.0" r="4.5" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>Flash</title></circle><text x="75.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >Flash</text><circle cx="126.0" cy="36.0" r="4.5" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>GPT-Luna</title></circle><text x="135.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >GPT-Luna</text><line x1="211.0" y1="36.0" x2="236.0" y2="36.0" stroke="#ad874a" stroke-width="1.4" stroke-dasharray="4 5"/><text x="242.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >延迟-准确率前沿</text></svg>
+      <div class="chart-foot">p50 = 一半调用快于该值。延迟为 10 模型并发、模型内串行的墙钟值，不是单路基线；DS-fast 最快但准确率 83.7%、成本最高。</div></div>
+    <div class="panel chart-card"><div class="chart-head"><div><div class="chart-kicker">Cost vs accuracy</div><div class="chart-title">准确率 × 每千张成本</div><div class="chart-sub">越靠左上：更省、更准。前沿：Hy4 → GPT-6 → MiMo → Kimi</div></div></div><svg viewBox="0 0 660 400" role="img" aria-label="准确率与每千张成本散点图"><rect x="58.0" y="34.0" width="297.0" height="96.0" fill="#0d6e64" opacity=".045" rx="6"/><text x="68.0" y="51.0" font-size="10" fill="#ad874a" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >更省 · 更准</text><line x1="130.2" y1="34" x2="130.2" y2="352" stroke="#ebe5d9"/><text x="130.2" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.10</text><line x1="210.5" y1="34" x2="210.5" y2="352" stroke="#ebe5d9"/><text x="210.5" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.15</text><line x1="290.8" y1="34" x2="290.8" y2="352" stroke="#ebe5d9"/><text x="290.8" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.20</text><line x1="371.1" y1="34" x2="371.1" y2="352" stroke="#ebe5d9"/><text x="371.1" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.25</text><line x1="451.4" y1="34" x2="451.4" y2="352" stroke="#ebe5d9"/><text x="451.4" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.30</text><line x1="531.6" y1="34" x2="531.6" y2="352" stroke="#ebe5d9"/><text x="531.6" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.35</text><line x1="611.9" y1="34" x2="611.9" y2="352" stroke="#ebe5d9"/><text x="611.9" y="384.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >$0.40</text><line x1="58" y1="294.7" x2="636.0" y2="294.7" stroke="#ebe5d9"/><text x="49.0" y="298.2" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >75%</text><line x1="58" y1="223.1" x2="636.0" y2="223.1" stroke="#ebe5d9"/><text x="49.0" y="226.6" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >80%</text><line x1="58" y1="151.5" x2="636.0" y2="151.5" stroke="#ebe5d9"/><text x="49.0" y="155.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >85%</text><line x1="58" y1="79.8" x2="636.0" y2="79.8" stroke="#ebe5d9"/><text x="49.0" y="83.3" font-size="10" fill="#7c8798" font-weight="500" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >90%</text><text x="347.0" y="398.0" font-size="10" fill="#7c8798" font-weight="600" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >每千张成本（USD，2 轮）→</text><text transform="translate(13 193.0) rotate(-90)" font-size="10" fill="#7c8798" font-weight="600" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif">总准确率 →</text><polyline fill="none" stroke="#ad874a" stroke-width="1.4" stroke-dasharray="4 5" opacity=".8" points="106.0,321.5 190.3,165.6 226.6,116.9 523.5,63.2"/><circle cx="523.5" cy="63.2" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>kimi-k3.2-flash · 91.2% · $0.3449/千张</title></circle><text x="535.5" y="53.2" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Kimi K3.2</text><circle cx="246.3" cy="116.9" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>qwen3.8-flash · 87.4% · $0.1723/千张</title></circle><text x="236.3" y="134.9" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Qwen3.8</text><circle cx="226.6" cy="116.9" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>mimo-v2.6-flash · 87.4% · $0.1600/千张</title></circle><text x="238.6" y="104.9" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >MiMo 2.6</text><circle cx="277.0" cy="131.5" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>glm-5.3-flash · 86.4% · $0.1914/千张</title></circle><text x="289.0" y="148.5" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GLM-5.3</text><circle cx="190.3" cy="165.6" r="8.2" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>gpt-6-luna · 84.0% · $0.1374/千张</title></circle><text x="202.3" y="154.6" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GPT-6 Luna</text><circle cx="589.3" cy="170.5" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>deepseek-v4.1-flash-fast · 83.7% · $0.3859/千张</title></circle><text x="579.3" y="160.5" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >DS Fast</text><circle cx="279.6" cy="175.4" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>deepseek-v4.1-flash · 83.3% · $0.1930/千张</title></circle><text x="269.6" y="165.4" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >DS Base</text><circle cx="507.6" cy="229.0" r="7.0" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>minimax-m3.1-flash · 79.6% · $0.3350/千张</title></circle><text x="519.6" y="245.0" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >MiniMax 3.1</text><circle cx="420.5" cy="248.4" r="7.0" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>gpt-5.6-luna · 78.2% · $0.2808/千张</title></circle><text x="410.5" y="264.4" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >GPT-5.6 Luna</text><circle cx="106.0" cy="321.5" r="8.2" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>hy4-flash · 73.1% · $0.0849/千张</title></circle><text x="118.0" y="335.5" font-size="10.5" fill="#1c2535" font-weight="700" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >Hy4</text><circle cx="66.0" cy="36.0" r="4.5" fill="#0d6e64" stroke="#fffdf8" stroke-width="2"><title>Flash</title></circle><text x="75.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >Flash</text><circle cx="126.0" cy="36.0" r="4.5" fill="#6b4aa4" stroke="#fffdf8" stroke-width="2"><title>GPT-Luna</title></circle><text x="135.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >GPT-Luna</text><line x1="211.0" y1="36.0" x2="236.0" y2="36.0" stroke="#ad874a" stroke-width="1.4" stroke-dasharray="4 5"/><text x="242.0" y="40.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="start" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >成本-准确率前沿</text></svg>
+      <div class="chart-foot">每千张 = 2 轮 × 2 次调用，按 2026-12-25 列表价与 token 估算。GLM 不在成本前沿，但以 868ms 占据延迟前沿，是“快而准”的第三条路。</div></div>
+    <div class="panel chart-card chart-wide"><div class="chart-head"><div><div class="chart-kicker">Latency distribution</div><div class="chart-title">延迟分布：p50 / p90 / p95</div><div class="chart-sub">深绿 = p50；金色段 = p50→p90；浅红段 = p90→p95。数字为 p50 · p90 · p95（ms）。</div></div></div><svg viewBox="0 0 1180 430" role="img" aria-label="p50 p90 p95 延迟分布"><line x1="160.0" y1="30" x2="160.0" y2="392" stroke="#ebe5d9"/><text x="160.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >0</text><line x1="307.0" y1="30" x2="307.0" y2="392" stroke="#ebe5d9"/><text x="307.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >1000ms</text><line x1="454.0" y1="30" x2="454.0" y2="392" stroke="#ebe5d9"/><text x="454.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >2000ms</text><line x1="601.0" y1="30" x2="601.0" y2="392" stroke="#ebe5d9"/><text x="601.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >3000ms</text><line x1="748.0" y1="30" x2="748.0" y2="392" stroke="#ebe5d9"/><text x="748.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >4000ms</text><line x1="895.0" y1="30" x2="895.0" y2="392" stroke="#ebe5d9"/><text x="895.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >5000ms</text><line x1="1042.0" y1="30" x2="1042.0" y2="392" stroke="#ebe5d9"/><text x="1042.0" y="418.0" font-size="10" fill="#7c8798" font-weight="500" text-anchor="middle" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >6000ms</text><line x1="1042.0" y1="30" x2="1042.0" y2="392" stroke="#ebe5d9"/><text x="147.0" y="52.1" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >DS Fast</text><rect x="160.0" y="42.1" width="108.0" height="12" rx="2.5" fill="#0d6e64"/><rect x="268.0" y="42.1" width="29.5" height="12" rx="1" fill="#d2ad6b"/><rect x="297.6" y="42.1" width="18.5" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="52.1" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >735 · 936 · 1062</text><text x="147.0" y="88.3" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >GLM-5.3</text><rect x="160.0" y="78.3" width="127.6" height="12" rx="2.5" fill="#0d6e64"/><rect x="287.6" y="78.3" width="85.0" height="12" rx="1" fill="#d2ad6b"/><rect x="372.6" y="78.3" width="25.0" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="88.3" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >868 · 1446 · 1616</text><text x="147.0" y="124.5" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >GPT-6 Luna</text><rect x="160.0" y="114.5" width="164.8" height="12" rx="2.5" fill="#0d6e64"/><rect x="324.8" y="114.5" width="50.4" height="12" rx="1" fill="#d2ad6b"/><rect x="375.2" y="114.5" width="30.6" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="124.5" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >1121 · 1464 · 1672</text><text x="147.0" y="160.7" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >GPT-5.6 Luna</text><rect x="160.0" y="150.7" width="171.0" height="12" rx="2.5" fill="#0d6e64"/><rect x="331.0" y="150.7" width="41.0" height="12" rx="1" fill="#d2ad6b"/><rect x="372.0" y="150.7" width="26.6" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="160.7" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >1163 · 1442 · 1623</text><text x="147.0" y="196.9" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >DS Base</text><rect x="160.0" y="186.9" width="192.4" height="12" rx="2.5" fill="#0d6e64"/><rect x="352.4" y="186.9" width="36.0" height="12" rx="1" fill="#d2ad6b"/><rect x="388.4" y="186.9" width="18.2" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="196.9" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >1309 · 1554 · 1678</text><text x="147.0" y="233.1" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >Kimi K3.2</text><rect x="160.0" y="223.1" width="273.3" height="12" rx="2.5" fill="#0d6e64"/><rect x="433.3" y="223.1" width="119.8" height="12" rx="1" fill="#d2ad6b"/><rect x="553.1" y="223.1" width="27.9" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="233.1" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >1859 · 2674 · 2864</text><text x="147.0" y="269.3" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >Qwen3.8</text><rect x="160.0" y="259.3" width="334.1" height="12" rx="2.5" fill="#0d6e64"/><rect x="494.1" y="259.3" width="109.4" height="12" rx="1" fill="#d2ad6b"/><rect x="603.5" y="259.3" width="70.6" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="269.3" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >2273 · 3017 · 3497</text><text x="147.0" y="305.5" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >MiMo 2.6</text><rect x="160.0" y="295.5" width="338.1" height="12" rx="2.5" fill="#0d6e64"/><rect x="498.1" y="295.5" width="132.2" height="12" rx="1" fill="#d2ad6b"/><rect x="630.3" y="295.5" width="75.0" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="305.5" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >2300 · 3199 · 3709</text><text x="147.0" y="341.7" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >Hy4</text><rect x="160.0" y="331.7" width="360.1" height="12" rx="2.5" fill="#0d6e64"/><rect x="520.1" y="331.7" width="158.9" height="12" rx="1" fill="#d2ad6b"/><rect x="679.1" y="331.7" width="66.3" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="341.7" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >2450 · 3531 · 3982</text><text x="147.0" y="377.9" font-size="11.5" fill="#1c2535" font-weight="700" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >MiniMax 3.1</text><rect x="160.0" y="367.9" width="377.9" height="12" rx="2.5" fill="#0d6e64"/><rect x="537.9" y="367.9" width="265.3" height="12" rx="1" fill="#d2ad6b"/><rect x="803.3" y="367.9" width="195.5" height="12" rx="1" fill="#e4b2a8"/><text x="1171.0" y="377.9" font-size="10" fill="#1c2535" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" style="paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round" >2571 · 4376 · 5706</text><text x="1171.0" y="20.0" font-size="9" fill="#7c8798" font-weight="600" text-anchor="end" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', sans-serif" >p50 · p90 · p95</text></svg>
+      <div class="chart-foot"><b>p50（中位数）</b>：一半调用快于它；<b>p90</b>：90% 调用快于它，衡量常见尾部；<b>p95</b>：95% 调用快于它，衡量更极端长尾。三者均基于 200 状态码调用。MiniMax p95 5.7s、MiMo 3.7s；GLM 1.6s、GPT-6 1.7s、Kimi 2.9s。</div></div>
+  </div>
+  <div class="pareto-note">
+    <div class="pn"><div class="h">质量前沿 · Kimi</div><div class="b">91.2% / 90.3% 宏平均；p50 1.86s、$0.3449/千张。质量最高，但不是每个端第一（LoL 79.4%）。</div></div>
+    <div class="pn"><div class="h">效率前沿 · GLM / GPT-6</div><div class="b">GLM 86.4% / p50 868ms / $0.1914；GPT-6 84.0% / p50 1121ms / $0.1374。前者更快，后者更省。</div></div>
+    <div class="pn"><div class="h">成本前沿 · MiMo</div><div class="b">87.4% / 宏平均 86.8%，$0.16/千张；比 Qwen 略省，但 p50 2.3s，dead 0%、carousel 25%。</div></div>
+  </div>
+</div></section>
+
+
+<section class="section" id="luna"><div class="wrap">
+  <div class="luna-band">
+    <div class="luna-head"><div><div class="kicker">04 — GPT-Luna spotlight</div><h2>GPT-Luna，不是这一轮的答案</h2>
+    <p class="section-sub">GPT-6 Luna 总榜第 5、宏平均第 7；GPT-5.6 Luna 第 9。它们不是“更强的通用游戏理解模型”，而是有明确强项与短板的对照项。</p></div>
+    <div class="hero-meta" style="margin:0"><span class="chip gold">GPT-6 Luna #5</span><span class="chip">GPT-5.6 Luna #9</span></div></div>
+    <div class="luna-grid">
+      <div class="lcard luna-strong"><div class="tag">GPT-6 Luna · #5</div><div class="name">GPT-6 Luna</div><div class="id">gpt-6-luna · GPT-Luna family</div><div class="big">84.0%<small>总准确率</small></div><div class="sub">宏平均 83.0% · p50 1121ms · $0.1374/千张</div>
+        <div class="mini"><div>loading<b>87.5%</b></div><div>teamfight<b>100.0%</b></div><div>dead<b>42.9%</b></div><div>carousel<b>0.0%</b></div></div>
+        <ul><li>事件明确的画面稳：loading 87.5%、teamfight 100%、augment/lobby/ready/shop 100%。</li><li>阶段边界弱：laning 67.7%（11 次判 teamfight）、preparation 55.6%（8 次判 combat）。</li><li>JCC App 72.5%，carousel 0%；高置信错答 31 次，ECE 0.127。</li></ul></div>
+      <div class="lcard luna-weak"><div class="tag">GPT-5.6 Luna · #9</div><div class="name">GPT-5.6 Luna</div><div class="id">gpt-5.6-luna · GPT-Luna family</div><div class="big">78.2%<small>总准确率</small></div><div class="sub">宏平均 77.5% · p50 1163ms · $0.2808/千张</div>
+        <div class="mini"><div>loading<b>87.5%</b></div><div>teamfight<b>100.0%</b></div><div>dead<b>35.7%</b></div><div>carousel<b>0.0%</b></div></div>
+        <ul><li>preparation 仅 27.8%（13 次判 combat）；laning 64.7%（12 次判 teamfight）。</li><li>高置信错答 61 次、ECE 0.193；calibration 比 GPT-6 更差。</li><li>价格反而更高（$0.2808/千张）；如果只选一个 Luna，选 GPT-6。</li></ul></div>
+      <div class="luna-compare"><div class="chart-kicker">Key states · Luna vs top Flash</div><table><thead><tr><th>状态</th><th>GPT-6</th><th>GPT-5.6</th><th>Kimi</th><th>Qwen3.8</th><th>GLM</th></tr></thead><tbody><tr><td>加载</td><td class="">87.5%</td><td class="">87.5%</td><td class="">87.5%</td><td class="">62.5%</td><td class="">62.5%</td></tr><tr><td>团战</td><td class="good">100.0%</td><td class="good">100.0%</td><td class="good">100.0%</td><td class="good">97.5%</td><td class="good">90.0%</td></tr><tr><td>阵亡</td><td class="bad">42.9%</td><td class="bad">35.7%</td><td class="bad">57.1%</td><td class="bad">14.3%</td><td class="bad">0.0%</td></tr><tr><td>共享选秀</td><td class="bad">0.0%</td><td class="bad">0.0%</td><td class="">75.0%</td><td class="bad">37.5%</td><td class="bad">25.0%</td></tr><tr><td>对线/发育</td><td class="">67.7%</td><td class="">64.7%</td><td class="good">100.0%</td><td class="good">100.0%</td><td class="good">100.0%</td></tr><tr><td>备战/布阵</td><td class="bad">55.6%</td><td class="bad">27.8%</td><td class="">77.8%</td><td class="">83.3%</td><td class="">88.9%</td></tr></tbody></table>
+        <div class="luna-conclusion"><b>结论：</b>GPT-6 Luna 比 GPT-5.6 强 5.8pt、便宜约一半、校准更好；但比 Kimi 低 7.2pt、比 Qwen / MiMo 低 3.4pt、比 GLM 低 2.4pt。没有证据支持用它替代最好的 Flash 作为状态理解主模型；可作为独立评审/对照，或 loading/teamfight 的补充信号。</div></div>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="section" id="hard"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">05 — Hard cases</div><h2>最难的 8 张图 <small>10 模型 × 2 轮 = 20 次/图</small></h2>
+  <p class="section-sub">按全模型正确调用数排序。点击任意卡片进入 Case Study，查看每个模型的两轮预测、置信度与耗时。</p></div>
+  <div class="side">0/20：jcca_carousel_03、wz_f130<br>2/20：wz_f129；3/20：lol_dd02</div></div>
+  <div class="hard-grid"><button type="button" class="hard-card" data-open-case="jcca_carousel_03"><div class="img"><img loading="lazy" src="images/r3_jcca_carousel_03.jpg" alt="jcca_carousel_03"><span class="score">0/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">共享选秀 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">carousel</span></span><span class="game">金铲铲 App</span></div><div class="id">jcca_carousel_03 · 0/20 次正确</div><div class="preds">自动战斗 ×14 · 备战/布阵 ×6</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="wz_f130"><div class="img"><img loading="lazy" src="images/r3_wz_f130.jpg" alt="wz_f130"><span class="score">0/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">阵亡 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">dead</span></span><span class="game">王者荣耀</span></div><div class="id">wz_f130 · 0/20 次正确</div><div class="preds">对线/发育 ×9 · 结算 ×8 · 商店 ×3</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="wz_f129"><div class="img"><img loading="lazy" src="images/r3_wz_f129.jpg" alt="wz_f129"><span class="score">1/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">阵亡 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">dead</span></span><span class="game">王者荣耀</span></div><div class="id">wz_f129 · 2/20 次正确</div><div class="preds">团战 ×12 · 对线/发育 ×6 · 阵亡 ×2</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="lol_dd02"><div class="img"><img loading="lazy" src="images/r3_lol_dd02.jpg" alt="lol_dd02"><span class="score">1/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">阵亡 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">dead</span></span><span class="game">LoL PC</span></div><div class="id">lol_dd02 · 3/20 次正确</div><div class="preds">对线/发育 ×7 · 商店 ×5 · 阵亡 ×3</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="jcca_carousel_01"><div class="img"><img loading="lazy" src="images/r3_jcca_carousel_01.jpg" alt="jcca_carousel_01"><span class="score">2/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">共享选秀 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">carousel</span></span><span class="game">金铲铲 App</span></div><div class="id">jcca_carousel_01 · 4/20 次正确</div><div class="preds">自动战斗 ×15 · 共享选秀 ×4 · 备战/布阵 ×1</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="jcca_carousel_02"><div class="img"><img loading="lazy" src="images/r3_jcca_carousel_02.jpg" alt="jcca_carousel_02"><span class="score">2/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">共享选秀 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">carousel</span></span><span class="game">金铲铲 App</span></div><div class="id">jcca_carousel_02 · 4/20 次正确</div><div class="preds">自动战斗 ×15 · 共享选秀 ×4 · 备战/布阵 ×1</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="jcca_prep_02"><div class="img"><img loading="lazy" src="images/r3_jcca_prep_02.jpg" alt="jcca_prep_02"><span class="score">1/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">备战/布阵 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">preparation</span></span><span class="game">金铲铲 App</span></div><div class="id">jcca_prep_02 · 4/20 次正确</div><div class="preds">自动战斗 ×14 · 备战/布阵 ×4 · 强化选择 ×1</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button><button type="button" class="hard-card" data-open-case="lol_cs02"><div class="img"><img loading="lazy" src="images/r3_lol_cs02.jpg" alt="lol_cs02"><span class="score">2/10 模型全对</span></div><div class="meta"><div class="row"><span class="gold">选人 <span class="mono" style="font-weight:400;font-size:9px;color:#98a1ae">champ_select</span></span><span class="game">LoL PC</span></div><div class="id">lol_cs02 · 4/20 次正确</div><div class="preds">加载 ×12 · 选人 ×4 · 大厅 ×4</div><div class="cta">查看 10 模型逐轮结果 →</div></div></button></div>
+</div></section>
+
+
+<section class="section" id="cases"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">06 — Case study</div><h2>逐图 Case Study <small>147 张 · 10 模型 · 每图 2 轮</small></h2>
+  <p class="section-sub">左侧选图，右侧看大图与全部 10 个模型的逐轮结果。支持按端、状态、结果、模型筛选与搜索；<b>←/→</b> 翻页，点击图片放大，复制链接可分享单图案例。</p></div>
+  <div class="side">绿色 ✓ = 与标注一致<br>红色 ✗ = 误判</div></div>
+  <div class="cases-shell">
+    <div>
+      <div class="case-controls">
+        <div class="controls-row"><div class="seg" id="game-seg"><button type="button" class="on" data-game="all">全部</button><button type="button" data-game="lol">LoL PC</button><button type="button" data-game="lolm">LOLM</button><button type="button" data-game="wzry">王者</button><button type="button" data-game="jcc">金铲铲 PC</button><button type="button" data-game="jcca">金铲铲 App</button></div></div>
+        <div class="controls-row"><select id="state-filter" aria-label="按状态筛选"><option value="all">全部状态</option></select><select id="outcome-filter" aria-label="按结果筛选"><option value="all">全部结果</option><option value="perfect">10/10 模型全对</option><option value="split">有分歧（1–9 模型全对）</option><option value="majorityWrong">多数错（≤4 模型全对）</option><option value="allWrong">全错（0/20 次对）</option></select><select id="focus-model" aria-label="聚焦模型"><option value="all">聚焦：全部模型</option></select><label class="chk"><input type="checkbox" id="only-wrong" disabled> 只看该模型错题</label></div>
+        <div class="controls-row"><input type="search" id="case-search" placeholder="搜索图片 ID / 备注…" aria-label="搜索案例"><select id="case-sort" aria-label="排序"><option value="hard">难 → 易</option><option value="easy">易 → 难</option><option value="id">按 ID</option></select><button type="button" class="mini-btn" id="case-reset">重置</button><span class="case-count" id="case-count">147 / 147 张</span></div>
+      </div>
+      <div class="panel" style="margin-top:10px"><div class="case-list" id="case-list" aria-label="案例列表"></div></div>
+    </div>
+    <div class="case-detail" id="case-detail"><div class="empty">正在加载案例…</div></div>
+  </div>
+  <div class="note" style="margin-top:10px">数据说明：每张图 10 个模型 × 2 轮，共 20 次预测；颜色按与 R3 复核标签是否一致。图片为 512px 宽脱敏版（55 张 512×288、92 张 512×230）。原始逐条记录见 <a href="../raw/round4_results.json">raw/round4_results.json</a>。</div>
+</div></section>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大查看"><img id="zoom-img" alt=""><div class="cap" id="zoom-cap"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<section class="section" id="method"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">07 — Method & prior work</div><h2>怎么测的，之前做过什么</h2>
+  <p class="section-sub">这一轮不是“拍脑袋打分”，而是把 R3 的 147 帧、提示词和评分口径原样搬来，只把模型扩到 10 个。下面把指标、前序工作和本次没做的事写清楚。</p></div></div>
+  <div class="method-grid">
+    <div class="panel method-card"><h3>指标口径（p50 / p90 / p95 是什么）</h3>
+      <div class="metric-defs">
+        <div class="mdef"><b>p50 · 中位数</b><span>一半调用快于这个值。它比平均值更不受极端长尾影响，用来描述“典型一次有多快”。</span></div>
+        <div class="mdef"><b>p90 · 90 分位</b><span>90% 的调用快于这个值。用来观察常见尾部：产品里用户遇到“比这更慢”的概率约 10%。</span></div>
+        <div class="mdef"><b>p95 · 95 分位</b><span>95% 的调用快于这个值，更接近极端长尾；本报告同时给出 p90 和 p95，是因为模型偶发 10s+ 的长尾对在线体验很关键。</span></div>
+        <div class="mdef"><b>准确率 / 宏平均</b><span>准确率 = 2 轮合并正确次数 / 294；宏平均 = 5 个端各自准确率再等权平均，避免样本多的端“刷分”。</span></div>
+        <div class="mdef"><b>ECE5 / ≥0.9 错答</b><span>ECE 越低，置信度越“说到做到”；≥0.9 且错 = 高置信错误，是线上最危险的放行信号。</span></div>
+        <div class="mdef"><b>成本 · 每千张</b><span>按列表价 × token 用量；每千张 = 2 轮调用。不含缓存/折扣/重试；DeepSeek 高峰倍率当前时段未触发。</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">延迟口径：10 个模型并发、模型内串行、每模型 147 帧 × 2 轮；p50/p90/p95 基于 HTTP 200 调用，反映并发负载下的墙钟，不是单请求隔离延迟。小样本格（carousel 4 帧、dead 7 帧、shop 5 帧）波动大，不作稳定排名。</p></div>
+    <div class="panel method-card"><h3>此前做过：提示词优化 & 图片区域裁剪</h3>
+      <div class="prior">
+        <div class="pcard"><div class="tag">Prompt · 已做过</div><b>dead / loading 清单探针 + 多游戏提示词</b><p>R1 在同一批 4 张 dead 帧上加入“先看返回于 N 秒 / 复活倒计时”清单：qwen3.8 5/8→4/4、DS-base 6/8→4/4、DS-fast 6/8→4/4（qwen3.7 仍弱）；loading 加“暗色原画/无完整 HUD”提示后四模型全对。R2 5 张 dead 帧从 6/20→17/20。R3 把“dead/shop 优先、JCC 先备战/战斗/选秀”写进常规提示。<b>R4 原样使用 R3 提示，没有再加 dead 清单</b>——这是本轮 dead 仍低的原因之一。</p></div>
+        <div class="pcard"><div class="tag">Crop · 生产有，评测未做</div><b>按需 ROI：minimap / KDA / TFT / 阵亡</b><p>移动端 <code>QwenMmVisionClient</code> 已支持 <code>source_rects</code> / <code>slot_rois</code>，对局内按需裁小地图、KDA、TFT 状态、阵亡等区域，后端 <code>/vision/analyze</code> 把 <code>crop_geometry</code> 带入提示；但 <b>R3 / R4 评测全部是 512px 宽全图</b>，没有做 ROI 裁剪对照。<b>本轮不能回答“裁剪能救回多少 dead/carousel”</b>；这是下一轮最值得补的 A/B：全图 vs 区域裁剪 × 常规提示 vs dead/选秀清单。</p></div>
+      </div>
+      <p class="note" style="margin-top:10px"><b>本次没做：</b>没有重做标签审计（沿用 R3 2026-12-21 复核标签）；没有策略建议/主观 rubric；没有 Gemini/Jev 对照（Jev 与 gpt-6-luna-decision 当前 403 RegionError）；没有多帧/视频输入。</p></div>
+  </div>
+  <div class="cta-band"><div><h3>从“看懂画面”到“给对建议”</h3><p>本报告只覆盖可复现的画面状态理解；策略建议、英雄/强化识别、HUD 数值与长对话需要下一轮任务集。数据、脚本、逐图结果全部可复现。</p></div>
+    <div class="links"><a class="btn btn-gold" href="../REPORT.md">完整 REPORT.md ↗</a><a class="btn btn-ghost" href="Round4-Report.pdf">PDF 打印版</a><a class="btn btn-ghost" href="../round4-summary.json">summary.json</a><a class="btn btn-ghost" href="../raw/round4_results.json">raw results</a></div></div>
+</div></section>
+
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 04 · OpenCode Go Flash + GPT-Luna · 2026-12-25<br>数据：147 帧 / 5 端 / 13 状态 / 10 模型 / 2 轮 · 2,940 次计分调用</div><div class="fine">本报告为对外发布版：图片为 R3 已脱敏 512px 宽截图，不含玩家昵称/聊天/账号信息；逐图结果与脚本可复现。指标与结论仅适用于本轮数据集与 2026-12-25 的模型版本，不构成对策略建议/主观游戏理解的完整评估。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="Round4-Report.pdf">PDF 打印版</a> · <a href="../round4-summary.json">round4-summary.json</a> · <a href="../raw/round4_results.json">raw/round4_results.json</a> · <a href="../README.md">README</a></div></div></footer>
+<script src="data.js"></script>
+<script>(function () {
+  'use strict';
+  const D = window.R4;
+  if (!D) return;
+  const models = D.models;
+  const modelByKey = new Map(models.map(m => [m.key, m]));
+  const cases = D.cases;
+  const caseById = new Map(cases.map(c => [c.id, c]));
+  const state = {
+    game: 'all', label: 'all', outcome: 'all', focus: 'all', onlyWrong: false,
+    q: '', sort: 'hard', selected: null
+  };
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function stateZh(s) { return (D.stateZh && D.stateZh[s]) || s; }
+  function gameZh(g) { return (D.gameZh && D.gameZh[g]) || g; }
+  function modelDisplay(k) { const m = modelByKey.get(k); return m ? m.display : k; }
+  function fmtMs(v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US') + 'ms'; }
+  function fmtConf(v) { return typeof v === 'number' ? v.toFixed(2) : '—'; }
+  function hardSort(a, b) {
+    return a.ok_calls - b.ok_calls || a.ok_models - b.ok_models || a.game.localeCompare(b.game) || a.id.localeCompare(b.id);
+  }
+
+  function filteredCases() {
+    const q = state.q;
+    let list = cases.filter(c => {
+      if (state.game !== 'all' && c.game !== state.game) return false;
+      if (state.label !== 'all' && c.label !== state.label) return false;
+      if (q && !(c.id.toLowerCase().includes(q) || (c.note || '').toLowerCase().includes(q))) return false;
+      if (state.outcome === 'perfect' && c.ok_models !== 10) return false;
+      if (state.outcome === 'split' && !(c.ok_models > 0 && c.ok_models < 10)) return false;
+      if (state.outcome === 'majorityWrong' && c.ok_models > 4) return false;
+      if (state.outcome === 'allWrong' && c.ok_calls !== 0) return false;
+      if (state.focus !== 'all' && state.onlyWrong) {
+        const r = c.results.find(x => x.key === state.focus);
+        if (r && r.ok_n === 2) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'easy') list.sort((a, b) => -hardSort(a, b));
+    else if (state.sort === 'id') list.sort((a, b) => a.id.localeCompare(b.id));
+    else list.sort(hardSort);
+    return list;
+  }
+
+  function hardestId() {
+    const l = cases.slice().sort(hardSort);
+    return l.length ? l[0].id : null;
+  }
+
+  function ensureSelected(list) {
+    if (!list.length) { state.selected = null; return; }
+    if (!state.selected || !list.some(c => c.id === state.selected)) {
+      state.selected = list[0].id;
+    }
+  }
+
+  function renderList(list) {
+    const listEl = $('#case-list');
+    const countEl = $('#case-count');
+    if (countEl) countEl.textContent = list.length + ' / ' + cases.length + ' 张';
+    if (!list.length) {
+      listEl.innerHTML = '<div class="empty">没有符合筛选条件的案例。<br>试试放宽筛选或清空搜索。</div>';
+      return;
+    }
+    listEl.innerHTML = list.map(c => {
+      const dots = c.results.map(r => {
+        const cls = r.ok_n === 2 ? 'ok' : (r.ok_n === 1 ? 'part' : 'no');
+        const tip = modelDisplay(r.key) + ': ' + r.preds.map(p => stateZh(p)).join(' / ');
+        return '<span class="dot ' + cls + (r.key === state.focus ? ' focus' : '') + '" title="' + esc(tip) + '"></span>';
+      }).join('');
+      return '<button type="button" class="case-row' + (c.id === state.selected ? ' selected' : '') + '" data-case="' + esc(c.id) + '" aria-pressed="' + (c.id === state.selected) + '">' +
+        '<img class="thumb" loading="lazy" src="images/r3_' + esc(c.id) + '.jpg" alt="' + esc(c.id) + '">' +
+        '<span class="info"><span class="top"><span class="cid">' + esc(c.id) + '</span><span class="g">' + esc(gameZh(c.game)) + '</span><span class="st">' + esc(stateZh(c.label)) + '</span></span>' +
+        '<span class="scoreline"><span><b>' + c.ok_models + '</b>/10 模型全对</span><span>·</span><span><b>' + c.ok_calls + '</b>/20 次正确</span></span>' +
+        '<span class="dots">' + dots + '</span></span></button>';
+    }).join('');
+  }
+
+  function predictionHtml(r, pass) {
+    const p = r.preds[pass];
+    const ok = r.ok[pass];
+    return '<span class="pred ' + (ok ? 'ok' : 'no') + '">' + esc(stateZh(p)) + ' <code>' + esc(p) + '</code></span>';
+  }
+
+  function renderDetail(list) {
+    const el = $('#case-detail');
+    if (!state.selected || !caseById.has(state.selected)) {
+      el.innerHTML = '<div class="empty">请选择左侧任意一张案例，查看 10 个模型的逐轮判断。</div>';
+      return;
+    }
+    const c = caseById.get(state.selected);
+    const idx = list.findIndex(x => x.id === c.id);
+    const counts = {};
+    c.results.forEach(r => r.preds.forEach(p => { counts[p] = (counts[p] || 0) + 1; }));
+    const dist = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(p =>
+      '<span class="pd-chip' + (p === c.label ? ' gold' : '') + '">' + esc(stateZh(p)) + ' × ' + counts[p] + '</span>'
+    ).join('');
+    const rows = c.results.map(r => {
+      const m = modelByKey.get(r.key) || {display: r.key, family: 'flash'};
+      return '<tr class="' + (r.key === state.focus ? 'focus' : '') + '">' +
+        '<td><span class="mname">' + esc(m.display) + '<span class="mid">' + esc(r.key) + '</span></span></td>' +
+        '<td class="pass-cell">' + predictionHtml(r, 0) + '</td>' +
+        '<td class="pass-cell">' + predictionHtml(r, 1) + '</td>' +
+        '<td class="cf">' + fmtConf(r.confs[0]) + ' / ' + fmtConf(r.confs[1]) + '</td>' +
+        '<td class="cf">' + fmtMs(r.ms[0]) + ' / ' + fmtMs(r.ms[1]) + '</td>' +
+        '<td><span class="score-badge s' + r.ok_n + '">' + (r.ok_n === 2 ? '✓✓' : (r.ok_n === 1 ? '1 / 2' : '✗')) + '</span></td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="detail-head"><div><div class="detail-title"><span class="cid">' + esc(c.id) + '</span><span class="g">' + esc(gameZh(c.game)) + '</span><span class="st">' + esc(stateZh(c.label)) + '</span></div>' +
+      '<div class="detail-note">' + esc(c.note || '') + '</div></div>' +
+      '<div class="detail-actions"><button type="button" class="mini-btn" data-copy>复制链接</button></div></div>' +
+      '<div class="detail-body"><div class="case-figure" data-zoom><img loading="lazy" src="images/r3_' + esc(c.id) + '.jpg" alt="' + esc(c.id) + '"><span class="hint">点击放大</span></div>' +
+      '<div class="case-summary"><span class="metric"><b>' + c.ok_models + '</b>/10 模型两轮全对</span><span class="metric"><b>' + c.ok_calls + '</b>/20 次调用正确</span><span class="metric"><b>' + esc(stateZh(c.label)) + '</b> 标注</span></div>' +
+      '<div class="pred-dist">' + dist + '</div>' +
+      '<table class="case-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>置信度 1/2</th><th>耗时 1/2</th><th>结果</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="detail-foot"><div class="pager"><button type="button" class="mini-btn" data-pager="-1"' + (idx <= 0 ? ' disabled' : '') + '>← 上一张</button><span class="idx">' + (idx + 1) + ' / ' + list.length + '</span><button type="button" class="mini-btn" data-pager="1"' + (idx >= list.length - 1 ? ' disabled' : '') + '>下一张 →</button></div>' +
+      '<span class="note">绿色 = 与标注一致；红色 = 误判。每格为该模型 2 轮的预测与置信度。</span></div></div>';
+  }
+
+  function updateHash() {
+    try {
+      if (state.selected) history.replaceState(null, '', '#case=' + encodeURIComponent(state.selected));
+      else history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) { /* file:// may restrict history in old browsers */ }
+  }
+
+  function renderAll(scrollList) {
+    const list = filteredCases();
+    ensureSelected(list);
+    renderList(list);
+    renderDetail(list);
+    updateHash();
+    if (scrollList) {
+      const row = $('#case-list .case-row.selected');
+      if (row) row.scrollIntoView({block: 'nearest'});
+    }
+  }
+
+  function selectCase(id, opts) {
+    opts = opts || {};
+    if (!caseById.has(id)) return;
+    state.selected = id;
+    renderAll(!!opts.scrollList);
+    if (opts.scrollPage) {
+      const sec = $('#cases');
+      if (sec) sec.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+  }
+
+  function move(delta) {
+    const list = filteredCases();
+    if (!list.length) return;
+    let idx = list.findIndex(c => c.id === state.selected);
+    if (idx < 0) idx = 0;
+    const next = list[Math.max(0, Math.min(list.length - 1, idx + delta))];
+    if (next) selectCase(next.id, {scrollList: true});
+  }
+
+  function toast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('on'), 1900);
+  }
+
+  function copyLink() {
+    if (!state.selected) return;
+    const url = location.href.split('#')[0] + '#case=' + encodeURIComponent(state.selected);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => toast('已复制案例链接'), () => toast('复制失败，请手动复制地址栏'));
+    } else {
+      toast('复制失败，请手动复制地址栏');
+    }
+  }
+
+  function openZoom(c) {
+    if (!c) return;
+    const z = $('#zoom');
+    $('#zoom-img').src = 'images/r3_' + c.id + '.jpg';
+    $('#zoom-img').alt = c.id;
+    $('#zoom-cap').textContent = c.id + ' · ' + gameZh(c.game) + ' · 标注：' + stateZh(c.label) + '（' + c.label + '）';
+    z.classList.add('on');
+  }
+
+  function closeZoom() { const z = $('#zoom'); if (z) z.classList.remove('on'); }
+
+  function resetFilters() {
+    state.game = 'all'; state.label = 'all'; state.outcome = 'all'; state.focus = 'all'; state.onlyWrong = false; state.q = ''; state.sort = 'hard';
+    const gs = $$('#game-seg button'); gs.forEach(b => b.classList.toggle('on', b.dataset.game === 'all'));
+    const ss = $('#state-filter'); if (ss) ss.value = 'all';
+    const os = $('#outcome-filter'); if (os) os.value = 'all';
+    const fm = $('#focus-model'); if (fm) fm.value = 'all';
+    const ow = $('#only-wrong'); if (ow) { ow.checked = false; ow.disabled = true; }
+    const q = $('#case-search'); if (q) q.value = '';
+    const so = $('#case-sort'); if (so) so.value = 'hard';
+    state.selected = hardestId();
+    renderAll(true);
+  }
+
+  function init() {
+    // populate state options and focus model options
+    const ss = $('#state-filter');
+    if (ss) {
+      D.stateOrder.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s; o.textContent = stateZh(s) + ' · ' + s;
+        ss.appendChild(o);
+      });
+      ss.value = 'all';
+    }
+    const fm = $('#focus-model');
+    if (fm) {
+      models.forEach(m => {
+        const o = document.createElement('option');
+        o.value = m.key; o.textContent = m.display;
+        fm.appendChild(o);
+      });
+      fm.value = 'all';
+    }
+    // hash deep link
+    const m = location.hash.match(/^#case=(.+)$/);
+    if (m) {
+      const id = decodeURIComponent(m[1]);
+      if (caseById.has(id)) state.selected = id;
+    }
+    if (!state.selected) state.selected = hardestId();
+
+    const listEl = $('#case-list');
+    listEl.addEventListener('click', ev => {
+      const row = ev.target.closest('[data-case]');
+      if (row) selectCase(row.dataset.case);
+    });
+    const detailEl = $('#case-detail');
+    detailEl.addEventListener('click', ev => {
+      const pager = ev.target.closest('[data-pager]');
+      if (pager && !pager.disabled) { move(Number(pager.dataset.pager)); return; }
+      if (ev.target.closest('[data-copy]')) { copyLink(); return; }
+      const zoom = ev.target.closest('[data-zoom]');
+      if (zoom) openZoom(caseById.get(state.selected));
+      const row = ev.target.closest('tr');
+      if (row && !ev.target.closest('[data-zoom]') && row.querySelector('.mid')) {
+        // clicking a model row highlights that model's column / dots
+        const mid = row.querySelector('.mid').textContent;
+        if (modelByKey.has(mid) && state.focus !== mid) {
+          state.focus = mid;
+          if (fm) fm.value = mid;
+          if (state.onlyWrong === false) { /* keep all cases; just highlight */ }
+          renderAll();
+        }
+      }
+    });
+    $('#game-seg').addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-game]');
+      if (!b) return;
+      state.game = b.dataset.game;
+      $$('#game-seg button').forEach(x => x.classList.toggle('on', x === b));
+      renderAll();
+    });
+    ss.addEventListener('change', () => { state.label = ss.value; renderAll(); });
+    $('#outcome-filter').addEventListener('change', e => { state.outcome = e.target.value; renderAll(); });
+    fm.addEventListener('change', () => {
+      state.focus = fm.value;
+      const ow = $('#only-wrong');
+      if (state.focus === 'all') { ow.checked = false; ow.disabled = true; }
+      else { ow.disabled = false; }
+      renderAll();
+    });
+    $('#only-wrong').addEventListener('change', e => { state.onlyWrong = e.target.checked; renderAll(); });
+    $('#case-search').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); renderAll(); });
+    $('#case-sort').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+    $('#case-reset').addEventListener('click', resetFilters);
+    $$('[data-open-case]').forEach(b => b.addEventListener('click', () => {
+      // open from hard-case cards: reset filters to make sure the case is visible
+      state.game = 'all'; state.label = 'all'; state.outcome = 'all'; state.focus = 'all'; state.onlyWrong = false; state.q = '';
+      $$('#game-seg button').forEach(x => x.classList.toggle('on', x.dataset.game === 'all'));
+      ss.value = 'all'; $('#outcome-filter').value = 'all'; fm.value = 'all'; $('#case-search').value = '';
+      $('#only-wrong').checked = false; $('#only-wrong').disabled = true;
+      state.selected = b.dataset.openCase;
+      renderAll(true);
+      selectCase(b.dataset.openCase, {scrollPage: true});
+    }));
+    $('#zoom').addEventListener('click', closeZoom);
+    document.addEventListener('keydown', ev => {
+      const z = $('#zoom');
+      if (z && z.classList.contains('on')) { if (ev.key === 'Escape') closeZoom(); return; }
+      const tag = (ev.target && ev.target.tagName) || '';
+      if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); move(1); }
+    });
+    window.addEventListener('hashchange', () => {
+      const mm = location.hash.match(/^#case=(.+)$/);
+      if (mm) {
+        const id = decodeURIComponent(mm[1]);
+        if (caseById.has(id) && state.selected !== id) selectCase(id, {scrollList: true});
+      }
+    });
+    renderAll(false);
+    if (location.hash) {
+      const row = $('#case-list .case-row.selected');
+      if (row) row.scrollIntoView({block: 'nearest'});
+    }
+  }
+
+  window.openCase = function (id) { selectCase(id, {scrollPage: true, scrollList: true}); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body></html>

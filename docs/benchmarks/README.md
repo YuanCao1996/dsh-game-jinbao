@@ -1,0 +1,21 @@
+# 金宝 · 评测报告
+
+金宝对「游戏理解」的可复现评测档案。所有评测都公开数据集、标签、prompt、原始输出与脚本；结论只适用于对应版本与数据集，不把“画面状态理解”冒充成完整的策略建议能力。
+
+| 轮次 | 日期 | 主题 | 模型 | 入口 |
+|---|---|---|---|---|
+| **Round 4** | 2026-12-25 | **游戏理解能力（画面状态理解）· Flash + GPT-Luna** | OpenCode Go 全部 8 个 Flash + GPT-6 / GPT-5.6 Luna | [报告](round4-flash-luna-2026-12-25/README.md) · [完整 REPORT](round4-flash-luna-2026-12-25/REPORT.md) · [交互看板](round4-flash-luna-2026-12-25/site/index.html) · [海报](round4-flash-luna-2026-12-25/poster/poster.png) |
+| Round 3 | 2026-12-20 | 四游戏五端细粒度状态识别（147 帧，含金铲铲 App） | qwen3.7 / qwen3.8 / DS-base / DS-fast / Gemini decision | 上一轮内部报告；R3 摘要见 [Round 4 的 raw/r3-reference-summary.json](round4-flash-luna-2026-12-25/raw/r3-reference-summary.json) |
+| Round 2 | 2026-12-20 | 四游戏 31 帧隐私补丁复测 | 同上 | 历史内部报告 |
+| Round 1 | 2026-12-19 | LoL 34 帧首轮 + dead/loading 提示词探针 | 同上 | 历史内部报告 |
+
+## Round 4 一句话
+
+**Kimi K3.2 Flash 91.2% / 宏平均 90.3% 第一；Qwen3.8 与 MiMo 87.4%；GLM-5.3 86.4% 且 p50 868ms；GPT-6 Luna 84.0% 第 5，GPT-5.6 Luna 78.2% 第 9。dead 最高 57.1%、carousel 最高 75%，仍是全模型硬伤。**
+
+## 复现原则
+
+- 标签、prompt、图片、评分口径固定；原始结果可追溯到每张图 × 每个模型 × 每一轮。
+- 公开指标：总准确率、五端宏平均、分端/分状态、p50/p90/p95、每千张成本、置信度/ECE、两轮一致性。
+- 不隐藏小样本格（carousel 4 帧、dead 7 帧、shop 5 帧）；不把同批失败帧上的提示词探针当成泛化准确率。
+- 图片为脱敏 512px 宽缩略图；不含玩家昵称、聊天、账号。

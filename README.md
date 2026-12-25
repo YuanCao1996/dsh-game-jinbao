@@ -14,11 +14,38 @@
 [![Release](https://img.shields.io/badge/release-v0.2.17-c9863f?style=flat-square)](https://api.jinbaoai.top/downloads/jinbao/v0.2.17/jinbao-desktop-windows.zip)
 [![Stars](https://img.shields.io/github/stars/YuanCao1996/dsh-game-jinbao?style=flat-square&color=e3b341)](https://github.com/YuanCao1996/dsh-game-jinbao/stargazers)
 
-[下载](#-快速开始) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
+[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-4) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
 
 <sub>中文 | <a href="#english">English</a></sub>
 
+<a href="docs/benchmarks/round4-flash-luna-2026-12-25/README.md">
+<img src="docs/benchmarks/round4-flash-luna-2026-12-25/poster/banner.png" alt="游戏理解能力评测 Round 4：Kimi K3.2 Flash 91.2% 第一" width="100%">
+</a>
+
 </div>
+
+---
+
+## 🧪 游戏理解评测 · Round 4
+
+<a href="docs/benchmarks/round4-flash-luna-2026-12-25/README.md"><img src="docs/benchmarks/round4-flash-luna-2026-12-25/poster/poster.png" width="330" align="right" alt="游戏理解能力评测 Round 4 海报"></a>
+
+**我们让 OpenCode Go 当前目录里的全部 8 个 Flash 模型 + GPT-Luna 两档，在 147 帧 / 5 端 / 13 状态的画面状态理解评测上做了一轮横向实测。** 沿用 Round 3 的图片、prompt、标签与评分口径：每模型 294 次、共 2,940 次计分调用，**0 无效 JSON、0 HTTP 错误**。
+
+| 模型 | 类型 | 总准确率 | 五端宏平均 | p50 | 每千张 |
+|---|---|---:|---:|---:|---:|
+| **Kimi K3.2 Flash** | Flash | **91.2%** | **90.3%** | 1859ms | $0.3449 |
+| Qwen3.8 Flash | Flash | 87.4% | 88.1% | 2273ms | $0.1723 |
+| MiMo V2.6 Flash | Flash | 87.4% | 86.8% | 2300ms | $0.1600 |
+| GLM-5.3 Flash | Flash | 86.4% | 86.1% | **868ms** | $0.1914 |
+| GPT-6 Luna | GPT-Luna | 84.0% | 83.0% | 1121ms | $0.1374 |
+| GPT-5.6 Luna | GPT-Luna | 78.2% | 77.5% | 1163ms | $0.2808 |
+
+**一句话结论**：Kimi 第一（LOLM 100%、王者 96.7%），但 LoL 仅 79.4%；**GPT-6 Luna 84.0% 第 5、GPT-5.6 Luna 78.2% 第 9**，没有超过最好的 Flash；GLM 是 868ms 的最快第一梯队；**dead 57.1% / carousel 75%** 仍是全模型硬伤，不能裸判。
+
+[📊 交互评测看板（147 张逐图 Case Study）](docs/benchmarks/round4-flash-luna-2026-12-25/site/index.html) · [📄 完整报告](docs/benchmarks/round4-flash-luna-2026-12-25/REPORT.md) · [🖼 海报原图](docs/benchmarks/round4-flash-luna-2026-12-25/poster/poster.png) · [📕 PDF 打印版](docs/benchmarks/round4-flash-luna-2026-12-25/site/Round4-Report.pdf) · [全部评测档案](docs/benchmarks/README.md)
+
+<sub>范围：单帧画面状态理解（13 状态），不含策略建议/主观 rubric；此前提示词探针与 ROI 裁剪情况见报告 §6.1。</sub>
 
 ---
 
@@ -166,6 +193,7 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - 想看开发细节：[DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - 想看设计与踩坑（英文技术报告）：[TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 - 想看系统全景（8 张 Mermaid 图 + 22 张表）：[ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- 想看游戏理解评测（Round 4：8 个 Flash + GPT-Luna，147 帧，147 张逐图 Case Study）：[评测报告](docs/benchmarks/round4-flash-luna-2026-12-25/README.md) · [交互看板](docs/benchmarks/round4-flash-luna-2026-12-25/site/index.html)
 - 想系统学习 Agent 开发：[DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) · [在线课程](https://yuancao1996.github.io/dsh-agent-course/)（22 章，中英双语，含面试题与科研论文）
 - 想要一份能发的论文式 PDF（10 页双栏、10 图 7 表）：[jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf)
 - 安全策略：[SECURITY.md](SECURITY.md)
@@ -190,5 +218,6 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - **Architecture map**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 8 diagrams (system context, advice turn, augment state machine, update integrity) + 22 tables
 - **Agent course**: [DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) — 22-chapter reading course on Agent development and DSH plugins, with interview questions and a research paper map
 - **PDF paper**: [docs/jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf) — 10 pages, two-column conference layout, 10 figures, 7 tables
+- **Game-understanding benchmark (Round 4)**: [report](docs/benchmarks/round4-flash-luna-2026-12-25/README.md) · [interactive dashboard](docs/benchmarks/round4-flash-luna-2026-12-25/site/index.html) — 8 OpenCode Go Flash models + GPT-Luna on 147 frames / 5 titles / 13 states
 
 <sub>Built on the DSH agent runtime. Documentation is in Chinese for now — issues in English are welcome.</sub>
