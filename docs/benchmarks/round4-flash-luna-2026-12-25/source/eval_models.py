@@ -40,7 +40,7 @@ confidence 是 0 到 1 的小数，表示你对该标签的把握。
 
 # Prices are published list prices fetched 2026-12-20:
 # DashScope Beijing (Qwen): https://www.alibabacloud.com/help/en/model-studio/model-pricing
-# OpenCode Go: https://opencode.ai/inference/go/v1/models
+# 模型网关: https://gateway.example.invalid/inference/go/v1/models
 # DeepSeek weekday peak UTC 01:00-04:00 and 06:00-10:00 is x2.
 MODELS = {
     "qwen3.7-flash": {
@@ -53,16 +53,16 @@ MODELS = {
     },
     "deepseek-v4.1-flash": {
         "provider": "go", "model": "deepseek-v4.1-flash", "in_price": 0.15, "out_price": 0.60,
-        "price_note": "OpenCode Go list; weekday peak x2",
+        "price_note": "模型网关 list; weekday peak x2",
     },
     "deepseek-v4.1-flash-fast": {
         "provider": "go", "model": "deepseek-v4.1-flash-fast", "in_price": 0.30, "out_price": 1.20,
-        "price_note": "OpenCode Go list; weekday peak x2",
+        "price_note": "模型网关 list; weekday peak x2",
     },
 }
 
 DS_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
-GO_URL = "https://opencode.ai/inference/go/openai/v1/chat/completions"
+GO_URL = "https://gateway.example.invalid/inference/go/openai/v1/chat/completions"
 
 
 def load_env(paths):
@@ -121,10 +121,10 @@ def call_model(session, cfg, env, image_b64, user_text=USER):
     else:
         url = GO_URL
         headers = {
-            "Authorization": "Bearer " + env["DESKTOP_OPENCODE_GO_API_KEY"],
+            "Authorization": "Bearer " + env["EVAL_API_KEY"],
             "Content-Type": "application/json",
             "User-Agent": "curl/8.5.0",
-            "x-opencode-session": SESSION,
+            "x-eval-session": SESSION,
         }
         body = {
             "model": cfg["model"],
@@ -180,9 +180,9 @@ def call_model(session, cfg, env, image_b64, user_text=USER):
         out["prompt_tokens"] = usage.get("prompt_tokens")
         out["completion_tokens"] = usage.get("completion_tokens")
         out["total_tokens"] = usage.get("total_tokens")
-        if isinstance(usage.get("opencode"), dict):
-            oc = usage["opencode"]
-            out["opencode"] = {
+        if isinstance(usage.get("gateway"), dict):
+            oc = usage["gateway"]
+            out["gateway"] = {
                 "billing_source": oc.get("billing_source"),
                 "list_cost": oc.get("list_cost"),
                 "allowance": oc.get("allowance"),
@@ -325,7 +325,7 @@ def main():
         "dataset": {"images": len(manifest), "passes": args.passes, "labels": sorted(set(m["label"] for m in manifest)),
                     "source": "redacted 512x288 real captures; Jev not callable from CN egress"},
         "models": {k: MODELS[k] for k in keys},
-        "jev": {"status": "not_callable_from_server", "detail": "OpenCode Go returned 403 RegionError: This model is not available in your country", "probe": "2026-12-20, Beijing egress 123.57.130.211"},
+        "jev": {"status": "not_callable_from_server", "detail": "模型网关 returned 403 RegionError: This model is not available in your country", "probe": "2026-12-20, Beijing egress 123.57.130.211"},
         "records": records,
     }
     json.dump(result, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

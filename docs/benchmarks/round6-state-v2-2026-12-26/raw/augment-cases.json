@@ -1,0 +1,3788 @@
+[
+ {
+  "id": "augment-20260930_214655_390",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-20260930_214655_390.jpg",
+   "sha256": "2bbd40811e8a6136dafa74f30e0b006347ce634b8f074fc1de63816cfbfcc4d4",
+   "bytes": 99718
+  },
+  "ground_truth": {
+   "options": [
+    "终极唤醒",
+    "最终形态",
+    "史上最大雪球"
+   ],
+   "roll": 1
+  },
+  "meta": {
+   "source": "augment-frames",
+   "labeled_by": "log",
+   "captured_at": "2026-09-30T13:46:55.390Z",
+   "offset_ms": 4390,
+   "sidecar": "_truth.json"
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-20260930_214655_390.jpg"
+ },
+ {
+  "id": "augment-20260930_215631_943",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-20260930_215631_943.jpg",
+   "sha256": "95d0681ddc4baa7612aca05bd5da0b512dd4e38526eccf8cd8beb2a2c66b3284",
+   "bytes": 87858
+  },
+  "ground_truth": {
+   "options": [
+    "易损",
+    "狂徒豪气",
+    "闪现向前"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "augment-frames",
+   "labeled_by": "log",
+   "captured_at": "2026-09-30T13:56:31.943Z",
+   "offset_ms": 943,
+   "sidecar": "_truth.json"
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-20260930_215631_943.jpg"
+ },
+ {
+  "id": "augment-20260930_220012_122",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-20260930_220012_122.jpg",
+   "sha256": "b3084538d65bd862967ca0197bbaf3f4d471210184e65be5ac54bfe5a5835a3d",
+   "bytes": 91167
+  },
+  "ground_truth": {
+   "options": [
+    "暗影疾奔",
+    "火狐",
+    "会心防御"
+   ],
+   "roll": 4
+  },
+  "meta": {
+   "source": "augment-frames",
+   "labeled_by": "log",
+   "captured_at": "2026-09-30T14:00:12.122Z",
+   "offset_ms": 122,
+   "sidecar": "_truth.json"
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-20260930_220012_122.jpg"
+ },
+ {
+  "id": "augment-20260930_220013_689",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-20260930_220013_689.jpg",
+   "sha256": "f4bfde8f0401fa34fb0862f9f6b6dade2135c3fef6e9a04a6775af1bdacd212b",
+   "bytes": 90140
+  },
+  "ground_truth": {
+   "options": [
+    "暗影疾奔",
+    "火狐",
+    "会心防御"
+   ],
+   "roll": 4
+  },
+  "meta": {
+   "source": "augment-frames",
+   "labeled_by": "log",
+   "captured_at": "2026-09-30T14:00:13.689Z",
+   "offset_ms": 1689,
+   "sidecar": "_truth.json"
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-20260930_220013_689.jpg"
+ },
+ {
+  "id": "augment-20260930_220018_188",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-20260930_220018_188.jpg",
+   "sha256": "461d0636658573e15bef81a0ed088dc3d5b3d3ec9f164a3f2762382b85f29494",
+   "bytes": 74937
+  },
+  "ground_truth": {
+   "options": [
+    "暗影疾奔",
+    "火狐",
+    "会心防御"
+   ],
+   "roll": 4
+  },
+  "meta": {
+   "source": "augment-frames",
+   "labeled_by": "log",
+   "captured_at": "2026-09-30T14:00:18.188Z",
+   "offset_ms": 6188,
+   "sidecar": "_truth.json"
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-20260930_220018_188.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261127-230051-484",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261127-230051-484.jpg",
+   "sha256": null,
+   "bytes": 97352
+  },
+  "ground_truth": {
+   "options": [
+    "鼓声暴起 低音轰鸣",
+    "暴击律动",
+    "面包和果酱"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261127-230051-484",
+   "delta_ms": -2855
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261127-230051-484.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261127-230100-685",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261127-230100-685.jpg",
+   "sha256": null,
+   "bytes": 99172
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "黄铜爆音",
+    "超强大脑"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261127-230100-685",
+   "delta_ms": -2103
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261127-230100-685.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261127-230105-424",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261127-230105-424.jpg",
+   "sha256": null,
+   "bytes": 95274
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "黄铜爆音",
+    "超强大脑"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261127-230105-424",
+   "delta_ms": -6842
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261127-230105-424.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-212955-932",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-212955-932.jpg",
+   "sha256": null,
+   "bytes": 94535
+  },
+  "ground_truth": {
+   "options": [
+    "有始有终",
+    "反冲",
+    "缩小引擎"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-212955-932",
+   "delta_ms": 1864
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-212955-932.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213000-095",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213000-095.jpg",
+   "sha256": null,
+   "bytes": 94223
+  },
+  "ground_truth": {
+   "options": [
+    "有始有终",
+    "反冲",
+    "缩小引擎"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213000-095",
+   "delta_ms": -2299
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213000-095.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213357-157",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213357-157.jpg",
+   "sha256": null,
+   "bytes": 84043
+  },
+  "ground_truth": {
+   "options": [
+    "侵蚀",
+    "暗影疾奔",
+    "孤勇者"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213357-157",
+   "delta_ms": 187
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213357-157.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213401-209",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213401-209.jpg",
+   "sha256": null,
+   "bytes": 78460
+  },
+  "ground_truth": {
+   "options": [
+    "侵蚀",
+    "暗影疾奔",
+    "渴血"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213401-209",
+   "delta_ms": 1661
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213401-209.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213405-304",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213405-304.jpg",
+   "sha256": null,
+   "bytes": 79662
+  },
+  "ground_truth": {
+   "options": [
+    "升级：收集者",
+    "暗影疾奔",
+    "渴血"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213405-304",
+   "delta_ms": -1921
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213405-304.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213409-734",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213409-734.jpg",
+   "sha256": null,
+   "bytes": 81484
+  },
+  "ground_truth": {
+   "options": [
+    "升级：收集者",
+    "暗影疾奔",
+    "渴血"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213409-734",
+   "delta_ms": -6351
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213409-734.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-213828-484",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-213828-484.jpg",
+   "sha256": null,
+   "bytes": 95185
+  },
+  "ground_truth": {
+   "options": [
+    "弹球",
+    "循环往复",
+    "易损"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-213828-484",
+   "delta_ms": 119
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-213828-484.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-214226-513",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-214226-513.jpg",
+   "sha256": null,
+   "bytes": 94062
+  },
+  "ground_truth": {
+   "options": [
+    "缩小射线",
+    "珠光手镯",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-214226-513",
+   "delta_ms": 829
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-214226-513.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-214230-748",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-214230-748.jpg",
+   "sha256": null,
+   "bytes": 92266
+  },
+  "ground_truth": {
+   "options": [
+    "捐赠",
+    "珠光手镯",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-214230-748",
+   "delta_ms": 895
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-214230-748.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215328-658",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215328-658.jpg",
+   "sha256": null,
+   "bytes": 78084
+  },
+  "ground_truth": {
+   "options": [
+    "巫妖大脑",
+    "唯快不破",
+    "终极不可阻挡"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215328-658",
+   "delta_ms": -1730
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215328-658.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215342-640",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215342-640.jpg",
+   "sha256": null,
+   "bytes": 86839
+  },
+  "ground_truth": {
+   "options": [
+    "物理转魔法",
+    "吵闹鬼",
+    "暗影疾奔"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215342-640",
+   "delta_ms": -1833
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215342-640.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215347-569",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215347-569.jpg",
+   "sha256": null,
+   "bytes": 87258
+  },
+  "ground_truth": {
+   "options": [
+    "物理转魔法",
+    "吵闹鬼",
+    "暗影疾奔"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215347-569",
+   "delta_ms": -6762
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215347-569.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215807-702",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215807-702.jpg",
+   "sha256": null,
+   "bytes": 92593
+  },
+  "ground_truth": {
+   "options": [
+    "无尽大杀四方",
+    "夜狩",
+    "超凡邪恶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215807-702",
+   "delta_ms": 203
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215807-702.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215817-660",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215817-660.jpg",
+   "sha256": null,
+   "bytes": 91547
+  },
+  "ground_truth": {
+   "options": [
+    "罪恶快感！",
+    "鼓声暴起 低音轰鸣",
+    "超凡邪恶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215817-660",
+   "delta_ms": 656
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215817-660.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-215822-030",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-215822-030.jpg",
+   "sha256": null,
+   "bytes": 93920
+  },
+  "ground_truth": {
+   "options": [
+    "罪恶快感！",
+    "鼓声暴起 低音轰鸣",
+    "超凡邪恶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-215822-030",
+   "delta_ms": -3714
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-215822-030.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221253-568",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221253-568.jpg",
+   "sha256": null,
+   "bytes": 105637
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "鲨鱼诱饵",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221253-568",
+   "delta_ms": 1746
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221253-568.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221258-491",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221258-491.jpg",
+   "sha256": null,
+   "bytes": 106771
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "鲨鱼诱饵",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221258-491",
+   "delta_ms": -3177
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221258-491.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221307-678",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221307-678.jpg",
+   "sha256": null,
+   "bytes": 108618
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "生机迸发",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221307-678",
+   "delta_ms": 854
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221307-678.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221312-111",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221312-111.jpg",
+   "sha256": null,
+   "bytes": 109175
+  },
+  "ground_truth": {
+   "options": [
+    "将他们放倒倒倒",
+    "生机迸发",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221312-111",
+   "delta_ms": -3579
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221312-111.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221846-962",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221846-962.jpg",
+   "sha256": null,
+   "bytes": 92943
+  },
+  "ground_truth": {
+   "options": [
+    "小丑学院",
+    "全凭身法",
+    "扳机炼狱"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221846-962",
+   "delta_ms": -1410
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221846-962.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-221851-779",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-221851-779.jpg",
+   "sha256": null,
+   "bytes": 93769
+  },
+  "ground_truth": {
+   "options": [
+    "小丑学院",
+    "舞会女王",
+    "扳机炼狱"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-221851-779",
+   "delta_ms": -967
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-221851-779.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222044-667",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222044-667.jpg",
+   "sha256": null,
+   "bytes": 97073
+  },
+  "ground_truth": {
+   "options": [
+    "大法师",
+    "登峰造极境",
+    "神圣雪球"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222044-667",
+   "delta_ms": -1428
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222044-667.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222050-813",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222050-813.jpg",
+   "sha256": null,
+   "bytes": 83743
+  },
+  "ground_truth": {
+   "options": [
+    "大法师",
+    "质变：混沌",
+    "泰坦的坚决"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222050-813",
+   "delta_ms": 948
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222050-813.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222059-404",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222059-404.jpg",
+   "sha256": null,
+   "bytes": 92468
+  },
+  "ground_truth": {
+   "options": [
+    "你摸不到",
+    "质变：混沌",
+    "泰坦的坚决"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222059-404",
+   "delta_ms": -3177
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222059-404.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222535-892",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222535-892.jpg",
+   "sha256": null,
+   "bytes": 85475
+  },
+  "ground_truth": {
+   "options": [
+    "缩小引擎",
+    "面包和奶酪",
+    "罪恶快感！"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222535-892",
+   "delta_ms": -1791
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222535-892.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222540-179",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222540-179.jpg",
+   "sha256": null,
+   "bytes": 79257
+  },
+  "ground_truth": {
+   "options": [
+    "缩小引擎",
+    "更万用的瞄准镜",
+    "罪恶快感！"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222540-179",
+   "delta_ms": 152
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222540-179.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-222544-329",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-222544-329.jpg",
+   "sha256": null,
+   "bytes": 87077
+  },
+  "ground_truth": {
+   "options": [
+    "杀戮时间到了",
+    "更万用的瞄准镜",
+    "罪恶快感！"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-222544-329",
+   "delta_ms": -1096
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-222544-329.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223333-739",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223333-739.jpg",
+   "sha256": null,
+   "bytes": 78860
+  },
+  "ground_truth": {
+   "options": [
+    "溺水之赠礼",
+    "渴血",
+    "灵巧"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223333-739",
+   "delta_ms": 476
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223333-739.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223342-236",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223342-236.jpg",
+   "sha256": null,
+   "bytes": 77538
+  },
+  "ground_truth": {
+   "options": [
+    "注魔",
+    "渴血",
+    "下雪天"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223342-236",
+   "delta_ms": 712
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223342-236.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223347-064",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223347-064.jpg",
+   "sha256": null,
+   "bytes": 78892
+  },
+  "ground_truth": {
+   "options": [
+    "注魔",
+    "渴血",
+    "下雪天"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223347-064",
+   "delta_ms": -4116
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223347-064.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223802-925",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223802-925.jpg",
+   "sha256": null,
+   "bytes": 89425
+  },
+  "ground_truth": {
+   "options": [
+    "小丑学院",
+    "死亡之环",
+    "和我一起困在这里"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223802-925",
+   "delta_ms": -2281
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223802-925.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223808-608",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223808-608.jpg",
+   "sha256": null,
+   "bytes": 82477
+  },
+  "ground_truth": {
+   "options": [
+    "终极九头蛇",
+    "死亡之环",
+    "舞会女王"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223808-608",
+   "delta_ms": -1743
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223808-608.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-223813-031",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-223813-031.jpg",
+   "sha256": null,
+   "bytes": 84973
+  },
+  "ground_truth": {
+   "options": [
+    "终极九头蛇",
+    "死亡之环",
+    "舞会女王"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-223813-031",
+   "delta_ms": -6166
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-223813-031.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224056-057",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224056-057.jpg",
+   "sha256": null,
+   "bytes": 91205
+  },
+  "ground_truth": {
+   "options": [
+    "活力焕发",
+    "自然即是治愈",
+    "杀戮时间到了"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224056-057",
+   "delta_ms": 231
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224056-057.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224102-052",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224102-052.jpg",
+   "sha256": null,
+   "bytes": 89253
+  },
+  "ground_truth": {
+   "options": [
+    "活力焕发",
+    "自然即是治愈",
+    "杀戮时间到了"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224102-052",
+   "delta_ms": -5764
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224102-052.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224117-935",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224117-935.jpg",
+   "sha256": null,
+   "bytes": 97958
+  },
+  "ground_truth": {
+   "options": [
+    "活力焕发",
+    "自然即是治愈",
+    "杀戮时间到了"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224117-935",
+   "delta_ms": 468
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224117-935.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224126-373",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224126-373.jpg",
+   "sha256": null,
+   "bytes": 95512
+  },
+  "ground_truth": {
+   "options": [
+    "活力焕发",
+    "神圣干预",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224126-373",
+   "delta_ms": 348
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224126-373.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224130-420",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224130-420.jpg",
+   "sha256": null,
+   "bytes": 93798
+  },
+  "ground_truth": {
+   "options": [
+    "活力焕发",
+    "神圣干预",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224130-420",
+   "delta_ms": -3699
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224130-420.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224134-549",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224134-549.jpg",
+   "sha256": null,
+   "bytes": 95915
+  },
+  "ground_truth": {
+   "options": [
+    "质变：棱彩阶",
+    "神圣干预",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224134-549",
+   "delta_ms": 677
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224134-549.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-224332-617",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-224332-617.jpg",
+   "sha256": null,
+   "bytes": 79791
+  },
+  "ground_truth": {
+   "options": [
+    "防护面纱",
+    "杀意翻涌",
+    "坚不可破"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-224332-617",
+   "delta_ms": 390
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-224332-617.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-225005-277",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-225005-277.jpg",
+   "sha256": null,
+   "bytes": 80772
+  },
+  "ground_truth": {
+   "options": [
+    "缩小射线",
+    "过量延伸者",
+    "罪恶快感！"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-225005-277",
+   "delta_ms": 201
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-225005-277.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-225009-307",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-225009-307.jpg",
+   "sha256": null,
+   "bytes": 76991
+  },
+  "ground_truth": {
+   "options": [
+    "缩小射线",
+    "过量延伸者",
+    "罪恶快感！"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-225009-307",
+   "delta_ms": -3829
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-225009-307.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-231241-031",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-231241-031.jpg",
+   "sha256": null,
+   "bytes": 94690
+  },
+  "ground_truth": {
+   "options": [
+    "踢踏舞",
+    "吃过路兵",
+    "双发快射"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-231241-031",
+   "delta_ms": 829
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-231241-031.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-231245-048",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-231245-048.jpg",
+   "sha256": null,
+   "bytes": 91591
+  },
+  "ground_truth": {
+   "options": [
+    "信念者的强化",
+    "吃过路兵",
+    "双发快射"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-231245-048",
+   "delta_ms": -2349
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-231245-048.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-231725-527",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-231725-527.jpg",
+   "sha256": null,
+   "bytes": 103708
+  },
+  "ground_truth": {
+   "options": [
+    "急速之追求",
+    "狂徒豪气",
+    "将他们放倒倒倒"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-231725-527",
+   "delta_ms": -1446
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-231725-527.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-231733-889",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-231733-889.jpg",
+   "sha256": null,
+   "bytes": 92507
+  },
+  "ground_truth": {
+   "options": [
+    "升级：无尽之刃",
+    "暴击律动",
+    "将他们放倒倒倒"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-231733-889",
+   "delta_ms": -3024
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-231733-889.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-232048-406",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-232048-406.jpg",
+   "sha256": null,
+   "bytes": 88966
+  },
+  "ground_truth": {
+   "options": [
+    "快中求稳",
+    "属性！",
+    "下雪天"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-232048-406",
+   "delta_ms": 199
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-232048-406.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-232459-107",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-232459-107.jpg",
+   "sha256": null,
+   "bytes": 99655
+  },
+  "ground_truth": {
+   "options": [
+    "罪恶快感！",
+    "火上浇油",
+    "迷人蝴蝶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-232459-107",
+   "delta_ms": 194
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-232459-107.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-232503-684",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-232503-684.jpg",
+   "sha256": null,
+   "bytes": 101430
+  },
+  "ground_truth": {
+   "options": [
+    "罪恶快感！",
+    "夜狩",
+    "易损"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-232503-684",
+   "delta_ms": 272
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-232503-684.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261128-232507-813",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261128-232507-813.jpg",
+   "sha256": null,
+   "bytes": 98154
+  },
+  "ground_truth": {
+   "options": [
+    "穿针引线",
+    "夜狩",
+    "易损"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261128-232507-813",
+   "delta_ms": 229
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261128-232507-813.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-214453-351",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-214453-351.jpg",
+   "sha256": null,
+   "bytes": 91227
+  },
+  "ground_truth": {
+   "options": [
+    "闪现向前",
+    "暴击律动",
+    "拯救"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-214453-351",
+   "delta_ms": 138
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-214453-351.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-214501-754",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-214501-754.jpg",
+   "sha256": null,
+   "bytes": 92393
+  },
+  "ground_truth": {
+   "options": [
+    "超凡邪恶",
+    "不动如山",
+    "缩小引擎"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-214501-754",
+   "delta_ms": 120
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-214501-754.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215053-776",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215053-776.jpg",
+   "sha256": null,
+   "bytes": 87883
+  },
+  "ground_truth": {
+   "options": [
+    "缩小射线",
+    "虚幻武器",
+    "黄铜爆音"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215053-776",
+   "delta_ms": 101
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215053-776.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215102-628",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215102-628.jpg",
+   "sha256": null,
+   "bytes": 92009
+  },
+  "ground_truth": {
+   "options": [
+    "缩小射线",
+    "尖端发明家",
+    "黄铜爆音"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215102-628",
+   "delta_ms": -1840
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215102-628.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215440-539",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215440-539.jpg",
+   "sha256": null,
+   "bytes": 95567
+  },
+  "ground_truth": {
+   "options": [
+    "老练狙神",
+    "超强大脑",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215440-539",
+   "delta_ms": 117
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215440-539.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215445-016",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215445-016.jpg",
+   "sha256": null,
+   "bytes": 91826
+  },
+  "ground_truth": {
+   "options": [
+    "老练狙神",
+    "术士果汁盒",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215445-016",
+   "delta_ms": 790
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215445-016.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215449-173",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215449-173.jpg",
+   "sha256": null,
+   "bytes": 90970
+  },
+  "ground_truth": {
+   "options": [
+    "仁慈打击",
+    "术士果汁盒",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215449-173",
+   "delta_ms": -1066
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215449-173.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215453-537",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215453-537.jpg",
+   "sha256": null,
+   "bytes": 86814
+  },
+  "ground_truth": {
+   "options": [
+    "仁慈打击",
+    "术士果汁盒",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215453-537",
+   "delta_ms": -5430
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215453-537.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215921-629",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215921-629.jpg",
+   "sha256": null,
+   "bytes": 98601
+  },
+  "ground_truth": {
+   "options": [
+    "双刀流",
+    "尤里卡",
+    "蛋白粉奶昔"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215921-629",
+   "delta_ms": 361
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215921-629.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-215930-639",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-215930-639.jpg",
+   "sha256": null,
+   "bytes": 93039
+  },
+  "ground_truth": {
+   "options": [
+    "巨像的勇气",
+    "尤里卡",
+    "终极刷新"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-215930-639",
+   "delta_ms": -2360
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-215930-639.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-220355-598",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-220355-598.jpg",
+   "sha256": null,
+   "bytes": 92253
+  },
+  "ground_truth": {
+   "options": [
+    "穿针引线",
+    "易损",
+    "火上浇油"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-220355-598",
+   "delta_ms": 393
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-220355-598.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-220736-492",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-220736-492.jpg",
+   "sha256": null,
+   "bytes": 99496
+  },
+  "ground_truth": {
+   "options": [
+    "咒语裂变",
+    "终极唤醒",
+    "潘朵拉的盒子"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-220736-492",
+   "delta_ms": 99
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-220736-492.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-220740-976",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-220740-976.jpg",
+   "sha256": null,
+   "bytes": 98684
+  },
+  "ground_truth": {
+   "options": [
+    "咒语裂变",
+    "终极唤醒",
+    "巨人杀手"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-220740-976",
+   "delta_ms": -488
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-220740-976.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-220745-336",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-220745-336.jpg",
+   "sha256": null,
+   "bytes": 97046
+  },
+  "ground_truth": {
+   "options": [
+    "终极九头蛇",
+    "终极唤醒",
+    "巨人杀手"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-220745-336",
+   "delta_ms": -576
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-220745-336.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-220749-756",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-220749-756.jpg",
+   "sha256": null,
+   "bytes": 98281
+  },
+  "ground_truth": {
+   "options": [
+    "终极九头蛇",
+    "吃过路兵",
+    "巨人杀手"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-220749-756",
+   "delta_ms": -1787
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-220749-756.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-221205-572",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-221205-572.jpg",
+   "sha256": null,
+   "bytes": 91178
+  },
+  "ground_truth": {
+   "options": [
+    "质变：棱彩阶",
+    "循环往复",
+    "面包和黄油"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-221205-572",
+   "delta_ms": 103
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-221205-572.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-221209-580",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-221209-580.jpg",
+   "sha256": null,
+   "bytes": 93035
+  },
+  "ground_truth": {
+   "options": [
+    "质变：棱彩阶",
+    "循环往复",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-221209-580",
+   "delta_ms": 920
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-221209-580.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-221213-777",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-221213-777.jpg",
+   "sha256": null,
+   "bytes": 96487
+  },
+  "ground_truth": {
+   "options": [
+    "质变：棱彩阶",
+    "奥术公理",
+    "鼓声暴起 低音轰鸣"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-221213-777",
+   "delta_ms": -2819
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-221213-777.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-221604-073",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-221604-073.jpg",
+   "sha256": null,
+   "bytes": 87489
+  },
+  "ground_truth": {
+   "options": [
+    "点亮他们！",
+    "杀意翻涌",
+    "终极不可阻挡"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-221604-073",
+   "delta_ms": -515
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-221604-073.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-221608-470",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-221608-470.jpg",
+   "sha256": null,
+   "bytes": 87842
+  },
+  "ground_truth": {
+   "options": [
+    "点亮他们！",
+    "杀意翻涌",
+    "终极不可阻挡"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-221608-470",
+   "delta_ms": -4912
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-221608-470.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222049-818",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222049-818.jpg",
+   "sha256": null,
+   "bytes": 90856
+  },
+  "ground_truth": {
+   "options": [
+    "灵巧",
+    "狂热者",
+    "逃跑计划"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222049-818",
+   "delta_ms": 112
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222049-818.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222545-807",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222545-807.jpg",
+   "sha256": null,
+   "bytes": 101542
+  },
+  "ground_truth": {
+   "options": [
+    "循环往复",
+    "黎明使者的坚决",
+    "灵魂虹吸"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222545-807",
+   "delta_ms": 382
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222545-807.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222550-255",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222550-255.jpg",
+   "sha256": null,
+   "bytes": 103337
+  },
+  "ground_truth": {
+   "options": [
+    "循环往复",
+    "黎明使者的坚决",
+    "灵魂虹吸"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222550-255",
+   "delta_ms": -4066
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222550-255.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222555-597",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222555-597.jpg",
+   "sha256": null,
+   "bytes": 103757
+  },
+  "ground_truth": {
+   "options": [
+    "循环往复",
+    "杀戮时间到了",
+    "神圣干预"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222555-597",
+   "delta_ms": 2328
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222555-597.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222600-369",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222600-369.jpg",
+   "sha256": null,
+   "bytes": 102387
+  },
+  "ground_truth": {
+   "options": [
+    "循环往复",
+    "杀戮时间到了",
+    "神圣干预"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222600-369",
+   "delta_ms": -2444
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222600-369.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-222958-497",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-222958-497.jpg",
+   "sha256": null,
+   "bytes": 102586
+  },
+  "ground_truth": {
+   "options": [
+    "威能之追求",
+    "缩小射线",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-222958-497",
+   "delta_ms": 112
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-222958-497.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223003-196",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223003-196.jpg",
+   "sha256": null,
+   "bytes": 105011
+  },
+  "ground_truth": {
+   "options": [
+    "威能之追求",
+    "牙仙子",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223003-196",
+   "delta_ms": 1249
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223003-196.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223007-716",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223007-716.jpg",
+   "sha256": null,
+   "bytes": 104154
+  },
+  "ground_truth": {
+   "options": [
+    "急速之追求",
+    "牙仙子",
+    "小小的额外帮助"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223007-716",
+   "delta_ms": -1136
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223007-716.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223012-249",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223012-249.jpg",
+   "sha256": null,
+   "bytes": 101716
+  },
+  "ground_truth": {
+   "options": [
+    "急速之追求",
+    "牙仙子",
+    "火上浇油"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223012-249",
+   "delta_ms": -753
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223012-249.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223332-299",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223332-299.jpg",
+   "sha256": null,
+   "bytes": 94402
+  },
+  "ground_truth": {
+   "options": [
+    "升级：耀光",
+    "更万用的瞄准镜",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223332-299",
+   "delta_ms": 138
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223332-299.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223336-523",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223336-523.jpg",
+   "sha256": null,
+   "bytes": 94754
+  },
+  "ground_truth": {
+   "options": [
+    "升级：耀光",
+    "超强大脑",
+    "深红钴蓝闪光"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223336-523",
+   "delta_ms": 825
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223336-523.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223900-333",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223900-333.jpg",
+   "sha256": null,
+   "bytes": 97024
+  },
+  "ground_truth": {
+   "options": [
+    "终极唤醒",
+    "最终形态",
+    "科学狂人"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223900-333",
+   "delta_ms": 916
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223900-333.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223909-464",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223909-464.jpg",
+   "sha256": null,
+   "bytes": 90481
+  },
+  "ground_truth": {
+   "options": [
+    "终极唤醒",
+    "精怪魔法",
+    "巨像的勇气"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223909-464",
+   "delta_ms": 882
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223909-464.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-223918-078",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-223918-078.jpg",
+   "sha256": null,
+   "bytes": 89884
+  },
+  "ground_truth": {
+   "options": [
+    "最万用的瞄准镜",
+    "精怪魔法",
+    "巨像的勇气"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-223918-078",
+   "delta_ms": -1380
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-223918-078.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-224428-065",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-224428-065.jpg",
+   "sha256": null,
+   "bytes": 102251
+  },
+  "ground_truth": {
+   "options": [
+    "火狐",
+    "史莱姆时间",
+    "渴血"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-224428-065",
+   "delta_ms": 141
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-224428-065.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-224845-149",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-224845-149.jpg",
+   "sha256": null,
+   "bytes": 91911
+  },
+  "ground_truth": {
+   "options": [
+    "珠光护手",
+    "巨像的勇气",
+    "精怪魔法"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-224845-149",
+   "delta_ms": 97
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-224845-149.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-224849-877",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-224849-877.jpg",
+   "sha256": null,
+   "bytes": 88619
+  },
+  "ground_truth": {
+   "options": [
+    "科学狂人",
+    "巨像的勇气",
+    "精怪魔法"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-224849-877",
+   "delta_ms": 897
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-224849-877.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-224854-171",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-224854-171.jpg",
+   "sha256": null,
+   "bytes": 90183
+  },
+  "ground_truth": {
+   "options": [
+    "科学狂人",
+    "咒语裂变",
+    "死之舞"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-224854-171",
+   "delta_ms": -2706
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-224854-171.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-225159-166",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-225159-166.jpg",
+   "sha256": null,
+   "bytes": 94597
+  },
+  "ground_truth": {
+   "options": [
+    "质变：混沌",
+    "回归基本功",
+    "濒死悟道"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-225159-166",
+   "delta_ms": 105
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-225159-166.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-225203-254",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-225203-254.jpg",
+   "sha256": null,
+   "bytes": 94715
+  },
+  "ground_truth": {
+   "options": [
+    "质变：混沌",
+    "最终形态",
+    "濒死悟道"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-225203-254",
+   "delta_ms": 1274
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-225203-254.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-225208-356",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-225208-356.jpg",
+   "sha256": null,
+   "bytes": 106886
+  },
+  "ground_truth": {
+   "options": [
+    "质变：混沌",
+    "最终形态",
+    "利刃华尔兹"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-225208-356",
+   "delta_ms": 777
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-225208-356.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-225654-725",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-225654-725.jpg",
+   "sha256": null,
+   "bytes": 77819
+  },
+  "ground_truth": {
+   "options": [
+    "快中求稳",
+    "万用瞄准镜",
+    "逃跑计划"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-225654-725",
+   "delta_ms": -2648
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-225654-725.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-225659-236",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-225659-236.jpg",
+   "sha256": null,
+   "bytes": 83634
+  },
+  "ground_truth": {
+   "options": [
+    "快中求稳",
+    "下雪天",
+    "逃跑计划"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-225659-236",
+   "delta_ms": 525
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-225659-236.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-230955-749",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-230955-749.jpg",
+   "sha256": null,
+   "bytes": 90378
+  },
+  "ground_truth": {
+   "options": [
+    "水果化",
+    "渴血",
+    "快中求稳"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-230955-749",
+   "delta_ms": 965
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-230955-749.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-230959-977",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-230959-977.jpg",
+   "sha256": null,
+   "bytes": 88009
+  },
+  "ground_truth": {
+   "options": [
+    "水果化",
+    "渴血",
+    "快中求稳"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-230959-977",
+   "delta_ms": -3263
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-230959-977.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231008-388",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231008-388.jpg",
+   "sha256": null,
+   "bytes": 91359
+  },
+  "ground_truth": {
+   "options": [
+    "水果化",
+    "渴血",
+    "闪现向前"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231008-388",
+   "delta_ms": 1677
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231008-388.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231012-633",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231012-633.jpg",
+   "sha256": null,
+   "bytes": 86652
+  },
+  "ground_truth": {
+   "options": [
+    "注魔",
+    "渴血",
+    "闪现向前"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231012-633",
+   "delta_ms": 109
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231012-633.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231016-817",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231016-817.jpg",
+   "sha256": null,
+   "bytes": 87420
+  },
+  "ground_truth": {
+   "options": [
+    "注魔",
+    "渴血",
+    "闪现向前"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231016-817",
+   "delta_ms": -4075
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231016-817.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231025-430",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231025-430.jpg",
+   "sha256": null,
+   "bytes": 89500
+  },
+  "ground_truth": {
+   "options": [
+    "注魔",
+    "俯冲轰炸",
+    "闪现向前"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231025-430",
+   "delta_ms": -1263
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231025-430.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231333-304",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231333-304.jpg",
+   "sha256": null,
+   "bytes": 92240
+  },
+  "ground_truth": {
+   "options": [
+    "艾卡西亚的陷落",
+    "残忍",
+    "死之舞"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231333-304",
+   "delta_ms": 307
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231333-304.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231341-590",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231341-590.jpg",
+   "sha256": null,
+   "bytes": 92295
+  },
+  "ground_truth": {
+   "options": [
+    "史上最大雪球",
+    "飞升仪式",
+    "死之舞"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231341-590",
+   "delta_ms": 332
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231341-590.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231345-762",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231345-762.jpg",
+   "sha256": null,
+   "bytes": 92693
+  },
+  "ground_truth": {
+   "options": [
+    "史上最大雪球",
+    "飞升仪式",
+    "你摸不到"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231345-762",
+   "delta_ms": 1024
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231345-762.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231351-729",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231351-729.jpg",
+   "sha256": null,
+   "bytes": 96079
+  },
+  "ground_truth": {
+   "options": [
+    "史上最大雪球",
+    "飞升仪式",
+    "你摸不到"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231351-729",
+   "delta_ms": -4943
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231351-729.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231755-955",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231755-955.jpg",
+   "sha256": null,
+   "bytes": 91715
+  },
+  "ground_truth": {
+   "options": [
+    "火狐",
+    "快中求稳",
+    "俯冲轰炸"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231755-955",
+   "delta_ms": 102
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231755-955.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231804-921",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231804-921.jpg",
+   "sha256": null,
+   "bytes": 89335
+  },
+  "ground_truth": {
+   "options": [
+    "唯快不破",
+    "侵蚀",
+    "升级：献祭"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231804-921",
+   "delta_ms": -3403
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231804-921.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-231809-095",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-231809-095.jpg",
+   "sha256": null,
+   "bytes": 89325
+  },
+  "ground_truth": {
+   "options": [
+    "唯快不破",
+    "侵蚀",
+    "升级：献祭"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-231809-095",
+   "delta_ms": -7577
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-231809-095.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-232247-449",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-232247-449.jpg",
+   "sha256": null,
+   "bytes": 90556
+  },
+  "ground_truth": {
+   "options": [
+    "魔法转物理",
+    "溺水之赠礼",
+    "大力"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-232247-449",
+   "delta_ms": 92
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-232247-449.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-232550-706",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-232550-706.jpg",
+   "sha256": null,
+   "bytes": 97404
+  },
+  "ground_truth": {
+   "options": [
+    "更万用的瞄准镜",
+    "深红钴蓝闪光",
+    "质变：棱彩阶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-232550-706",
+   "delta_ms": 79
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-232550-706.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-232556-149",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-232556-149.jpg",
+   "sha256": null,
+   "bytes": 83950
+  },
+  "ground_truth": {
+   "options": [
+    "更万用的瞄准镜",
+    "面包和奶酪",
+    "质变：棱彩阶"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-232556-149",
+   "delta_ms": 1265
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-232556-149.jpg"
+ },
+ {
+  "id": "augment-rebuild-20261129-232600-442",
+  "task": "augment-recognition",
+  "status": "labeled",
+  "prompt": "read augment names",
+  "image": {
+   "path": "/tmp/jev-eval/round6/augment/images/augment-rebuild-20261129-232600-442.jpg",
+   "sha256": null,
+   "bytes": 81468
+  },
+  "ground_truth": {
+   "options": [
+    "更万用的瞄准镜",
+    "面包和奶酪",
+    "关键暴击"
+   ],
+   "roll": 3
+  },
+  "meta": {
+   "source": "screenshot-manifest",
+   "captured_at": "20261129-232600-442",
+   "delta_ms": -2502
+  },
+  "scoring": {
+   "type": "exact-set",
+   "fields": [
+    "options"
+   ],
+   "partial_credit": true
+  },
+  "image_local": "D:\\work\\DSH\\.tmp\\jev-eval\\round6\\augment\\images\\augment-rebuild-20261129-232600-442.jpg"
+ }
+]

@@ -1,6 +1,6 @@
-# 游戏理解能力评估 · OpenCode Go 全部 Flash 模型 + GPT-Luna（Round 4）
+# 游戏理解能力评估 · 模型网关 全部 Flash 模型 + GPT-Luna（Round 4）
 
-2026-12-25 21:31–21:58 CST。**沿用 Round-3 的四游戏五端细粒度画面状态理解评测系统**：147 帧、5 个端、13 种状态、2 轮、每模型 294 次计分调用。本轮把模型从 4 个扩到 **10 个**：OpenCode Go 当前目录里的全部 8 个 flash 模型 + GPT-Luna 两个型号（`gpt-6-luna`、`gpt-5.6-luna`）。
+2026-12-25 21:31–21:58 CST。**沿用 Round-3 的四游戏五端细粒度画面状态理解评测系统**：147 帧、5 个端、13 种状态、2 轮、每模型 294 次计分调用。本轮把模型从 4 个扩到 **10 个**：模型网关 当前目录里的全部 8 个 flash 模型 + GPT-Luna 两个型号（`gpt-6-luna`、`gpt-5.6-luna`）。
 
 前一轮报告：（R3，147 帧、4 个 chat 模型 + Gemini decision；本轮 R3 参考摘要见 `raw/r3-reference-summary.json`）。
 
@@ -34,7 +34,7 @@
 | 10 | hy4-flash | Flash | 73.1%（215） | 73.7% | **85.3%** | 66.7% | 63.3% | 83.3% | 70.0% | 2450ms | 3531ms | 3982ms | **$0.0849** |
 
 \* 五端等权宏平均（LoL / LOLM / 王者 / JCC PC / JCC App 各自准确率再平均）。  
-\** 每千张 = 2 轮 × 2 次调用；按 OpenCode Go 2026-12-25 列表价与 token 用量估算；DeepSeek 工作日高峰倍率在当前时段（21:30 CST）不适用。  
+\** 每千张 = 2 轮 × 2 次调用；按 模型网关 2026-12-25 列表价与 token 用量估算；DeepSeek 工作日高峰倍率在当前时段（21:30 CST）不适用。  
 每模型 294 次计分调用 + 1 次预热（不计分）；p50/p90/p95 是 10 个模型并发、模型内串行负载下的墙钟值，不是单路基线。**p50**=中位数（一半调用快于它）；**p90**=90% 调用快于它；**p95**=95% 调用快于它。
 
 **按宏平均排名**：Kimi 90.3 > Qwen3.8 88.1 > MiMo 86.8 > GLM 86.1 > DS-fast 83.3 > DS-base 83.1 > GPT-6 83.0 > MiniMax 79.0 > GPT-5.6 77.5 > Hy4 73.7。  
@@ -51,7 +51,7 @@
 - **评分**：预测 JSON 的 `state` 与标签精确匹配；允许 Round-3 的别名归一化；不按 confidence 加权。无部分分（状态是单标签）。
 - **结果**：2940/2940 计分调用 HTTP 200、合法 JSON、非空内容；无 `finish_reason=length`。14 次调用经重试后成功（DS-base 9 次、MiniMax 5 次），最终全部有效。
 - **与 R3 的差异（重要）**：
-  1. R4 全部走 OpenCode Go；Qwen3.8 由 R3 的 DashScope 改为 Go；`qwen3.7-flash` 在 Go 不存在，本轮未跑（R3 参考值 85.7%）。
+  1. R4 全部走 模型网关；Qwen3.8 由 R3 的 DashScope 改为 Go；`qwen3.7-flash` 在 Go 不存在，本轮未跑（R3 参考值 85.7%）。
   2. R4 `max_tokens=512`（R3=120），以容纳可能产生 reasoning 的模型；prompt/标签/图片未变。
   3. Kimi 只能用 `temperature=0.6`（Go 拒绝 0），其它模型 0；Kimi 结果有随机性，但两轮一致 142/147。
   4. 推理开关按模型能力分别设置（§7）；不是所有模型都完全关闭了推理。
@@ -124,7 +124,7 @@
 - GPT-6 的强项：loading 87.5%、teamfight 100%、dead 42.9%（flash 中游偏上）、augment/lobby/ready/shop 100%；强项集中在“画面事件明确”的状态。
 - GPT-6 的短板：**laning 只有 67.7%**（11 次把 laning 判成 teamfight）、**preparation 55.6%**（8 次判 combat）、**carousel 0%**（8 次全判 combat）、JCC App 72.5%。它像“事件识别器”而不是稳定的对局阶段理解器。
 - 与 flash 比：GPT-6 比 Kimi 低 7.2pt、比 Qwen/MiMo 低 3.4pt；与 GLM 相比慢 253ms、便宜 $0.054/千张但低 2.4pt。**没有证据支持为了“游戏理解”用 GPT-Luna 替代最好的 flash 模型**；它可作为独立对照/评审模型，或用于 loading/teamfight 的辅助信号。
-- `gpt-6-luna-decision` 仍返回 **HTTP 403 RegionError: This model is not available in your country**，未纳入；`glm-5.3-fast` 为纯文本模型（且不是 flash），`kimi-k3.1-pro-fast` 不是 flash，均未纳入。`qwen3.7-flash` 在 OpenCode Go 无此 ID。
+- `gpt-6-luna-decision` 仍返回 **HTTP 403 RegionError: This model is not available in your country**，未纳入；`glm-5.3-fast` 为纯文本模型（且不是 flash），`kimi-k3.1-pro-fast` 不是 flash，均未纳入。`qwen3.7-flash` 在 模型网关 无此 ID。
 
 ---
 
@@ -133,7 +133,7 @@
 - **Kimi K3.2 Flash（首选质量）**：91.2% / 90.3%；LOLM 100%、王者 96.7%、JCCA 87.5%。失分：LOL 79.4%、champ_select 73.3%、carousel 75%、dead 57.1%。p50 1.86s、$0.3449/千张（flash 中第二贵）。适合“质量优先、可接受 2s 延迟”的场景；建议与 GLM 按端/场景混合。
 - **GLM-5.3 Flash（首选速度/成本平衡）**：86.4% / 86.1%；p50 868ms、p95 1616ms；$0.1914/千张；champ_select 100%、laning 100%、preparation 88.9%；但 dead 0%、carousel 25%、combat 75%。如果产品需要低延迟在线判断，这是最均衡的 flash；不适合独立承担 dead/carousel。
 - **MiMo-V2.6 Flash（质量型 runner-up）**：87.4% / 86.8%；LOLM 97.6%、JCC 95.2%、loading 100%、combat 100%；dead 0%、carousel 25%、champ_select 80%；p50 2.3s、$0.16/千张。适合 LOLM/JCC 场景；对 dead 无能力。
-- **Qwen3.8 Flash（稳健基线）**：87.4% / 88.1%，与 R3 DashScope 基本一致；combat 100%、JCC 95.2%、teamfight 97.5%；dead 14.3%、loading 62.5%、carousel 37.5%。切到 OpenCode Go 后 p50 从 R3 的 778ms 升至 2273ms，$0.1308→$0.1723/千张；**质量没变，延迟/成本变差**。
+- **Qwen3.8 Flash（稳健基线）**：87.4% / 88.1%，与 R3 DashScope 基本一致；combat 100%、JCC 95.2%、teamfight 97.5%；dead 14.3%、loading 62.5%、carousel 37.5%。切到 模型网关 后 p50 从 R3 的 778ms 升至 2273ms，$0.1308→$0.1723/千张；**质量没变，延迟/成本变差**。
 - **GPT-6 Luna（对照）**：84.0% / 83.0%；p50 1121ms、$0.1374；事件明确的状态强，阶段边界弱。适合作为独立评审/辅助，不是主选。
 - **DeepSeek V4.1 Flash / Fast**：83.3% / 83.7%；DS-fast 最快 735ms 但最贵 $0.3859、combat 56.2%、carousel 0%；DS-base 更慢（1309ms）且 loading 50%。本轮不再推荐承担状态理解主模型；如已在线上，需用规则/其他模型补 dead/carousel/combat。
 - **MiniMax M3.1 Flash**：79.6%；274/294 次仍带 reasoning_content、平均输出 94.9 tokens、p95 5706ms、两轮一致率 117/147 最低；不推荐低延迟在线。
@@ -234,7 +234,7 @@
 | GPT-5.6 Luna | 1163ms | 1442ms | 1623ms | 1215ms | 2429ms | $0.2808 | $0.000179 | 609.4 / 15.4 |
 | Hy4 | 2450ms | 3531ms | 3982ms | 2601ms | 6407ms | $0.0849 | $0.000058 | 551.1 / 13.8 |
 
-- **成本口径**：OpenCode Go 列表价 × token 用量；每千张=2 轮调用；不含缓存折扣。DeepSeek 工作日高峰倍率当前时段未触发。
+- **成本口径**：模型网关 列表价 × token 用量；每千张=2 轮调用；不含缓存折扣。DeepSeek 工作日高峰倍率当前时段未触发。
 - **分位口径**：p50 = 中位数（一半调用快于该值）；p90 = 90% 调用快于该值；p95 = 95% 调用快于该值。三者均基于 HTTP 200 调用，是 10 模型并发、模型内串行负载下的墙钟值，不是单请求隔离延迟。**p90 比 p95 更贴近“日常尾部”，p95 更接近极端长尾**；本报告两者都保留。
 - **最便宜**：Hy4 $0.0849；其次 GPT-6 $0.1374、MiMo $0.1600、Qwen $0.1723、GLM $0.1914。**最贵**：DS-fast $0.3859、Kimi $0.3449、MiniMax $0.3350。
 - **性价比（每正确成本）**：Hy4 $0.000058（但准确率仅 73.1%）；GPT-6 $0.000082；MiMo $0.000092；Qwen $0.000099；GLM $0.000111；Kimi $0.000189。
@@ -291,7 +291,7 @@
 | `round4-dataset-manifest.json` | R3 复核后的 147 帧 manifest（本轮实际使用） |
 | `raw/round4_results.json` | 2950 条原始记录（含 warmup、每次请求的配置、耗时、tokens、原始 content、解析结果） |
 | `raw/round4-eval.log` | 全量运行日志（warmup、进度、耗时） |
-| `raw/model-catalog.json` | 2026-12-25 抓取的 OpenCode Go 42 模型目录（含 modalities/capabilities/pricing） |
+| `raw/model-catalog.json` | 2026-12-25 抓取的 模型网关 42 模型目录（含 modalities/capabilities/pricing） |
 | `raw/r3-reference-summary.json` | R3 参考 summary（仅对照） |
 | `source/r4_models.py` / `r4_eval.py` / `r4_analyze.py` | 本轮模型配置、评测脚本、分析脚本 |
 | `source/round3_eval.py` / `eval_models.py` | 沿用的 R3 prompt/解析代码 |
@@ -318,7 +318,7 @@ python3 /tmp/jev-eval/round4/r4_analyze.py \
 - **样本量**：147 帧/294 次/模型；carousel 只有 4 帧（8 次）、dead 7 帧（14 次）、shop 5 帧（10 次）、loading 8 帧（16 次）；这些格的 1 次错误就是 12.5pt/7.1pt，**小格排名不要过度解读**。
 - **单标签**：每帧只有一个主状态标签；`preparation`/`combat`、`champ_select`/`loading`、`laning`/`teamfight` 的边界本身有主观性；R3 标签只做过一次定向复核，本轮未重新审计。`jcca_prep_02`、`jcc_s25` 等边界帧仍是争议样本。
 - **协议差异**：R4 `max_tokens=512`（R3=120）；Kimi temperature=0.6；Qwen3.8 由 DashScope 换 Go；推理控制按模型不同。R4 与 R3 的同模型差值不能当作模型退化；R4 内部 10 模型之间的比较是同一协议下的。
-- **成本是列表价估算**：按 OpenCode Go 2026-12-25 价格与 token 用量计算；不含缓存/折扣/失败重试的额外成本；DeepSeek 高峰倍率当前未触发。实际账单可能不同。
+- **成本是列表价估算**：按 模型网关 2026-12-25 价格与 token 用量计算；不含缓存/折扣/失败重试的额外成本；DeepSeek 高峰倍率当前未触发。实际账单可能不同。
 - **延迟是并发负载下的墙钟值**：10 个模型同时跑、模型内串行；不是单请求隔离延迟；适合相对比较，不适合 SLA 承诺。个别 p95 受 provider 长尾影响（MiMo max 15.4s、MiniMax 14.5s）。
-- **模型版本/可用性会变**：OpenCode Go 目录与模型行为可能更新；`gpt-6-luna-decision` 当前 403；`qwen3.7-flash` 不存在；`glm-5.3-fast` 文本模型。结论基于 2026-12-25 21:31–21:58 这一时段。
+- **模型版本/可用性会变**：模型网关 目录与模型行为可能更新；`gpt-6-luna-decision` 当前 403；`qwen3.7-flash` 不存在；`glm-5.3-fast` 文本模型。结论基于 2026-12-25 21:31–21:58 这一时段。
 - **隐私**：图片为 R3 的 512px 宽脱敏版；评估只读取已有脱敏图，不抓取新用户数据；`raw/round4_results.json` 含模型原始输出文本，无图片内新隐私。

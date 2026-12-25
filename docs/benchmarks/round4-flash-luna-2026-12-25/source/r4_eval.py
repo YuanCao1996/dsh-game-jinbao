@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Round-4 game-understanding eval: all OpenCode Go flash models + GPT-Luna.
+# Round-4 game-understanding eval: all 模型网关 flash models + GPT-Luna.
 # Dataset/prompt/scoring copied from Round-3 (147 frames, 5 endpoints, 2 passes).
 import argparse
 import base64

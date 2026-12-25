@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Round-4 game-understanding eval harness: OpenCode Go flash models + GPT-Luna.
+# Round-4 game-understanding eval harness: 模型网关 flash models + GPT-Luna.
 # Reuses the Round-3 147-frame / five-endpoint dataset and prompts.
 import datetime
 import json
@@ -11,11 +11,11 @@ import requests
 
 ROOT = "/tmp/jev-eval/round4_flash_luna"
 ENV_FILES = ["/etc/jinbao/.env.production"]
-GO_URL = "https://opencode.ai/inference/go/openai/v1/chat/completions"
+GO_URL = "https://gateway.example.invalid/inference/go/openai/v1/chat/completions"
 MAX_TOKENS = 512
 SESSION = str(uuid.uuid4())
 
-# List prices from OpenCode Go /models (fetched 2026-12-25). DeepSeek weekday
+# List prices from 模型网关 /models (fetched 2026-12-25). DeepSeek weekday
 # peak multiplier does not apply at 21:30 CST (13:30 UTC).
 MODELS = {
     "deepseek-v4.1-flash": {
@@ -106,10 +106,10 @@ def call_model(session, cfg, env, image_b64, user_text, system_text):
     now = datetime.datetime.utcnow()
     datestamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     headers = {
-        "Authorization": "Bearer " + env["OPEN_CODE_GO_APIKEY"],
+        "Authorization": "Bearer " + env["EVAL_API_KEY"],
         "Content-Type": "application/json",
         "User-Agent": "jinbao-model-eval-r4/1.0",
-        "x-opencode-session": SESSION,
+        "x-eval-session": SESSION,
     }
     body = {
         "model": cfg["model"],
@@ -172,9 +172,9 @@ def call_model(session, cfg, env, image_b64, user_text, system_text):
         out["prompt_tokens"] = usage.get("prompt_tokens")
         out["completion_tokens"] = usage.get("completion_tokens")
         out["total_tokens"] = usage.get("total_tokens")
-        if isinstance(usage.get("opencode"), dict):
-            oc = usage["opencode"]
-            out["opencode"] = {
+        if isinstance(usage.get("gateway"), dict):
+            oc = usage["gateway"]
+            out["gateway"] = {
                 "billing_source": oc.get("billing_source"),
                 "list_cost": oc.get("list_cost"),
                 "allowance": oc.get("allowance"),

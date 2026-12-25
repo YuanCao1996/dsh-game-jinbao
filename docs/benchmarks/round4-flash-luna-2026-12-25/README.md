@@ -1,6 +1,6 @@
 # 游戏理解能力评测 · Round 4（2026-12-25）
 
-**OpenCode Go 全部 8 个 Flash 模型 + GPT-Luna 两档**，沿用 Round 3 的四游戏五端细粒度画面状态理解评测：**147 帧、5 端、13 状态、2 轮、每模型 294 次、共 2,940 次计分调用**。0 无效 JSON、0 HTTP 错误。
+**模型网关 全部 8 个 Flash 模型 + GPT-Luna 两档**，沿用 Round 3 的四游戏五端细粒度画面状态理解评测：**147 帧、5 端、13 状态、2 轮、每模型 294 次、共 2,940 次计分调用**。0 无效 JSON、0 HTTP 错误。
 
 > 🌐 **在线交互看板**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **GitHub**：<https://github.com/YuanCao1996/dsh-game-jinbao>
 
@@ -26,7 +26,7 @@
 - **Kimi K3.2 Flash 第一**：91.2% / 宏平均 90.3%，比 Qwen3.8 高 3.8pt；LOLM 84/84 全对、王者 96.7%、JCCA 87.5%；但 LoL 79.4%，不是每个端都第一。
 - **GPT-Luna 没有成为答案**：GPT-6 Luna 84.0%（第 5、宏平均第 7），GPT-5.6 Luna 78.2%（第 9）；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。GPT-6 强在 loading/teamfight/dead，弱在 laning 67.7%、preparation 55.6%、carousel 0%。
 - **GLM-5.3 Flash 是速度/成本最均衡**：86.4%、p50 868ms / p95 1616ms（准确率 ≥86% 的第一梯队里最快）、$0.1914/千张；但 dead 0%、carousel 25%、combat 75%。
-- **Qwen3.8 Flash 质量没掉**：87.4% / 88.1%，与 R3 DashScope 基本一致；但切到 OpenCode Go 后 p50 从 778ms 变为 2273ms，$0.1308→$0.1723/千张。
+- **Qwen3.8 Flash 质量没掉**：87.4% / 88.1%，与 R3 DashScope 基本一致；但切到 模型网关 后 p50 从 778ms 变为 2273ms，$0.1308→$0.1723/千张。
 - **dead / carousel 仍是全模型硬伤**：dead 最高 Kimi 57.1%（多数 0–50%）；carousel 最高 Kimi 75%，多数 0–37.5%；不能靠任何单模型裸判。
 - **此前工作**：R1/R2 做过 dead/loading 提示词清单探针（R2 dead 6/20→17/20），R3 把优先级写进常规 prompt；生产端已有按需 ROI 裁剪（minimap/KDA/TFT/阵亡），但 **R1–R4 评测均为 512px 宽全图，未做裁剪对照**。详见报告 §6.1。
 
@@ -48,7 +48,7 @@
 ## 评测范围与口径
 
 - **“游戏理解”= 单帧画面状态理解**：仅凭一张 512px 宽脱敏截图判断当前主要状态（13 种）；不含策略建议、主观 rubric、英雄/强化识别、HUD 数值、长对话。
-- **模型**：OpenCode Go 当前 8 个 Flash（deepseek-v4.1-flash / deepseek-v4.1-flash-fast / glm-5.3-flash / hy4-flash / kimi-k3.2-flash / mimo-v2.6-flash / minimax-m3.1-flash / qwen3.8-flash）+ GPT-Luna 两档（gpt-6-luna / gpt-5.6-luna）。`gpt-6-luna-decision` 403 RegionError；`glm-5.3-fast` 纯文本；`kimi-k3.1-pro-fast` 非 flash；`qwen3.7-flash` 不在 Go 目录。
+- **模型**：模型网关 当前 8 个 Flash（deepseek-v4.1-flash / deepseek-v4.1-flash-fast / glm-5.3-flash / hy4-flash / kimi-k3.2-flash / mimo-v2.6-flash / minimax-m3.1-flash / qwen3.8-flash）+ GPT-Luna 两档（gpt-6-luna / gpt-5.6-luna）。`gpt-6-luna-decision` 403 RegionError；`glm-5.3-fast` 纯文本；`kimi-k3.1-pro-fast` 非 flash；`qwen3.7-flash` 不在 Go 目录。
 - **协议**：沿用 R3 prompt/标签/图片；`max_tokens=512`（R3=120）；Kimi 只能 `temperature=0.6`；推理开关按模型分别设置（见报告 §7.3）。R3 同模型差值仅参考，不能当作退化。
 - **指标**：p50 中位数；p90 90% 调用快于它；p95 95% 调用快于它。延迟为 10 模型并发、模型内串行负载下的墙钟值，不是单路基线。
 - **图片**：147 张 512px 宽脱敏图（55 张 512×288、92 张 512×230）；不含玩家昵称/聊天/账号信息。

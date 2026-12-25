@@ -1,0 +1,68 @@
+{
+  "task": "augment-recognition",
+  "cases": 118,
+  "models": {
+    "kimi-k3.2-flash": {
+      "n": 118,
+      "exact_order": 108,
+      "exact_set": 108,
+      "partial": 0.9266,
+      "all3": 108,
+      "hits": 328,
+      "valid_json": 110,
+      "p50_ms": 3070,
+      "cost": 0.02247
+    },
+    "qwen3.8-flash": {
+      "n": 118,
+      "exact_order": 108,
+      "exact_set": 108,
+      "partial": 0.9661,
+      "all3": 108,
+      "hits": 342,
+      "valid_json": 118,
+      "p50_ms": 2935,
+      "cost": 0.01184
+    },
+    "glm-5.3-flash": {
+      "n": 118,
+      "exact_order": 63,
+      "exact_set": 63,
+      "partial": 0.7825,
+      "all3": 63,
+      "hits": 277,
+      "valid_json": 115,
+      "p50_ms": 1134,
+      "cost": 0.01546
+    },
+    "mimo-v2.6-flash": {
+      "n": 118,
+      "exact_order": 96,
+      "exact_set": 96,
+      "partial": 0.9266,
+      "all3": 96,
+      "hits": 328,
+      "valid_json": 118,
+      "p50_ms": 2835,
+      "cost": 0.01102
+    },
+    "gpt-6-luna": {
+      "n": 118,
+      "exact_order": 79,
+      "exact_set": 79,
+      "partial": 0.8446,
+      "all3": 79,
+      "hits": 299,
+      "valid_json": 117,
+      "p50_ms": 1497,
+      "cost": 0.00987
+    }
+  },
+  "ranking": [
+    "qwen3.8-flash",
+    "kimi-k3.2-flash",
+    "mimo-v2.6-flash",
+    "gpt-6-luna",
+    "glm-5.3-flash"
+  ]
+}
