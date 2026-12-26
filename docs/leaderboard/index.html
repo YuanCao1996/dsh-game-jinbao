@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分能力域榜单 · 金宝游戏理解评测</title>
+<meta name="description" content="金宝游戏理解评测分能力域榜单：状态识别、强化选择、装备、HUD、英雄、决策、LoL SR 各自 Top 3；没有跨任务总榜，不合成总分。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.topnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.shell{max-width:1180px;margin:0 auto;padding:26px 28px 54px}
+.hero{background:radial-gradient(1000px 380px at 88% 8%,rgba(201,164,92,.17),transparent 60%),linear-gradient(125deg,#0b1322 0%,#102338 55%,#0c1c2d 100%);border:1px solid rgba(201,164,92,.32);border-radius:16px;padding:38px 46px 34px;color:#f5efe2;position:relative;overflow:hidden;box-shadow:0 18px 46px rgba(15,22,34,.2)}
+.hero:after{content:"01 / 02 / 03";position:absolute;right:34px;bottom:20px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.24em;color:rgba(201,164,92,.5)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#d8bc84;margin:0 0 10px}
+.hero h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:46px;line-height:1.18;margin:0 0 12px;color:#fff8ea;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#e4c58d}
+.hero-lede{font-size:16px;max-width:790px;color:#cdd8e5;margin:0 0 16px;line-height:1.8}
+.hero-lede b{color:#fff8ea}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;font-size:12px}
+.hero-chips span{padding:4px 10px;border:1px solid rgba(201,164,92,.35);border-radius:999px;color:#e8d3a7;background:rgba(201,164,92,.08)}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.hero-actions a{padding:7px 13px;border-radius:7px;border:1px solid rgba(255,255,255,.18);color:#e5edf5}
+.hero-actions a:hover{text-decoration:none;border-color:#d8bc84;color:#fff3da;background:rgba(201,164,92,.1)}
+.hero-actions a.primary{background:#c9a45c;color:#172033;border-color:#c9a45c;font-weight:700}
+.hero-actions a.primary:hover{background:#e0c184;color:#172033}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:34px 46px 38px;margin-top:18px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.section-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:2px 0 7px}
+.section-head h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:25px;line-height:1.3;margin:0;color:#0b1322}
+.section-head .kicker{font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px}
+.section-head .side{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.section-sub{color:#485569;font-size:13.5px;margin:4px 0 14px;line-height:1.7}
+.section-sub b{color:#162033}
+.law{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.law span{font-size:12px;padding:5px 10px;border-radius:6px;background:#f3eee3;border:1px solid #e5dccb;color:#465268}
+.law span b{color:#0b5a51}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+table.board{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min-width:880px}
+table.board th{background:#f1ebdf;text-align:left;padding:10px 11px;border-bottom:1.5px solid #cdbfa7;color:#233147;white-space:nowrap;font-size:12px}
+table.board td{padding:10px 11px;border-bottom:1px solid #eee7d9;vertical-align:middle}
+table.board tr:last-child td{border-bottom:0}
+table.board tr:nth-child(even) td{background:#fcf9f3}
+table.board td.dom{font-weight:700;white-space:nowrap;color:#101b2c}
+table.board td.dom small{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
+table.board td.meta{white-space:nowrap;color:#59667a;font-size:12px}
+table.board td.rank1{font-weight:700;color:#172033}
+table.board td.rank1 .who{color:#8f6d31}
+table.board td.rank2,table.board td.rank3{color:#26344a}
+table.board .score{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;font-weight:700;color:#172033;white-space:nowrap}
+table.board td.links{white-space:nowrap}
+table.board td.links a{margin-right:7px;font-size:12px}
+table.board .why{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.lead{background:#f8f4ea;border:1px solid #e6dcc8;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.55}
+.lead b{display:block;font-size:13px;color:#162033;margin-bottom:2px}
+.lead span{color:#5c687a}
+.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 4px}
+.domain{background:#fffdf9;border:1px solid #e2d9c8;border-radius:11px;padding:17px 18px 14px;position:relative;overflow:hidden}
+.domain:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#d1af72,#0b6e64)}
+.dhead{display:flex;gap:9px;align-items:flex-start}
+.dnum{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:#a28450;letter-spacing:.08em;margin-top:3px}
+.dtitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:20px;line-height:1.35;color:#0b1322;margin:0}
+.dtitle small{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;font-weight:400;color:var(--muted);margin-left:5px;letter-spacing:0}
+.dtags{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:#f1ebdf;color:#5d523d;border:1px solid #e5dccb;white-space:nowrap}
+.tag.r7{background:#eef6f1;color:#185d4b;border-color:#cfe5d9}
+.tag.r8{background:#f3f1ff;color:#4b3c8b;border-color:#dcd7f1}
+.tag.r9{background:#fbf2df;color:#7c5a20;border-color:#eddab3}
+.tag.pilot{background:#f7f1e7;color:#7b6241;border-color:#e7dac5}
+.dmetric{font-size:11.5px;color:var(--muted);margin:5px 0 8px}
+.podium{display:grid;gap:4px;margin:2px 0 8px}
+.prow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;background:#fbf8f2;border:1px solid transparent}
+.prow.first{background:#fbf6e9;border-color:#eedfbe}
+.medal{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;font-weight:700;color:#172033;background:#e9dfc8}
+.prow.first .medal{background:#c9a45c;color:#172033}.prow.second .medal{background:#cfd6de}.prow.third .medal{background:#d9b596}
+.pname{font-size:13px;font-weight:600;color:#1a2536;min-width:0}
+.pname small{display:block;font-weight:400;font-size:11px;color:var(--muted);line-height:1.4}
+.pscore{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px;font-weight:700;color:#143c37;white-space:nowrap}
+.pnote{font-size:12px;color:#4d5a6e;line-height:1.68;margin:0 0 8px}
+.pnote b{color:#172033}
+.pnote.warn{background:#f8f4ea;border-left:2px solid #cdac72;padding:6px 9px;border-radius:0 5px 5px 0;color:#5a4a30}
+.dlinks{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;padding-top:2px}
+.dlinks a{font-weight:600}
+.dlinks a.ghost{color:#526174;font-weight:400}
+.howto{margin-top:26px;background:#f7f3ea;border:1px solid var(--line);border-radius:11px;padding:18px 20px 14px}
+.howto h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:21px;margin:0 0 8px;color:#0b1322}
+.howto ol{margin:6px 0 0;padding-left:21px;color:#3d4a5d;font-size:13px;line-height:1.8}
+.howto li{margin:5px 0}
+.howto b{color:#142033}
+.howto code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.86em;background:#efe9db;border:1px solid #e2d8c4;border-radius:4px;padding:1px 4px;color:#4b3a1f}
+.bottom-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.bottom-cta a{padding:7px 12px;border:1px solid #d9cfbb;border-radius:7px;font-size:12px;background:#fbf8f1}
+.bottom-cta a.primary{background:#0b6e64;border-color:#0b6e64;color:#fff}
+.page-foot{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.page-foot .grow{flex:1}
+@media(max-width:960px){.leaders{grid-template-columns:repeat(2,minmax(0,1fr))}.domain-grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .topbar-in,.shell{padding-left:16px;padding-right:16px}
+ .shell{padding-top:14px}
+ .hero{padding:26px 20px 24px;border-radius:11px}
+ .hero h1{font-size:34px}
+ .hero-lede{font-size:14.5px}
+ .paper{padding:24px 18px 26px;border-radius:10px}
+ .section-head .side{display:none}
+ .dhead{flex-wrap:wrap}
+ .dtags{margin-left:0;width:100%;justify-content:flex-start}
+ .dtitle{font-size:18px}
+}
+@media print{.topbar,.hero-actions,.bottom-cta{display:none!important}body{background:#fff}.hero{background:#fff;color:#111;border:1px solid #ccc}.hero h1,.hero-lede,.hero-lede b{color:#111}.paper{box-shadow:none}.shell{padding:0}.domain,.paper{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../overview/index.html">全部轮次总览</a>
+    <a class="active" href="index.html">分能力域榜单</a>
+    <a href="../case-study/index.html">Case Study 328 例</a>
+    <a href="../benchmarks/index.html">全部评测档案</a>
+  </nav>
+</div></header>
+
+<main class="shell">
+<section class="hero">
+  <div class="eyebrow">BENCHMARK LEADERBOARD · 当前有效口径</div>
+  <h1>分能力域<em>榜单</em></h1>
+  <p class="hero-lede">没有跨任务总榜。状态、强化选择、装备、HUD、英雄、决策、LoL SR 七个能力域<b>各自排名</b>——不合成一个“最强模型”总分，R9 也不重排模型。</p>
+  <div class="hero-chips"><span>7 个能力域</span><span>R7–R9 现行口径</span><span>更新 2026-12-26</span><span>数据来自各轮 REPORT / raw</span></div>
+  <div class="hero-actions"><a class="primary" href="#board">看分域榜单 ↓</a><a href="#howto">为什么没有总榜 ↓</a><a href="../overview/index.html">全部轮次总览 ↗</a><a href="../case-study/index.html">Case Study 328 例 ↗</a></div>
+</section>
+
+<section class="paper">
+  <div id="board" class="section-head"><div><div class="kicker">01 — At a glance</div><h2>一眼看榜</h2></div><div class="side">每个榜只回答自己的问题<br>不合成总分 · 旧轮不参与</div></div>
+  <p class="section-sub">下表只列<b>当前有效口径</b>：状态 / 强化 / 装备看 R7，HUD / 英雄看 R8，决策看 R8 榜单 + R9 裁判校准，LoL SR 看 R9 附。R4–R6 只作历史归档。</p>
+  <div class="table-wrap"><table class="board">
+    <thead><tr><th>能力域</th><th>当前口径 · 样本</th><th>#1</th><th>#2</th><th>#3</th><th>入口</th></tr></thead>
+    <tbody><tr><td class="dom">状态识别<small>10 模型 × 2 轮 · 14 状态</small></td><td class="meta">R7 · 148 帧 / 2,960 次</td><td class="rank1"><b>Kimi K3.2 Flash</b> <span class="score">90.5%</span></td><td class="rank2">GPT-6 Luna <span class="score">88.8%</span></td><td class="rank3">DeepSeek V4.1 Flash <span class="score">88.2%</span></td><td class="links"><a href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">强化选择<small>10 模型 × 2 轮 · 部分分</small></td><td class="meta">R7 · 118 例 / 2,360 次</td><td class="rank1"><b>DeepSeek V4.1 Flash Fast</b> <span class="score">98.9%</span></td><td class="rank2">DeepSeek V4.1 Flash <span class="score">98.5%</span></td><td class="rank3">Qwen3.8 Flash <span class="score">96.8%</span></td><td class="links"><a href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">装备识别<small>10 模型 × 2 轮 · 平均分（pilot）</small></td><td class="meta">R7 · 5 例 pilot / 100 次</td><td class="rank1">4 个模型 <b>100% 并列</b><span class="why">DS-fast、Kimi、MiMo、Qwen</span></td><td class="rank2">—</td><td class="rank3">—</td><td class="links"><a href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">HUD 读数<small>10 模型 × 2 轮 · 8 字段平均分</small></td><td class="meta">R8 · 20 例 / 400 次</td><td class="rank1"><b>GPT-6 Luna</b> <span class="score">98.8%</span></td><td class="rank2">DS-base <span class="score">96.9%</span><span class="why">与 DS-fast 并列第 2</span></td><td class="rank3">—</td><td class="links"><a href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">英雄识别<small>10 模型 × 2 轮 · 称号+别名部分分</small></td><td class="meta">R8 · 7 例 / 49 称号 / 140 次</td><td class="rank1"><b>Kimi K3.2 Flash</b> <span class="score">100.0%</span></td><td class="rank2">DS-base <span class="score">97.1%</span><span class="why">与 DS-fast 并列第 2</span></td><td class="rank3">—</td><td class="links"><a href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">决策建议<small>5 候选 × 3 裁判 · 4 维 rubric 均分</small></td><td class="meta">R8 · 10 情境 / 150 票</td><td class="rank1"><b>GPT-6 Luna</b> <span class="score">3.97</span></td><td class="rank2">DeepSeek V4.1 Flash Fast <span class="score">3.44</span></td><td class="rank3">DeepSeek V4.1 Flash <span class="score">3.21</span></td><td class="links"><a href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">看板 ↗</a><a href="../benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">报告 ↗</a></td></tr><tr><td class="dom">LoL SR 状态<small>10 模型 × 2 轮 · 状态准确率</small></td><td class="meta">R9 附 · 20 帧 / 400 次</td><td class="rank1">4 个模型 <b>90.0% 并列</b><span class="why">GLM-5.3、Hy4.1、MiMo V2.6、Qwen3.8</span></td><td class="rank2">—</td><td class="rank3">—</td><td class="links"><a href="../benchmarks/round9-decision-calibration-2026-12-26/site/index.html#sr">看板 ↗</a><a href="../benchmarks/round9-decision-calibration-2026-12-26/REPORT.html">报告 ↗</a></td></tr></tbody>
+  </table></div>
+  <div class="law"><span><b>不合成</b> 跨任务总分</span><span><b>不重排</b> R9 只校准裁判</span><span><b>不混用</b> R6 149 帧 / SR 20 帧单列</span><span><b>不外推</b> pilot 与 AI 单标注</span></div>
+
+  <div class="section-head" style="margin-top:24px"><div><div class="kicker">02 — Who leads where</div><h2>分项领先，不是总分</h2></div><div class="side">只看各域的成绩<br>不能相加成一个名次</div></div>
+  <div class="leaders"><div class="lead"><b>Kimi K3.2 Flash</b><span>状态 #1 · 英雄 #1 · 装备并列 100%；强化部分分 90.0% 但有 20 次非法 JSON。</span></div><div class="lead"><b>GPT-6 Luna</b><span>HUD #1 · 决策 #1 · 状态 #2；英雄第 7；强化第 6。</span></div><div class="lead"><b>DeepSeek V4.1 Flash Fast</b><span>强化 #1 · 装备并列 100% · HUD、英雄并列 #2；决策 #2；状态 #4。</span></div><div class="lead"><b>GLM / Hy4 / MiMo / Qwen</b><span>LoL SR 四模型并列 90.0% · 只是 20 帧 SR 状态补充集，不是 SR 总榜，也没有纯野区样本。</span></div></div>
+
+  <div class="section-head" style="margin-top:28px"><div><div class="kicker">03 — Domain boards</div><h2>七个能力域 · Top 3</h2></div><div class="side">并列会标出「并列」<br>每张卡片可点看板 / 报告 / 逐例</div></div>
+  <div class="domain-grid"><article class="domain" id="state"><div class="dhead"><span class="dnum">01</span><h3 class="dtitle">状态识别<small>R7 修正版</small></h3><div class="dtags"><span class="tag r7">现行基线 · R7</span><span class="tag ">148 帧 / 2,960 次</span></div></div><div class="dmetric">指标：2 轮合并总准确率（10 模型 × 2 轮）。R6 149 帧首版已归档，不作现行。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">Kimi K3.2 Flash<small>268/296 次对 · 10 模型 × 2 轮</small></span><span class="pscore">90.5%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">GPT-6 Luna<small>263/296 次对 · 10 模型 × 2 轮</small></span><span class="pscore">88.8%</span></div><div class="prow third"><span class="medal">3</span><span class="pname">DeepSeek V4.1 Flash<small>261/296 次对 · 10 模型 × 2 轮</small></span><span class="pscore">88.2%</span></div></div><p class="pnote "><b>刷野/打野仍是短板：</b>pooled 仅 <b>48.6%</b>（68/140）；LoL PC 为 ARAM，无 SR 野区。其余状态可按 R7 看板逐项看。</p><p class="pnote warn">R7 相对 R6 只删除 1 张重复帧并重算，没有重新调用模型；这是「现行状态基线」，不是新模型排名。</p><div class="dlinks"><a class="" href="../case-study/index.html#state">状态 148 逐例 ↗</a><a class="" href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">R7 看板 ↗</a><a class="ghost" href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">R7 报告 ↗</a></div></article><article class="domain" id="augment"><div class="dhead"><span class="dnum">02</span><h3 class="dtitle">强化选择<small>R7 · 三选一</small></h3><div class="dtags"><span class="tag r7">现行 · R7</span><span class="tag ">118 例 / 2,360 次</span></div></div><div class="dmetric">指标：部分分（三个位置逐项命中，全对 = 3/3）。同时看非法 JSON 与全对率。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">DeepSeek V4.1 Flash Fast<small>230/236 三张全对 · 非法 JSON 1</small></span><span class="pscore">98.9%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash<small>225/236 三张全对 · 非法 JSON 0</small></span><span class="pscore">98.5%</span></div><div class="prow third"><span class="medal">3</span><span class="pname">Qwen3.8 Flash<small>215/236 三张全对 · 非法 JSON 0</small></span><span class="pscore">96.8%</span></div></div><p class="pnote "><b>读分也要读格式：</b>Kimi 部分分 90.0%（第 5），但有 <b>20/236 非法 JSON</b>；DS-fast 有 1 次非法 JSON，DS-base / Qwen 0 次。</p><p class="pnote ">全对（3/3）：DS-fast 230/236、DS-base 225/236、Qwen 215/236。三选一图已补入公开仓库。</p><div class="dlinks"><a class="" href="../case-study/index.html#augment">强化 118 逐例 ↗</a><a class="" href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">R7 看板 ↗</a><a class="ghost" href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">R7 报告 ↗</a></div></article><article class="domain" id="equipment"><div class="dhead"><span class="dnum">03</span><h3 class="dtitle">装备识别<small>R7 · pilot</small></h3><div class="dtags"><span class="tag r7">pilot · 5 例</span><span class="tag pilot">样本很小</span></div></div><div class="dmetric">指标：平均部分分（rec3 推荐三件 + hover 悬停装备/价格）。只有 LoL 商店，无 WZ / LOLM。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">DeepSeek V4.1 Flash Fast<small>并列第 1 · 10/10 次全对</small></span><span class="pscore">100%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">Kimi K3.2 Flash<small>并列第 1 · 10/10 次全对</small></span><span class="pscore">100%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">MiMo V2.6 Flash<small>并列第 1 · 10/10 次全对</small></span><span class="pscore">100%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">Qwen3.8 Flash<small>并列第 1 · 10/10 次全对</small></span><span class="pscore">100%</span></div></div><p class="pnote warn"><b>只是 pilot：</b>5 例（rec3 2 + hover 3）× 10 模型 × 2 轮；4 个模型全对。hover 全模型合计 60/60，不能外推到完整装备能力。</p><p class="pnote ">完整 10 模型分见 R7 报告；DS-base 93.3% 排第 5，其余模型更低。</p><div class="dlinks"><a class="" href="../case-study/index.html#equipp">装备 5 逐例 ↗</a><a class="ghost" href="../benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">R7 报告 ↗</a></div></article><article class="domain" id="hud"><div class="dhead"><span class="dnum">04</span><h3 class="dtitle">HUD 读数<small>R8 · 8 字段</small></h3><div class="dtags"><span class="tag r8">现行 · R8</span><span class="tag ">20 例 / 400 次</span></div></div><div class="dmetric">指标：8 个字段的平均部分分；另看「8 字段全对」与 schema 合规。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">GPT-6 Luna<small>38/40 次全对 · 316/320 字段</small></span><span class="pscore">98.8%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash<small>34/40 次全对 · 310/320 字段</small></span><span class="pscore">96.9%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash Fast<small>34/40 次全对 · 310/320 字段</small></span><span class="pscore">96.9%</span></div></div><p class="pnote "><b>最弱字段：</b><code>kda.d</code> <b>79.8%</b>；固定 schema 后 9/10 模型 40/40 合规。Kimi 91.9%（第 6），GPT-5.6 92.8%（第 5）。</p><p class="pnote warn">GPT-6 8 字段全对 38/40（316/320）；DS-base、DS-fast 均 34/40（310/320）且并列第 2。小样本 20 例，不当作通用 HUD 结论。</p><div class="dlinks"><a class="" href="../case-study/index.html#hud">HUD 20 逐例 ↗</a><a class="" href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">R8 看板 ↗</a><a class="ghost" href="../benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">R8 报告 ↗</a></div></article><article class="domain" id="hero"><div class="dhead"><span class="dnum">05</span><h3 class="dtitle">英雄识别<small>R8 · 7 例 / 49 称号</small></h3><div class="dtags"><span class="tag r8">现行 · R8</span><span class="tag pilot">素材上限</span></div></div><div class="dmetric">指标：称号 + 英雄别名的平均部分分；同时看整组顺序全对率。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">Kimi K3.2 Flash<small>13/14 次顺序全对 · 98/98 命中</small></span><span class="pscore">100.0%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash<small>12/14 次顺序全对 · 96/98 命中</small></span><span class="pscore">97.1%</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash Fast<small>12/14 次顺序全对 · 96/98 命中</small></span><span class="pscore">97.1%</span></div></div><p class="pnote "><b>Kimi 全对：</b>13/14 次顺序全对、98/98 命中；DS-base / DS-fast 12/14、96/98 并列第 2。</p><p class="pnote warn">MiniMax 仅 28.6%；素材以 LoL 选人 / 加载页为主，缺王者英雄——这是素材上限，不是完整英雄理解榜。</p><div class="dlinks"><a class="" href="../case-study/index.html#hero">英雄 7 逐例 ↗</a><a class="" href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">R8 看板 ↗</a><a class="ghost" href="../benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">R8 报告 ↗</a></div></article><article class="domain" id="decision"><div class="dhead"><span class="dnum">06</span><h3 class="dtitle">决策建议<small>R8 + R9 校准</small></h3><div class="dtags"><span class="tag r8">R8 榜单</span><span class="tag r9">R9 只校准裁判</span></div></div><div class="dmetric">指标：4 维 rubric 综合均分（5 候选 × 3 裁判 × 10 情境 = 50 回答 / 150 票）。不是唯一答案准确率。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">GPT-6 Luna<small>4 维均分 · 断言全过 18/30 · unsafe 23.3%</small></span><span class="pscore">3.97</span></div><div class="prow second"><span class="medal">2</span><span class="pname">DeepSeek V4.1 Flash Fast<small>4 维均分 · 断言全过 8/30 · unsafe 73.3%</small></span><span class="pscore">3.44</span></div><div class="prow third"><span class="medal">3</span><span class="pname">DeepSeek V4.1 Flash<small>4 维均分 · 断言全过 5/30 · unsafe 76.7%</small></span><span class="pscore">3.21</span></div></div><p class="pnote "><b>只有 5 个候选：</b>Kimi、DS-base、DS-fast、GPT-6、MiniMax；不可外推到全部 10 模型。</p><p class="pnote warn"><b>R9 没有重排模型：</b>作者参考 20 条 / 100 标签是 AI 单标注、in-sample、4 情境，不是独立人工金标。校准后多数 acc 90→92%、unsafe 60→65%、一致率 70→40%；裁判准确率 GLM-5.3 Flash 94%、GPT-5.6 Luna 86%、Hy4.1 Flash 91%，多数 unsafe 仅 65%。</p><div class="dlinks"><a class="" href="../case-study/index.html#decision">决策 10 逐例 ↗</a><a class="" href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">R8 看板 ↗</a><a class="ghost" href="../benchmarks/round9-decision-calibration-2026-12-26/site/index.html">R9 校准看板 ↗</a></div></article><article class="domain" id="sr"><div class="dhead"><span class="dnum">07</span><h3 class="dtitle">LoL SR 状态<small>R9 状态补充集</small></h3><div class="dtags"><span class="tag r9">R9 附</span><span class="tag ">20 帧 / 400 次</span></div></div><div class="dmetric">指标：状态准确率（10 模型 × 2 轮）。样本是 SR 中后期团战/推进，不是完整 SR 覆盖。</div><div class="podium"><div class="prow first"><span class="medal">1</span><span class="pname">GLM-5.3 Flash<small>并列第 1 · 36/40 次对</small></span><span class="pscore">90.0%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">Hy4.1 Flash<small>并列第 1 · 36/40 次对</small></span><span class="pscore">90.0%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">MiMo V2.6 Flash<small>并列第 1 · 36/40 次对</small></span><span class="pscore">90.0%</span></div><div class="prow first"><span class="medal">1</span><span class="pname">Qwen3.8 Flash<small>并列第 1 · 36/40 次对</small></span><span class="pscore">90.0%</span></div></div><p class="pnote "><b>并列第一，不是唯一冠军：</b>GLM-5.3、Hy4.1、MiMo V2.6、Qwen3.8 都是 90.0%（36/40）；第 5 是 MiniMax 87.5%。</p><p class="pnote warn">分状态：团战 88.2%、对线/发育 50.0%、野区团战 62.5%、<b>纯刷野 0</b>；不并入 R6 148 帧，不是 SR 总榜；单标注者、仅 20 帧。</p><div class="dlinks"><a class="" href="../case-study/index.html#sr">SR 20 逐例 ↗</a><a class="" href="../benchmarks/round9-decision-calibration-2026-12-26/site/index.html#sr">R9 看板 ↗</a><a class="ghost" href="../benchmarks/round9-decision-calibration-2026-12-26/REPORT.html">R9 报告 ↗</a></div></article></div>
+
+  <div class="howto" id="howto">
+    <div class="kicker">04 — How to read</div>
+    <h2>为什么没有“总榜排名”？</h2>
+    <ol>
+      <li><b>任务不同，不能相加。</b>状态识别（准确率）、强化选择（部分分）、装备（部分分）、HUD（8 字段分）、英雄（称号别名集合）、决策（rubric 均分）、SR（状态准确率）不是同一种分数；把它们平均成一个“总分”会制造一个并不存在的“最强模型”。</li>
+      <li><b>样本量与题型不同。</b>HUD 20 例、英雄 7 例 / 49 称号、装备 5 例、SR 20 帧都是小样本或 pilot；决策只有 5 个候选。大榜与小 pilot 混排会误导。</li>
+      <li><b>R9 只校准裁判，不重排模型。</b>作者参考是 AI 单标注、in-sample、4 情境，不是独立人工金标；校准后裁判准确率提高，但 unsafe 仍只有 65%，共识没有变好（一致率 70→40%）。</li>
+      <li><b>旧轮只作历史。</b>R6 149 帧（Kimi 89.9%）已被 R7 148 帧（90.5%）替换；R7 决策 4 情境、HUD 3 seed 已被 R8 10 情境、HUD 20 例替换。不要引用旧轮拼“当前总榜”。</li>
+      <li><b>看每个域自己的看板与 REPORT。</b>本页只是入口与 Top 3 汇总，不新增实验数字；完整 10 模型榜、逐例、原始输出、提示词和边界都在对应轮次。特别是：SR 20 帧不与 R6 148 帧合并；<code>纯刷野 = 0</code>。</li>
+    </ol>
+  </div>
+
+  <div class="bottom-cta">
+    <a class="primary" href="../overview/index.html">全部轮次总览 →</a>
+    <a href="../case-study/index.html">Case Study 328 例</a>
+    <a href="../benchmarks/index.html">全部评测档案</a>
+    <a href="../benchmarks/round6-state-v2-2026-12-26/site/index.html">R6 历史归档榜 ↗</a>
+    <a href="../benchmarks/round7-multi-scenario-2026-12-26/site/index.html">R7 状态总榜 ↗</a>
+    <a href="../benchmarks/round8-sample-expansion-2026-12-26/site/index.html">R8 看板 ↗</a>
+    <a href="../benchmarks/round9-decision-calibration-2026-12-26/site/index.html">R9 看板 ↗</a>
+  </div>
+
+  <div class="page-foot"><span>金宝 · Game Understanding Benchmark · 分能力域榜单</span><span class="grow"></span><span>本页由 <code>docs/leaderboard/build_leaderboard.py</code> 从 R7 / R8 / R9 summary 生成 · 不新增实验数字 · 截至 2026-12-26</span></div>
+</section>
+</main>
+
+</body>
+</html>

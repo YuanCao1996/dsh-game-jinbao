@@ -145,6 +145,7 @@ TEMPLATE = """<!doctype html>
   <a class="brand" href="{overview}"><i class="diamond"></i>金宝 · 游戏理解评测</a>
   <nav class="topnav">
     <a href="{overview}">全部轮次总览</a>
+    <a href="{board}">分能力域榜单</a>
     <a href="{cases}">Case Study 328 例</a>
     <a href="{index}">全部评测档案</a>
   </nav>
@@ -299,6 +300,7 @@ def render_page(md_rel, generated, is_index=False, top_index=False):
     overview = "../overview/index.html" if top_index else rel_url(html_rel, "overview/index.html")
     cases = rel_url(html_rel, "case-study/index.html")
     index = rel_url(html_rel, "benchmarks/index.html")
+    board = rel_url(html_rel, "leaderboard/index.html")
     # avoid self-link oddity on index
     if is_index:
         overview = rel_url(html_rel, "overview/index.html")
@@ -317,7 +319,7 @@ def render_page(md_rel, generated, is_index=False, top_index=False):
     page = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc), css=CSS, body=body,
                            overview=overview, cases=cases, index=index, roundbar=roundbar,
                            eyebrow=eyebrow, shortlabel=html.escape(shortlabel), roundlabel=html.escape(roundlabel),
-                           source=source, pdf=pdf, toc=toc)
+                           source=source, pdf=pdf, toc=toc, board=board)
     out = os.path.join(DOCS, *html_rel.split("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(page)
