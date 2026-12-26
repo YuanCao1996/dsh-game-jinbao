@@ -48,10 +48,48 @@
 
 **格式宽容**：评测按语义解析 score / kda——接受 `"44 vs 43"`、`"44-43"`、`{left,right}`、`{ally,enemy}`、`{blue,red}`；KDA 接受 `"0/6/22"`、`{k,d,a}`、`{kills,deaths,assists}`。原因是 prompt 只说了字段名，没有规定嵌套形状；这是本轮 pilot 暴露的**提示词口径问题**，下一轮应在 prompt 中固定 schema。
 
-## 4. 决策建议（rubric；未跑模型分）
+## 4. 英雄识别（hero）
 
-见 [DECISION_RUBRIC.md](../DECISION_RUBRIC.md)。
+**System**：`你是游戏画面识别器。只输出请求的 JSON 数组，不要解释、不要 Markdown。`
 
-## 5. 状态识别（沿用 R6）
+**User（10 个称号：seed / LOLM e295）**：
+
+```text
+列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。
+```
+
+**User（LOLM e532，9 个英雄）**：
+
+```text
+列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。
+```
+
+**User（LoL cs02 卡片行；上排/下排各 5 个）**：
+
+```text
+列出图中从左到右的五个英雄称号，输出 JSON 数组。
+```
+
+**评分**：每个真值称号命中“显示称号”或“英雄别名”均可（如“德邦总管 赵信”/“赵信”）；部分分 = 命中数 / 真值数；全对 = 顺序 + 集合一致。别名只覆盖本批 39 个称号；LOLM e532 中间玩家等级卡不计入。
+
+**素材口径**：LoL 选人全屏 1024px 版称号过小、模型无法读数；改用从原图裁出的两行卡片（1024px，不含玩家名）。全屏版不作为英雄读数 case。
+
+## 5. 决策建议（decision；4 情境 pilot，未人工校准）
+
+**回答 System**：`你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。`
+
+**回答 User**：`{情境/事实}\n\n【问题】{问题}`（4 个情境的完整事实、问题与断言见 `raw/decision_cases.json`；例如 dead：复活倒计时 12 秒、06:05、24:12、11/5/9、等级 10、金币 1617）。
+
+**裁判 System**：`你是电竞教练评分员。严格按 rubric 给分，只返回一个 JSON 对象，不要 Markdown。`
+
+**裁判输出 schema**：
+
+```json
+{"executable":0-5,"targeted":0-5,"evidence":0-5,"human":0-5,"must_mention":true,"must_cover":true,"must_not_mention":true,"unsafe_claim":false,"format_ok":true,"reason":"一句话"}
+```
+
+**评分**：4 维均值 + 断言全过；裁判为 GLM-5.3 与 GPT-5.6（原计划 Qwen 16/16 空响应后替换）；16 条回答 × 2 裁判 = 32 条记录；未人工校准、只 4/10 情境。见 [DECISION_RUBRIC.md](DECISION_RUBRIC.md)。
+
+## 6. 状态识别（沿用 R6）
 
 见 [R6 PROMPTS.md](../round6-state-v2-2026-12-26/PROMPTS.md)。

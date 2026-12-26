@@ -1,0 +1,6218 @@
+{
+ "created_utc": "2026-12-26T02:26:11.024337Z",
+ "round": "round7_hero_pilot",
+ "task": "hero-recognition",
+ "cases": [
+  {
+   "id": "hero-lol-cs02-top",
+   "task": "hero-recognition",
+   "prompt": "列出图中从左到右的五个英雄称号，输出 JSON 数组。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hero/images/hero_lol_cs02_top.jpg",
+    "local": "images/hero_lol_cs02_top.jpg"
+   },
+   "ground_truth": {
+    "displayed": [
+     "丧尸 布兰德",
+     "玉剑传说 苍鸾 黄栌",
+     "丛林猎豹 奈德丽",
+     "逆转裁判 崔斯特",
+     "冠军之矛 卡莉丝塔"
+    ],
+    "champions": [
+     "布兰德",
+     "黄栌",
+     "奈德丽",
+     "崔斯特",
+     "卡莉丝塔"
+    ]
+   },
+   "meta": {
+    "game": "lol",
+    "note": "LoL ARAM 选人卡片裁切（上排 5 张；不含玩家名）；原 1024 全屏版字号过小，未作为读数 case"
+   },
+   "scoring": {
+    "type": "set-with-aliases",
+    "fields": [
+     "displayed",
+     "champions"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "hero-lol-cs02-bottom",
+   "task": "hero-recognition",
+   "prompt": "列出图中从左到右的五个英雄称号，输出 JSON 数组。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hero/images/hero_lol_cs02_bottom.jpg",
+    "local": "images/hero_lol_cs02_bottom.jpg"
+   },
+   "ground_truth": {
+    "displayed": [
+     "光执事 伊泽瑞尔",
+     "寒冰射手",
+     "小蜜蜂 提莫",
+     "德邦总管",
+     "黑潮 黛安娜"
+    ],
+    "champions": [
+     "伊泽瑞尔",
+     "艾希",
+     "提莫",
+     "赵信",
+     "黛安娜"
+    ]
+   },
+   "meta": {
+    "game": "lol",
+    "note": "LoL ARAM 选人卡片裁切（下排 5 张；不含玩家名）"
+   },
+   "scoring": {
+    "type": "set-with-aliases",
+    "fields": [
+     "displayed",
+     "champions"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "hero-lol-seed",
+   "task": "hero-recognition",
+   "prompt": "列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hero/images/hero_lol_seed.jpg",
+    "local": "images/hero_lol_seed.jpg"
+   },
+   "ground_truth": {
+    "displayed": [
+     "不祥之刃",
+     "暴走萝莉",
+     "深海泰坦",
+     "封魔剑魂",
+     "侏罗纪化石 科加斯",
+     "山隐之焰",
+     "狂野女猎手",
+     "残月之肃",
+     "扭曲树精",
+     "星之守护者 洛"
+    ],
+    "champions": [
+     "不祥之刃",
+     "暴走萝莉",
+     "深海泰坦",
+     "封魔剑魂",
+     "科加斯",
+     "山隐之焰",
+     "奈德丽",
+     "厄斐琉斯",
+     "茂凯",
+     "洛"
+    ]
+   },
+   "meta": {
+    "game": "lol",
+    "note": "既有 hero-recognition seed；loading 页 10 称号；人工读图"
+   },
+   "scoring": {
+    "type": "set-with-aliases",
+    "fields": [
+     "displayed",
+     "champions"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "hero-lolm-e295",
+   "task": "hero-recognition",
+   "prompt": "列出画面上十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hero/images/hero_lolm_e295.jpg",
+    "local": "images/hero_lolm_e295.jpg"
+   },
+   "ground_truth": {
+    "displayed": [
+     "德邦总管 赵信",
+     "疾风剑豪 亚索",
+     "诺克萨斯统领 斯维因",
+     "雪原双子 努努和威朗普",
+     "复仇焰魂 布兰德",
+     "唤潮鲛姬 娜美",
+     "大发明家 黑默丁格",
+     "至尊魔女 莫甘娜",
+     "不羁之悦 尼菈",
+     "诺克萨斯之手 德莱厄斯"
+    ],
+    "champions": [
+     "赵信",
+     "亚索",
+     "斯维因",
+     "努努和威朗普",
+     "布兰德",
+     "娜美",
+     "黑默丁格",
+     "莫甘娜",
+     "尼菈",
+     "德莱厄斯"
+    ]
+   },
+   "meta": {
+    "game": "lolm",
+    "note": "LOLM loading 10 称号；人工读图"
+   },
+   "scoring": {
+    "type": "set-with-aliases",
+    "fields": [
+     "displayed",
+     "champions"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "hero-lolm-e532",
+   "task": "hero-recognition",
+   "prompt": "列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hero/images/hero_lolm_e532.jpg",
+    "local": "images/hero_lolm_e532.jpg"
+   },
+   "ground_truth": {
+    "displayed": [
+     "诺克萨斯之手 德莱厄斯",
+     "铁拳执事 蔚",
+     "戏命师 烬",
+     "涤魂圣枪 赛娜",
+     "迅捷斥候 提莫",
+     "泳池派对 李青",
+     "诺克萨斯统领 斯维因",
+     "未来战士 卢锡安",
+     "邪恶女巫 璐璐"
+    ],
+    "champions": [
+     "德莱厄斯",
+     "蔚",
+     "烬",
+     "赛娜",
+     "提莫",
+     "李青",
+     "斯维因",
+     "卢锡安",
+     "璐璐"
+    ]
+   },
+   "meta": {
+    "game": "lolm",
+    "note": "LOLM loading 9 英雄（中间为玩家等级卡，不计）；人工读图"
+   },
+   "scoring": {
+    "type": "set-with-aliases",
+    "fields": [
+     "displayed",
+     "champions"
+    ],
+    "partial_credit": true
+   }
+  }
+ ],
+ "passes": 2,
+ "models": {
+  "deepseek-v4.1-flash": {
+   "model": "deepseek-v4.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "deepseek-v4.1-flash-fast": {
+   "model": "deepseek-v4.1-flash-fast",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "glm-5.3-flash": {
+   "model": "glm-5.3-flash",
+   "in_price": 0.15,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "hy4-flash": {
+   "model": "hy4-flash",
+   "in_price": 0.07,
+   "out_price": 0.281,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)",
+   "family": "flash"
+  },
+  "kimi-k3.2-flash": {
+   "model": "kimi-k3.2-flash",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.6,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)",
+   "family": "flash"
+  },
+  "mimo-v2.6-flash": {
+   "model": "mimo-v2.6-flash",
+   "in_price": 0.14,
+   "out_price": 0.28,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    },
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)",
+   "family": "flash"
+  },
+  "minimax-m3.1-flash": {
+   "model": "minimax-m3.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)",
+   "family": "flash"
+  },
+  "qwen3.8-flash": {
+   "model": "qwen3.8-flash",
+   "in_price": 0.15,
+   "out_price": 0.47,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "gpt-6-luna": {
+   "model": "gpt-6-luna",
+   "in_price": 0.1,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  },
+  "gpt-5.6-luna": {
+   "model": "gpt-5.6-luna",
+   "in_price": 0.2,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  }
+ },
+ "system": "你是游戏画面识别器。只输出请求的 JSON 数组，不要解释、不要 Markdown。",
+ "records": [
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 3209.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 45,
+   "total_tokens": 297,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001296,
+    "allowance": 0.0003888
+   },
+   "computed_list_cost_usd": 0.0001296,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 3635.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"亡尸布兰德\",\"玉剑传说 苍鸾 菲拉\",\"丛林猎豹 奈德丽\",\"逆转裁判 崔斯特\",\"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 49,
+   "total_tokens": 487,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001464,
+    "allowance": 0.0005856
+   },
+   "computed_list_cost_usd": 0.0001464,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "亡尸布兰德",
+    "玉剑传说 苍鸾 菲拉",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "亡尸布兰德",
+    "玉剑传说 苍鸾 菲拉",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 3980.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"万圣节·丧尸布兰德\",\"玉剑传说·苍鸾\",\"丛林猎豹·奈德丽\",\"逆转裁判·崔斯特\",\"冠军之矛·卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 55,
+   "total_tokens": 493,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 7.13e-05,
+    "allowance": 0.0002852
+   },
+   "computed_list_cost_usd": 7.13e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节·丧尸布兰德",
+    "玉剑传说·苍鸾",
+    "丛林猎豹·奈德丽",
+    "逆转裁判·崔斯特",
+    "冠军之矛·卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "万圣节·丧尸布兰德",
+    "玉剑传说·苍鸾",
+    "丛林猎豹·奈德丽",
+    "逆转裁判·崔斯特",
+    "冠军之矛·卡莉丝塔"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 4094.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\",\"玉剑传说 苍鸾 黄梓\",\"丛林猎豹 奈德丽\",\"逆转裁判 崔斯特\",\"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 496,
+   "completion_tokens": 44,
+   "total_tokens": 540,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.64e-05,
+    "allowance": 9.64e-05
+   },
+   "computed_list_cost_usd": 9.64e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄梓",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄梓",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 4106.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 45,
+   "total_tokens": 297,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.48e-05,
+    "allowance": 3.888e-05
+   },
+   "computed_list_cost_usd": 6.48e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 4564.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 374,
+   "completion_tokens": 45,
+   "total_tokens": 419,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 7.725e-05,
+    "allowance": 0.0001545
+   },
+   "computed_list_cost_usd": 7.725e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 4567.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"万圣节\",\n  \"玉剑传说\",\n  \"丛林猎豹\",\n  \"逆转判官\",\n  \"限定\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 372,
+   "completion_tokens": 35,
+   "total_tokens": 407,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.188e-05,
+    "allowance": 6.188e-05
+   },
+   "computed_list_cost_usd": 6.188e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节",
+    "玉剑传说",
+    "丛林猎豹",
+    "逆转判官",
+    "限定"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.4,
+   "hits": 2,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "万圣节",
+    "玉剑传说",
+    "丛林猎豹",
+    "逆转判官",
+    "限定"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:44Z",
+   "http_status": 200,
+   "ms": 1384.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 35,
+   "total_tokens": 287,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001176,
+    "allowance": 0.0003528
+   },
+   "computed_list_cost_usd": 0.0001176,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:44Z",
+   "http_status": 200,
+   "ms": 1632.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 薇安\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 32,
+   "total_tokens": 470,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.000126,
+    "allowance": 0.000504
+   },
+   "computed_list_cost_usd": 0.000126,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 薇安"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 薇安"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 5393.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之刃 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 388,
+   "completion_tokens": 47,
+   "total_tokens": 435,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 4.037e-05,
+    "allowance": 2.422e-05
+   },
+   "computed_list_cost_usd": 4.0367e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:45Z",
+   "http_status": 200,
+   "ms": 1466.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德莱总管\",\"黑潮 皎安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 496,
+   "completion_tokens": 32,
+   "total_tokens": 528,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.04e-05,
+    "allowance": 9.04e-05
+   },
+   "computed_list_cost_usd": 9.04e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德莱总管",
+    "黑潮 皎安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 3,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德莱总管",
+    "黑潮 皎安娜"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:44Z",
+   "http_status": 200,
+   "ms": 2039.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 36,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.18e-05,
+    "allowance": 0.0002472
+   },
+   "computed_list_cost_usd": 6.18e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:45Z",
+   "http_status": 200,
+   "ms": 2014.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 31,
+   "total_tokens": 283,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 5.64e-05,
+    "allowance": 3.384e-05
+   },
+   "computed_list_cost_usd": 5.64e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:45Z",
+   "http_status": 200,
+   "ms": 1907.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"侏罗纪化石 科加斯\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 423,
+   "completion_tokens": 58,
+   "total_tokens": 481,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 8.36e-05,
+    "allowance": 0.00025081
+   },
+   "computed_list_cost_usd": 0.0001965,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 6709.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸\",\"玉剑传说 苍鸾\",\"丛林猎豹\",\"逆转裁判\",\"冠军之矛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 30,
+   "total_tokens": 302,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001176,
+    "allowance": 0.0004704
+   },
+   "computed_list_cost_usd": 0.0001176,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸",
+    "玉剑传说 苍鸾",
+    "丛林猎豹",
+    "逆转裁判",
+    "冠军之矛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "丧尸",
+    "玉剑传说 苍鸾",
+    "丛林猎豹",
+    "逆转裁判",
+    "冠军之矛"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:45Z",
+   "http_status": 200,
+   "ms": 2699.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 374,
+   "completion_tokens": 34,
+   "total_tokens": 408,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 7.208e-05,
+    "allowance": 0.00014416
+   },
+   "computed_list_cost_usd": 7.208e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:46Z",
+   "http_status": 200,
+   "ms": 2498.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"虚空化形者和珊瑚\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 757,
+   "completion_tokens": 67,
+   "total_tokens": 824,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002318,
+    "allowance": 0.0009272
+   },
+   "computed_list_cost_usd": 0.0002318,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空化形者和珊瑚",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空化形者和珊瑚",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:40Z",
+   "http_status": 200,
+   "ms": 8376.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"万圣节 丧尸布兰维\",\"玉剑传说 苍鸾黄砂\",\"丛林猎豹 奈德丽\",\"逆转裁判 崔斯特\",\"冠军之刃 卡莉丝塔\"]",
+   "reasoning_chars": 778,
+   "prompt_tokens": 638,
+   "completion_tokens": 310,
+   "total_tokens": 948,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00026442,
+    "allowance": 0.00079326
+   },
+   "computed_list_cost_usd": 0.0002817,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节 丧尸布兰维",
+    "玉剑传说 苍鸾黄砂",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 3,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "万圣节 丧尸布兰维",
+    "玉剑传说 苍鸾黄砂",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:45Z",
+   "http_status": 200,
+   "ms": 3921.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"光执事\", \"寒冰射手\", \"小蜜蜂\", \"德邦总管\", \"黑潮\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 372,
+   "completion_tokens": 29,
+   "total_tokens": 401,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.02e-05,
+    "allowance": 6.02e-05
+   },
+   "computed_list_cost_usd": 6.02e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:47Z",
+   "http_status": 200,
+   "ms": 3949.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"侏罗纪化石 科加斯\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 423,
+   "completion_tokens": 58,
+   "total_tokens": 481,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.825e-05,
+    "allowance": 5.895e-05
+   },
+   "computed_list_cost_usd": 9.825e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:48Z",
+   "http_status": 200,
+   "ms": 2752.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管\", \"疾风剑豪\", \"诺克萨斯统领\", \"魔灵妖姬\", \"复仇焰魂\", \"海兽祭司\", \"大发明家\", \"荆棘之兴\", \"不屈之枪\", \"诺克萨斯之手\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 642,
+   "completion_tokens": 73,
+   "total_tokens": 715,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.000216,
+    "allowance": 0.000864
+   },
+   "computed_list_cost_usd": 0.000216,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "魔灵妖姬",
+    "复仇焰魂",
+    "海兽祭司",
+    "大发明家",
+    "荆棘之兴",
+    "不屈之枪",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 6,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "魔灵妖姬",
+    "复仇焰魂",
+    "海兽祭司",
+    "大发明家",
+    "荆棘之兴",
+    "不屈之枪",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:46Z",
+   "http_status": 200,
+   "ms": 4583.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"虚空恐惧\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 757,
+   "completion_tokens": 62,
+   "total_tokens": 819,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001067,
+    "allowance": 0.0004268
+   },
+   "computed_list_cost_usd": 0.0001067,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:46Z",
+   "http_status": 200,
+   "ms": 5362.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 388,
+   "completion_tokens": 35,
+   "total_tokens": 423,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.7e-05,
+    "allowance": 2.22e-05
+   },
+   "computed_list_cost_usd": 3.6995e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:47Z",
+   "http_status": 200,
+   "ms": 4538.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 345,
+   "completion_tokens": 87,
+   "total_tokens": 432,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00013264,
+    "allowance": 0.00039791
+   },
+   "computed_list_cost_usd": 0.0002079,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:46Z",
+   "http_status": 200,
+   "ms": 7036.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"休罗纪化石·卡莉丝塔\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者·洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 842,
+   "completion_tokens": 58,
+   "total_tokens": 900,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001553,
+    "allowance": 0.0001553
+   },
+   "computed_list_cost_usd": 0.0001553,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "休罗纪化石·卡莉丝塔",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者·洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "休罗纪化石·卡莉丝塔",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者·洛"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:47Z",
+   "http_status": 200,
+   "ms": 5963.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 38,
+   "total_tokens": 310,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001272,
+    "allowance": 0.0005088
+   },
+   "computed_list_cost_usd": 0.0001272,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:51Z",
+   "http_status": 200,
+   "ms": 2178.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁血执事\",\"戏命师\",\"涤魂圣枪\",\"迅捷斥候\",\"泳池派对\",\"诺克萨斯统领\",\"未来战士\",\"黑魔女\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 650,
+   "completion_tokens": 53,
+   "total_tokens": 703,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001936,
+    "allowance": 0.0007744
+   },
+   "computed_list_cost_usd": 0.0001936,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "黑魔女"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7777777777777778,
+   "hits": 7,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "黑魔女"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:50Z",
+   "http_status": 200,
+   "ms": 3077.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 345,
+   "completion_tokens": 87,
+   "total_tokens": 432,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00010395,
+    "allowance": 6.237e-05
+   },
+   "computed_list_cost_usd": 0.00010395,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:51Z",
+   "http_status": 200,
+   "ms": 2484.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 347,
+   "completion_tokens": 69,
+   "total_tokens": 416,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00011164,
+    "allowance": 0.00033491
+   },
+   "computed_list_cost_usd": 0.0001869,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:48Z",
+   "http_status": 200,
+   "ms": 6727.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"侏罗纪化石\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 645,
+   "completion_tokens": 56,
+   "total_tokens": 701,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 5.446e-05,
+    "allowance": 0.00010892
+   },
+   "computed_list_cost_usd": 0.00012307,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:49Z",
+   "http_status": 200,
+   "ms": 5552.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"不祥之刃\",\n  \"暴走萝莉\",\n  \"深海泰坦\",\n  \"封魔剑魂\",\n  \"虚空恐惧\",\n  \"山隐之焰\",\n  \"狂野女猎手\",\n  \"残月之肃\",\n  \"扭曲树精\",\n  \"星之守护者\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 643,
+   "completion_tokens": 75,
+   "total_tokens": 718,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 2.321e-05,
+    "allowance": 2.321e-05
+   },
+   "computed_list_cost_usd": 0.00011102,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:53Z",
+   "http_status": 200,
+   "ms": 1926.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"瘟疫之源\",\"玉剑传说 苍鸾\",\"丛林猎豹\",\"逆转裁判\",\"冠军之矛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 35,
+   "total_tokens": 473,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001296,
+    "allowance": 0.0005184
+   },
+   "computed_list_cost_usd": 0.0001296,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "瘟疫之源",
+    "玉剑传说 苍鸾",
+    "丛林猎豹",
+    "逆转裁判",
+    "冠军之矛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "瘟疫之源",
+    "玉剑传说 苍鸾",
+    "丛林猎豹",
+    "逆转裁判",
+    "冠军之矛"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:51Z",
+   "http_status": 200,
+   "ms": 4467.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"侏罗纪化石 科加斯\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 667,
+   "completion_tokens": 67,
+   "total_tokens": 734,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.121e-05,
+    "allowance": 1.873e-05
+   },
+   "computed_list_cost_usd": 6.5517e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:53Z",
+   "http_status": 200,
+   "ms": 2671.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"侏罗纪化石 科加斯\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 437,
+   "completion_tokens": 59,
+   "total_tokens": 496,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002019,
+    "allowance": 0.0008076
+   },
+   "computed_list_cost_usd": 0.0002019,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:54Z",
+   "http_status": 200,
+   "ms": 1876.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 45,
+   "total_tokens": 297,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001296,
+    "allowance": 0.0003888
+   },
+   "computed_list_cost_usd": 0.0001296,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:54Z",
+   "http_status": 200,
+   "ms": 2289.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 347,
+   "completion_tokens": 69,
+   "total_tokens": 416,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.345e-05,
+    "allowance": 5.607e-05
+   },
+   "computed_list_cost_usd": 9.345e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:51Z",
+   "http_status": 200,
+   "ms": 4850.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"圣魔导师 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 642,
+   "completion_tokens": 102,
+   "total_tokens": 744,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001152,
+    "allowance": 0.0004608
+   },
+   "computed_list_cost_usd": 0.0001152,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "圣魔导师 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "圣魔导师 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:53Z",
+   "http_status": 200,
+   "ms": 3200.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 694,
+   "completion_tokens": 89,
+   "total_tokens": 783,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001486,
+    "allowance": 0.0001486
+   },
+   "computed_list_cost_usd": 0.0001486,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:55Z",
+   "http_status": 200,
+   "ms": 2088.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 锐雯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 36,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001308,
+    "allowance": 0.0005232
+   },
+   "computed_list_cost_usd": 0.0001308,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 锐雯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 锐雯"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:54Z",
+   "http_status": 200,
+   "ms": 3734.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\n  \"德邦总管\",\n  \"疾风剑豪\",\n  \"诺克萨斯统领\",\n  \"雪原双子\",\n  \"复仇焰魂\",\n  \"唤潮鲛姬\",\n  \"大发明家\",\n  \"至尊魔女\",\n  \"不羁之悦\",\n  \"诺克萨斯之手\"\n]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 517,
+   "completion_tokens": 77,
+   "total_tokens": 594,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 4.513e-05,
+    "allowance": 9.026e-05
+   },
+   "computed_list_cost_usd": 0.00011374,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 2608.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 35,
+   "total_tokens": 287,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001176,
+    "allowance": 0.0003528
+   },
+   "computed_list_cost_usd": 0.0001176,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 3050.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 361,
+   "completion_tokens": 92,
+   "total_tokens": 453,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00014344,
+    "allowance": 0.00057374
+   },
+   "computed_list_cost_usd": 0.0002187,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 3021.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 44,
+   "total_tokens": 296,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.42e-05,
+    "allowance": 3.852e-05
+   },
+   "computed_list_cost_usd": 6.42e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:54Z",
+   "http_status": 200,
+   "ms": 5216.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"德邦总管\",\n  \"疾风剑豪\",\n  \"诺克萨斯统领\",\n  \"雪原双子\",\n  \"复仇焰魂\",\n  \"唤潮鲛姬\",\n  \"大发明家\",\n  \"至尊魔女\",\n  \"不屈之枪\",\n  \"诺克萨斯之手\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 514,
+   "completion_tokens": 77,
+   "total_tokens": 591,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.352e-05,
+    "allowance": 9.352e-05
+   },
+   "computed_list_cost_usd": 9.352e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不屈之枪",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不屈之枪",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 4196.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁血执事\",\"戏命师\",\"涤魂圣枪\",\"迅捷斥候\",\"泳池派对\",\"诺克萨斯统领\",\"未来战士\",\"邪恶小法师\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 650,
+   "completion_tokens": 55,
+   "total_tokens": 705,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.25e-05,
+    "allowance": 0.00037
+   },
+   "computed_list_cost_usd": 9.25e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小法师"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7777777777777778,
+   "hits": 7,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小法师"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 4028.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德玛西亚之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪鸦女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 700,
+   "completion_tokens": 70,
+   "total_tokens": 770,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00014,
+    "allowance": 0.00014
+   },
+   "computed_list_cost_usd": 0.00014,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "德玛西亚之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪鸦女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德玛西亚之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪鸦女巫 璐璐"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:57Z",
+   "http_status": 200,
+   "ms": 3470.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"虚空化形者和斯加\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 757,
+   "completion_tokens": 65,
+   "total_tokens": 822,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002294,
+    "allowance": 0.0009176
+   },
+   "computed_list_cost_usd": 0.0002294,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空化形者和斯加",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空化形者和斯加",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:49Z",
+   "http_status": 200,
+   "ms": 11846.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽摩尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 维多利亚\"]",
+   "reasoning_chars": 823,
+   "prompt_tokens": 676,
+   "completion_tokens": 293,
+   "total_tokens": 969,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002772,
+    "allowance": 0.0008316
+   },
+   "computed_list_cost_usd": 0.0002772,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽摩尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 维多利亚"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 3,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "光执事 伊泽摩尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 维多利亚"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:59Z",
+   "http_status": 200,
+   "ms": 2361.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁拳执事\",\"戏命师\",\"涤魂圣枪\",\"迅捷斥候\",\"泳池派对\",\"诺克萨斯统领\",\"未来战士\",\"邪恶女巫\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 363,
+   "completion_tokens": 47,
+   "total_tokens": 410,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.004e-05,
+    "allowance": 0.00036014
+   },
+   "computed_list_cost_usd": 0.0001653,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁拳执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶女巫"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手",
+    "铁拳执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶女巫"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:59Z",
+   "http_status": 200,
+   "ms": 2855.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 252,
+   "completion_tokens": 35,
+   "total_tokens": 287,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 5.88e-05,
+    "allowance": 3.528e-05
+   },
+   "computed_list_cost_usd": 5.88e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:56Z",
+   "http_status": 200,
+   "ms": 6190.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\", \"疾风剑豪 亚索\", \"诺克萨斯统领 斯维因\", \"雪原双子 努努和威朗普\", \"复仇焰魂 布兰德\", \"唤潮鲛姬 娜美\", \"大发明家 黑默丁格\", \"至尊魔女 莫甘娜\", \"不羁之悦 尼菈\", \"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 535,
+   "completion_tokens": 100,
+   "total_tokens": 635,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.125e-05,
+    "allowance": 1.875e-05
+   },
+   "computed_list_cost_usd": 6.555e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:58Z",
+   "http_status": 200,
+   "ms": 3462.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"侏罗纪化石科加斯\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 423,
+   "completion_tokens": 57,
+   "total_tokens": 480,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 8.24e-05,
+    "allowance": 0.00024721
+   },
+   "computed_list_cost_usd": 0.0001953,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:24:58Z",
+   "http_status": 200,
+   "ms": 4562.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\", \"铁拳执事 蔚\", \"戏命师 烬\", \"涤魂圣枪 赛娜\", \"迅捷斥候 提莫\", \"泳池派对 李青\", \"诺克萨斯统领 斯维因\", \"未来战士 卢锡安\", \"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 519,
+   "completion_tokens": 75,
+   "total_tokens": 594,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 4.449e-05,
+    "allowance": 8.898e-05
+   },
+   "computed_list_cost_usd": 0.0001131,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:00Z",
+   "http_status": 200,
+   "ms": 2924.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 黄梓\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 496,
+   "completion_tokens": 48,
+   "total_tokens": 544,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.84e-05,
+    "allowance": 9.84e-05
+   },
+   "computed_list_cost_usd": 9.84e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄梓",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄梓",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:01Z",
+   "http_status": 200,
+   "ms": 2563.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管\",\"疾风剑豪\",\"诺克萨斯统领\",\"虚空之女\",\"复仇焰魂\",\"唤潮鲛姬\",\"大树\",\"荆棘之兴\",\"不羁之悦\",\"诺克萨斯之手\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 642,
+   "completion_tokens": 65,
+   "total_tokens": 707,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002064,
+    "allowance": 0.0008256
+   },
+   "computed_list_cost_usd": 0.0002064,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "虚空之女",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大树",
+    "荆棘之兴",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7,
+   "hits": 7,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "虚空之女",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大树",
+    "荆棘之兴",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:00Z",
+   "http_status": 200,
+   "ms": 3779.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"万圣节·丧尸布兰德\",\"玉剑传说·苍鸾\",\"丛林猎豹·奈德丽\",\"逆转裁判·崔斯特\",\"冠军之矛·卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 55,
+   "total_tokens": 493,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 7.13e-05,
+    "allowance": 0.0002852
+   },
+   "computed_list_cost_usd": 7.13e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节·丧尸布兰德",
+    "玉剑传说·苍鸾",
+    "丛林猎豹·奈德丽",
+    "逆转裁判·崔斯特",
+    "冠军之矛·卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "万圣节·丧尸布兰德",
+    "玉剑传说·苍鸾",
+    "丛林猎豹·奈德丽",
+    "逆转裁判·崔斯特",
+    "冠军之矛·卡莉丝塔"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:01Z",
+   "http_status": 200,
+   "ms": 3743.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 黄栌\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 53,
+   "total_tokens": 325,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.994e-05,
+    "allowance": 0.00027974
+   },
+   "computed_list_cost_usd": 0.0001452,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄栌",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 黄栌",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:00Z",
+   "http_status": 200,
+   "ms": 5438.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"诺克萨斯之手\",\n  \"秋季执事\",\n  \"戏命师\",\n  \"涤魂圣枪\",\n  \"迅捷斥候\",\n  \"泳池派对\",\n  \"诺克萨斯统领\",\n  \"未来战士\",\n  \"邪恶小女巫\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 518,
+   "completion_tokens": 69,
+   "total_tokens": 587,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.184e-05,
+    "allowance": 9.184e-05
+   },
+   "computed_list_cost_usd": 9.184e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "秋季执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小女巫"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7777777777777778,
+   "hits": 7,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "秋季执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小女巫"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:02Z",
+   "http_status": 200,
+   "ms": 3535.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\", \"铁拳执事 蔚\", \"戏命师 烬\", \"暗裔圣枪 赛娜\", \"迅捷斥候 提莫\", \"泳池派对 李青\", \"诺克萨斯统领 斯维因\", \"未来战士 卢锡安\", \"邪魅女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 534,
+   "completion_tokens": 82,
+   "total_tokens": 616,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 2.612e-05,
+    "allowance": 1.567e-05
+   },
+   "computed_list_cost_usd": 6.0422e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "暗裔圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪魅女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "暗裔圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪魅女巫 璐璐"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:02Z",
+   "http_status": 200,
+   "ms": 3471.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 345,
+   "completion_tokens": 87,
+   "total_tokens": 432,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00013264,
+    "allowance": 0.00039791
+   },
+   "computed_list_cost_usd": 0.0002079,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:03Z",
+   "http_status": 200,
+   "ms": 2539.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德莱总管\",\"黑潮 安妮\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 496,
+   "completion_tokens": 30,
+   "total_tokens": 526,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 8.94e-05,
+    "allowance": 8.94e-05
+   },
+   "computed_list_cost_usd": 8.94e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德莱总管",
+    "黑潮 安妮"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 3,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德莱总管",
+    "黑潮 安妮"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:02Z",
+   "http_status": 200,
+   "ms": 4711.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"侏罗纪化石 科加斯\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 423,
+   "completion_tokens": 67,
+   "total_tokens": 490,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.602e-05,
+    "allowance": 3.961e-05
+   },
+   "computed_list_cost_usd": 0.00010365,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:03Z",
+   "http_status": 200,
+   "ms": 3630.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁血执事蔚\",\"戏命师烬\",\"涤魂圣枪赛娜\",\"迅捷斥候提莫\",\"泳池派对格雷福斯\",\"诺克萨斯统领斯维因\",\"未来战士卢锡安\",\"黑魔女莫甘娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 650,
+   "completion_tokens": 74,
+   "total_tokens": 724,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0002188,
+    "allowance": 0.0008752
+   },
+   "computed_list_cost_usd": 0.0002188,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁血执事蔚",
+    "戏命师烬",
+    "涤魂圣枪赛娜",
+    "迅捷斥候提莫",
+    "泳池派对格雷福斯",
+    "诺克萨斯统领斯维因",
+    "未来战士卢锡安",
+    "黑魔女莫甘娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "hits": 6,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "铁血执事蔚",
+    "戏命师烬",
+    "涤魂圣枪赛娜",
+    "迅捷斥候提莫",
+    "泳池派对格雷福斯",
+    "诺克萨斯统领斯维因",
+    "未来战士卢锡安",
+    "黑魔女莫甘娜"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:03Z",
+   "http_status": 200,
+   "ms": 4344.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之矛 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 374,
+   "completion_tokens": 45,
+   "total_tokens": 419,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 4.295e-05,
+    "allowance": 8.589e-05
+   },
+   "computed_list_cost_usd": 7.725e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之矛 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:04Z",
+   "http_status": 200,
+   "ms": 3553.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事\",\"寒冰射手\",\"小蜜蜂\",\"德邦总管\",\"黑潮\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 438,
+   "completion_tokens": 26,
+   "total_tokens": 464,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 5.68e-05,
+    "allowance": 0.0002272
+   },
+   "computed_list_cost_usd": 5.68e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:05Z",
+   "http_status": 200,
+   "ms": 2612.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 272,
+   "completion_tokens": 38,
+   "total_tokens": 310,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 5.194e-05,
+    "allowance": 0.00020774
+   },
+   "computed_list_cost_usd": 0.0001272,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:05Z",
+   "http_status": 200,
+   "ms": 2768.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 347,
+   "completion_tokens": 69,
+   "total_tokens": 416,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00011164,
+    "allowance": 0.00033491
+   },
+   "computed_list_cost_usd": 0.0001869,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:06Z",
+   "http_status": 200,
+   "ms": 3076.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"侏罗纪化石·卡兹斯\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者·洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 842,
+   "completion_tokens": 58,
+   "total_tokens": 900,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001553,
+    "allowance": 0.0001553
+   },
+   "computed_list_cost_usd": 0.0001553,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石·卡兹斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者·洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石·卡兹斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者·洛"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:05Z",
+   "http_status": 200,
+   "ms": 4035.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"万圣节\",\n  \"玉剑传说\",\n  \"丛林猎豹\",\n  \"逆转判官\",\n  \"限定\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 372,
+   "completion_tokens": 35,
+   "total_tokens": 407,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 1.798e-05,
+    "allowance": 1.798e-05
+   },
+   "computed_list_cost_usd": 6.188e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节",
+    "玉剑传说",
+    "丛林猎豹",
+    "逆转判官",
+    "限定"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.4,
+   "hits": 2,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "万圣节",
+    "玉剑传说",
+    "丛林猎豹",
+    "逆转判官",
+    "限定"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:01Z",
+   "http_status": 200,
+   "ms": 8816.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"骚岩萝莉\",\"深海泰坦\",\"树根剑鬼\",\"侏罗纪化石 利加加\",\"山隐之齿\",\"狂野女猎手\",\"残月之匕\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 1131,
+   "prompt_tokens": 1018,
+   "completion_tokens": 465,
+   "total_tokens": 1483,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00031074,
+    "allowance": 0.00093222
+   },
+   "computed_list_cost_usd": 0.0004317,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "骚岩萝莉",
+    "深海泰坦",
+    "树根剑鬼",
+    "侏罗纪化石 利加加",
+    "山隐之齿",
+    "狂野女猎手",
+    "残月之匕",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.5,
+   "hits": 5,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "骚岩萝莉",
+    "深海泰坦",
+    "树根剑鬼",
+    "侏罗纪化石 利加加",
+    "山隐之齿",
+    "狂野女猎手",
+    "残月之匕",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:05Z",
+   "http_status": 200,
+   "ms": 4744.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"丧尸 布兰德\", \"玉剑传说 苍鸾 莫甘娜\", \"丛林猎豹 奈德丽\", \"逆转裁判 崔斯特\", \"冠军之刃 卡莉丝塔\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 388,
+   "completion_tokens": 47,
+   "total_tokens": 435,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 2.322e-05,
+    "allowance": 1.393e-05
+   },
+   "computed_list_cost_usd": 4.0367e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.8,
+   "hits": 4,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "丧尸 布兰德",
+    "玉剑传说 苍鸾 莫甘娜",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:06Z",
+   "http_status": 200,
+   "ms": 4191.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 345,
+   "completion_tokens": 87,
+   "total_tokens": 432,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00010395,
+    "allowance": 6.237e-05
+   },
+   "computed_list_cost_usd": 0.00010395,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:08Z",
+   "http_status": 200,
+   "ms": 3419.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"侏罗纪化石 科加斯\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 437,
+   "completion_tokens": 68,
+   "total_tokens": 505,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00013744,
+    "allowance": 0.00054974
+   },
+   "computed_list_cost_usd": 0.0002127,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:07Z",
+   "http_status": 200,
+   "ms": 3982.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事\", \"寒冰射手\", \"小蜜蜂\", \"德邦总管\", \"黑潮\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 374,
+   "completion_tokens": 23,
+   "total_tokens": 397,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.261e-05,
+    "allowance": 6.521e-05
+   },
+   "computed_list_cost_usd": 6.691e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:07Z",
+   "http_status": 200,
+   "ms": 3846.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\",\"暴走萝莉\",\"深海泰坦\",\"封魔剑魂\",\"虚空恐惧\",\"山隐之焰\",\"狂野女猎手\",\"残月之肃\",\"扭曲树精\",\"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 757,
+   "completion_tokens": 62,
+   "total_tokens": 819,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001067,
+    "allowance": 0.0004268
+   },
+   "computed_list_cost_usd": 0.0001067,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "虚空恐惧",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:09Z",
+   "http_status": 200,
+   "ms": 2711.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"至尊魔女 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 694,
+   "completion_tokens": 89,
+   "total_tokens": 783,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001486,
+    "allowance": 0.0001486
+   },
+   "computed_list_cost_usd": 0.0001486,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:09Z",
+   "http_status": 200,
+   "ms": 3246.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"光执事\", \"寒冰射手\", \"小蜜蜂\", \"德邦总管\", \"黑潮\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 372,
+   "completion_tokens": 29,
+   "total_tokens": 401,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 1.63e-05,
+    "allowance": 1.63e-05
+   },
+   "computed_list_cost_usd": 6.02e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事",
+    "寒冰射手",
+    "小蜜蜂",
+    "德邦总管",
+    "黑潮"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:10Z",
+   "http_status": 200,
+   "ms": 2540.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\", \"寒冰射手\", \"小蜜蜂 提莫\", \"德邦总管\", \"黑潮 黛安娜\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 388,
+   "completion_tokens": 35,
+   "total_tokens": 423,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 1.984e-05,
+    "allowance": 1.191e-05
+   },
+   "computed_list_cost_usd": 3.6995e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:11Z",
+   "http_status": 200,
+   "ms": 2937.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 347,
+   "completion_tokens": 69,
+   "total_tokens": 416,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.345e-05,
+    "allowance": 5.607e-05
+   },
+   "computed_list_cost_usd": 9.345e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:11Z",
+   "http_status": 200,
+   "ms": 2703.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\", \"疾风剑豪 亚索\", \"诺克萨斯统领 斯维因\", \"雪原双子 努努和威朗普\", \"复仇焰魂 布兰德\", \"唤潮鲛姬 娜美\", \"大发明家 黑默丁格\", \"至尊魔女 莫甘娜\", \"不羁之悦 尼菈\", \"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 361,
+   "completion_tokens": 101,
+   "total_tokens": 462,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00015424,
+    "allowance": 0.00061694
+   },
+   "computed_list_cost_usd": 0.0002295,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:12Z",
+   "http_status": 200,
+   "ms": 2545.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德克萨斯之手 德莱厄斯\",\"铁拳执事 蔚\",\"戏命师 烬\",\"涤魂圣枪 赛娜\",\"迅捷斥候 提莫\",\"泳池派对 李青\",\"诺克萨斯统领 斯维因\",\"未来战士 卢锡安\",\"邪鸦女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 700,
+   "completion_tokens": 69,
+   "total_tokens": 769,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001395,
+    "allowance": 0.0001395
+   },
+   "computed_list_cost_usd": 0.0001395,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "德克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪鸦女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪鸦女巫 璐璐"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:11Z",
+   "http_status": 200,
+   "ms": 3885.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\",\"疾风剑豪 亚索\",\"诺克萨斯统领 斯维因\",\"雪原双子 努努和威朗普\",\"复仇焰魂 布兰德\",\"唤潮鲛姬 娜美\",\"大发明家 黑默丁格\",\"堕落天使 莫甘娜\",\"不羁之悦 尼菈\",\"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 642,
+   "completion_tokens": 104,
+   "total_tokens": 746,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.0001162,
+    "allowance": 0.0004648
+   },
+   "computed_list_cost_usd": 0.0001162,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "堕落天使 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "堕落天使 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:11Z",
+   "http_status": 200,
+   "ms": 4369.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\n  \"不祥之刃\",\n  \"暴走萝莉\",\n  \"深海泰坦\",\n  \"封魔剑魂\",\n  \"侏罗纪化石\",\n  \"山隐之焰\",\n  \"狂野女猎手\",\n  \"残月之肃\",\n  \"扭曲树精\",\n  \"星之守护者\"\n]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 645,
+   "completion_tokens": 79,
+   "total_tokens": 724,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 6.527e-05,
+    "allowance": 0.00013054
+   },
+   "computed_list_cost_usd": 0.00013388,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:14Z",
+   "http_status": 200,
+   "ms": 2733.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁拳执事\",\"戏命师\",\"涤魂圣枪\",\"迅捷斥候\",\"泳池派对\",\"诺克萨斯统领\",\"未来战士\",\"邪恶女巫\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 363,
+   "completion_tokens": 47,
+   "total_tokens": 410,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.004e-05,
+    "allowance": 0.00036014
+   },
+   "computed_list_cost_usd": 0.0001653,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁拳执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶女巫"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手",
+    "铁拳执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶女巫"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:13Z",
+   "http_status": 200,
+   "ms": 3956.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"侏罗纪化石 科加斯\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者 洛\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 667,
+   "completion_tokens": 67,
+   "total_tokens": 734,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.121e-05,
+    "allowance": 1.873e-05
+   },
+   "computed_list_cost_usd": 6.5517e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "侏罗纪化石 科加斯",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者 洛"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:12Z",
+   "http_status": 200,
+   "ms": 4617.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"不祥之刃\", \"暴走萝莉\", \"深海泰坦\", \"封魔剑魂\", \"荒漠屠夫\", \"山隐之焰\", \"狂野女猎手\", \"残月之肃\", \"扭曲树精\", \"星之守护者\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 643,
+   "completion_tokens": 65,
+   "total_tokens": 708,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00010822,
+    "allowance": 0.00010822
+   },
+   "computed_list_cost_usd": 0.00010822,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "荒漠屠夫",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "不祥之刃",
+    "暴走萝莉",
+    "深海泰坦",
+    "封魔剑魂",
+    "荒漠屠夫",
+    "山隐之焰",
+    "狂野女猎手",
+    "残月之肃",
+    "扭曲树精",
+    "星之守护者"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:09Z",
+   "http_status": 200,
+   "ms": 7650.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 1288,
+   "prompt_tokens": 870,
+   "completion_tokens": 512,
+   "total_tokens": 1382,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00032538,
+    "allowance": 0.00097614
+   },
+   "computed_list_cost_usd": 0.0004377,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e295",
+   "pred_arr": null,
+   "parsed": false,
+   "valid_json": false,
+   "partial": 0.0,
+   "exact_set": false,
+   "exact_order": false,
+   "hits": 0
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:15Z",
+   "http_status": 200,
+   "ms": 2439.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手\",\"铁血执事\",\"戏命师\",\"涤魂圣枪\",\"迅捷斥候\",\"泳池派对\",\"诺克萨斯统领\",\"未来战士\",\"驯龙女巫\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 650,
+   "completion_tokens": 56,
+   "total_tokens": 706,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.3e-05,
+    "allowance": 0.000372
+   },
+   "computed_list_cost_usd": 9.3e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "驯龙女巫"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7777777777777778,
+   "hits": 7,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "铁血执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "驯龙女巫"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:15Z",
+   "http_status": 200,
+   "ms": 3558.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管\", \"疾风剑豪\", \"诺克萨斯统领\", \"雪原双子\", \"复仇焰魂\", \"唤潮鲛姬\", \"大发明家\", \"至尊魔女\", \"不羁之悦\", \"诺克萨斯之手\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 517,
+   "completion_tokens": 54,
+   "total_tokens": 571,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.432e-05,
+    "allowance": 6.864e-05
+   },
+   "computed_list_cost_usd": 0.00010293,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不羁之悦",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:17Z",
+   "http_status": 200,
+   "ms": 3206.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"德邦总管\",\n  \"疾风剑豪\",\n  \"诺克萨斯统领\",\n  \"雪原双子\",\n  \"复仇焰魂\",\n  \"唤潮鲛姬\",\n  \"大发明家\",\n  \"至尊魔女\",\n  \"不屈之挠\",\n  \"诺克萨斯之手\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 514,
+   "completion_tokens": 77,
+   "total_tokens": 591,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 9.352e-05,
+    "allowance": 9.352e-05
+   },
+   "computed_list_cost_usd": 9.352e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不屈之挠",
+    "诺克萨斯之手"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.9,
+   "hits": 9,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "德邦总管",
+    "疾风剑豪",
+    "诺克萨斯统领",
+    "雪原双子",
+    "复仇焰魂",
+    "唤潮鲛姬",
+    "大发明家",
+    "至尊魔女",
+    "不屈之挠",
+    "诺克萨斯之手"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:17Z",
+   "http_status": 200,
+   "ms": 4878.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"德邦总管 赵信\", \"疾风剑豪 亚索\", \"诺克萨斯统领 斯维因\", \"雪原双子 努努和威朗普\", \"复仇焰魂 布兰德\", \"唤潮鲛姬 娜美\", \"大发明家 黑默丁格\", \"至尊魔女 莫甘娜\", \"不羁之悦 尼菈\", \"诺克萨斯之手 德莱厄斯\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 535,
+   "completion_tokens": 100,
+   "total_tokens": 635,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 3.125e-05,
+    "allowance": 1.875e-05
+   },
+   "computed_list_cost_usd": 6.555e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 10,
+   "n_truth": 10,
+   "pred_n": 10,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "德邦总管 赵信",
+    "疾风剑豪 亚索",
+    "诺克萨斯统领 斯维因",
+    "雪原双子 努努和威朗普",
+    "复仇焰魂 布兰德",
+    "唤潮鲛姬 娜美",
+    "大发明家 黑默丁格",
+    "至尊魔女 莫甘娜",
+    "不羁之悦 尼菈",
+    "诺克萨斯之手 德莱厄斯"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:19Z",
+   "http_status": 200,
+   "ms": 3481.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\", \"铁拳执事 蔚\", \"戏命师 烬\", \"涤魂圣枪 赛娜\", \"迅捷斥候 提莫\", \"泳池派对 李青\", \"诺克萨斯统领 斯维因\", \"未来战士 卢锡安\", \"邪恶女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 519,
+   "completion_tokens": 75,
+   "total_tokens": 594,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 4.449e-05,
+    "allowance": 8.898e-05
+   },
+   "computed_list_cost_usd": 0.0001131,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "涤魂圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪恶女巫 璐璐"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:20Z",
+   "http_status": 200,
+   "ms": 3773.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\n  \"诺克萨斯之手\",\n  \"秋日执事\",\n  \"戏命师\",\n  \"涤魂圣枪\",\n  \"迅捷斥候\",\n  \"泳池派对\",\n  \"诺克萨斯统领\",\n  \"未来战士\",\n  \"邪恶小女巫\"\n]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 518,
+   "completion_tokens": 70,
+   "total_tokens": 588,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 2.187e-05,
+    "allowance": 2.187e-05
+   },
+   "computed_list_cost_usd": 9.212e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手",
+    "秋日执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小女巫"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.7777777777777778,
+   "hits": 7,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "诺克萨斯之手",
+    "秋日执事",
+    "戏命师",
+    "涤魂圣枪",
+    "迅捷斥候",
+    "泳池派对",
+    "诺克萨斯统领",
+    "未来战士",
+    "邪恶小女巫"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:22Z",
+   "http_status": 200,
+   "ms": 3124.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"诺克萨斯之手 德莱厄斯\", \"铁拳执事 蔚\", \"戏命师 烬\", \"暗裔圣枪 赛娜\", \"迅捷斥候 提莫\", \"泳池派对 李青\", \"诺克萨斯统领 斯维因\", \"未来战士 卢锡安\", \"邪魅女巫 璐璐\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 534,
+   "completion_tokens": 82,
+   "total_tokens": 616,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 2.612e-05,
+    "allowance": 1.567e-05
+   },
+   "computed_list_cost_usd": 6.0422e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "暗裔圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪魅女巫 璐璐"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 9,
+   "n_truth": 9,
+   "pred_n": 9,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "诺克萨斯之手 德莱厄斯",
+    "铁拳执事 蔚",
+    "戏命师 烬",
+    "暗裔圣枪 赛娜",
+    "迅捷斥候 提莫",
+    "泳池派对 李青",
+    "诺克萨斯统领 斯维因",
+    "未来战士 卢锡安",
+    "邪魅女巫 璐璐"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:17Z",
+   "http_status": 200,
+   "ms": 10527.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 1845,
+   "prompt_tokens": 840,
+   "completion_tokens": 512,
+   "total_tokens": 1352,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00032952,
+    "allowance": 0.00098856
+   },
+   "computed_list_cost_usd": 0.0004332,
+   "kind": "call",
+   "pass": 1,
+   "id": "hero-lolm-e532",
+   "pred_arr": null,
+   "parsed": false,
+   "valid_json": false,
+   "partial": 0.0,
+   "exact_set": false,
+   "exact_order": false,
+   "hits": 0
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:28Z",
+   "http_status": 200,
+   "ms": 8331.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"万圣节\",\"玉剑传说 苍弯\",\"丛林猎豹 奈德丽\",\"逆转裁判 崔斯特\",\"冠军之刃 卡莉丝塔\"]",
+   "reasoning_chars": 1203,
+   "prompt_tokens": 638,
+   "completion_tokens": 445,
+   "total_tokens": 1083,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00029358,
+    "allowance": 0.00088074
+   },
+   "computed_list_cost_usd": 0.0003627,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-top",
+   "pred_arr": [
+    "万圣节",
+    "玉剑传说 苍弯",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6,
+   "hits": 3,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": false,
+   "exact_order": false,
+   "pred": [
+    "万圣节",
+    "玉剑传说 苍弯",
+    "丛林猎豹 奈德丽",
+    "逆转裁判 崔斯特",
+    "冠军之刃 卡莉丝塔"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:36Z",
+   "http_status": 200,
+   "ms": 3733.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"光执事 伊泽瑞尔\",\"寒冰射手\",\"小蜜蜂 提莫\",\"德邦总管\",\"黑潮 黛安娜\"]",
+   "reasoning_chars": 217,
+   "prompt_tokens": 676,
+   "completion_tokens": 127,
+   "total_tokens": 803,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00010848,
+    "allowance": 0.00032544
+   },
+   "computed_list_cost_usd": 0.0001776,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-cs02-bottom",
+   "pred_arr": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "hits": 5,
+   "n_truth": 5,
+   "pred_n": 5,
+   "exact_set": true,
+   "exact_order": true,
+   "pred": [
+    "光执事 伊泽瑞尔",
+    "寒冰射手",
+    "小蜜蜂 提莫",
+    "德邦总管",
+    "黑潮 黛安娜"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:40Z",
+   "http_status": 200,
+   "ms": 10639.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 1651,
+   "prompt_tokens": 1018,
+   "completion_tokens": 512,
+   "total_tokens": 1530,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00033894,
+    "allowance": 0.00101682
+   },
+   "computed_list_cost_usd": 0.0004599,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lol-seed",
+   "pred_arr": null,
+   "parsed": false,
+   "valid_json": false,
+   "partial": 0.0,
+   "exact_set": false,
+   "exact_order": false,
+   "hits": 0
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:50Z",
+   "http_status": 200,
+   "ms": 8864.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 1358,
+   "prompt_tokens": 870,
+   "completion_tokens": 512,
+   "total_tokens": 1382,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00032538,
+    "allowance": 0.00097614
+   },
+   "computed_list_cost_usd": 0.0004377,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e295",
+   "pred_arr": null,
+   "parsed": false,
+   "valid_json": false,
+   "partial": 0.0,
+   "exact_set": false,
+   "exact_order": false,
+   "hits": 0
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T02:25:59Z",
+   "http_status": 200,
+   "ms": 11218.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "length",
+   "content": "",
+   "reasoning_chars": 1996,
+   "prompt_tokens": 840,
+   "completion_tokens": 512,
+   "total_tokens": 1352,
+   "usage_meta": {
+    "billing_source": "go",
+    "list_cost": 0.00032952,
+    "allowance": 0.00098856
+   },
+   "computed_list_cost_usd": 0.0004332,
+   "kind": "call",
+   "pass": 2,
+   "id": "hero-lolm-e532",
+   "pred_arr": null,
+   "parsed": false,
+   "valid_json": false,
+   "partial": 0.0,
+   "exact_set": false,
+   "exact_order": false,
+   "hits": 0
+  }
+ ]
+}

@@ -41,7 +41,8 @@ css += """
 .row{grid-template-columns:32px 26px 178px 1fr 62px;gap:8px;padding:6px 0}
 .row .m{font-size:12.5px}.row .v{font-size:17px}.row .r{font-size:10px}.row .m small{font-size:8px}
 .side .card{padding:11px 16px}
-.winners{grid-template-columns:repeat(4,1fr)}
+.winners{grid-template-columns:repeat(6,1fr)}
+.win{padding:8px 11px}.win .w{font-size:10px}.win .v{font-size:15px}
 .newband{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .nb{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);border-radius:12px;padding:9px 12px}
 .nb .t{font-family:"JetBrains Mono",Consolas,monospace;font-size:8.5px;letter-spacing:.11em;color:#d8bc84;text-transform:uppercase}
@@ -62,7 +63,7 @@ body = f"""
   <div class="topbar"><div class="brand"><i></i>金宝 · JINBAO.AI</div><div class="meta">GAME UNDERSTANDING BENCHMARK<br>ROUND 07 / 2026.12.26</div></div>
   <div class="eyebrow">游戏理解能力评测 · 多场景扩展 · 对外发布版</div>
   <h1>多场景评测，<br><em>把理解拆开看。</em></h1>
-  <p class="lede"><b>强化符文 10 模型 × 2 轮</b> + <b>装备识别 pilot</b> + <b>HUD 读数 seed</b> + <b>决策 rubric</b>；状态基线修正为 <b>148 帧 / 2,960 次</b>。</p>
+  <p class="lede"><b>强化符文 10 模型 × 2 轮</b> + <b>装备 / HUD / 英雄 pilot</b> + <b>决策 4 情境 pilot</b>；状态基线修正为 <b>148 帧 / 2,960 次</b>。</p>
 
   <div class="hero">
     <div class="hero-main">
@@ -74,8 +75,8 @@ body = f"""
     <div class="hero-stats">
       <div class="hs"><div class="n">2,360</div><div class="t"><b>强化符文</b> · 118 例 × 10 模型 × 2 轮</div></div>
       <div class="hs"><div class="n">148</div><div class="t"><b>状态帧</b> · 修正基线 / 2,960 次</div></div>
-      <div class="hs"><div class="n">100%</div><div class="t"><b>装备 pilot</b> · 4 模型满分 / hover 60/60</div></div>
-      <div class="hs"><div class="n">100%</div><div class="t"><b>HUD seed</b> · Kimi 6/6 全字段</div></div>
+      <div class="hs"><div class="n">100%</div><div class="t"><b>英雄 pilot</b> · Kimi 10/10 全对 / 5 例 39 称号</div></div>
+      <div class="hs"><div class="n">4.08</div><div class="t"><b>决策 pilot</b> · Kimi rubric 第一 / 断言 4/8</div></div>
     </div>
   </div>
 
@@ -86,8 +87,8 @@ body = f"""
     </div>
     <div class="side">
       <div class="card luna-card"><div class="tag">STATE BASELINE · 148 帧</div><div class="h">Kimi <em>90.5%</em> 第一</div><div class="d">GPT-6 88.8% · DS-base 88.2%；R6 首版 149 帧含 1 张重复帧，R7 已去重并重算。</div></div>
-      <div class="card"><div class="tag">EQUIPMENT PILOT · 5 例</div><div class="h">4 个模型 <em>100%</em></div><div class="d">DS-fast / Kimi / MiMo / Qwen 全对；hover 60/60，rec3 才区分。</div></div>
-      <div class="card warn"><div class="tag">HUD SEED · 3 例</div><div class="h">Kimi <em>100%</em> · 需固定 schema</div><div class="d">clock 100%；level 81.7%、score.right 80%；3 seed 仅 pilot。</div></div>
+      <div class="card"><div class="tag">EQUIPMENT · HUD · PILOT</div><div class="h">装备 4 模型 <em>100%</em> · HUD Kimi <em>100%</em></div><div class="d">hover 60/60；HUD 3 seed 需固定 schema；均只 LoL。</div></div>
+      <div class="card warn"><div class="tag">HERO · DECISION · PILOT</div><div class="h">英雄 Kimi <em>100%</em> · 决策 Kimi <em>4.08</em></div><div class="d">英雄 MiniMax 33%；决策断言仅 4/8、GPT-6 7/8；2 LLM 裁判、未人工校准。</div></div>
     </div>
   </div>
 
@@ -96,13 +97,15 @@ body = f"""
     <div class="win"><div class="g">强化符文</div><div class="w">DeepSeek V4.1 Flash Fast</div><div class="v">98.9%</div></div>
     <div class="win"><div class="g">装备 pilot</div><div class="w">4 models · 100%</div><div class="v">hover 60/60</div></div>
     <div class="win"><div class="g">HUD seed</div><div class="w">Kimi K3.2 Flash</div><div class="v">100%</div></div>
+    <div class="win"><div class="g">英雄 pilot</div><div class="w">Kimi K3.2 Flash</div><div class="v">100%</div></div>
+    <div class="win"><div class="g">决策 pilot</div><div class="w">Kimi · 断言 4/8</div><div class="v">4.08</div></div>
   </div>
 
   <div class="newband">
     <div class="nb"><div class="t">CORRECTION</div><div class="h">R6 149 → R7 148 帧</div><div class="d">移除重复选人帧 lol_cs05；2,960 次重算</div></div>
     <div class="nb"><div class="t">AUGMENT</div><div class="h">10 模型 × 2 轮</div><div class="d">2,360 次；DS-fast 98.9% / DS-base 98.5%</div></div>
-    <div class="nb"><div class="t">EQUIPMENT · PILOT</div><div class="h">hover 60/60</div><div class="d">4 模型 100%；rec3 才区分</div></div>
-    <div class="nb"><div class="t">DECISION · RUBRIC</div><div class="h">4 维 + 10 情境</div><div class="d">评分手册已写；未跑模型分</div></div>
+    <div class="nb"><div class="t">EQUIPMENT · HUD · HERO</div><div class="h">3 个 pilot</div><div class="d">装备 4 模型 100%；HUD/英雄 Kimi 100%</div></div>
+    <div class="nb"><div class="t">DECISION · PILOT</div><div class="h">4 情境 · 2 LLM 裁判</div><div class="d">Kimi 4.08 / 断言 4/8；未人工校准</div></div>
   </div>
 
   <div class="dimband">
@@ -117,14 +120,14 @@ body = f"""
     <div class="qr-copy">
       <div class="k">OPEN SOURCE · READ THE FULL REPORT</div>
       <h3>多场景评测 · 报告与数据全开放</h3>
-      <p>强化/装备/HUD 逐条结果、10 类场景矩阵、决策 rubric 与 10 情境；<br>状态修正、标签审计、完整脚本与交互看板都在仓库。</p>
+      <p>强化/装备/HUD/英雄逐条结果、决策 4 情境 pilot、10 类场景矩阵、rubric 与 10 情境；<br>状态修正、标签审计、完整脚本与交互看板都在仓库。</p>
       <div class="url">github.com/YuanCao1996/dsh-game-jinbao</div>
       <div class="path">docs/benchmarks/round7-multi-scenario-2026-12-26/</div>
-      <div class="pills"><span class="pill">强化 10×2</span><span class="pill">装备 5 例</span><span class="pill">HUD 3 seed</span><span class="pill">决策 rubric</span><span class="pill">MIT</span></div>
+      <div class="pills"><span class="pill">强化 10×2</span><span class="pill">装备 5 例</span><span class="pill">HUD 3 例</span><span class="pill">英雄 5 例</span><span class="pill">决策 pilot</span><span class="pill">MIT</span></div>
     </div>
   </div>
 
-  <div class="foot"><span>2026-12-26 评估配置 · 8 Flash + 2 GPT-Luna · 10 个模型 Logo · 决策 rubric 未跑模型分</span><span><b>金宝 · 游戏教练</b> / JINBAO.AI</span></div>
+  <div class="foot"><span>2026-12-26 评估配置 · 8 Flash + 2 GPT-Luna · 10 个模型 Logo · 英雄/决策 pilot 未人工校准</span><span><b>金宝 · 游戏教练</b> / JINBAO.AI</span></div>
 </div>
 <script src="qrcode-generator.js"></script>
 <script>
@@ -153,18 +156,18 @@ banner_body = f"""
     <div class="left">
       <div class="eye">游戏理解能力评测 · 多场景扩展 · 对外发布版</div>
       <h1>多场景评测，<em>把理解拆开看。</em></h1>
-      <p><b>强化符文 10 模型 × 2 轮</b> · 2,360 次 · 装备 5 例 pilot · HUD 3 例 seed · 决策 rubric<br>状态修正基线 148 帧 / 2,960 次；R6 首版 1 张重复帧已移除。</p>
+      <p><b>强化符文 10 模型 × 2 轮</b> · 2,360 次 · 装备 5 例 · HUD 3 例 · 英雄 5 例 / 39 称号 · 决策 4 情境 pilot<br>状态修正基线 148 帧 / 2,960 次；R6 首版 1 张重复帧已移除。</p>
     </div>
     <div class="right">
       <div class="k">AUGMENT · TOP PARTIAL</div>
       <div class="big">98.9<small>%</small></div>
       <div class="who">DeepSeek V4.1 Flash Fast <span>强化符文 第 1 · DS-base 98.5%</span></div>
-      <div class="d">Kimi 90.0% 但 20/236 非法 JSON；装备 pilot 4 模型 100%；HUD seed Kimi 100%</div>
+      <div class="d">Kimi 90.0% 但 20/236 非法 JSON；装备/HUD/英雄 Kimi 100%；决策 Kimi 4.08 但断言 4/8</div>
       <div class="logos">{logos}</div>
     </div>
   </div>
   <div class="bottom">
-    <div class="chips"><span class="chip">强化 10×2</span><span class="chip">状态 148 帧</span><span class="chip">装备 pilot 5 例</span><span class="chip">HUD seed 3 例</span><span class="chip">决策 rubric</span><span class="chip">MIT</span></div>
+    <div class="chips"><span class="chip">强化 10×2</span><span class="chip">状态 148 帧</span><span class="chip">装备 5 例</span><span class="chip">HUD 3 例</span><span class="chip">英雄 5 例</span><span class="chip">决策 pilot</span><span class="chip">MIT</span></div>
     <div class="url">github.com/YuanCao1996/dsh-game-jinbao</div>
   </div>
 </div>

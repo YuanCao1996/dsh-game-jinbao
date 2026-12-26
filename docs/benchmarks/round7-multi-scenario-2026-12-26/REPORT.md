@@ -1,10 +1,10 @@
 # 金宝 · 多场景评测 Round 7
 
-**2026-12-26 · 状态基线 148 帧 / 2,960 次 · 强化符文 10 模型 × 2 轮 / 2,360 次 · 装备 5 例 pilot · HUD 3 例 seed pilot · 决策 rubric 设计**
+**2026-12-26 · 状态基线 148 帧 / 2,960 次 · 强化符文 10 模型 × 2 轮 / 2,360 次 · 装备 5 例 pilot · HUD 3 例 seed pilot · 英雄 5 例 / 39 称号 pilot · 决策 4 情境 pilot**
 
-> Round 7 接续 Round 6 的下一步：把 **强化符文识别** 从 5 模型 × 1 轮扩到 **10 模型 × 2 轮**；新增 **装备识别** 与 **HUD 读数** 两个可客观判定的 pilot；交付 **决策建议 rubric + 10 个情境**；同时修正 Round 6 首版发现的一张重复帧。
+> Round 7 接续 Round 6 的下一步：把 **强化符文识别** 从 5 模型 × 1 轮扩到 **10 模型 × 2 轮**；新增 **装备识别**、**HUD 读数**、**英雄识别** 三个可客观判定的 pilot；交付 **决策建议 rubric + 4 情境 pilot**；同时修正 Round 6 首版发现的一张重复帧。
 >
-> **一句话结论**：强化符文上 **DeepSeek V4.1 Flash Fast 98.9% 部分分第一**、DS-base 98.5%、Qwen 96.8%；状态榜第一的 Kimi 在强化识别只排第 5，且有 **20/236 非法 JSON**。装备 pilot 4 个模型满分、hover 全部 60/60；HUD seed 中 Kimi 100%。但装备/HUD 样本都还很小，**不把这些 pilot 外推为完整结论**。
+> **一句话结论**：强化符文上 **DeepSeek V4.1 Flash Fast 98.9% 部分分第一**、DS-base 98.5%、Qwen 96.8%；状态榜第一的 Kimi 在强化识别只排第 5，且有 **20/236 非法 JSON**。装备 pilot 4 个模型满分、hover 全部 60/60；HUD seed 中 Kimi 100%；英雄 pilot 中 **Kimi 100%**（MiniMax 33.0%）；决策 pilot 中 **Kimi rubric 4.08 最高但断言仅 4/8，GPT-6 断言 7/8**。这些新场景样本都还很小、决策未人工校准，**不把 pilot 外推为完整结论**。
 
 ---
 
@@ -165,21 +165,76 @@ R6 首版（2026-12-26 02:09 发布）包含 **1 张重复帧**：`lol_cs05` 与
 
 ---
 
-## 4. 决策建议：rubric + 10 情境（未跑模型分）
+## 4. 英雄识别：5 例 / 39 称号 pilot
 
-详见 [DECISION_RUBRIC.md](DECISION_RUBRIC.md)。要点：
+**任务**：从 loading / 选人画面读出英雄称号（上排→下排，从左到右，JSON 数组）。  
+**数据**：5 例、**39 个称号**：
 
-- **4 维 rubric（0–5）**：可执行 / 针对性强 / 证据一致 / 像人说话；
-- **确定性断言**：`must_mention`、`must_not_mention`、`must_cover`、`unsafe_claim`、`format_ok`；
-- **10 个 pilot 情境**：dead 2、jungle 2、teamfight 2、shop 1、augment 1、loading 1、JCC preparation 1；
-- **裁判协议**：先写标准 → 盲评 → 人工 + judge 双评 → 不一致 ≥1.5 分复核 → 校准后再扩；
-- **不进入准确率榜单**；不把“说得流畅”当“说得对”。
+- LoL loading seed（10 称号；`hero-lol-seed`）；
+- LOLM loading `lolm_e295`（10 称号）；`lolm_e532`（**9 英雄**；中间是玩家等级卡，不计）；
+- LoL ARAM 选人卡片行裁切：上排 5 称号（`hero-lol-cs02-top`）+ 下排 5 称号（`hero-lol-cs02-bottom`）。
 
-> 当前状态：设计完成，**尚未跑模型**；下一步先冻结 10 个情境的截图与事实表。
+**为什么是卡片裁切**：LoL 选人全屏 1024px 版本中称号字号过小，模型基本读不出，只能按立绘猜；R7 改为从原图裁出两行卡片（1024px、**不含玩家名**），称号可读后再评。全屏版没有作为英雄读数 case。
+
+**规模**：5 例 × 10 模型 × 2 轮 = **100 次**；真值为人工读图。  
+**评分**：每个真值称号命中“显示称号”或“英雄别名”均可（如“德邦总管 赵信”/“赵信”）；部分分 = 命中数 / 真值数；全对 = 顺序 + 集合都一致。别名只覆盖本批（含“黄栌”“艾希”“赵信”等），不外推。
+
+| # | 模型 | 平均部分分 | 全对（顺序） | 合法 JSON | p50 |
+|---:|---|---:|---:|---:|---:|
+| 1 | **Kimi K3.2 Flash** | **100%** | 10/10 | 10/10 | 2892ms |
+| 2 | DeepSeek V4.1 Flash | 96.0% | 8/10 | 10/10 | 3049ms |
+| 2 | DeepSeek V4.1 Flash Fast | 96.0% | 8/10 | 10/10 | 2688ms |
+| 2 | Hy4.1 Flash | 96.0% | 8/10 | 10/10 | 4606ms |
+| 2 | Qwen3.8 Flash | 96.0% | 8/10 | 10/10 | 4164ms |
+| 6 | GPT-6 Luna | 93.6% | 6/10 | 10/10 | 3866ms |
+| 7 | GLM-5.3 Flash | 86.0% | 4/10 | 10/10 | 3000ms |
+| 8 | MiMo V2.6 Flash | 79.6% | 2/10 | 10/10 | 4301ms |
+| 9 | GPT-5.6 Luna | 77.4% | 0/10 | 10/10 | 2531ms |
+| 10 | MiniMax M3.1 Flash | 33.0% | 1/10 | **5/10** | 8840ms |
+
+**分例**：cs02 上排 78.0%（4/20 全对）、下排 92.0%（15/20）、seed 88.5%（10/20）、e295 85.5%（14/20）、e532 82.8%（12/20）。
+
+**读法：**
+
+- **Kimi 在英雄识别上 100%**（10/10 全对、10/10 合法）；DS-base / DS-fast / Hy4 / Qwen 96% 紧随。
+- **MiniMax 33.0%、合法 JSON 仅 5/10**：其余 5 次为空字符串；它的失败同时包含格式与识别。
+- GPT-6（93.6%）与 GPT-5.6（77.4%）明显落后于自身在强化符文的表现；英雄称号/立绘的细读是另一个能力面。
+- 上排（78.0%）比下排（92.0%）难；LOLM loading 的称号（85.5% / 82.8%）整体低于 seed（88.5%）。
+- **局限**：5 例、仅 LoL/LOLM、2 个 LOLM loading、无 WZ 英雄；别名仅本批；**pilot**，不能外推完整英雄识别能力。下一步扩到 20 例（特别是 LOLM loading 与多端）并固定裁切规则。
 
 ---
 
-## 5. 多场景矩阵（更新）
+## 5. 决策建议：rubric + 4 情境 pilot（未人工校准）
+
+详见 [DECISION_RUBRIC.md](DECISION_RUBRIC.md)。R7 交付了 4 维 rubric + 5 个确定性断言 + 10 个情境，并先跑了 **4 个情境的 pilot**：
+
+- 情境：`dec-dead-01`（阵亡 12 秒）、`dec-jungle-01`（红 buff 营地去留）、`dec-tf-01`（团战剩约三成血）、`dec-shop-01`（金币 56 买不起完整装备）。
+- 候选：**Kimi、DS-base、GPT-6、MiniMax** 4 个模型 × 4 情境 = 16 条回答；
+- 裁判：**GLM-5.3 + GPT-5.6** 两个 LLM 各评一次 = 32 条裁判记录。原计划第二裁判 Qwen 在 16 条回答上 **16/16 返回空内容**，故改用 GPT-5.6；裁判变化是 pilot 限制。
+- 评分：4 维（可执行 / 针对性强 / 证据一致 / 像人说话，0–5）+ 断言全过（must_mention + must_cover + must_not_mention + 无 unsafe_claim + format_ok）。
+
+| # | 候选模型 | rubric 均分 | 可执行 | 针对性 | 证据一致 | 像人 | 断言全过 | 编造（unsafe） |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Kimi K3.2 Flash | **4.08** | 4.19 | 4.31 | 3.75 | 4.06 | 4/8 | 3/8 |
+| 2 | GPT-6 Luna | 4.00 | 4.12 | 4.00 | 3.75 | 4.12 | **7/8** | **0/8** |
+| 3 | DeepSeek V4.1 Flash | 3.80 | **4.25** | 4.12 | **2.81** | 4.00 | 3/8 | 5/8 |
+| 4 | MiniMax M3.1 Flash | 2.88 | 3.12 | 2.88 | 2.50 | 3.00 | 2/8 | 4/8 |
+
+（每格 = 4 情境 × 2 裁判 = 8 条评分。）
+
+**读法：**
+
+1. **rubric 分与断言不一致**：Kimi 4.08 最高，但断言只过 4/8、unsafe 3/8；GPT-6 4.00 略低，却断言 7/8、0 unsafe。**说得流畅 ≠ 证据可靠。**
+2. **DS-base 可执行/针对性最高（4.25 / 4.12），但证据一致仅 2.81、unsafe 5/8**：它更爱补画面外细节（裁判指出如“敌方剩 4 人”等无法确认的信息）。
+3. **MiniMax 全面落后**（2.88；断言 2/8；unsafe 4/8）。
+4. **按情境**：jungle 4.11（断言 6/8）> teamfight 3.98（unsafe 5/8）> dead 3.62 > **shop 3.03 最差**。
+5. **裁判一致性**：整体分平均绝对差 0.41（0–5），但断言通过率 GLM 62.5% vs GPT-5.6 37.5%——分数接近、断言口径不接近。
+
+**限制**：仅 4/10 个情境、4 个候选、单轮、2 个 LLM 裁判、无人工双评；断言口径待校准。**pilot 不进入主榜，不宣布“最强决策模型”。** 下一步：先校准 `unsafe_claim` 边界 → 人工盲评 16 条 → 扩到 10 情境 / 5 模型 / 2 轮。
+
+---
+
+## 6. 多场景矩阵（更新）
 
 | 场景 | 状态 | 本轮变化 |
 |---|---|---|
@@ -187,8 +242,8 @@ R6 首版（2026-12-26 02:09 发布）包含 **1 张重复帧**：`lol_cs05` 与
 | 强化符文识别 | **已跑（10 × 2）** | 2,360 次；DS-fast 98.9% / DS-base 98.5%；Kimi 20 非法 JSON |
 | 装备识别 | **pilot（5 例 × 10 × 2）** | hover 60/60；rec3 差异；4 模型 100% |
 | HUD / 场景读数 | **seed pilot（3 例 × 10 × 2）** | Kimi 100%；需固定 schema + 扩样 |
-| 决策建议 | **rubric 设计完成，未跑** | 4 维 + 断言 + 10 情境 + 双评协议 |
-| 英雄识别 | 待扩样 | 1 loading seed + 1 可读选人帧；需 20 例 + 别名表 |
+| 英雄识别 | **pilot（5 例 / 39 称号 × 10 × 2）** | Kimi 100%；MiniMax 33.0%（合法 5/10）；cs02 上排 78% 最难 |
+| 决策建议 | **pilot（4 情境 × 4 模型 × 2 LLM 裁判）** | Kimi 4.08 但断言 4/8；GPT-6 4.00 断言 7/8；未人工校准 |
 | 游戏模式 | 待补样 | 需 5 模式 × 10 帧 |
 | 赛季 / 版本 | 需元数据 | 不做纯单帧；上下文问答 |
 | 聊天转写 | 待建 | CER；与 PII 处理联动 |
@@ -198,23 +253,23 @@ R6 首版（2026-12-26 02:09 发布）包含 **1 张重复帧**：`lol_cs05` 与
 
 ---
 
-## 6. 局限与下一步
+## 7. 局限与下一步
 
-### 6.1 局限
+### 7.1 局限
 
 1. **R6 首版有 1 张重复帧**：已在本轮移除并重算；R6 归档图表未逐项重绘，主表以本报告为准。
-2. **装备只有 5 例、HUD 只有 3 例**：都是 pilot；不能外推到多端/多页面/完整场景。
+2. **装备 5 例、HUD 3 例、英雄 5 例（39 称号）**：都是 pilot；不能外推到多端/多页面/完整场景。英雄无 WZ、LOLM 仅 2 帧；装备只 LoL 商店；HUD 只 3 个 seed。
 3. **HUD 首版评分器过严**：score/KDA 的格式宽容解析是后置修正；说明 prompt/评分 schema 必须先定好。
 4. **强化识别 exact 与 partial 不同步**：Kimi exact 86.9% 高于 MiMo 81.8%，但 partial 90.0% 低于 MiMo 92.8%；排名需同时看两个指标与合法 JSON。
-5. **决策建议未跑**：rubric 未经双评校准；不构成“决策能力”结论。
-6. **英雄/模式/赛季/多帧未跑**：数据不足或需元数据；不硬造结果。
+5. **决策 pilot 未人工校准**：只 4/10 情境、4 候选、单轮、2 个 LLM 裁判；Qwen 裁判空响应后换 GPT-5.6；断言通过率裁判差异大；不构成“决策能力”结论。
+6. **模式/赛季/多帧未跑**：数据不足或需元数据；不硬造结果。
 7. **状态基线未重跑模型**：148 帧由 R6 预测删除重复帧重算；p50/成本沿用 R6 并发负载数据。
 8. **没有多帧/视频、没有 LoL SR 野区**：状态覆盖仍有缺口。
 
-### 6.2 下一步
+### 7.2 下一步
 
-1. **决策建议**：冻结 10 情境 → 5 模型 → 人工+judge 双评校准；
-2. **英雄识别**：扩 20 例 + 别名表；
+1. **决策建议**：先校准 unsafe_claim 口径 → 人工盲评 16 条 → 冻结剩余 6 情境 → 5 模型 × 2 轮；
+2. **英雄识别**：扩到 20 例（LOLM loading 优先）+ 多端 + 固定卡片裁切与别名表；
 3. **HUD / 装备**：HUD 扩 20 例并固定 schema；装备扩 20 例覆盖 WZ/LOLM；
 4. **状态补缺**：recall / objective / WZ/LOLM shop / LoL 大厅结算 / JCC PC loading；LoL SR 野区另采；
 5. **模式**：5 模式 × 10 帧；**赛季**：元数据上下文；**多帧**：10 段高光；
@@ -222,7 +277,7 @@ R6 首版（2026-12-26 02:09 发布）包含 **1 张重复帧**：`lol_cs05` 与
 
 ---
 
-## 7. 文件
+## 8. 文件
 
 ```text
 round7-multi-scenario-2026-12-26/
@@ -231,23 +286,28 @@ round7-multi-scenario-2026-12-26/
 ├─ round7-augment-summary.json      # 10 × 2 = 2,360 次
 ├─ round7-equipment-summary.json    # 5 例 × 10 × 2 = 100 次
 ├─ round7-hud-summary.json          # 3 例 × 10 × 2 = 60 次（语义归一化）
+├─ round7-hero-summary.json         # 5 例 / 39 称号 × 10 × 2 = 100 次
+├─ round7-decision-summary.json     # 4 情境 × 4 模型 × 2 LLM 裁判（未校准）
 ├─ raw/round7_state_results.json    # 2,960 条计分（从 R6 预测删重复帧重算）
 ├─ raw/round7_augment_results.json  # 2,370 条（含 warmup）
 ├─ raw/round7_equip_results.json    # 100 条
 ├─ raw/round7_hud_results.json      # 60 条（原始解析 + 归一化分析）
+├─ raw/round7_hero_results.json     # 100 条
+├─ raw/round7_decision_results.json # 16 条回答 + 32 条裁判（含原文）
+├─ raw/round7_decision_judged_rows.json
 ├─ raw/round7-augment-cases.json    # 118 例清单（真值/日志来源）
-├─ raw/equip_cases.json / hud_cases.json
+├─ raw/equip_cases.json / hud_cases.json / hero_cases.json / decision_cases.json
 ├─ raw/report_tables.md             # 报告表格源
-├─ images/                          # 装备 5 张 + HUD 3 张（1024px）
+├─ images/                          # 装备 5 + HUD 3 + 英雄 5 + 决策 4（1024px）
 ├─ logos/                           # 模型 Logo（同 R6）
-├─ source/                          # augment/equip/hud 评测与分析、建站/海报脚本
+├─ source/                          # augment/equip/hud/hero/decision 评测与分析、建站/海报脚本
 ├─ site/                            # Round 7 看板与 PDF
 └─ poster/                          # 海报 / 横幅
 ```
 
 - 状态 Case Study / 热图仍在 R6 归档（149 首版）；R7 的 `round7-state-summary.json` 为 148 修正版。
 - 强化符文原始图片与环境不在公开仓库内（沿用 R6 的 118 例评估集）；`raw/round7-augment-cases.json` 记录案例与真值来源。
-- 复现：`python3 augment_eval.py --passes 2 --threads 10`、`python3 equip_eval.py`、`python3 hud_eval.py`；状态基线用 `r6_finalize.py` 删除 `lol_cs05` 后重算。脚本通过环境变量读取端点/密钥，不含密钥。
+- 复现：`python3 augment_eval.py --passes 2 --threads 10`、`python3 equip_eval.py`、`python3 hud_eval.py`、`python3 hero_eval.py`、`python3 decision_eval.py`（2 个 LLM 裁判；非人工校准）；状态基线用 `r6_finalize.py` 删除 `lol_cs05` 后重算。脚本通过环境变量读取端点/密钥，不含密钥。
 
 ---
 

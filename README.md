@@ -30,7 +30,7 @@
 
 <a href="docs/benchmarks/round7-multi-scenario-2026-12-26/README.md"><img src="docs/benchmarks/round7-multi-scenario-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解评测 Round 7 海报"></a>
 
-**状态识别之后，把“读画面”拆成可验证的多场景任务。** 本轮把 **强化符文识别** 从 5 模型 × 1 轮扩到 **10 模型 × 2 轮（2,360 次）**；新增 **装备识别 5 例 pilot** 与 **HUD 读数 3 例 seed pilot**；交付 **决策建议 4 维 rubric + 10 个情境**；同时修正 R6 首版发现的 1 张重复选人帧，状态基线收敛为 **148 帧 / 2,960 次**。
+**状态识别之后，把“读画面”拆成可验证的多场景任务。** 本轮把 **强化符文识别** 从 5 模型 × 1 轮扩到 **10 模型 × 2 轮（2,360 次）**；新增 **装备识别 5 例**、**HUD 读数 3 例**、**英雄识别 5 例 / 39 称号** 三个 pilot；交付 **决策建议 4 维 rubric + 10 情境** 并先跑 **4 情境 pilot（未人工校准）**；同时修正 R6 首版发现的 1 张重复选人帧，状态基线收敛为 **148 帧 / 2,960 次**。
 
 **强化符文 · 10 模型 × 2 轮（118 例）**
 
@@ -47,15 +47,24 @@
 | 9 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/glm.svg" width="16"> GLM-5.3 Flash | 79.1% | 130/236 | 232/236 |
 | 10 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/minimax.svg" width="16"> MiniMax M3.1 Flash | 63.7% | 77/236 | 230/236 |
 
-**一句话结论**：强化符文上 **DS-fast 98.9% / DS-base 98.5% 断层领先**，状态榜第一的 Kimi 只排第 5，且有 **20/236 非法 JSON**（全轮 35/2,360）；装备 pilot **4 个模型 100%**、hover 60/60，但 5 例只作 pilot；HUD seed **Kimi 100%**，并暴露 prompt 未规定 schema 的缺陷；**决策 rubric 已写好但未跑**。状态修正基线：**Kimi 90.5% → GPT-6 88.8% → DS-base 88.2%**。
+**一句话结论**：强化符文上 **DS-fast 98.9% / DS-base 98.5% 断层领先**，状态榜第一的 Kimi 只排第 5，且有 **20/236 非法 JSON**（全轮 35/2,360）；装备 pilot **4 个模型 100%**、hover 60/60；HUD seed **Kimi 100%**；英雄 pilot **Kimi 100%**（MiniMax 33.0%）；决策 pilot **Kimi rubric 4.08 最高、但断言仅 4/8；GPT-6 4.00、断言 7/8**（2 个 LLM 裁判、未人工校准）。状态修正基线：**Kimi 90.5% → GPT-6 88.8% → DS-base 88.2%**。
+
+**新场景 pilot（都是小样本，不能外推）**
+
+| 场景 | 样本 / 调用 | 第一名 | 关键发现 |
+|---|---:|---|---|
+| 装备识别 | 5 例 × 10 × 2 = 100 | DS-fast / Kimi / MiMo / Qwen 100% | hover 60/60；rec3 才区分 |
+| HUD 读数 | 3 例 × 10 × 2 = 60 | Kimi 100% | clock 100%；prompt 未固定 schema |
+| 英雄识别 | 5 例 / 39 称号 × 10 × 2 = 100 | **Kimi 100%** | MiniMax 33.0%（合法 JSON 5/10）；cs02 上排 78% 最难 |
+| 决策建议 | 4 情境 × 4 模型 × 2 LLM 裁判 | Kimi rubric 4.08 / GPT-6 断言 7/8 | Kimi 断言 4/8；DS-base 证据 2.81；裁判断言口径差异大；未人工校准 |
 
 **更正**：R6 首版 149 帧含 1 张重复选人帧（`lol_cs05` = `lol_cs02`）；R7 已移除并重算为 **148 帧 / 2,960 次**。R6 首版图表保留为历史归档（[R6 归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md)）；主口径以 Round 7 为准。
 
-[🌐 在线交互看板（多场景 · 模型 Logo · 提示词 · rubric）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round7-multi-scenario-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round7-multi-scenario-2026-12-26/SCENARIOS.md) · [💬 提示词](docs/benchmarks/round7-multi-scenario-2026-12-26/PROMPTS.md) · [🧪 决策 rubric](docs/benchmarks/round7-multi-scenario-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round7-multi-scenario-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round7-multi-scenario-2026-12-26/site/Round7-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round7-multi-scenario-2026-12-26/site/index.html)
+[🌐 在线交互看板（多场景 · 模型 Logo · 提示词 · rubric）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round7-multi-scenario-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round7-multi-scenario-2026-12-26/SCENARIOS.md) · [💬 提示词](docs/benchmarks/round7-multi-scenario-2026-12-26/PROMPTS.md) · [🧪 决策 rubric + pilot](docs/benchmarks/round7-multi-scenario-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round7-multi-scenario-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round7-multi-scenario-2026-12-26/site/Round7-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round7-multi-scenario-2026-12-26/site/index.html)
 
 **前序**：Round 6（状态理解 v2，首版 149 帧；已由 R7 修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md) · Round 5（Prompt checklist × ROI）→ [报告](docs/benchmarks/round5-roi-prompt-2026-12-25/README.md) · Round 4（147 帧 / 13 状态）→ [归档](docs/benchmarks/round4-flash-luna-2026-12-25/README.md)。
 
-<sub>范围：状态识别（148 帧修正基线）+ 强化符文全量 + 装备/HUD pilot + 决策 rubric；英雄/模式/赛季/多帧仍待补样；装备与 HUD 为小样本 pilot，决策未跑模型分，均不构成完整能力结论。</sub>
+<sub>范围：状态识别（148 帧修正基线）+ 强化符文全量 + 装备/HUD/英雄 pilot + 决策 4 情境 pilot；模式/赛季/多帧仍待补样。装备 5 例、HUD 3 例、英雄 5 例均为小样本 pilot；决策仅 4/10 情境、2 个 LLM 裁判、未人工校准；均不构成完整能力结论。</sub>
 
 ---
 
