@@ -4,7 +4,7 @@
 
 > 从 512px 重马赛克到 **1024px 轻量模糊**；新增 **刷野/打野** 与两轮标签审计（2026-12-26 更正 2 帧）；10 个模型 **品牌 Logo**；公开 **完整提示词**；新增 **多场景矩阵** 与 **强化符文 118 例 pilot**。
 
-![Round 6 海报](poster/poster.png)
+![Round 6 海报](poster/poster.png?v=2)
 
 > **更正（2026-12-26 09:45 + 21:35）：** ① 首版 149 帧含 1 张重复帧 `lol_cs05`（与 `lol_cs02` 同源同哈希，均为 `shot-215504.jpg`）；Round 7 移除后为 **148 帧 / 2,960 次**，主口径见 [Round 7 报告](../round7-multi-scenario-2026-12-26/REPORT.md)。② **标签更正**：`lolm_e315`、`lolm_e434` 是复活出门，并非在野区攻击野怪；按「刷野 = 英雄在普通峡谷模式的野区攻击野怪」口径，两帧由 `jungle` 改回 `laning`。最终 jungle 5 帧（王者 3、LOLM 2）、laning 15 帧；预测未重跑，correctness 与全部汇总重算。R6 归档（149 首版，含重复帧）已同步更正并重算；R7 为 148 帧主口径。
 
@@ -48,7 +48,7 @@
 
 - [REPORT.md](REPORT.md) · [SCENARIOS.md](SCENARIOS.md) · [PROMPTS.md](PROMPTS.md)
 - [site/index.html](site/index.html)（交互看板：总榜 / 热图 / 覆盖审计 / 多场景 / 提示词 / Case Study）
-- [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
+- [poster/poster.png?v=2](poster/poster.png?v=2) · [poster/banner.png?v=2](poster/banner.png?v=2)
 - [round6-summary.json](round6-summary.json) · [round6-dataset-manifest.json](round6-dataset-manifest.json)
 - [raw/round6_results.json](raw/round6_results.json) · 首轮审计日志仅本地保留（未随仓库分发）
 - [raw/round6_augment_results.json](raw/round6_augment_results.json) · [raw/round6_augment_summary.json](raw/round6_augment_summary.json)

@@ -6,7 +6,7 @@
 >
 > **一句话结论**：**HUD 上 GPT-6 98.8% 第一**（固定 schema 后 9/10 模型 100% 合规）；**决策上 GPT-6 rubric 3.97 最高、断言 18/30、unsafe 7/30**，但三位裁判的 unsafe 口径仍不一致（一致率 62%，是否 unsafe 是最大分歧）；**英雄上 Kimi 部分分 100%**（13/14 全对），MiniMax 仅 28.6%（合法 JSON 5/14）。这些都还是扩展后的 pilot，不构成完整能力结论。
 
-![Round 8 海报](poster/poster.png)
+![Round 8 海报](poster/poster.png?v=2)
 
 > **Case Study（2026-12-26 更新）：** HUD 20 / 英雄 7 / 决策 10 的逐例原图、真值、10 模型两轮输出与裁判票，见 [Case Study 案例库](../../case-study/index.html)（HUD 20 / 英雄 7 / 决策 50 回答）。
 
@@ -62,7 +62,7 @@
 ## 文件
 
 - [REPORT.md](REPORT.md) · [SCENARIOS.md](SCENARIOS.md) · [PROMPTS.md](PROMPTS.md) · [DECISION_RUBRIC.md](DECISION_RUBRIC.md)
-- [site/index.html](site/index.html) · [site/Round8-Report.pdf](site/Round8-Report.pdf) · [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png) · [site/Round8-Report.pdf](site/Round8-Report.pdf)
+- [site/index.html](site/index.html) · [site/Round8-Report.pdf](site/Round8-Report.pdf) · [poster/poster.png?v=2](poster/poster.png?v=2) · [poster/banner.png?v=2](poster/banner.png?v=2) · [site/Round8-Report.pdf](site/Round8-Report.pdf)
 - [round8-hud-summary.json](round8-hud-summary.json) · [round8-decision-summary.json](round8-decision-summary.json) · [round8-hero-summary.json](round8-hero-summary.json)
 - `raw/`：HUD 400、决策 50 回答 + 150 裁判、英雄 140；cases 清单
 - `source/`：评测/分析脚本（HUD/决策/英雄）；`images/`：HUD 20 + 决策 10 + 英雄 7；`logos/`

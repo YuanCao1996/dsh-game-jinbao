@@ -6,7 +6,7 @@
 >
 > **一句话结论**：校准后多数断言准确率 **90%→92%**、GLM **89%→94%**（unsafe 75%→95%）；但多数 unsafe 仍只有 **60%→65%**，三裁判 unsafe 一致率反而 **70%→40%**、分差 0.79→0.91。**校准让尺子更接近规则，却没有让裁判更一致。** 附：**LoL SR 20 帧状态补充集**（4 模型 90%、对线/发育仅 50%、野区团战 62.5%；**纯刷野 0 帧**）——补到了 SR 状态样本，但没有把“野区”说成已补。
 
-![Round 9 海报](poster/poster.png)
+![Round 9 海报](poster/poster.png?v=2)
 
 > **Case Study（2026-12-26 更新）：** R9 的 20 条作者参考 + 校准前后裁判票叠加在 R8 的 4 个校准情境里；LoL SR 20 帧逐例，见 [Case Study 案例库](../../case-study/index.html#decision)（决策）与 [#sr](../../case-study/index.html#sr)。
 
@@ -74,7 +74,7 @@
 ## 文件
 
 - [REPORT.md](REPORT.md) · [DECISION_RUBRIC.md](DECISION_RUBRIC.md) · [PROMPTS.md](PROMPTS.md) · [SCENARIOS.md](SCENARIOS.md)
-- [site/index.html](site/index.html) · [site/Round9-Report.pdf](site/Round9-Report.pdf) · [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
+- [site/index.html](site/index.html) · [site/Round9-Report.pdf](site/Round9-Report.pdf) · [poster/poster.png?v=2](poster/poster.png?v=2) · [poster/banner.png?v=2](poster/banner.png?v=2)
 - `raw/decision_gold_labels.json`（20 条 × 5 断言 + 理由）· `gold_baseline_summary.json` · `gold_calibrated_summary.json` · `calibrated_results.json` · `judge_agreement.json` · `decision_cases.json`
 - `raw/sr_cases.json` · `sr_results.json`（400 次）· `sr_summary.json`（逐模型/逐状态/混淆/野区团战）
 - `source/`：gold_analyze / decision_calibrate_eval / calib_analyze / sr_eval / sr_analyze；`images/`：4 张决策情境 + `images/sr/` 20 帧；`logos/`
