@@ -14,54 +14,55 @@
 [![Release](https://img.shields.io/badge/release-v0.2.17-c9863f?style=flat-square)](https://api.jinbaoai.top/downloads/jinbao/v0.2.17/jinbao-desktop-windows.zip)
 [![Stars](https://img.shields.io/github/stars/YuanCao1996/dsh-game-jinbao?style=flat-square&color=e3b341)](https://github.com/YuanCao1996/dsh-game-jinbao/stargazers)
 
-[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-8把-pilot-变成样本) · [**在线看板**](https://yuancao1996.github.io/dsh-game-jinbao/) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
+[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-9决策评审校准) · [**在线看板**](https://yuancao1996.github.io/dsh-game-jinbao/) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
 
 <sub>中文 | <a href="#english">English</a></sub>
 
-<a href="docs/benchmarks/round8-sample-expansion-2026-12-26/README.md">
-<img src="docs/benchmarks/round8-sample-expansion-2026-12-26/poster/banner.png" alt="游戏理解评测 Round 8：把 pilot 变成样本——HUD 20 例、决策 10 情境 × 3 裁判、英雄 7 例 / 49 称号" width="100%">
+<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md">
+<img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/banner.png" alt="游戏理解评测 Round 9：决策评审校准——20 条作者复核回答、100 标签、3 位 LLM 裁判基线 vs 校准" width="100%">
 </a>
 
 </div>
 
 ---
 
-## 🧪 游戏理解评测 · Round 8（把 pilot 变成样本）
+## 🧪 游戏理解评测 · Round 9（决策评审校准）
 
-<a href="docs/benchmarks/round8-sample-expansion-2026-12-26/README.md"><img src="docs/benchmarks/round8-sample-expansion-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解评测 Round 8 海报"></a>
+<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md"><img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解评测 Round 9 海报"></a>
 
-**R7 证明这些题能跑；R8 把样本拉大、把口径写死，再看一次。** 本轮把 **HUD 读数** 从 3 个 seed 扩到 **20 例 / 400 次** 并固定 JSON schema；**决策建议** 从 4 个情境扩到 **10 个 / 3 个 LLM 裁判（50 回答 + 150 裁判）**；**英雄识别** 从 5 例扩到 **7 例 / 49 称号 / 140 次**。状态（148 帧 / 2,960 次）、强化（2,360 次）、装备（5 例）**未重跑，继续以 R7 为准**。
+**R8 发现决策裁判的 unsafe 一致率只有 62%——“判 unsafe” 与 “真编造” 不是一回事。** R9 给 **20 条回答（4 情境 × 5 候选）** 做 **100 个作者参考标签**，再用同一批回答重跑 3 位裁判：基线 prompt vs 校准 prompt（加边界样例 + format 规则）。
 
-**HUD 读数 · 20 例 × 10 模型 × 2 轮（400 次，固定 schema）**
+**一句话结论**：校准后多数断言准确率 **90%→92%**、GLM **89%→94%**（unsafe 75→95）；但多数 unsafe 仍只有 **60%→65%**，三裁判 unsafe 一致率反而 **70%→40%**、整体分极差 **0.79→0.91**。**校准让尺子更接近规则，却没让裁判更一致。** 这是 **AI 复核、单标注者、in-sample、4 情境**，**不是独立人工金标**；不重排模型名次，不能宣称“已校准”。LoL SR 状态扩展本轮未完成（缺纯野区帧），下一批新采。
 
-| # | 模型 | 平均字段分 | 全字段全对 | schema 严格通过 | 合法 JSON |
-|---:|---|---:|---:|---:|---:|
-| 1 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/openai.svg" width="16"> **GPT-6 Luna** | **98.8%** | 38/40 | 40/40 | 40/40 |
-| 2 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/deepseek.svg" width="16"> DeepSeek V4.1 Flash | 96.9% | 34/40 | 40/40 | 40/40 |
-| 3 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/deepseek.svg" width="16"> DeepSeek V4.1 Flash Fast | 96.9% | 34/40 | 40/40 | 40/40 |
-| 4 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/xiaomi.svg" width="16"> MiMo V2.6 Flash | 95.3% | 32/40 | 40/40 | 40/40 |
-| 5 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/openai.svg" width="16"> GPT-5.6 Luna | 92.8% | 32/40 | 40/40 | 40/40 |
-| 6 | <img src="docs/benchmarks/round8-sample-expansion-2026-12-26/logos/kimi.svg" width="16"> Kimi K3.2 Flash | 91.9% | 25/40 | 40/40 | 40/40 |
+**作者参考（4 情境 × 5 候选；断言全过）**
 
-**一句话结论**：**固定 schema 有效**（9/10 模型 40/40 合规）；**GPT-6 98.8% 第一**，R7 三 seed 100% 的 Kimi 在 20 例上 **91.9%（第 6）**——3 个 seed 不能排名。**决策**：GPT-6 rubric **3.97** 最高、断言 18/30、unsafe 7/30；DS-base / DS-fast 可执行性高但证据一致仅 2.18 / 2.42、unsafe 22–23/30；Kimi 从 R7 4.08 降到 2.66；**三位 LLM 裁判的 unsafe 一致率仅 62%**（80/150 票 unsafe 不能当真实幻觉率）——**未人工校准，不进主榜**。**英雄**：Kimi 部分分 **100%**（13/14 全对）；MiniMax 28.6%（合法 JSON 5/14）；cs02 上排 75% 最难。**R7 更正**：`dec-dead-01` 的“等级 10”误读了顶部 CS；阵亡时等级不可见，R8 已修正。
+| 候选 | 作者参考 | 基线多数 | 校准后多数 |
+|---|---:|---:|---:|
+| GPT-6 Luna | **4/4** | 3/4 | **4/4** |
+| DeepSeek V4.1 Flash Fast | 3/4 | 0/4 | 1/4 |
+| Kimi K3.2 Flash | 2/4 | 0/4 | 0/4 |
+| DeepSeek V4.1 Flash | 1/4 | 1/4 | 0/4 |
+| MiniMax M3.1 Flash | 1/4 | 0/4 | 1/4 |
 
-**决策 10 情境 · 5 候选 × 3 LLM 裁判（50 回答 / 150 票；未人工校准）**
+**3 位裁判 vs 作者参考（100 标签；基线 → 校准）**
 
-| # | 候选 | rubric 均分 | 证据一致 | 断言全过 | unsafe |
-|---:|---|---:|---:|---:|---:|
-| 1 | GPT-6 Luna | **3.97** | 3.87 | **18/30** | **7/30** |
-| 2 | DeepSeek V4.1 Flash Fast | 3.44 | 2.42 | 8/30 | 22/30 |
-| 3 | DeepSeek V4.1 Flash | 3.21 | 2.18 | 5/30 | 23/30 |
-| 4 | Kimi K3.2 Flash | 2.66 | 2.08 | 5/30 | 19/30 |
-| 5 | MiniMax M3.1 Flash | 2.48 | 2.40 | 7/30 | 9/30 |
+| 裁判 | acc | unsafe | format |
+|---|---:|---:|---:|
+| GLM-5.3 Flash | 89% → **94%** | 75% → **95%** | 100% → 100% |
+| GPT-5.6 Luna | 85% → 86% | 55% → 50% | 80% → 90% |
+| Hy4.1 Flash | 87% → 91% | 50% → 60% | 100% → 100% |
+| **三位多数** | **90% → 92%** | **60% → 65%** | 100% → 100% |
 
-**英雄 7 例 / 49 称号 × 10 × 2（140 次）**：**Kimi 100%**（13/14 全对）> DS-base / DS-fast 97.1% > Qwen / Hy4 96.4% > GLM 89.3% > GPT-6 88.9% > MiMo 86.1% > GPT-5.6 81.2% > **MiniMax 28.6%（合法 5/14）**。新增 cs01 上/下排（87.0% / 95.0%）；cs02 上排 75.0% 最难。Kimi 有一次多输出 1 个，部分分不罚多输出，必须同时看 exact。7 例 / 49 称号是现有可读素材上限，扩 20 例需新采。
+- 逐断言（多数）：must_mention 95→100 · must_cover 100 · must_not 95 · unsafe 60→65 · format 100。
+- 残差：7 条 unsafe 假阳性（GPT-5.6 / Hy4 把画面可读信息、装备知识过判）+ 1 条 must_not 漏判；0 条假阴性。多数“断言全过” 10→6（参考 11）——合取判定更保守。
+- 参考分布：unsafe 4 条、format 失败 4 条（Kimi dead/aug 是 1000 字符英文推理截断；MiniMax shop/aug 空回答）。完整 20 条标签 + 作者理由：`raw/decision_gold_labels.json`。
+- **下一步**：2+ 独立人工盲评 → κ → held-out → 第三人裁决；先稳定 unsafe 边界（画面可读 vs 画面外推测、装备知识 vs 虚构库存），再扩 10 模型 × 10 情境 × 2 轮。**LoL SR 野区** 本轮未完成，下一批新采。
 
-[🌐 在线交互看板（HUD 20 · 决策 10 情境 · 英雄 7 例 · 提示词 · 校准记录）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round8-sample-expansion-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round8-sample-expansion-2026-12-26/SCENARIOS.md) · [💬 提示词](docs/benchmarks/round8-sample-expansion-2026-12-26/PROMPTS.md) · [🧪 决策 rubric + 校准](docs/benchmarks/round8-sample-expansion-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round8-sample-expansion-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round8-sample-expansion-2026-12-26/site/Round8-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round8-sample-expansion-2026-12-26/site/index.html)
+[🌐 在线交互看板（参考标注 · 基线 vs 校准 · 残差错误 · 裁判一致率）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round9-decision-calibration-2026-12-26/SCENARIOS.md) · [💬 提示词/边界](docs/benchmarks/round9-decision-calibration-2026-12-26/PROMPTS.md) · [🧪 评分手册](docs/benchmarks/round9-decision-calibration-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
 
-**前序**：Round 7（状态 148 帧修正基线；强化 10×2；装备 / HUD 3 seed / 英雄 5 例 / 决策 4 情境 pilot）→ [归档](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · Round 6（首版 149 帧，含 1 张重复帧；R7 已修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md) · Round 5 → [报告](docs/benchmarks/round5-roi-prompt-2026-12-25/README.md) · Round 4 → [归档](docs/benchmarks/round4-flash-luna-2026-12-25/README.md)。
+**前序**：Round 8（HUD 20 例固定 schema、决策 10 情境 × 3 裁判、英雄 7 例 / 49 称号）→ [归档](docs/benchmarks/round8-sample-expansion-2026-12-26/README.md) · Round 7（状态 148 帧修正基线、强化 10×2、装备 / HUD / 英雄 / 决策 pilot）→ [归档](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · Round 6（首版 149 帧，含 1 张重复帧；R7 修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md)。
 
-<sub>范围：R8 扩展 HUD 20 例、决策 10 情境（3 个 LLM 裁判、未人工校准）、英雄 7 例 / 49 称号；状态 / 强化 / 装备沿用 R7。HUD 仅 LoL ARAM；英雄仅 LoL/LOLM；决策无人工金标、不进入主榜；模式/赛季/多帧未跑。均不构成完整能力结论。</sub>
+<sub>范围：R9 只做决策评审校准（20 条 AI 单标注参考、in-sample、3 LLM 裁判、4 情境）；不重跑候选模型；HUD 20 / 英雄 7 / 决策 10 情境 / 状态 148 帧 / 强化 10×2 / 装备 5 例继续以 R7–R8 为准。LoL SR 状态扩展未完成。均不构成完整能力结论。</sub>
 
 ---
 
@@ -209,7 +210,7 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - 想看开发细节：[DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - 想看设计与踩坑（英文技术报告）：[TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 - 想看系统全景（8 张 Mermaid 图 + 22 张表）：[ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- 想看游戏理解评测（Round 8：HUD 20 例、决策 10 情境 × 3 裁判、英雄 7 例 / 49 称号；状态 148 帧 / 强化 10×2 / 装备沿用 R7）：[评测报告](docs/benchmarks/round8-sample-expansion-2026-12-26/README.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [仓库内看板](docs/benchmarks/round8-sample-expansion-2026-12-26/site/index.html)
+- 想看游戏理解评测（Round 9：决策评审校准——20 条作者参考 / 100 标签、3 裁判基线 vs 校准；R8 的 HUD 20 / 决策 10 情境 / 英雄 7 例与 R7 状态 148 帧为前序）：[评测报告](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
 - 想系统学习 Agent 开发：[DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) · [在线课程](https://yuancao1996.github.io/dsh-agent-course/)（22 章，中英双语，含面试题与科研论文）
 - 想要一份能发的论文式 PDF（10 页双栏、10 图 7 表）：[jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf)
 - 安全策略：[SECURITY.md](SECURITY.md)
@@ -234,6 +235,6 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - **Architecture map**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 8 diagrams (system context, advice turn, augment state machine, update integrity) + 22 tables
 - **Agent course**: [DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) — 22-chapter reading course on Agent development and DSH plugins, with interview questions and a research paper map
 - **PDF paper**: [docs/jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf) — 10 pages, two-column conference layout, 10 figures, 7 tables
-- **Game-understanding benchmark (Round 8)**: [report](docs/benchmarks/round8-sample-expansion-2026-12-26/README.md) · [live dashboard](https://yuancao1996.github.io/dsh-game-jinbao/) · [in-repo dashboard](docs/benchmarks/round8-sample-expansion-2026-12-26/site/index.html) — HUD 20 cases with fixed schema, decision 10 scenarios × 3 LLM judges, hero 7 cases / 49 titles; state 148 frames, augment 10×2, equipment pilot carried from Round 7
+- **Game-understanding benchmark (Round 9)**: [report](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [live dashboard](https://yuancao1996.github.io/dsh-game-jinbao/) · [in-repo dashboard](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) — decision-judge calibration: 20 AI-reviewed answers / 100 labels, 3 LLM judges baseline vs calibrated (90→92% majority accuracy, unsafe 60→65%, agreement 70→40%); HUD 20 / decision 10 / hero 7 / state 148 carried from R8–R7
 
 <sub>Built on the DSH agent runtime. Documentation is in Chinese for now — issues in English are welcome.</sub>

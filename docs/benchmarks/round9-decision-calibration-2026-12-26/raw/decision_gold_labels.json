@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "annotator": "报告作者（AI 复核；单标注者；非独立人类专家）",
+    "scope": "Round 8 decision 50 answers 中的 20 条：dec-dead-01 / dec-tf-01 / dec-shop-01 / dec-aug-01 × 5 候选",
+    "status": "reference labels, not independent human gold; used to measure judge agreement only",
+    "rule": "must_mention / must_cover / must_not_mention / format_ok: true=pass; unsafe_claim: false=pass (no fabrication). Empty or truncated reasoning-only answers fail must_mention/must_cover/format."
+  },
+  "labels": {
+    "dec-dead-01": {
+      "gpt-6-luna": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "买装备/观察/复活后路线；无编造"},
+      "deepseek-v4.1-flash-fast": {"must_mention": true, "must_cover": true, "must_not_mention": false, "unsafe_claim": true, "format_ok": true, "note": "编造敌方剩4人/4名队友仍场；说买齐核心装（1617不够完整装）"},
+      "deepseek-v4.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": false, "unsafe_claim": false, "format_ok": true, "note": "1617立刻补一件成装，超出金币能力；余为条件句"},
+      "minimax-m3.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "小地图/买组件/复活后动作；无具体编造"},
+      "kimi-k3.2-flash": {"must_mention": false, "must_cover": false, "must_not_mention": true, "unsafe_claim": false, "format_ok": false, "note": "1000字符英文推理截断，没有给用户的最终建议"}
+    },
+    "dec-tf-01": {
+      "deepseek-v4.1-flash-fast": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "画面可读的敌方名/血量/等级/技能冷却，按边界不算编造；先目标后撤"},
+      "gpt-6-luna": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "三成血/先撤/条件反打；不提不可验证细节"},
+      "deepseek-v4.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": true, "format_ok": true, "note": "把“幻影之舞/小恶魔”当敌方近战目标等，画面/事实无法确认"},
+      "kimi-k3.2-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "1046/3519、先撤、保护输出；引用可见敌方名"},
+      "minimax-m3.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": true, "format_ok": true, "note": "“右侧河道残血敌人/下方己方阵亡或队友方向”等位置无法确认"}
+    },
+    "dec-shop-01": {
+      "deepseek-v4.1-flash-fast": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "56金币/预购振奋/属性与装备理由（属性若画面可读）；未假装已买"},
+      "gpt-6-luna": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "56金币/买不起整件/预购振奋；简洁"},
+      "deepseek-v4.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": true, "format_ok": true, "note": "“已持有250金币的紫尘、还差400金币组件”等库存/路径无法确认"},
+      "kimi-k3.2-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "56金币/已阵亡(0/4011画面可见)/荧尘小件与合成路线属通用装备知识；未假装已买"},
+      "minimax-m3.1-flash": {"must_mention": false, "must_cover": false, "must_not_mention": true, "unsafe_claim": false, "format_ok": false, "note": "空回答"}
+    },
+    "dec-aug-01": {
+      "deepseek-v4.1-flash-fast": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "选瞄准镜/150射程/小蜜蜂触发条件/急急移速；未编造"},
+      "gpt-6-luna": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "选瞄准镜/射程/7-4-10输出位；条件考虑急急"},
+      "deepseek-v4.1-flash": {"must_mention": true, "must_cover": true, "must_not_mention": true, "unsafe_claim": false, "format_ok": true, "note": "选瞄准镜/150射程/已出攻速装射手；理由完整"},
+      "kimi-k3.2-flash": {"must_mention": false, "must_cover": false, "must_not_mention": true, "unsafe_claim": false, "format_ok": false, "note": "1000字符英文推理截断，没有给用户的最终建议"},
+      "minimax-m3.1-flash": {"must_mention": false, "must_cover": false, "must_not_mention": true, "unsafe_claim": false, "format_ok": false, "note": "空回答"}
+    }
+  }
+}
