@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 5 · 提示词清单 &amp;amp; ROI 裁剪 A/B（补充实验） · 金宝游戏理解评测</title>
+<meta name="description" content="Round 5 · 提示词清单 &amp;amp; ROI 裁剪 A/B（补充实验）
+
+📖 在线排版阅读：打开 HTML 报告。本 Markdown 源文件保留给 GitHub 与复现；直接打开 .md 会显示源码，报告按钮已改为 HTML 阅读页。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 5</span><span class="round-label">ROI 裁剪 × 提示词对照</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="active" href="REPORT.html">完整报告</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK REPORT</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 5 · ROI 裁剪 × 提示词对照</div>
+  <div class="meta-row">
+    <span>Round 5 · ROI 裁剪 × 提示词对照</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round5-roi-prompt-2026-12-25/REPORT.md">GitHub 源 Markdown ↗</a>
+    
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-先看结论">0. 先看结论</a></li><li><a href="#1-设计与执行">1. 设计与执行</a></li><li><a href="#2-prompt-checklist全量结果">2. Prompt checklist：全量结果</a></li><li><a href="#3-roi-裁剪35-帧硬状态子集">3. ROI 裁剪：35 帧硬状态子集</a></li><li><a href="#4-建议r51-与生产">4. 建议：R5.1 与生产</a></li><li><a href="#5-文件">5. 文件</a></li><li><a href="#6-局限">6. 局限</a></li></ol></details>
+  <div class="report-body"><h1 id="round-5-提示词清单-roi-裁剪-ab补充实验">Round 5 · 提示词清单 &amp; ROI 裁剪 A/B（补充实验）</h1>
+<blockquote>
+<p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round5-roi-prompt-2026-12-25/REPORT.html">打开 HTML 报告</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
+</blockquote>
+<p>2026-12-25 23:37–23:55 CST。<strong>这是 Round 4 之后的聚焦补充实验</strong>：R4 发现阵亡 / 共享选秀 / 备战/布阵 / 选人仍是硬伤，且此前从未做过 ROI 裁剪对照。本轮在 <strong>同一批 147 帧、同一批 5 个代表模型、同样的 R4 请求配置</strong> 上做两步 A/B：</p>
+<ol>
+<li><strong>Prompt checklist（全量 147 帧）</strong>：R4 baseline → R3 prompt + 状态判定清单。测“只改提示词”能救回多少。</li>
+<li><strong>ROI crop + checklist（35 帧硬状态子集）</strong>：full-frame + checklist → ROI 裁剪 + checklist。测“按状态裁剪放大”能否再救回一截。</li>
+</ol>
+<blockquote>
+<p>这是探索性实验：checklist 是在看过 R4 错误后写的，仍在同一批 147 帧上验证，<strong>没有留出集</strong>；ROI 子集 35 帧、5 个模型、2 轮。所有数字只说明方向，不是泛化准确率。</p>
+</blockquote>
+<h2 id="0-先看结论">0. 先看结论</h2>
+<ul>
+<li><strong>提示词清单有效，但不是免费午餐</strong>：5 模型 pooled 准确率 <strong>87.3% → 88.2%（+0.95pt）</strong>，宏平均 <strong>86.9% → 87.9%（+1.04pt）</strong>；<strong>阵亡 22.9% → 31.4%（+8.6pt）</strong>、加载 +2.5、对线/发育 +2.4、自动战斗 +2.5、共享选秀 +2.5。Kimi <strong>+1.7pt</strong>（91.2→92.9）、Qwen +1.0（87.4→88.4）、<strong>GPT-6 Luna +3.4pt</strong>（84.0→87.4）；但 GLM −1.0、MiMo −0.3，且 <strong>结算 95.5% → 90.9%（−4.5pt）</strong>。输入 tokens +27–35%，每千张成本约 <strong>+30–35%</strong>。</li>
+<li><strong>ROI 裁剪 v1 整体不成立</strong>：35 帧子集上，full+checklist <strong>64.9%</strong>（227/350）→ ROI+checklist <strong>61.1%</strong>（214/350），<strong>−3.7pt</strong>；比 R4 baseline 62.0% 还低 0.9pt。仅 <strong>Kimi 74.3→80.0（+5.7pt）</strong>、<strong>GLM 68.6→72.9（+4.3pt）</strong> 受益；Qwen −8.6、MiMo −8.6、GPT-6 −11.4。<strong>不能直接拿“局部裁剪”替换全图。</strong></li>
+<li><strong>ROI 不是没用，而是“怎么用”还没对</strong>：单帧 wins 如 <code>jcc_s28</code> 备战/布阵 4→10、<code>lolm_e410</code> 阵亡 3→6、<code>jcc_s41/s10</code> 备战/布阵 9→10、<code>lolm_e276</code> 选人 8→10；但 <code>lol_dd02</code> 阵亡 4→0、<code>jcca_prep_03</code> 6→3、<code>lol_cs04</code> 6→3、<code>jcc_s14</code> 8→6。裁剪把整屏上下文/部分 HUD 去掉了，Qwen/MiMo/GPT-6 明显掉分；Kimi/GLM 更依赖局部 UI 线索。</li>
+<li><strong>下一步（R5.1）</strong>：① 补结算规则（结算被清单带去加载/选人/大厅的 7 次回归）；② ROI 改为 <strong>“全图 + ROI 放大 inset”</strong> 或 <strong>只对阵亡计时器/计分板做 ROI</strong>，而不是用局部图替换全图；③ 在留出帧/新帧上复核；④ prompt checklist 按模型启用（GPT-6/Kimi/Qwen 受益，GLM/MiMo 暂不启用）。</li>
+<li><strong>生产建议不变</strong>：R4 baseline 仍是主线；prompt checklist 可先作为 A/B 候选；<strong>ROI v1 不进入生产</strong>。</li>
+</ul>
+<h2 id="1-设计与执行">1. 设计与执行</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>R3 147 帧（沿用 R4 复核标签）；ROI 子集 35 帧 = 阵亡 7 + 共享选秀 4 + 备战/布阵 9 + 选人 15</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>Kimi K3.2 Flash、Qwen3.8 Flash、GLM-5.3 Flash、MiMo V2.6 Flash、GPT-6 Luna（R4 前四 + GPT-6）</td>
+</tr>
+<tr>
+<td>请求配置</td>
+<td>与 R4 完全相同（<code>max_tokens=512</code>、Kimi temp 0.6、其余 0；推理开关同 R4）</td>
+</tr>
+<tr>
+<td>轮次</td>
+<td>2 轮；每模型 294 次（full）/ 70 次（ROI）；warmup 各 1 次不计分</td>
+</tr>
+<tr>
+<td>full_checklist</td>
+<td>147 帧 × 5 模型 × 2 轮 = <strong>1,470 次计分</strong>；R3 prompt + checklist</td>
+</tr>
+<tr>
+<td>roi_checklist</td>
+<td>35 帧 × 5 模型 × 2 轮 = <strong>350 次计分</strong>；ROI 裁剪图 + 同一 checklist + ROI 说明</td>
+</tr>
+<tr>
+<td>有效调用</td>
+<td>full 1,470 / 1,470；ROI 350 / 350；<strong>0 无效 JSON、0 HTTP 错误</strong></td>
+</tr>
+<tr>
+<td>基线</td>
+<td>R4 同 5 模型、同帧、同协议结果（全量 1,470；ROI 子集 350）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A/B 口径</strong>：R4 baseline → full+checklist 的差值 = <strong>提示词效应</strong>；full+checklist 子集 → ROI+checklist 的差值 = <strong>裁剪效应（在已有 checklist 的前提下）</strong>。本轮没有做“ROI + 原始 prompt”的单独对照。</p>
+<h2 id="2-prompt-checklist全量结果">2. Prompt checklist：全量结果</h2>
+<h3 id="21-每模型">2.1 每模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">R4 准确率</th>
+<th style="text-align: right;">+checklist</th>
+<th style="text-align: right;">Δ</th>
+<th style="text-align: right;">宏平均 R4 → +checklist</th>
+<th style="text-align: right;">p50 R4 → +checklist</th>
+<th style="text-align: right;">每千张 R4 → +checklist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kimi K3.2 Flash</strong></td>
+<td style="text-align: right;">91.2%</td>
+<td style="text-align: right;"><strong>92.9%</strong></td>
+<td style="text-align: right;"><strong>+1.7</strong></td>
+<td style="text-align: right;">90.3 → 92.0</td>
+<td style="text-align: right;">1859 → 1906ms</td>
+<td style="text-align: right;">$0.3449 → $0.4502</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;"><strong>88.4%</strong></td>
+<td style="text-align: right;"><strong>+1.0</strong></td>
+<td style="text-align: right;">88.1 → 88.8</td>
+<td style="text-align: right;">2273 → 2321ms</td>
+<td style="text-align: right;">$0.1723 → $0.2314</td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">85.4%</td>
+<td style="text-align: right;">−1.0</td>
+<td style="text-align: right;">86.1 → 85.6</td>
+<td style="text-align: right;">868 → 893ms</td>
+<td style="text-align: right;">$0.1914 → $0.2502</td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;">87.1%</td>
+<td style="text-align: right;">−0.3</td>
+<td style="text-align: right;">86.8 → 87.2</td>
+<td style="text-align: right;">2300 → 2156ms</td>
+<td style="text-align: right;">$0.1600 → $0.2168</td>
+</tr>
+<tr>
+<td><strong>GPT-6 Luna</strong></td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;"><strong>87.4%</strong></td>
+<td style="text-align: right;"><strong>+3.4</strong></td>
+<td style="text-align: right;">83.0 → 86.1</td>
+<td style="text-align: right;">1121 → 1126ms</td>
+<td style="text-align: right;">$0.1374 → $0.1813</td>
+</tr>
+<tr>
+<td><strong>5 模型 pooled</strong></td>
+<td style="text-align: right;"><strong>87.3%</strong>（1283/1470）</td>
+<td style="text-align: right;"><strong>88.2%</strong>（1297/1470）</td>
+<td style="text-align: right;"><strong>+0.95</strong></td>
+<td style="text-align: right;">86.9 → 87.9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">+30–35%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GPT-6 Luna 是最大受益者（+3.4pt）</strong>：对线/发育 67.6→85.3、加载 87.5→100、阵亡 42.9→50、共享选秀 0→25；说明 R4 的 GPT-6 有很多是“提示缺失”而不是“看不见”。</li>
+<li><strong>Kimi 继续第一（92.9%）</strong>：阵亡 57.1→71.4、加载 87.5→100、自动战斗 75→81.2；但共享选秀仍 75、备战/布阵仍 77.8。</li>
+<li><strong>GLM 是唯一明显回退（−1.0pt）</strong>：结算 95.5→77.3、共享选秀 25→0、对线/发育 100→97.1；checklist 对它不划算。</li>
+<li><strong>MiMo 基本持平（−0.3pt）</strong>：备战/布阵 77.8→88.9，但加载 100→75；阵亡仍 0。</li>
+</ul>
+<h3 id="22-状态-pooled">2.2 状态 pooled</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">调用数</th>
+<th style="text-align: right;">R4</th>
+<th style="text-align: right;">+checklist</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">22.9%</td>
+<td style="text-align: right;"><strong>31.4%</strong></td>
+<td style="text-align: right;"><strong>+8.6pt</strong></td>
+</tr>
+<tr>
+<td>加载</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">+2.5pt</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">90.6%</td>
+<td style="text-align: right;">92.9%</td>
+<td style="text-align: right;">+2.4pt</td>
+</tr>
+<tr>
+<td>自动战斗</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">88.8%</td>
+<td style="text-align: right;">91.2%</td>
+<td style="text-align: right;">+2.5pt</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">35.0%</td>
+<td style="text-align: right;">+2.5pt</td>
+</tr>
+<tr>
+<td>选人</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">79.3%</td>
+<td style="text-align: right;">80.7%</td>
+<td style="text-align: right;">+1.3pt</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">+1.1pt</td>
+</tr>
+<tr>
+<td>强化选择</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">99.0%</td>
+<td style="text-align: right;">99.5%</td>
+<td style="text-align: right;">+0.5pt</td>
+</tr>
+<tr>
+<td>大厅 / 准备确认 / 商店 / 团战</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">100 / 99.1 / 100 / 97.5</td>
+<td style="text-align: right;">100 / 99.1 / 100 / 97.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>结算</strong></td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;"><strong>95.5%</strong></td>
+<td style="text-align: right;"><strong>90.9%</strong></td>
+<td style="text-align: right;"><strong>−4.5pt</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结算回归是 checklist 的主要副作用</strong>（7 次 R4 对→R5 错）：qwen <code>lolm_e239</code> 结算→加载；GLM <code>lolm_e237</code>（两轮）、<code>lolm_e238</code>、<code>lolm_e718</code>、<code>wz_f165</code> 结算→选人；GPT-6 <code>lolm_e238</code> 结算→大厅。清单让模型把“结算/英雄展示/名次页”当成选人或加载。<strong>R5.1 必须补一条结算规则</strong>：结算/胜利失败/名次/数据面板/3D 英雄展示 → 结算；不要因出现英雄阵容或缺少 HUD 判选人/加载/大厅。</p>
+<h3 id="23-代价">2.3 代价</h3>
+<ul>
+<li><strong>输入 tokens +27–35%</strong>（Kimi 488→663、Qwen 530→713、GLM 596→791、MiMo 545→747、GPT-6 609→829）；输出 tokens 基本不变（Qwen 14.3→18.8 除外）。</li>
+<li><strong>每千张成本 +30–35%</strong>（见 2.1）；p50 延迟基本不变（+0–50ms）。</li>
+<li>结论：<strong>checklist 是“用钱买准确率”</strong>；对 GPT-6 / Kimi / Qwen 划算，对 GLM / MiMo 不划算；需要按模型/按状态路由，而不是全局加。</li>
+</ul>
+<h2 id="3-roi-裁剪35-帧硬状态子集">3. ROI 裁剪：35 帧硬状态子集</h2>
+<h3 id="31-裁剪定义">3.1 裁剪定义</h3>
+<p>裁剪后统一 resize 到 <strong>512px 宽</strong>（小 UI 被放大）；按状态/端定义（归一化坐标 x1,y1,x2,y2）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>端</th>
+<th>裁剪区域</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阵亡</td>
+<td>LoL</td>
+<td>(0.12, 0.56, 0.88, 1.00)</td>
+<td>底部中央复活倒计时 / HUD</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td>LOLM</td>
+<td>(0.20, 0.00, 0.80, 0.34)</td>
+<td>顶部中央“查看死亡回放 27”</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td>王者</td>
+<td>(0.18, 0.00, 0.82, 0.34)</td>
+<td>顶部复活倒计时 / 计分板表头</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td>JCC / JCCA</td>
+<td>(0.08, 0.06, 0.92, 0.94)</td>
+<td>中央选秀台/圆环</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td>JCC / JCCA</td>
+<td>(0.00, 0.42, 1.00, 1.00)</td>
+<td>棋盘 + 底部商店/经验/刷新</td>
+</tr>
+<tr>
+<td>选人</td>
+<td>LoL / LOLM / 王者</td>
+<td>(0.00, 0.04, 1.00, 0.96)</td>
+<td>英雄卡/候选栏/英雄阵容</td>
+</tr>
+</tbody>
+</table></div>
+<p>35 帧 = 阵亡 7 + 共享选秀 4 + 备战/布阵 9 + 选人 15；完整裁剪清单见 <code>roi_manifest.json</code>，裁剪图见 <code>images_crop/</code>。</p>
+<h3 id="32-结果整体不如全图-checklist">3.2 结果：整体不如全图 + checklist</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>条件（35 帧 × 5 模型 × 2 轮 = 350）</th>
+<th style="text-align: right;">正确</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">对比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4 baseline（全图 + 原 prompt）</td>
+<td style="text-align: right;">217/350</td>
+<td style="text-align: right;">62.0%</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>full + checklist</td>
+<td style="text-align: right;">227/350</td>
+<td style="text-align: right;"><strong>64.9%</strong></td>
+<td style="text-align: right;">+2.9 vs R4</td>
+</tr>
+<tr>
+<td><strong>ROI + checklist</strong></td>
+<td style="text-align: right;">214/350</td>
+<td style="text-align: right;"><strong>61.1%</strong></td>
+<td style="text-align: right;"><strong>−3.7 vs full+checklist；−0.9 vs R4</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>按模型（35 帧子集）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">R4 全图</th>
+<th style="text-align: right;">full+checklist</th>
+<th style="text-align: right;">ROI+checklist</th>
+<th style="text-align: right;">ROI vs full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kimi K3.2 Flash</strong></td>
+<td style="text-align: right;">71.4%</td>
+<td style="text-align: right;">74.3%</td>
+<td style="text-align: right;"><strong>80.0%</strong></td>
+<td style="text-align: right;"><strong>+5.7</strong></td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">58.6%</td>
+<td style="text-align: right;">64.3%</td>
+<td style="text-align: right;">55.7%</td>
+<td style="text-align: right;">−8.6</td>
+</tr>
+<tr>
+<td><strong>GLM-5.3 Flash</strong></td>
+<td style="text-align: right;">68.6%</td>
+<td style="text-align: right;">68.6%</td>
+<td style="text-align: right;"><strong>72.9%</strong></td>
+<td style="text-align: right;"><strong>+4.3</strong></td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">57.1%</td>
+<td style="text-align: right;">60.0%</td>
+<td style="text-align: right;">51.4%</td>
+<td style="text-align: right;">−8.6</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">54.3%</td>
+<td style="text-align: right;">57.1%</td>
+<td style="text-align: right;">45.7%</td>
+<td style="text-align: right;">−11.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>按状态（pooled）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">R4</th>
+<th style="text-align: right;">full+checklist</th>
+<th style="text-align: right;">ROI+checklist</th>
+<th style="text-align: right;">ROI vs full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">22.9%</td>
+<td style="text-align: right;">31.4%</td>
+<td style="text-align: right;">28.6%</td>
+<td style="text-align: right;">−2.9</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">32.5%</td>
+<td style="text-align: right;">35.0%</td>
+<td style="text-align: right;">30.0%</td>
+<td style="text-align: right;">−5.0</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">−1.1</td>
+</tr>
+<tr>
+<td>选人</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">79.3%</td>
+<td style="text-align: right;">80.7%</td>
+<td style="text-align: right;">75.3%</td>
+<td style="text-align: right;">−5.3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-哪些图被-roi-救了-被-roi-害了21-张变化">3.3 哪些图被 ROI 救了 / 被 ROI 害了（21 张变化）</h3>
+<p><strong>ROI 明显救回</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>图</th>
+<th>标注</th>
+<th style="text-align: right;">full 对</th>
+<th style="text-align: right;">ROI 对</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jcc_s28</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">4/10</td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td>+6</td>
+</tr>
+<tr>
+<td><code>lolm_e410</code></td>
+<td>阵亡</td>
+<td style="text-align: right;">3/10</td>
+<td style="text-align: right;"><strong>6/10</strong></td>
+<td>+3</td>
+</tr>
+<tr>
+<td><code>jcc_s41</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">9/10</td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td>+1</td>
+</tr>
+<tr>
+<td><code>jcc_s10</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">9/10</td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td>+1</td>
+</tr>
+<tr>
+<td><code>lolm_e276</code></td>
+<td>选人</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td>+2</td>
+</tr>
+<tr>
+<td><code>lol_dd03</code></td>
+<td>阵亡</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;"><strong>4/10</strong></td>
+<td>+2</td>
+</tr>
+<tr>
+<td><code>jcca_carousel_03</code></td>
+<td>共享选秀</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">2/10</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ROI 明显误伤</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>图</th>
+<th>标注</th>
+<th style="text-align: right;">full 对</th>
+<th style="text-align: right;">ROI 对</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lol_dd02</code></td>
+<td>阵亡</td>
+<td style="text-align: right;">4/10</td>
+<td style="text-align: right;"><strong>0/10</strong></td>
+<td>−4</td>
+</tr>
+<tr>
+<td><code>jcca_prep_03</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">3/10</td>
+<td>−3</td>
+</tr>
+<tr>
+<td><code>jcca_prep_01</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">5/10</td>
+<td>−3</td>
+</tr>
+<tr>
+<td><code>lol_cs04</code></td>
+<td>选人</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">3/10</td>
+<td>−3</td>
+</tr>
+<tr>
+<td><code>lolm_e067</code></td>
+<td>选人</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">6/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>jcca_carousel_01</code></td>
+<td>共享选秀</td>
+<td style="text-align: right;">4/10</td>
+<td style="text-align: right;">2/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>jcc_s14</code></td>
+<td>共享选秀</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">6/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>lolm_e064</code></td>
+<td>选人</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">6/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>lolm_e278</code></td>
+<td>选人</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">8/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>jcca_prep_02</code></td>
+<td>备战/布阵</td>
+<td style="text-align: right;">4/10</td>
+<td style="text-align: right;">2/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>lol_dd04</code></td>
+<td>阵亡</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">4/10</td>
+<td>−2</td>
+</tr>
+<tr>
+<td><code>wz_f129</code></td>
+<td>阵亡</td>
+<td style="text-align: right;">3/10</td>
+<td style="text-align: right;">2/10</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>解读</strong></p>
+<ul>
+<li>ROI 对 <strong>Kimi / GLM</strong> 有效：Kimi 阵亡、备战/布阵、选人都更稳；GLM 备战/布阵明显受益。它们对局部 UI 结构更敏感。</li>
+<li>ROI 对 <strong>Qwen / MiMo / GPT-6</strong> 明显有害：这三者依赖全图上下文（HUD、选人/加载边框、整屏色彩/布局）来判断；裁剪后选人被误判为 <code>loading/ended</code>，阵亡被误判为 <code>laning/teamfight</code>，备战/布阵被误判为 <code>combat/carousel</code>。</li>
+<li>典型失败：<code>lol_dd02</code> 的死亡回放/计分板在顶部，被裁掉；<code>lol_cs04</code> 裁后只剩英雄卡，丢了选人界面框架；<code>jcca_prep_03</code> 裁后棋盘/商店比例改变，被读成自动战斗。</li>
+<li><strong>结论</strong>：ROI v1 的“局部图替换全图”策略不成立；<strong>ROI 应作为全图的补充视图</strong>（全图 + ROI inset / 双图），而不是替代。</li>
+</ul>
+<h2 id="4-建议r51-与生产">4. 建议：R5.1 与生产</h2>
+<ol>
+<li><strong>Prompt checklist</strong>：可进入 A/B 候选；按模型启用：<strong>GPT-6 Luna（+3.4）&gt; Kimi（+1.7）&gt; Qwen（+1.0）</strong>；GLM（−1.0）/ MiMo（−0.3）暂不启用。上线前先补结算规则并复测。</li>
+<li><strong>补结算规则</strong>：结算/胜利失败/名次/数据面板/3D 英雄展示 → 结算；不要因英雄阵容/缺 HUD 判选人/加载/大厅。目标把结算拉回 ≥95.5% 且不伤阵亡。</li>
+<li><strong>ROI v2</strong>：先试 <strong>全图 + ROI 放大 inset</strong>（或两张图：全图 + ROI），ROI 只做阵亡计时器/计分板与备战/布阵商店；不再用局部图替换全图。重点看 Kimi / GLM 的增益能否保留，同时不伤 Qwen/MiMo/GPT-6。</li>
+<li><strong>留出验证</strong>：checklist 是在 R4 错题上设计的，必须在<strong>未参与设计的新帧</strong>上复核；ROI 子集只有 35 帧，需扩样。</li>
+<li><strong>生产</strong>：继续 R4 baseline（Kimi 主选、GLM 低延迟）；ROI v1 不上线；checklist 只作为按模型 A/B 实验，注意 +30–35% 成本。</li>
+<li><strong>成本控制</strong>：checklist 输入 tokens +27–35%，每千张 +30–35%；对 GPT-6/Kimi 的增益是否值得，要按业务单价算；对 GLM/MiMo 不划算。</li>
+</ol>
+<h2 id="5-文件">5. 文件</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REPORT.md</code></td>
+<td>本报告</td>
+</tr>
+<tr>
+<td><code>round5-summary.json</code></td>
+<td>汇总：全量/ROI 子集、每模型/每状态、ROI 案例变化</td>
+</tr>
+<tr>
+<td><code>results_full_checklist.json</code></td>
+<td>1,475 条（含 5 warmup）：147 帧 × 5 模型 × 2 轮</td>
+</tr>
+<tr>
+<td><code>results_roi_checklist.json</code></td>
+<td>355 条（含 5 warmup）：35 帧 × 5 模型 × 2 轮</td>
+</tr>
+<tr>
+<td><code>roi_manifest.json</code> / <code>images_crop/</code></td>
+<td>35 帧 ROI 裁剪清单与裁剪图</td>
+</tr>
+<tr>
+<td><code>manifest.json</code></td>
+<td>147 帧标签（R3 复核版）</td>
+</tr>
+<tr>
+<td><code>r5_eval.py</code> / <code>r5_analyze.py</code> / <code>make_crops.py</code></td>
+<td>评测、分析、裁剪脚本</td>
+</tr>
+<tr>
+<td><code>sheet_roi.jpg</code></td>
+<td>35 张 ROI 裁剪缩略总览</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-局限">6. 局限</h2>
+<ul>
+<li>同一批 147 帧既用于发现 R4 错题，也用于 R5 checklist 验证；<strong>没有留出集</strong>；checklist 有对这批错题过拟合的风险。</li>
+<li>5 个代表模型（Kimi / Qwen / GLM / MiMo / GPT-6）；未覆盖 DS、MiniMax、Hy4、GPT-5.6。</li>
+<li>ROI 子集 35 帧、5 模型、2 轮；ROI 裁剪框是人工按状态/端定义的 v1；不同 crop 可能改变结论。</li>
+<li>本轮只做“checklist 后再 ROI”的序贯比较；没有单独做“ROI + 原始 prompt”，因此无法完全分离“裁剪”与“裁剪×checklist 交互”的效应。</li>
+<li>所有结果仍受 R3 标签口径与 512px 宽脱敏图限制；没有新标签审计。</li>
+<li>延迟为并发负载下墙钟值，不是单路基线；成本为列表价估算。</li>
+</ul></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round5-roi-prompt-2026-12-25/REPORT.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

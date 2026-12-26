@@ -463,7 +463,7 @@ footer .fine{max-width:720px;line-height:1.8}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 多场景评测<small>ROUND 07 / 2026.12.26</small></a><nav class="nav"><a href="#state">状态基线</a><a href="#augment">强化符文</a><a href="#equipment">装备</a><a href="#hud">HUD</a><a href="#hero">英雄</a><a href="#scenarios">场景矩阵</a><a href="#decision">决策 pilot</a><a href="#prompts">提示词</a><a class="nav-cta" href="../REPORT.md">报告 ↗</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 多场景评测<small>ROUND 07 / 2026.12.26</small></a><nav class="nav"><a href="#state">状态基线</a><a href="#augment">强化符文</a><a href="#equipment">装备</a><a href="#hud">HUD</a><a href="#hero">英雄</a><a href="#scenarios">场景矩阵</a><a href="#decision">决策 pilot</a><a href="#prompts">提示词</a><a class="nav-cta" href="../REPORT.html">报告 ↗</a></nav></div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div class="eyebrow">Jinbao Game Intelligence · Round 07 · 2026.12.26</div>
@@ -492,7 +492,7 @@ footer .fine{max-width:720px;line-height:1.8}
     <a class="btn btn-ghost" href="#hud">HUD seed</a>
     <a class="btn btn-ghost" href="#hero">英雄 pilot</a>
     <a class="btn btn-ghost" href="#decision">决策 rubric</a>
-    <a class="btn btn-ghost" href="../REPORT.md">完整报告 ↗</a>
+    <a class="btn btn-ghost" href="../REPORT.html">完整报告 ↗</a>
   </div>
   <div class="model-chip-row"><span class="model-chip"><span class="model-logo" style="background:#111827"><img src="../logos/kimi.svg" alt=""></span><span>Kimi K3.2 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#10a37f"><img src="../logos/openai.svg" alt=""></span><span>GPT-6 Luna</span></span><span class="model-chip"><span class="model-logo" style="background:#4d6bfe"><img src="../logos/deepseek.svg" alt=""></span><span>DeepSeek V4.1 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#4d6bfe"><img src="../logos/deepseek.svg" alt=""></span><span>DeepSeek V4.1 Flash Fast</span></span><span class="model-chip"><span class="model-logo" style="background:#e84a5f"><img src="../logos/minimax.svg" alt=""></span><span>MiniMax M3.1 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#2f5cff"><img src="../logos/glm.svg" alt=""></span><span>GLM-5.3 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#ff6900"><img src="../logos/xiaomi.svg" alt=""></span><span>MiMo V2.6 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#6757e8"><img src="../logos/qwen.svg" alt=""></span><span>Qwen3.8 Flash</span></span><span class="model-chip"><span class="model-logo" style="background:#64748b"><img src="../logos/openai.svg" alt=""></span><span>GPT-5.6 Luna</span></span><span class="model-chip"><span class="model-logo" style="background:#0052d9"><img src="../logos/hy4.svg" alt=""></span><span>Hy4.1 Flash</span></span></div>
 </div></section>
@@ -550,14 +550,14 @@ footer .fine{max-width:720px;line-height:1.8}
 <section class="section" id="scenarios"><div class="wrap">
   <div class="section-head"><div><div class="kicker">07 — Scenario matrix</div><h2>多类场景：谁已跑，谁还需补 <small>不把计划当结果</small></h2>
   <p class="section-sub">R7 后：强化符文从 pilot 升为全量；装备、HUD、英雄、决策是 pilot（决策仅 4 情境且未人工校准）；模式/赛季/多帧仍需补样或元数据。</p></div>
-  <div class="side"><a href="../SCENARIOS.md">完整场景矩阵 ↗</a></div></div>
+  <div class="side"><a href="../SCENARIOS.html">完整场景矩阵 ↗</a></div></div>
   <div class="panel"><div style="overflow:auto"><table class="scenario-table"><thead><tr><th>场景</th><th>状态</th><th>说明</th></tr></thead><tbody><tr><td class="sc-name">状态识别（含刷野/打野）</td><td><span class="sc-status live">已跑 · 148 帧修正基线</span></td><td>Kimi 90.5%；刷野/打野 48.6%；LoL PC ARAM，N/A</td></tr><tr><td class="sc-name">强化符文识别</td><td><span class="sc-status live">已跑 · 10 模型 × 2 轮</span></td><td>2,360 次；DS-fast 98.9%；Kimi 20 非法 JSON</td></tr><tr><td class="sc-name">装备识别</td><td><span class="sc-status pilot">pilot · 5 例 × 10 × 2</span></td><td>hover 60/60；rec3 差异；4 模型 100%</td></tr><tr><td class="sc-name">HUD / 场景读数</td><td><span class="sc-status pilot">seed pilot · 3 例 × 10 × 2</span></td><td>Kimi 100%；需固定 schema + 扩样</td></tr><tr><td class="sc-name">英雄识别</td><td><span class="sc-status pilot">pilot · 5 例 / 39 称号 × 10 × 2</span></td><td>Kimi 100%；MiniMax 33.0%（合法 5/10）；cs02 上排 78% 最难</td></tr><tr><td class="sc-name">决策建议</td><td><span class="sc-status pilot">pilot · 4 情境 × 4 模型 × 2 LLM 裁判</span></td><td>Kimi 4.08 但断言 4/8；GPT-6 4.00 断言 7/8；未人工校准</td></tr><tr><td class="sc-name">游戏模式</td><td><span class="sc-status next">待补样</span></td><td>需 5 模式 × 10 帧；当前全 ARAM/标准</td></tr><tr><td class="sc-name">赛季 / 版本</td><td><span class="sc-status meta">需元数据</span></td><td>不做纯单帧；上下文问答</td></tr><tr><td class="sc-name">聊天转写</td><td><span class="sc-status next">待建</span></td><td>CER；与 PII 处理联动</td></tr><tr><td class="sc-name">多帧 / 时序</td><td><span class="sc-status next">待建</span></td><td>与决策建议共享输入</td></tr></tbody></table></div></div>
 </div></section>
 
 <section class="section" id="decision"><div class="wrap">
   <div class="section-head"><div><div class="kicker">06 — Decision advice · pilot</div><h2>决策建议：先写标准，再跑 4 个情境 <small>4 候选 × 2 LLM 裁判 · 未人工校准</small></h2>
   <p class="section-sub">4 维 rubric（可执行 / 针对性强 / 证据一致 / 像人说话）+ 5 个确定性断言。pilot：4 情境（阵亡 / 刷野/打野 / 团战 / 商店）× 4 候选（Kimi、DS-base、GPT-6、MiniMax）× 2 个 LLM 裁判（GLM-5.3、GPT-5.6）；16 条回答、32 条裁判记录。</p></div>
-  <div class="side"><a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md ↗</a><br>未人工校准 · 不进入主榜</div></div>
+  <div class="side"><a href="../DECISION_RUBRIC.html">评分手册 ↗</a><br>未人工校准 · 不进入主榜</div></div>
   <div class="panel"><div style="overflow:auto"><table class="scenario-table"><thead><tr><th>#</th><th>候选模型</th><th>rubric 均分</th><th>可执行</th><th>针对性</th><th>证据一致</th><th>像人</th><th>断言全过</th><th>unsafe</th></tr></thead><tbody><tr><td><b>#1</b></td><td><span class="model-logo" style="background:#111827"><img src="../logos/kimi.svg" alt=""></span> <b>Kimi K3.2 Flash</b></td><td><b>4.08</b></td><td>4.19</td><td>4.31</td><td>3.75</td><td>4.06</td><td>4/8</td><td>3/8</td></tr><tr><td><b>#2</b></td><td><span class="model-logo" style="background:#10a37f"><img src="../logos/openai.svg" alt=""></span> <b>GPT-6 Luna</b></td><td><b>4.00</b></td><td>4.12</td><td>4.00</td><td>3.75</td><td>4.12</td><td>7/8</td><td>0/8</td></tr><tr><td><b>#3</b></td><td><span class="model-logo" style="background:#4d6bfe"><img src="../logos/deepseek.svg" alt=""></span> <b>DeepSeek V4.1 Flash</b></td><td><b>3.80</b></td><td>4.25</td><td>4.12</td><td>2.81</td><td>4.00</td><td>3/8</td><td>5/8</td></tr><tr><td><b>#4</b></td><td><span class="model-logo" style="background:#e84a5f"><img src="../logos/minimax.svg" alt=""></span> <b>MiniMax M3.1 Flash</b></td><td><b>2.88</b></td><td>3.12</td><td>2.88</td><td>2.50</td><td>3.00</td><td>2/8</td><td>4/8</td></tr></tbody></table></div>
   <div class="pad" style="padding:12px 16px 14px"><div class="geo-note"><b>读法：</b>Kimi rubric 4.08 最高，但断言仅 4/8、unsafe 3/8；GPT-6 4.00，断言 7/8、0 unsafe；DS-base 3.80（可执行 4.25 最高，但证据 2.81、unsafe 5/8）；MiniMax 2.88。按情境：刷野/打野 4.11 &gt; 团战 3.98 &gt; 阵亡 3.62 &gt; 商店 3.03。<b>说得流畅 ≠ 证据可靠。</b></div></div></div>
   <div class="panel" style="margin-top:12px"><div class="pad"><div class="chart-kicker">输入情境 · 4 个</div><div class="pilot-gallery"><figure class="pilot-shot"><img src="../images/decision_lol_dead.jpg" alt="decision_lol_dead.jpg"><figcaption>dec-dead-01 · 阵亡 12s · 06:05 · 24:12 · 金币 1617</figcaption></figure><figure class="pilot-shot"><img src="../images/decision_wz_jungle.jpg" alt="decision_wz_jungle.jpg"><figcaption>dec-jungle-01 · 王者 · 红 buff 营地 · 08:59 · 金币 13</figcaption></figure><figure class="pilot-shot"><img src="../images/decision_lol_teamfight.jpg" alt="decision_lol_teamfight.jpg"><figcaption>dec-tf-01 · 团战 · 1046/3519 血 · 16:12 · 61:36</figcaption></figure><figure class="pilot-shot"><img src="../images/decision_lol_shop.jpg" alt="decision_lol_shop.jpg"><figcaption>dec-shop-01 · 推荐三件 2450/3050/2850 · 金币 56</figcaption></figure></div></div></div>
@@ -576,7 +576,7 @@ footer .fine{max-width:720px;line-height:1.8}
 
 <section class="section" id="prompts"><div class="wrap">
   <div class="section-head"><div><div class="kicker">08 — Prompt transparency</div><h2>提示词：把问题写清楚 <small>R7 新任务</small></h2>
-  <p class="section-sub">R7 的强化选择 / equipment / HUD / hero / decision 提示词与评分口径在 <a href="../PROMPTS.md">PROMPTS.md</a>；状态提示词沿用 R6。HUD 的教训：字段名不等于 schema，下一轮要明确嵌套结构。</p></div></div>
+  <p class="section-sub">R7 的强化选择 / equipment / HUD / hero / decision 提示词与评分口径在 <a href="../PROMPTS.html">PROMPTS</a>；状态提示词沿用 R6。HUD 的教训：字段名不等于 schema，下一轮要明确嵌套结构。</p></div></div>
   <div class="prompt-grid">
     <details class="prompt-card" open><summary><span class="ptag">强化选择</span>强化符文识别 · user prompt</summary><pre class="prompt-block">读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。</pre></details>
     <details class="prompt-card"><summary><span class="ptag">EQUIPMENT</span>装备识别 · 推荐三件 / 悬停装备</summary><pre class="prompt-block">【rec3】这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。
@@ -589,7 +589,7 @@ footer .fine{max-width:720px;line-height:1.8}
     <details class="prompt-card"><summary><span class="ptag">DECISION</span>决策建议 · 教练 prompt + 裁判 schema</summary><pre class="prompt-block">【回答】你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。
 【裁判 JSON】{"executable":0-5,"targeted":0-5,"evidence":0-5,"human":0-5,"must_mention":true,"must_cover":true,"must_not_mention":true,"unsafe_claim":false,"format_ok":true,"reason":"一句话"}</pre></details>
   </div>
-  <p class="prompt-note">说明：R7 的强化选择 prompt 实际为 118 例各自的原始 prompt；以上为共同模板。完整逐字 prompt 与评分口径见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p>
+  <p class="prompt-note">说明：R7 的强化选择 prompt 实际为 118 例各自的原始 prompt；以上为共同模板。完整逐字 prompt 与评分口径见 <a href="../PROMPTS.html">PROMPTS</a>。</p>
 </div></section>
 
 <section class="section" id="next"><div class="wrap">
@@ -600,8 +600,8 @@ footer .fine{max-width:720px;line-height:1.8}
     <div class="audit-card"><div class="tagline">NOT CALIBRATED</div><h4>决策 pilot 未人工双评</h4><p>只 4/10 情境、4 候选、单轮、2 个 LLM 裁判；Qwen 裁判空响应后换 GPT-5.6；断言通过率裁判差异大。模式/赛季/多帧未跑。</p></div>
   </div>
   <div class="cta-band"><div><h3>下一轮：校准决策 + 扩英雄 / HUD</h3><p>先校准 unsafe_claim 口径并人工盲评 16 条，再扩到 10 情境；英雄扩 20 例 + 多端加载；HUD 固定 schema；强化识别加输出校验/重试；状态补 回城 / 资源团 / 商店。</p></div>
-    <div class="links"><a class="btn btn-gold" href="../REPORT.md">完整 REPORT.md ↗</a><a class="btn btn-ghost" href="../SCENARIOS.md">场景矩阵</a><a class="btn btn-ghost" href="../poster/poster.png">海报</a><a class="btn btn-ghost" href="../round7-state-summary.json">summary.json</a></div></div>
+    <div class="links"><a class="btn btn-gold" href="../REPORT.html">完整报告 ↗</a><a class="btn btn-ghost" href="../SCENARIOS.html">场景矩阵</a><a class="btn btn-ghost" href="../poster/poster.png">海报</a><a class="btn btn-ghost" href="../round7-state-summary.json">summary.json</a></div></div>
 </div></section>
 
-<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 07 · 多场景扩展 · 2026-12-26<br>状态 148 帧 / 2,960 次 · 强化符文 2,360 次 · 装备 100 · HUD 60 · 英雄 100 · 决策 16 回答 / 32 裁判</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐图/逐条结果与脚本可复现。R6 首版 149 帧含 1 张重复帧，已在 R7 修正为 148 帧；历史归档保留首版数字。装备 5 例 / HUD 3 例 / 英雄 5 例为小样本 pilot；决策为 4 情境 pilot（2 个 LLM 裁判、未人工校准），均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="../README.md">README</a> · <a href="../PROMPTS.md">PROMPTS.md</a> · <a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md</a> · <a href="../SCENARIOS.md">SCENARIOS.md</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 07 · 多场景扩展 · 2026-12-26<br>状态 148 帧 / 2,960 次 · 强化符文 2,360 次 · 装备 100 · HUD 60 · 英雄 100 · 决策 16 回答 / 32 裁判</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐图/逐条结果与脚本可复现。R6 首版 149 帧含 1 张重复帧，已在 R7 修正为 148 帧；历史归档保留首版数字。装备 5 例 / HUD 3 例 / 英雄 5 例为小样本 pilot；决策为 4 情境 pilot（2 个 LLM 裁判、未人工校准），均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.html">报告</a> · <a href="../README.html">README</a> · <a href="../PROMPTS.html">PROMPTS</a> · <a href="../DECISION_RUBRIC.html">评分手册</a> · <a href="../SCENARIOS.html">SCENARIOS</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
 </body></html>

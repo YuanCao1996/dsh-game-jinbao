@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏理解能力评估 · 模型网关 全部 Flash 模型 + GPT-Luna（Round 4） · 金宝游戏理解评测</title>
+<meta name="description" content="游戏理解能力评估 · 模型网关 全部 Flash 模型 + GPT-Luna（Round 4）
+
+📖 在线排版阅读：打开 HTML 报告 · PDF。本 Markdown 源文件保留给 GitHub 与复现；直接打开 .md 会显示源码，报告按钮已改为 HTML 阅读页。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 4</span><span class="round-label">Flash + Luna 首轮</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="active" href="REPORT.html">完整报告</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round4-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK REPORT</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 4 · Flash + Luna 首轮</div>
+  <div class="meta-row">
+    <span>Round 4 · Flash + Luna 首轮</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round4-flash-luna-2026-12-25/REPORT.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round4-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-先看结论">0. 先看结论</a></li><li><a href="#1-数据集协议与可复现性">1. 数据集、协议与可复现性</a></li><li><a href="#2-状态-模型两轮合并按调用次数">2. 状态 × 模型（两轮合并，按调用次数）</a></li><li><a href="#3-按端与按端选型">3. 按端与按端选型</a></li><li><a href="#4-gpt-luna-专题为什么不是更强">4. GPT-Luna 专题：为什么不是“更强”</a></li><li><a href="#5-各模型画像与推荐">5. 各模型画像与推荐</a></li><li><a href="#6-难样本与典型错法">6. 难样本与典型错法</a></li><li><a href="#7-置信度稳定性速度与成本">7. 置信度、稳定性、速度与成本</a></li><li><a href="#8-对产品的建议">8. 对产品的建议</a></li><li><a href="#9-交付物与复现">9. 交付物与复现</a></li><li><a href="#10-局限必读">10. 局限（必读）</a></li></ol></details>
+  <div class="report-body"><h1 id="游戏理解能力评估-模型网关-全部-flash-模型-gpt-lunaround-4">游戏理解能力评估 · 模型网关 全部 Flash 模型 + GPT-Luna（Round 4）</h1>
+<blockquote>
+<p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/REPORT.html">打开 HTML 报告</a> · <a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/Round4-Report.pdf">PDF</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
+</blockquote>
+<p>2026-12-25 21:31–21:58 CST。<strong>沿用 Round-3 的四游戏五端细粒度画面状态理解评测系统</strong>：147 帧、5 个端、13 种状态、2 轮、每模型 294 次计分调用。本轮把模型从 4 个扩到 <strong>10 个</strong>：模型网关 当前目录里的全部 8 个 flash 模型 + GPT-Luna 两个型号（<code>gpt-6-luna</code>、<code>gpt-5.6-luna</code>）。</p>
+<p>前一轮报告：（R3，147 帧、4 个 chat 模型 + Gemini decision；本轮 R3 参考摘要见 <code>raw/r3-reference-summary.json</code>）。</p>
+<blockquote>
+<p>本文的“游戏理解”指<strong>画面状态理解</strong>：仅凭一张脱敏游戏截图判断当前最主要、可交互或可感知的游戏状态（大厅 / 准备确认 / 选人 / 加载 / 对线/发育 / 团战 / 商店 / 阵亡 / 强化选择 / 共享选秀 / 备战/布阵 / 自动战斗 / 结算）。它与 Round-3 的 147 帧、标签、prompt、评分口径完全一致；不包含策略建议、英雄/强化识别、HUD 读数等其它任务。若要把“理解”扩到策略建议/主观 rubric，建议另开一轮，不要用本轮状态准确率替代。</p>
+</blockquote>
+<h2 id="0-先看结论">0. 先看结论</h2>
+<ul>
+<li><strong>第一不是 GPT-Luna，而是 Kimi K3.2 Flash</strong>：<strong>91.2%</strong>（268/294）、五端宏平均 <strong>90.3%</strong>；比上一轮第一 Qwen3.8 Flash（87.4%）高 <strong>3.8pt</strong>。LOLM <strong>100%</strong>、王者 <strong>96.7%</strong> 都显著领先，但 LoL 仅 79.4%、JCC 88.1%。</li>
+<li><strong>GPT-Luna 没有展示出“通用游戏理解”优势</strong>：<code>gpt-6-luna</code> 84.0%（总榜第 5、宏平均第 7），<code>gpt-5.6-luna</code> 78.2%（第 9）；8 个 flash 模型平均 84.0%，两个 Luna 平均 81.1%。GPT-6 仅在加载（87.5%）、团战（100%）、阵亡（42.9%）相对稳，但对线/发育（67.7%）、备战/布阵（55.6%）、共享选秀（0%）明显拖后腿。</li>
+<li><strong>最佳“速度-成本-质量”平衡是 GLM-5.3 Flash</strong>：86.4%、宏平均 86.1%；p50 <strong>868ms</strong>、p90 1446ms、p95 <strong>1616ms</strong>（准确率 ≥86% 的第一梯队里最快），每千张 <strong>$0.1914</strong>；选人 100%、对线/发育 100%，但阵亡 0%、共享选秀 25%、自动战斗 75%。</li>
+<li><strong>MiMo-V2.6 Flash 是质量型 runner-up</strong>：87.4% 与 Qwen3.8 并列第二；LOLM 97.6%、JCC 95.2%、加载 100%、自动战斗 100%；但阵亡 0%、共享选秀 25%，p50 2300ms、p90 3199ms、p95 3709ms。</li>
+<li><strong>Qwen3.8 Flash 在 Go 上保持 R3 水平</strong>：87.4%、宏平均 88.1%（与 R3 DashScope 的 87.4%/88.1% 基本一致）；自动战斗 100%、JCC 95.2%；但阵亡 14.3%、共享选秀 37.5%；Go 侧 p50 2273ms、每千张 $0.1723（R3 DashScope 为 778ms / $0.1308）。</li>
+<li><strong>DeepSeek 两档不再是第一梯队</strong>：DS-base 83.3%、DS-fast 83.7%（R3 为 86.4% / 84.0%）；DS-fast 仍最快（p50 735ms）但最贵（$0.3859/千张），自动战斗仅 56.2%、共享选秀 0%。</li>
+<li><strong>三个老硬伤依旧成立</strong>：阵亡、共享选秀、备战/布阵/自动战斗边界；本轮仅 Kimi 在阵亡 &gt;50%（57.1%）、共享选秀 75%；多数模型共享选秀 0–37.5%。<strong>不能靠任何单模型裸判阵亡/共享选秀。</strong></li>
+<li><strong>置信度仍不能直接当放行条件</strong>：GPT-5.6 有 61 次 ≥0.9 的错答（ECE 0.193），Hy4 有 69 次（ECE 0.225）；GLM 校准最好（ECE 0.030，仅 8 次高置信错误），Kimi 次之（ECE 0.048）。</li>
+<li><strong>全量 2940 次计分调用无 HTTP 错误、无无效 JSON、无空内容</strong>；14 次调用经重试后成功（DS-base 9 次、MiniMax 5 次），最终全部有效。</li>
+</ul>
+<h3 id="总榜按总准确率2-轮合并">总榜（按总准确率；2 轮合并）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>模型</th>
+<th>类型</th>
+<th style="text-align: right;">准确率（/294）</th>
+<th style="text-align: right;">五端宏平均*</th>
+<th style="text-align: right;">LoL 34</th>
+<th style="text-align: right;">LOLM 42</th>
+<th style="text-align: right;">王者 30</th>
+<th style="text-align: right;">JCC PC 21</th>
+<th style="text-align: right;">JCC App 20</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p90</th>
+<th style="text-align: right;">p95</th>
+<th style="text-align: right;">每千张**</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>kimi-k3.2-flash</strong></td>
+<td>Flash</td>
+<td style="text-align: right;"><strong>91.2%</strong>（268）</td>
+<td style="text-align: right;"><strong>90.3%</strong></td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>96.7%</strong></td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;"><strong>87.5%</strong></td>
+<td style="text-align: right;">1859ms</td>
+<td style="text-align: right;">2674ms</td>
+<td style="text-align: right;">2864ms</td>
+<td style="text-align: right;">$0.3449</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>qwen3.8-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">87.4%（257）</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">83.8%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">2273ms</td>
+<td style="text-align: right;">3017ms</td>
+<td style="text-align: right;">3497ms</td>
+<td style="text-align: right;">$0.1723</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>mimo-v2.6-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">87.4%（257）</td>
+<td style="text-align: right;">86.8%</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">97.6%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">2300ms</td>
+<td style="text-align: right;">3199ms</td>
+<td style="text-align: right;">3709ms</td>
+<td style="text-align: right;">$0.1600</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>glm-5.3-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">86.4%（254）</td>
+<td style="text-align: right;">86.1%</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">90.5%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;"><strong>868ms</strong></td>
+<td style="text-align: right;">1446ms</td>
+<td style="text-align: right;"><strong>1616ms</strong></td>
+<td style="text-align: right;">$0.1914</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>gpt-6-luna</td>
+<td>GPT-Luna</td>
+<td style="text-align: right;">84.0%（247）</td>
+<td style="text-align: right;">83.0%</td>
+<td style="text-align: right;">76.5%</td>
+<td style="text-align: right;">90.5%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">72.5%</td>
+<td style="text-align: right;">1121ms</td>
+<td style="text-align: right;">1464ms</td>
+<td style="text-align: right;">1672ms</td>
+<td style="text-align: right;">$0.1374</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>deepseek-v4.1-flash-fast</td>
+<td>Flash</td>
+<td style="text-align: right;">83.7%（246）</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">735ms</td>
+<td style="text-align: right;">936ms</td>
+<td style="text-align: right;">1062ms</td>
+<td style="text-align: right;">$0.3859</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>deepseek-v4.1-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">83.3%（245）</td>
+<td style="text-align: right;">83.1%</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">1309ms</td>
+<td style="text-align: right;">1554ms</td>
+<td style="text-align: right;">1678ms</td>
+<td style="text-align: right;">$0.1930</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>minimax-m3.1-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">79.6%（234）</td>
+<td style="text-align: right;">79.0%</td>
+<td style="text-align: right;">73.5%</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">70.0%</td>
+<td style="text-align: right;">2571ms</td>
+<td style="text-align: right;">4376ms</td>
+<td style="text-align: right;">5706ms</td>
+<td style="text-align: right;">$0.3350</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>gpt-5.6-luna</td>
+<td>GPT-Luna</td>
+<td style="text-align: right;">78.2%（230）</td>
+<td style="text-align: right;">77.5%</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">70.0%</td>
+<td style="text-align: right;">1163ms</td>
+<td style="text-align: right;">1442ms</td>
+<td style="text-align: right;">1623ms</td>
+<td style="text-align: right;">$0.2808</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>hy4-flash</td>
+<td>Flash</td>
+<td style="text-align: right;">73.1%（215）</td>
+<td style="text-align: right;">73.7%</td>
+<td style="text-align: right;"><strong>85.3%</strong></td>
+<td style="text-align: right;">66.7%</td>
+<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">70.0%</td>
+<td style="text-align: right;">2450ms</td>
+<td style="text-align: right;">3531ms</td>
+<td style="text-align: right;">3982ms</td>
+<td style="text-align: right;"><strong>$0.0849</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>* 五端等权宏平均（LoL / LOLM / 王者 / JCC PC / JCC App 各自准确率再平均）。<br />
+*<em> 每千张 = 2 轮 × 2 次调用；按 模型网关 2026-12-25 列表价与 token 用量估算；DeepSeek 工作日高峰倍率在当前时段（21:30 CST）不适用。<br />
+每模型 294 次计分调用 + 1 次预热（不计分）；p50/p90/p95 是 10 个模型并发、模型内串行负载下的墙钟值，不是单路基线。</em><em>p50</em><em>=中位数（一半调用快于它）；</em><em>p90</em><em>=90% 调用快于它；</em><em>p95</em>*=95% 调用快于它。</p>
+<p><strong>按宏平均排名</strong>：Kimi 90.3 &gt; Qwen3.8 88.1 &gt; MiMo 86.8 &gt; GLM 86.1 &gt; DS-fast 83.3 &gt; DS-base 83.1 &gt; GPT-6 83.0 &gt; MiniMax 79.0 &gt; GPT-5.6 77.5 &gt; Hy4 73.7。<br />
+<strong>按端第一</strong>：LoL → Hy4 85.3%；LOLM → Kimi 100%；王者 → Kimi 96.7%；JCC PC → MiMo / Qwen 95.2%；JCC App → Kimi 87.5%。</p>
+<hr />
+<h2 id="1-数据集协议与可复现性">1. 数据集、协议与可复现性</h2>
+<ul>
+<li><strong>数据</strong>：Round-3 的 147 帧、5 端：LoL 34 / LOLM 42 / 王者 30 / JCC PC 21 / JCC App 20；13 种状态：大厅 12、准备确认 11、选人 15、加载 8、对线/发育 17、团战 20、商店 5、阵亡 7、强化选择 20、共享选秀 4、备战/布阵 9、自动战斗 8、结算 11。</li>
+<li><strong>标签</strong>：直接沿用 Round-3 <strong>2026-12-21 人工复核后的最终标签</strong>（已修正 <code>lolm_e410</code>、<code>wz_f130</code>、<code>jcc_s10/s28/s41</code>）。本轮没有重新做标签审计；边界帧的旧争议仍在（见 §6）。</li>
+<li><strong>prompt</strong>：完全沿用 Round-3 的 MOBA / JCC / JCCA 三套 prompt + system prompt，标签定义、优先级、隐私说明均未改。512px 宽脱敏 JPEG（实际 55 张 512×288、92 张 512×230）；单图；temperature=0（Kimi 例外，见 §7）；<code>max_tokens=512</code>（R3 为 120，见 §7 的协议差异）。</li>
+<li><strong>执行</strong>：10 个模型并发、模型内串行；每模型先 1 次 warmup（不计分），再 2 轮 ×147 帧；shuffle 种子与 R3 相同（<code>7000 + pass</code>）。总记录 2950 = 2940 计分 + 10 warmup。</li>
+<li><strong>评分</strong>：预测 JSON 的 <code>state</code> 与标签精确匹配；允许 Round-3 的别名归一化；不按 confidence 加权。无部分分（状态是单标签）。</li>
+<li><strong>结果</strong>：2940/2940 计分调用 HTTP 200、合法 JSON、非空内容；无 <code>finish_reason=length</code>。14 次调用经重试后成功（DS-base 9 次、MiniMax 5 次），最终全部有效。</li>
+<li><strong>与 R3 的差异（重要）</strong>：
+  1. R4 全部走 模型网关；Qwen3.8 由 R3 的 DashScope 改为 Go；<code>qwen3.7-flash</code> 在 Go 不存在，本轮未跑（R3 参考值 85.7%）。
+  2. R4 <code>max_tokens=512</code>（R3=120），以容纳可能产生 reasoning 的模型；prompt/标签/图片未变。
+  3. Kimi 只能用 <code>temperature=0.6</code>（Go 拒绝 0），其它模型 0；Kimi 结果有随机性，但两轮一致 142/147。
+  4. 推理开关按模型能力分别设置（§7）；不是所有模型都完全关闭了推理。
+  5. R4 没有 Gemini decision 对照（R3 为 choice 单题，83.0%）。
+  因此 <strong>R3 表仅作历史参照</strong>，同模型 R4 与 R3 的差值不能直接当作模型退化。</li>
+</ul>
+<hr />
+<h2 id="2-状态-模型两轮合并按调用次数">2. 状态 × 模型（两轮合并，按调用次数）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态（图/调用）</th>
+<th style="text-align: right;">Kimi</th>
+<th style="text-align: right;">Qwen3.8</th>
+<th style="text-align: right;">MiMo</th>
+<th style="text-align: right;">GLM</th>
+<th style="text-align: right;">GPT-6 Luna</th>
+<th style="text-align: right;">DS-fast</th>
+<th style="text-align: right;">DS-base</th>
+<th style="text-align: right;">MiniMax</th>
+<th style="text-align: right;">GPT-5.6 Luna</th>
+<th style="text-align: right;">Hy4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大厅 12/24</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>准备确认 11/22</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>选人 15/30</td>
+<td style="text-align: right;">73.3%</td>
+<td style="text-align: right;">70.0%</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">73.3%</td>
+<td style="text-align: right;">60.0%</td>
+<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">26.7%</td>
+</tr>
+<tr>
+<td>加载 8/16</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">62.5%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">62.5%</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">68.8%</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">62.5%</td>
+</tr>
+<tr>
+<td>对线/发育 17/34</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">85.3%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">67.7%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">82.3%</td>
+<td style="text-align: right;">64.7%</td>
+<td style="text-align: right;">82.3%</td>
+</tr>
+<tr>
+<td>团战 20/40</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">92.5%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+</tr>
+<tr>
+<td>商店 5/10</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>阵亡 7/14</td>
+<td style="text-align: right;"><strong>57.1%</strong></td>
+<td style="text-align: right;">14.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">42.9%</td>
+<td style="text-align: right;">50.0%</td>
+<td style="text-align: right;">42.9%</td>
+<td style="text-align: right;">7.1%</td>
+<td style="text-align: right;">35.7%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>强化选择 20/40</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">95.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>共享选秀 4/8</td>
+<td style="text-align: right;"><strong>75.0%</strong></td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">25.0%</td>
+<td style="text-align: right;">25.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>备战/布阵 9/18</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">88.9%</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;"><strong>94.4%</strong></td>
+<td style="text-align: right;">88.9%</td>
+<td style="text-align: right;">61.1%</td>
+<td style="text-align: right;">27.8%</td>
+<td style="text-align: right;">38.9%</td>
+</tr>
+<tr>
+<td>自动战斗 8/16</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">93.8%</td>
+<td style="text-align: right;">56.2%</td>
+<td style="text-align: right;">62.5%</td>
+<td style="text-align: right;">93.8%</td>
+<td style="text-align: right;">93.8%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+</tr>
+<tr>
+<td>结算 11/22</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">63.6%</td>
+<td style="text-align: right;">81.8%</td>
+<td style="text-align: right;">45.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读表要点</strong></p>
+<ul>
+<li><strong>稳定区</strong>：大厅 / 准备确认 / 商店 / 强化选择基本全对；团战多数 ≥92.5%（除 DS 两档与 GLM）。</li>
+<li><strong>阵亡仍是头号硬伤</strong>：Kimi 57.1%（8/14）最好；DS-fast 50%、GPT-6/DS-base 42.9%、GPT-5.6 35.7%；Qwen 仅 14.3%，GLM/MiMo/Hy4 为 0%。14 次调用只有 7 张图，<strong>单帧波动大</strong>，不要用这一项做稳定排名。</li>
+<li><strong>共享选秀只有 Kimi 明显可用（75%）</strong>；Qwen 37.5%、MiMo/GLM 25%、MiniMax 12.5%，其余全 0%。4 帧样本小，但“圆形选秀台被看成自动战斗/备战/布阵”是跨模型一致错误。</li>
+<li><strong>备战/布阵/自动战斗边界分裂</strong>：DS-fast 94.4% 最好；GPT-6 55.6%、GPT-5.6 27.8%、Hy4 38.9%——它们把备战误判成自动战斗。反过来，Qwen/MiMo/Hy4 的自动战斗 100%，但 Kimi/GLM/DS 只有 56–75%。</li>
+<li><strong>LOL 的选人</strong> 是 Kimi 失分重灾区（73.3%），GLM 是唯一 100%；LOLM 全部 42 帧 Kimi 84/84 全对（含 ARAM 选人），Qwen LOLM 为 83.3%。</li>
+<li><strong>加载</strong>：MiMo 100% 最好；Qwen/GLM/DS-base 50–62.5%；Kimi/GPT 两档 87.5%。</li>
+</ul>
+<hr />
+<h2 id="3-按端与按端选型">3. 按端与按端选型</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>端</th>
+<th>第一</th>
+<th>第二</th>
+<th>第三</th>
+<th>观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoL 34 帧</td>
+<td><strong>Hy4 85.3%</strong></td>
+<td>Qwen3.8 83.8%</td>
+<td>Kimi / GLM 79.4%</td>
+<td>Hy4 是 LoL 专精但其它端崩；GPT-6 76.5%、GPT-5.6 79.4%</td>
+</tr>
+<tr>
+<td>LOLM 42 帧</td>
+<td><strong>Kimi 100%</strong></td>
+<td>MiMo 97.6%</td>
+<td>GLM / GPT-6 90.5%</td>
+<td>Kimi 84/84 全对；Qwen/DS 仅 83.3%</td>
+</tr>
+<tr>
+<td>王者 30 帧</td>
+<td><strong>Kimi 96.7%</strong></td>
+<td>Qwen / DS 两档 93.3%</td>
+<td>GLM / GPT-6 90.0%</td>
+<td>Hy4 63.3% 明显不适配</td>
+</tr>
+<tr>
+<td>JCC PC 21 帧</td>
+<td><strong>MiMo / Qwen 95.2%</strong></td>
+<td>Kimi 88.1%</td>
+<td>GLM / GPT-6 85.7%</td>
+<td>DS 两档 78.6%；DS-fast 自动战斗弱</td>
+</tr>
+<tr>
+<td>JCC App 20 帧</td>
+<td><strong>Kimi 87.5%</strong></td>
+<td>GLM / Qwen 85.0%</td>
+<td>DS 两档 82.5%</td>
+<td>GPT-6 72.5%、GPT-5.6 70%；Hy4/MiniMax 70%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：没有一个模型在所有端都第一；<strong>Kimi 是唯一拿到 3 个端第一（LOLM/王者/JCCA）的模型</strong>，但 LoL 只排中游（79.4%）。如果产品只跑某一端，按端选比看总榜更值钱。</p>
+<hr />
+<h2 id="4-gpt-luna-专题为什么不是更强">4. GPT-Luna 专题：为什么不是“更强”</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">gpt-6-luna</th>
+<th style="text-align: right;">gpt-5.6-luna</th>
+<th style="text-align: right;">参照：Kimi</th>
+<th style="text-align: right;">参照：Qwen3.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总准确率</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">78.2%</td>
+<td style="text-align: right;"><strong>91.2%</strong></td>
+<td style="text-align: right;">87.4%</td>
+</tr>
+<tr>
+<td>五端宏平均</td>
+<td style="text-align: right;">83.0%</td>
+<td style="text-align: right;">77.5%</td>
+<td style="text-align: right;"><strong>90.3%</strong></td>
+<td style="text-align: right;">88.1%</td>
+</tr>
+<tr>
+<td>五端排名</td>
+<td style="text-align: right;">第 5</td>
+<td style="text-align: right;">第 9</td>
+<td style="text-align: right;">第 1</td>
+<td style="text-align: right;">第 2</td>
+</tr>
+<tr>
+<td>宏平均排名</td>
+<td style="text-align: right;">第 7</td>
+<td style="text-align: right;">第 9</td>
+<td style="text-align: right;">第 1</td>
+<td style="text-align: right;">第 2</td>
+</tr>
+<tr>
+<td>p50 / p90 / p95</td>
+<td style="text-align: right;">1121 / 1464 / 1672ms</td>
+<td style="text-align: right;">1163 / 1442 / 1623ms</td>
+<td style="text-align: right;">1859 / 2674 / 2864ms</td>
+<td style="text-align: right;">2273 / 3017 / 3497ms</td>
+</tr>
+<tr>
+<td>每千张</td>
+<td style="text-align: right;">$0.1374</td>
+<td style="text-align: right;">$0.2808</td>
+<td style="text-align: right;">$0.3449</td>
+<td style="text-align: right;">$0.1723</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">42.9%</td>
+<td style="text-align: right;">35.7%</td>
+<td style="text-align: right;"><strong>57.1%</strong></td>
+<td style="text-align: right;">14.3%</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;"><strong>75.0%</strong></td>
+<td style="text-align: right;">37.5%</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">67.7%</td>
+<td style="text-align: right;">64.7%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;">27.8%</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">83.3%</td>
+</tr>
+<tr>
+<td>高置信错答（≥0.9）</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>ECE5</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">0.193</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.084</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GPT-6 Luna 优于 GPT-5.6 Luna</strong>：总准确 +5.8pt、宏平均 +5.5pt、价格更低（$0.1374 vs $0.2808）、高置信错答更少（31 vs 61）。如果只选一个 Luna，应选 <strong>gpt-6-luna</strong>；GPT-5.6 本轮不推荐。</li>
+<li>GPT-6 的强项：加载 87.5%、团战 100%、阵亡 42.9%（flash 中游偏上）、强化选择/大厅/准备确认/商店 100%；强项集中在“画面事件明确”的状态。</li>
+<li>GPT-6 的短板：<strong>对线/发育只有 67.7%</strong>（11 次把对线/发育判成团战）、<strong>备战/布阵 55.6%</strong>（8 次判自动战斗）、<strong>共享选秀 0%</strong>（8 次全判自动战斗）、JCC App 72.5%。它像“事件识别器”而不是稳定的对局阶段理解器。</li>
+<li>与 flash 比：GPT-6 比 Kimi 低 7.2pt、比 Qwen/MiMo 低 3.4pt；与 GLM 相比慢 253ms、便宜 $0.054/千张但低 2.4pt。<strong>没有证据支持为了“游戏理解”用 GPT-Luna 替代最好的 flash 模型</strong>；它可作为独立对照/评审模型，或用于加载/团战的辅助信号。</li>
+<li><code>gpt-6-luna-decision</code> 仍返回 <strong>HTTP 403 RegionError: This model is not available in your country</strong>，未纳入；<code>glm-5.3-fast</code> 为纯文本模型（且不是 flash），<code>kimi-k3.1-pro-fast</code> 不是 flash，均未纳入。<code>qwen3.7-flash</code> 在 模型网关 无此 ID。</li>
+</ul>
+<hr />
+<h2 id="5-各模型画像与推荐">5. 各模型画像与推荐</h2>
+<ul>
+<li><strong>Kimi K3.2 Flash（首选质量）</strong>：91.2% / 90.3%；LOLM 100%、王者 96.7%、JCCA 87.5%。失分：LOL 79.4%、选人 73.3%、共享选秀 75%、阵亡 57.1%。p50 1.86s、$0.3449/千张（flash 中第二贵）。适合“质量优先、可接受 2s 延迟”的场景；建议与 GLM 按端/场景混合。</li>
+<li><strong>GLM-5.3 Flash（首选速度/成本平衡）</strong>：86.4% / 86.1%；p50 868ms、p95 1616ms；$0.1914/千张；选人 100%、对线/发育 100%、备战/布阵 88.9%；但阵亡 0%、共享选秀 25%、自动战斗 75%。如果产品需要低延迟在线判断，这是最均衡的 flash；不适合独立承担阵亡/共享选秀。</li>
+<li><strong>MiMo-V2.6 Flash（质量型 runner-up）</strong>：87.4% / 86.8%；LOLM 97.6%、JCC 95.2%、加载 100%、自动战斗 100%；阵亡 0%、共享选秀 25%、选人 80%；p50 2.3s、$0.16/千张。适合 LOLM/JCC 场景；对阵亡无能力。</li>
+<li><strong>Qwen3.8 Flash（稳健基线）</strong>：87.4% / 88.1%，与 R3 DashScope 基本一致；自动战斗 100%、JCC 95.2%、团战 97.5%；阵亡 14.3%、加载 62.5%、共享选秀 37.5%。切到 模型网关 后 p50 从 R3 的 778ms 升至 2273ms，$0.1308→$0.1723/千张；<strong>质量没变，延迟/成本变差</strong>。</li>
+<li><strong>GPT-6 Luna（对照）</strong>：84.0% / 83.0%；p50 1121ms、$0.1374；事件明确的状态强，阶段边界弱。适合作为独立评审/辅助，不是主选。</li>
+<li><strong>DeepSeek V4.1 Flash / Fast</strong>：83.3% / 83.7%；DS-fast 最快 735ms 但最贵 $0.3859、自动战斗 56.2%、共享选秀 0%；DS-base 更慢（1309ms）且加载 50%。本轮不再推荐承担状态理解主模型；如已在线上，需用规则/其他模型补阵亡/共享选秀/自动战斗。</li>
+<li><strong>MiniMax M3.1 Flash</strong>：79.6%；274/294 次仍带 reasoning_content、平均输出 94.9 tokens、p95 5706ms、两轮一致率 117/147 最低；不推荐低延迟在线。</li>
+<li><strong>GPT-5.6 Luna</strong>：78.2%；备战/布阵 27.8%、对线/发育 64.7%、共享选秀 0%；高置信错答 61、ECE 0.193；不推荐。</li>
+<li><strong>Hy4 Flash</strong>：73.1%；最便宜（$0.0849/千张）、LoL 第一（85.3%），但王者 63.3%、LOLM 66.7%、选人 26.7%、阵亡 0%、共享选秀 0%、ECE 0.225；只适合 LoL 专项/极低成本试验，不能作为通用模型。</li>
+</ul>
+<hr />
+<h2 id="6-难样本与典型错法">6. 难样本与典型错法</h2>
+<p><strong>跨 10 模型 × 2 轮 = 20 次/图；最难的 16 张：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>图</th>
+<th>端</th>
+<th>标注</th>
+<th style="text-align: right;">10 模型 20 次中</th>
+<th>主要预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jcca_carousel_03</code></td>
+<td>App</td>
+<td>共享选秀</td>
+<td style="text-align: right;">0/20</td>
+<td>自动战斗×14、备战/布阵×6</td>
+</tr>
+<tr>
+<td><code>wz_f130</code></td>
+<td>王者</td>
+<td>阵亡</td>
+<td style="text-align: right;">0/20</td>
+<td>对线/发育×9、结算×8、商店×3</td>
+</tr>
+<tr>
+<td><code>wz_f129</code></td>
+<td>王者</td>
+<td>阵亡</td>
+<td style="text-align: right;">2/20</td>
+<td>团战×12、对线/发育×6、阵亡×2</td>
+</tr>
+<tr>
+<td><code>lol_dd02</code></td>
+<td>LoL</td>
+<td>阵亡</td>
+<td style="text-align: right;">3/20</td>
+<td>对线/发育×7、商店×5、阵亡×3、团战×3</td>
+</tr>
+<tr>
+<td><code>jcca_carousel_01</code></td>
+<td>App</td>
+<td>共享选秀</td>
+<td style="text-align: right;">4/20</td>
+<td>自动战斗×15、共享选秀×4</td>
+</tr>
+<tr>
+<td><code>jcca_carousel_02</code></td>
+<td>App</td>
+<td>共享选秀</td>
+<td style="text-align: right;">4/20</td>
+<td>自动战斗×15、共享选秀×4</td>
+</tr>
+<tr>
+<td><code>jcca_prep_02</code></td>
+<td>App</td>
+<td>备战/布阵</td>
+<td style="text-align: right;">4/20</td>
+<td>自动战斗×14、备战/布阵×4</td>
+</tr>
+<tr>
+<td><code>lol_cs02</code></td>
+<td>LoL</td>
+<td>选人</td>
+<td style="text-align: right;">4/20</td>
+<td>加载×12、选人×4、大厅×4</td>
+</tr>
+<tr>
+<td><code>lol_dd03</code></td>
+<td>LoL</td>
+<td>阵亡</td>
+<td style="text-align: right;">4/20</td>
+<td>团战×9、对线/发育×7、阵亡×4</td>
+</tr>
+<tr>
+<td><code>jcc_s14</code></td>
+<td>JCC PC</td>
+<td>共享选秀</td>
+<td style="text-align: right;">6/20</td>
+<td>自动战斗×10、共享选秀×6、备战/布阵×4</td>
+</tr>
+<tr>
+<td><code>lol_dd01</code></td>
+<td>LoL</td>
+<td>阵亡</td>
+<td style="text-align: right;">7/20</td>
+<td>对线/发育×13、阵亡×7</td>
+</tr>
+<tr>
+<td><code>lolm_e410</code></td>
+<td>LOLM</td>
+<td>阵亡</td>
+<td style="text-align: right;">7/20</td>
+<td>对线/发育×12、阵亡×7、团战×1</td>
+</tr>
+<tr>
+<td><code>lol_ld01</code></td>
+<td>LoL</td>
+<td>加载</td>
+<td style="text-align: right;">8/20</td>
+<td>无法判断×9、加载×8、对线/发育×3</td>
+</tr>
+<tr>
+<td><code>lol_cs03</code></td>
+<td>LoL</td>
+<td>选人</td>
+<td style="text-align: right;">9/20</td>
+<td>选人×9、加载×8、准备确认×2</td>
+</tr>
+<tr>
+<td><code>jcc_s28</code></td>
+<td>JCC PC</td>
+<td>备战/布阵</td>
+<td style="text-align: right;">10/20</td>
+<td>备战/布阵×10、自动战斗×10</td>
+</tr>
+<tr>
+<td><code>lol_cs01</code></td>
+<td>LoL</td>
+<td>选人</td>
+<td style="text-align: right;">10/20</td>
+<td>选人×10、加载×10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>典型混淆（按模型）</strong></p>
+<ul>
+<li><strong>Kimi</strong>：选人→加载 8 次（LOL ARAM 选人）、备战/布阵↔自动战斗 8 次、阵亡→对线/发育 4 次、共享选秀→自动战斗 2 次；LOL 是主要失分端（27/34）。</li>
+<li><strong>Qwen3.8</strong>：阵亡→对线/发育 7 次、选人→准备确认 6 次、共享选秀→自动战斗 4 次、加载→选人 4 次、备战/布阵→自动战斗 3 次、阵亡→团战 3 次。</li>
+<li><strong>MiMo</strong>：阵亡→对线/发育 7 次、共享选秀→自动战斗 6 次、选人→加载 6 次、对线/发育→团战 5 次、阵亡→商店 4 次、备战/布阵→自动战斗 4 次。</li>
+<li><strong>GLM</strong>：阵亡→对线/发育 8 次、加载→选人 6 次、共享选秀→自动战斗 4 次、自动战斗→备战/布阵 4 次、团战→对线/发育 4 次。</li>
+<li><strong>GPT-6 Luna</strong>：对线/发育→团战 11 次、共享选秀→自动战斗 8 次、选人→加载 8 次、备战/布阵→自动战斗 8 次、阵亡→对线/发育/团战 8 次。</li>
+<li><strong>GPT-5.6 Luna</strong>：备战/布阵→自动战斗 13 次、对线/发育→团战 12 次、共享选秀→自动战斗 8 次、选人→加载 8 次、选人→强化选择 6 次。</li>
+<li><strong>Hy4</strong>：选人→准备确认 20 次（几乎把 LOLM/王者选人当准备确认）、备战/布阵→自动战斗 11 次、共享选秀→自动战斗 8 次、阵亡→对线/发育 8 次。</li>
+<li><strong>DS-fast</strong>：团战→对线/发育 8 次、选人→大厅 8 次、自动战斗→备战/布阵 7 次、阵亡→对线/发育 7 次；DS-base 类似但更偏团战→对线/发育。</li>
+<li><strong>MiniMax</strong>：阵亡→对线/发育 7 次、对线/发育→团战 6 次、共享选秀→自动战斗 5 次、备战/布阵→自动战斗 5 次、阵亡→团战 5 次；两轮一致率最低（117/147）。</li>
+</ul>
+<p><strong>关于标签</strong>：本轮沿用 R3 已人工复核的标签；没有重新审计。<code>jcca_carousel_03</code>（0/20）、<code>wz_f130</code>（0/20）等与 R3 的已知边界帧一致，属于真实难点，但 20 次里全错也提示应做人工抽检/规则兜底，而不是继续堆模型。</p>
+<h3 id="61-之前做过什么提示词优化-vs-图片区域裁剪">6.1 之前做过什么：提示词优化 vs 图片区域裁剪</h3>
+<p><strong>提示词优化：做过，而且有效；但 R4 没有继续加。</strong></p>
+<ul>
+<li>R1 在同一批 4 张阵亡帧上做单轮探针：加入“先检查返回于 N 秒 / 复活倒计时；即使有击杀/推塔/团灭横幅也选阵亡”后，qwen3.8 5/8→4/4、DS-base 6/8→4/4、DS-fast 6/8→4/4；qwen3.7 仍 2/8→1/4。加载单帧加入“暗色/蓝色原画、无完整 HUD、无英雄卡/强化/商店/倒计时”后，四个 chat 模型从全错变为全对（1/1）。</li>
+<li>R2 在 5 张阵亡帧（LoL dd01–dd04 + 王者）上做单轮对照：原提示 5 模型共 6/20，加入清单后 17/20（LoL 15/16、王者 2/4）；分模型 q3.7 1/5→4/5、q3.8 2/5→3/5、DS-base 1/5→5/5、DS-fast 2/5→5/5。</li>
+<li>R3 把“阵亡/商店优先”“JCC 先备战/战斗/选秀”等判定顺序写进常规 prompt，并加入三端各自的标签定义与 App 特征。<strong>R4 原样沿用 R3 prompt，没有再叠加阵亡清单</strong>；因此本轮阵亡仍低（最高 Kimi 57.1%）并不等于“提示词无效”，而是 R4 刻意保持与 R3 可比、未引入新提示。</li>
+<li>这些探针都是同一批失败帧上的探索性实验（n=4/5/1，无留出集），只能说明方向，不能当作泛化准确率；正式上线应把清单 + 规则/OCR 一起做，并在独立集上复核。</li>
+</ul>
+<p><strong>图片区域按需裁剪：生产链路有，评测没有做。</strong></p>
+<ul>
+<li>移动端 <code>QwenMmVisionClient</code> 已支持 <code>source_rects</code> / <code>slot_rois</code>，对局内按需裁小地图、KDA、TFT 状态、阵亡等区域；<code>MinimapAnalyzer</code> 也会从全帧构建 <code>source_rects</code>；后端 <code>/vision/analyze</code> 把 <code>crop_geometry</code> 带入提示。这是产品里的“按需 ROI”，不是本轮评测。</li>
+<li><strong>R1/R2/R3/R4 评测全部使用 512px 宽整帧脱敏图，没有做 ROI 裁剪对照，也没有“裁剪 vs 全图”的 A/B。</strong> 因此本轮无法回答“裁剪能救回多少阵亡 / 共享选秀 / ARAM 选人”；同样，R3/R4 的阵亡低分不能归因于裁剪缺失。</li>
+<li>下一轮最值得补的对照：<strong>全图 vs 区域裁剪 × 常规提示 vs 阵亡/选秀清单</strong>（同一批帧、同一模型、2 轮；ROI 至少覆盖：死亡倒计时/回放区、选秀圆台、商店/备战面板、ARAM 选人英雄卡）。预期阵亡与共享选秀的提升空间最大。</li>
+</ul>
+<hr />
+<h2 id="7-置信度稳定性速度与成本">7. 置信度、稳定性、速度与成本</h2>
+<h3 id="71-置信度与两轮一致性">7.1 置信度与两轮一致性</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">平均 conf</th>
+<th style="text-align: right;">错答平均 conf</th>
+<th style="text-align: right;">≥0.9 且错</th>
+<th style="text-align: right;">ECE5</th>
+<th style="text-align: right;">两轮一致/147</th>
+<th style="text-align: right;">两轮全对</th>
+<th style="text-align: right;">一错一对</th>
+<th style="text-align: right;">两轮全错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimi</td>
+<td style="text-align: right;">0.958</td>
+<td style="text-align: right;">0.877</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Qwen3.8</td>
+<td style="text-align: right;">0.951</td>
+<td style="text-align: right;">0.936</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>MiMo</td>
+<td style="text-align: right;">0.925</td>
+<td style="text-align: right;">0.894</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.051</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>GLM</td>
+<td style="text-align: right;">0.837</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>0.030</strong></td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">0.967</td>
+<td style="text-align: right;">0.922</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0.127</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>DS-fast</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.785</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>DS-base</td>
+<td style="text-align: right;">0.889</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td style="text-align: right;">0.906</td>
+<td style="text-align: right;">0.828</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;"><strong>117</strong></td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: right;">0.954</td>
+<td style="text-align: right;"><strong>61</strong></td>
+<td style="text-align: right;">0.193</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Hy4</td>
+<td style="text-align: right;">0.943</td>
+<td style="text-align: right;">0.925</td>
+<td style="text-align: right;"><strong>69</strong></td>
+<td style="text-align: right;"><strong>0.225</strong></td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>39</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GLM 最诚实</strong>：平均 conf 只有 0.837，错答 0.736，8 次高置信错误，ECE 0.030；代价是置信低时可能被误判为“不确定”，但校准最好。</li>
+<li><strong>Kimi/MiMo</strong> 置信较高且错误置信较低（0.877/0.894），校准可接受。</li>
+<li><strong>GPT-5.6 与 Hy4 最危险</strong>：错答平均 0.954/0.925，≥0.9 错答 61/69 次；Hy4 还“稳定地错”（146/147 两轮一致，39 帧两轮全错）。</li>
+<li><strong>MiniMax 最不稳定</strong>：两轮一致 117/147、22 帧一错一对。</li>
+<li>和 R3 一样：<strong>不要把 confidence 当自动放行阈值</strong>；应结合规则/多帧/多模型/低置信升级。</li>
+</ul>
+<h3 id="72-速度与成本并发负载下">7.2 速度与成本（并发负载下）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p90</th>
+<th style="text-align: right;">p95</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">max</th>
+<th style="text-align: right;">每千张（2轮）</th>
+<th style="text-align: right;">单次正确成本</th>
+<th style="text-align: right;">平均 in/out tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimi</td>
+<td style="text-align: right;">1859ms</td>
+<td style="text-align: right;">2674ms</td>
+<td style="text-align: right;">2864ms</td>
+<td style="text-align: right;">1932ms</td>
+<td style="text-align: right;">6480ms</td>
+<td style="text-align: right;">$0.3449</td>
+<td style="text-align: right;">$0.000189</td>
+<td style="text-align: right;">487.8 / 21.8</td>
+</tr>
+<tr>
+<td>Qwen3.8</td>
+<td style="text-align: right;">2273ms</td>
+<td style="text-align: right;">3017ms</td>
+<td style="text-align: right;">3497ms</td>
+<td style="text-align: right;">2418ms</td>
+<td style="text-align: right;">6762ms</td>
+<td style="text-align: right;">$0.1723</td>
+<td style="text-align: right;">$0.000099</td>
+<td style="text-align: right;">529.6 / 14.3</td>
+</tr>
+<tr>
+<td>MiMo</td>
+<td style="text-align: right;">2300ms</td>
+<td style="text-align: right;">3199ms</td>
+<td style="text-align: right;">3709ms</td>
+<td style="text-align: right;">2535ms</td>
+<td style="text-align: right;">15438ms</td>
+<td style="text-align: right;">$0.1600</td>
+<td style="text-align: right;">$0.000092</td>
+<td style="text-align: right;">544.6 / 13.5</td>
+</tr>
+<tr>
+<td>GLM</td>
+<td style="text-align: right;">868ms</td>
+<td style="text-align: right;">1446ms</td>
+<td style="text-align: right;">1616ms</td>
+<td style="text-align: right;">967ms</td>
+<td style="text-align: right;">2558ms</td>
+<td style="text-align: right;">$0.1914</td>
+<td style="text-align: right;">$0.000111</td>
+<td style="text-align: right;">595.5 / 12.8</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">1121ms</td>
+<td style="text-align: right;">1464ms</td>
+<td style="text-align: right;">1672ms</td>
+<td style="text-align: right;">1201ms</td>
+<td style="text-align: right;">3479ms</td>
+<td style="text-align: right;">$0.1374</td>
+<td style="text-align: right;">$0.000082</td>
+<td style="text-align: right;">609.4 / 15.5</td>
+</tr>
+<tr>
+<td>DS-fast</td>
+<td style="text-align: right;">735ms</td>
+<td style="text-align: right;">936ms</td>
+<td style="text-align: right;">1062ms</td>
+<td style="text-align: right;">790ms</td>
+<td style="text-align: right;">5845ms</td>
+<td style="text-align: right;">$0.3859</td>
+<td style="text-align: right;">$0.000231</td>
+<td style="text-align: right;">592.0 / 12.8</td>
+</tr>
+<tr>
+<td>DS-base</td>
+<td style="text-align: right;">1309ms</td>
+<td style="text-align: right;">1554ms</td>
+<td style="text-align: right;">1678ms</td>
+<td style="text-align: right;">1339ms</td>
+<td style="text-align: right;">2167ms</td>
+<td style="text-align: right;">$0.1930</td>
+<td style="text-align: right;">$0.000116</td>
+<td style="text-align: right;">592.0 / 12.8</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td style="text-align: right;">2571ms</td>
+<td style="text-align: right;">4376ms</td>
+<td style="text-align: right;">5706ms</td>
+<td style="text-align: right;">2838ms</td>
+<td style="text-align: right;">14534ms</td>
+<td style="text-align: right;">$0.3350</td>
+<td style="text-align: right;">$0.000210</td>
+<td style="text-align: right;">737.0 / 94.9</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">1163ms</td>
+<td style="text-align: right;">1442ms</td>
+<td style="text-align: right;">1623ms</td>
+<td style="text-align: right;">1215ms</td>
+<td style="text-align: right;">2429ms</td>
+<td style="text-align: right;">$0.2808</td>
+<td style="text-align: right;">$0.000179</td>
+<td style="text-align: right;">609.4 / 15.4</td>
+</tr>
+<tr>
+<td>Hy4</td>
+<td style="text-align: right;">2450ms</td>
+<td style="text-align: right;">3531ms</td>
+<td style="text-align: right;">3982ms</td>
+<td style="text-align: right;">2601ms</td>
+<td style="text-align: right;">6407ms</td>
+<td style="text-align: right;">$0.0849</td>
+<td style="text-align: right;">$0.000058</td>
+<td style="text-align: right;">551.1 / 13.8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>成本口径</strong>：模型网关 列表价 × token 用量；每千张=2 轮调用；不含缓存折扣。DeepSeek 工作日高峰倍率当前时段未触发。</li>
+<li><strong>分位口径</strong>：p50 = 中位数（一半调用快于该值）；p90 = 90% 调用快于该值；p95 = 95% 调用快于该值。三者均基于 HTTP 200 调用，是 10 模型并发、模型内串行负载下的墙钟值，不是单请求隔离延迟。<strong>p90 比 p95 更贴近“日常尾部”，p95 更接近极端长尾</strong>；本报告两者都保留。</li>
+<li><strong>最便宜</strong>：Hy4 $0.0849；其次 GPT-6 $0.1374、MiMo $0.1600、Qwen $0.1723、GLM $0.1914。<strong>最贵</strong>：DS-fast $0.3859、Kimi $0.3449、MiniMax $0.3350。</li>
+<li><strong>性价比（每正确成本）</strong>：Hy4 $0.000058（但准确率仅 73.1%）；GPT-6 $0.000082；MiMo $0.000092；Qwen $0.000099；GLM $0.000111；Kimi $0.000189。</li>
+<li><strong>延迟</strong>：准确率 ≥86% 的第一梯队里 GLM 最快（868/1616ms）；绝对最快是 DS-fast（735ms）但准确率 83.7%、成本最高；Kimi 1.86s；Qwen/MiMo 2.3s；MiniMax p95 5.7s（reasoning 未关干净）且有 15.4s 长尾。</li>
+</ul>
+<h3 id="73-推理开关配置本轮实际请求">7.3 推理开关配置（本轮实际请求）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">temperature</th>
+<th>推理控制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek 两档、GLM、Qwen3.8、MiMo</td>
+<td style="text-align: right;">0.0</td>
+<td><code>thinking: {"type":"disabled"}</code>；MiMo 另加 <code>reasoning_effort:"none"</code></td>
+<td>关闭思考；MiMo 若只关 thinking 会偶发 8–15s 隐藏推理</td>
+</tr>
+<tr>
+<td>Hy4、GPT-6 Luna、GPT-5.6 Luna</td>
+<td style="text-align: right;">0.0</td>
+<td><code>reasoning_effort:"none"</code></td>
+<td>GPT 不接受 <code>thinking</code> 字段；Hy4 只接受 <code>none/high</code>，默认 high 会耗尽 512 tokens 无正文</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;"><strong>0.6</strong></td>
+<td><code>reasoning_effort:"none"</code></td>
+<td>只允许 0.6（0 会 400）；无 thinking 开关；两轮一致 142/147</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">0.0</td>
+<td><code>thinking: {"type":"disabled"}</code></td>
+<td>仍 274/294 次返回 reasoning_content，p95 5.7s；未完全关掉</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有模型 <code>max_tokens=512</code>、<code>stream=false</code>、单图 512px 宽 JPEG。<code>gpt-6-luna-decision</code> 403 RegionError；<code>glm-5.3-fast</code> 纯文本；<code>kimi-k3.1-pro-fast</code> 非 flash。</p>
+<hr />
+<h2 id="8-对产品的建议">8. 对产品的建议</h2>
+<p><strong>与 R3 同模型对照（仅参考；R4 协议不同）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">R3（DashScope/Go，max_tokens 120）</th>
+<th style="text-align: right;">R4（Go，max_tokens 512）</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>qwen3.8-flash</td>
+<td style="text-align: right;">87.4% / 88.1%</td>
+<td style="text-align: right;">87.4% / 88.1%</td>
+<td style="text-align: right;">0.0 / +0.05pt（基本不变）</td>
+</tr>
+<tr>
+<td>deepseek-v4.1-flash</td>
+<td style="text-align: right;">86.4% / 86.5%</td>
+<td style="text-align: right;">83.3% / 83.1%</td>
+<td style="text-align: right;">−3.1 / −3.4pt</td>
+</tr>
+<tr>
+<td>deepseek-v4.1-flash-fast</td>
+<td style="text-align: right;">84.0% / 83.7%</td>
+<td style="text-align: right;">83.7% / 83.3%</td>
+<td style="text-align: right;">−0.3 / −0.4pt</td>
+</tr>
+<tr>
+<td>qwen3.7-flash</td>
+<td style="text-align: right;">85.7% / 85.7%</td>
+<td style="text-align: right;">未跑（Go 无此模型）</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>不要再用“单一 VLM 总分第一”直接决定线上模型</strong>：按端/按场景选。Kimi 是总榜第一，但 LoL 只排中游；GLM 是最佳低延迟均衡；MiMo 在 LOLM/JCC 强；Qwen 在自动战斗/JCC 强。</li>
+<li><strong>主推候选</strong>：
+   - 质量优先：<strong>Kimi K3.2 Flash</strong>（91.2%/90.3%）；或 Kimi + GLM 路由（Kimi 处理 LOLM/王者/JCCA，GLM 处理低延迟场景）。
+   - 延迟/成本优先：<strong>GLM-5.3 Flash</strong>（86.4%，p50 868ms，$0.1914/千张）；GPT-6 也可作低成本对照，但准确率 84.0% 且阶段边界弱。
+   - LOLM/JCC 专项：<strong>MiMo</strong>（LOLM 97.6%、JCC 95.2%）或 <strong>Kimi</strong>（LOLM 100%）；JCC 也可继续 Qwen（95.2%）。
+   - Qwen3.8 作为既有基线保留；Go 侧延迟/成本变差，但质量未掉。</li>
+<li><strong>阵亡/共享选秀/备战/布阵不要裸判</strong>：所有模型阵亡最高 57.1%、共享选秀最高 75%、备战/布阵最低 27.8%。必须加确定性规则/OCR（复活倒计时、死亡回放、灰屏；选秀圆台/“轮到你了”；商店/备战 UI），或专用 gate/多帧投票。</li>
+<li><strong>LOL 选人（ARAM）与加载</strong>：选人的 LOLM/王者样本多数模型不错，但 LoL ARAM 选人仍差（Kimi 73.3%、Qwen 70%、GPT-6 73.3%）；加载只有 MiMo 100%。这两类值得单独规则或专用模型。</li>
+<li><strong>confidence 只作信号</strong>：尤其 GPT-5.6/Hy4 的高置信错答；上线监控应看分状态错误率、两轮一致率、错题分布，而不是平均置信。</li>
+<li><strong>不要把 GPT-Luna 当成升级替代</strong>：GPT-6 84.0%（第 5）低于 Kimi/Qwen/MiMo/GLM；GPT-5.6 78.2%（第 9）且有 61 次高置信错误。它更适合当独立评审/对照，或加载/团战的补充信号。</li>
+<li><strong>建议的下一步</strong>：对阵亡/共享选秀/ARAM 选人做专项规则/数据补采；对 Kimi 的 LOL 79.4% 做错误归因；如需“策略建议/游戏理解”更完整评估，另建 rubric + 人工/裁判双评，不要用本轮状态准确率替代。</li>
+</ol>
+<hr />
+<h2 id="9-交付物与复现">9. 交付物与复现</h2>
+<p>目录：<code>deliverables/flash-luna-game-understanding-eval-2026-12-25/</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REPORT.md</code></td>
+<td>本报告</td>
+</tr>
+<tr>
+<td><code>site/index.html</code></td>
+<td>对外发布版静态看板：总榜、状态热力、Pareto 效率图、GPT-Luna 专题、难样本、<strong>147 张逐图 × 10 模型 Case Study</strong>（筛选/搜索/聚焦模型/翻页/放大/分享链接）；直接打开即可，无需服务器</td>
+</tr>
+<tr>
+<td><code>site/Round4-Report.pdf</code></td>
+<td>自动导出的 9 页打印版（含主报告图表；完整交互 Case Study 请用 HTML 版）</td>
+</tr>
+<tr>
+<td><code>round4-summary.json</code></td>
+<td>全部汇总：总体、按端、按状态、置信度、成本、混淆、难图、R3 参考</td>
+</tr>
+<tr>
+<td><code>round4-dataset-manifest.json</code></td>
+<td>R3 复核后的 147 帧 manifest（本轮实际使用）</td>
+</tr>
+<tr>
+<td><code>raw/round4_results.json</code></td>
+<td>2950 条原始记录（含 warmup、每次请求的配置、耗时、tokens、原始 content、解析结果）</td>
+</tr>
+<tr>
+<td><code>raw/round4-eval.log</code></td>
+<td>全量运行日志（warmup、进度、耗时）</td>
+</tr>
+<tr>
+<td><code>raw/model-catalog.json</code></td>
+<td>2026-12-25 抓取的 模型网关 42 模型目录（含 modalities/capabilities/pricing）</td>
+</tr>
+<tr>
+<td><code>raw/r3-reference-summary.json</code></td>
+<td>R3 参考 summary（仅对照）</td>
+</tr>
+<tr>
+<td><code>source/r4_models.py</code> / <code>r4_eval.py</code> / <code>r4_analyze.py</code></td>
+<td>本轮模型配置、评测脚本、分析脚本</td>
+</tr>
+<tr>
+<td><code>source/round3_eval.py</code> / <code>eval_models.py</code></td>
+<td>沿用的 R3 prompt/解析代码</td>
+</tr>
+<tr>
+<td><code>source/build_round4_site.py</code> / <code>site.css</code> / <code>site.js</code></td>
+<td>看板与 Case Study 生成脚本、样式、交互</td>
+</tr>
+<tr>
+<td><code>site/images/r3_*.jpg</code></td>
+<td>147 张 512px 宽脱敏截图（55 张 512×288、92 张 512×230）</td>
+</tr>
+</tbody>
+</table></div>
+<p>复现命令（生产机）：</p>
+<pre><code class="language-bash">python3 /tmp/jev-eval/round4/r4_eval.py --passes 2 --threads 10 \
+  --out /tmp/jev-eval/round4_flash_luna/results.json
+python3 /tmp/jev-eval/round4/r4_analyze.py \
+  --results /tmp/jev-eval/round4_flash_luna/results.json \
+  --manifest /tmp/jev-eval/round4_flash_luna/manifest.json \
+  --r3 /tmp/jev-eval/round3_summary.json \
+  --out /tmp/jev-eval/round4_flash_luna/summary.json
+</code></pre>
+<hr />
+<h2 id="10-局限必读">10. 局限（必读）</h2>
+<ul>
+<li><strong>状态理解 ≠ 完整游戏理解</strong>：本轮只测单帧状态分类；不测策略建议质量、英雄/装备/强化识别、HUD 数值、长对话、工具使用。<code>gpt-6-luna</code> 等模型在策略建议/长上下文上可能有不同表现，不能由本轮直接推断。</li>
+<li><strong>样本量</strong>：147 帧/294 次/模型；共享选秀只有 4 帧（8 次）、阵亡 7 帧（14 次）、商店 5 帧（10 次）、加载 8 帧（16 次）；这些格的 1 次错误就是 12.5pt/7.1pt，<strong>小格排名不要过度解读</strong>。</li>
+<li><strong>单标签</strong>：每帧只有一个主状态标签；备战/布阵/自动战斗、选人/加载、对线/发育/团战的边界本身有主观性；R3 标签只做过一次定向复核，本轮未重新审计。<code>jcca_prep_02</code>、<code>jcc_s25</code> 等边界帧仍是争议样本。</li>
+<li><strong>协议差异</strong>：R4 <code>max_tokens=512</code>（R3=120）；Kimi temperature=0.6；Qwen3.8 由 DashScope 换 Go；推理控制按模型不同。R4 与 R3 的同模型差值不能当作模型退化；R4 内部 10 模型之间的比较是同一协议下的。</li>
+<li><strong>成本是列表价估算</strong>：按 模型网关 2026-12-25 价格与 token 用量计算；不含缓存/折扣/失败重试的额外成本；DeepSeek 高峰倍率当前未触发。实际账单可能不同。</li>
+<li><strong>延迟是并发负载下的墙钟值</strong>：10 个模型同时跑、模型内串行；不是单请求隔离延迟；适合相对比较，不适合 SLA 承诺。个别 p95 受 provider 长尾影响（MiMo max 15.4s、MiniMax 14.5s）。</li>
+<li><strong>模型版本/可用性会变</strong>：模型网关 目录与模型行为可能更新；<code>gpt-6-luna-decision</code> 当前 403；<code>qwen3.7-flash</code> 不存在；<code>glm-5.3-fast</code> 文本模型。结论基于 2026-12-25 21:31–21:58 这一时段。</li>
+<li><strong>隐私</strong>：图片为 R3 的 512px 宽脱敏版；评估只读取已有脱敏图，不抓取新用户数据；<code>raw/round4_results.json</code> 含模型原始输出文本，无图片内新隐私。</li>
+</ul></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round4-flash-luna-2026-12-25/REPORT.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

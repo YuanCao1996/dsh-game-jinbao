@@ -1,5 +1,9 @@
 # 金宝 · 多场景评测 Round 8
 
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round8-sample-expansion-2026-12-26/REPORT.html) · [PDF](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round8-sample-expansion-2026-12-26/site/Round8-Report.pdf)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
+
+
 **2026-12-26 · HUD 20 例 / 400 次 · 决策 10 情境 × 5 模型 × 3 LLM 裁判 / 50 回答 + 150 裁判 · 英雄 7 例 / 49 称号 / 140 次**
 
 > **一句话结论**：把 R7 的 3 个 pilot 拉成更可比的样本后，**HUD 读数上 GPT-6 Luna 98.8% 第一**（固定 JSON schema 后 9/10 模型 100% 合规）；R7 三 seed 里 Kimi 的 100% 没有复现，20 例降到 91.9%（第 6）。**决策 10 情境**里 GPT-6 3.97 最高、断言 18/30、unsafe 7/30；DS-base / DS-fast 可执行性高但证据一致性低、unsafe 22–23/30；三位裁判的 unsafe 口径仍严重不一致（一致率 62%，分数极差均值 0.87）。**英雄 7 例 / 49 称号**：Kimi 部分分 100%（13/14 全对），MiniMax 28.6%（合法 JSON 5/14）。这些是**扩展后的 pilot**，不是“完整能力”结论。

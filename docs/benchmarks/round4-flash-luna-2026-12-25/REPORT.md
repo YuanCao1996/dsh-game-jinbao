@@ -1,5 +1,9 @@
 # 游戏理解能力评估 · 模型网关 全部 Flash 模型 + GPT-Luna（Round 4）
 
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/REPORT.html) · [PDF](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/Round4-Report.pdf)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
+
+
 2026-12-25 21:31–21:58 CST。**沿用 Round-3 的四游戏五端细粒度画面状态理解评测系统**：147 帧、5 个端、13 种状态、2 轮、每模型 294 次计分调用。本轮把模型从 4 个扩到 **10 个**：模型网关 当前目录里的全部 8 个 flash 模型 + GPT-Luna 两个型号（`gpt-6-luna`、`gpt-5.6-luna`）。
 
 前一轮报告：（R3，147 帧、4 个 chat 模型 + Gemini decision；本轮 R3 参考摘要见 `raw/r3-reference-summary.json`）。

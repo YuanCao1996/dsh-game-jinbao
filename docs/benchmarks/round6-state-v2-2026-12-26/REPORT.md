@@ -1,5 +1,9 @@
 # 金宝 · 游戏理解评测 Round 6（状态理解 v2）
 
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round6-state-v2-2026-12-26/REPORT.html) · [PDF](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round6-state-v2-2026-12-26/site/Round6-Report.pdf)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
+
+
 **2026-12-26 · 149 帧 · 5 个游戏端 · 14 种状态 · 10 个模型 · 2 轮 · 2,980 次计分调用**
 
 > 本轮不是把 Round 4 的图换一批重发：图像从 512px 重度马赛克重制为 **1024px 高分辨率 + 轻量高斯模糊**；新增 **刷野/打野** 并做了一轮标签审计；每个模型加入 **品牌 Logo**；公开完整 **提示词**；新增 **10 类场景可行性矩阵**，并跑通 **强化符文识别 118 例 × 5 模型** 的 pilot。
@@ -47,7 +51,7 @@
 - 首轮（154 帧）跑完后做标签复核，发现并修正：
   - **剔除 5 张**：3 张 LoL 候选帧其实是团战/阵亡（`lol_jg01–03`），2 张王者河道帧语义不明确（`wz_f097` / `wz_f120`）；
   - **重标 4 张**：`wz_f124`、`wz_f148`、`lolm_e610`、`lolm_e544` 明确是红/蓝 buff 营地，从对线/发育改为刷野/打野；
-  - 最终 **149 帧**，其中刷野/打野 **7 帧**：王者 3、LOLM 4。模型预测不变，按审计后标签重算正确性；首轮日志保留在 `raw/round6-eval.log`。
+  - 最终 **149 帧**，其中刷野/打野 **7 帧**：王者 3、LOLM 4。模型预测不变，按审计后标签重算正确性；首轮审计日志仅本地保留（未随仓库分发）；公开结果见 `raw/round6_results.json`。
 - **LoL PC 当前为 ARAM/海克斯大乱斗样本**（R3 notes 明确写 ARAM），没有经典 Summoner's Rift 野区；因此 LoL PC 的刷野/打野标为 **N/A**，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。
 - 各端覆盖与下一批缺口见 §4 与 `#coverage`。
 
@@ -405,7 +409,7 @@ round6-state-v2-2026-12-26/
 ├─ images/r6_*.jpg                  149 张 1024px 轻量脱敏图
 ├─ logos/*.svg                      10 个模型 Logo
 ├─ raw/round6_results.json          2,980 条计分 + warmup；已按审计后标签重算
-├─ raw/round6-eval.log              首轮 154 帧日志（含审计前）
+├─ (本地) round6-eval.log           首轮 154 帧日志（未随仓库分发）
 ├─ raw/round6_augment_results.json  强化符文 pilot 590 条
 ├─ raw/round6_augment_summary.json  强化符文汇总
 ├─ raw/prompts.json                 提示词机器可读版

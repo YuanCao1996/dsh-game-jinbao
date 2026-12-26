@@ -8,7 +8,7 @@
 
 > **更正（2026-12-26 09:45）：** 首版 149 帧含 1 张重复帧 `lol_cs05`（与 `lol_cs02` 同源同哈希，均为 `shot-215504.jpg`）。Round 7 已移除重复帧并重算：**148 帧 / 2,960 次**，主口径见 [Round 7 报告](../round7-multi-scenario-2026-12-26/REPORT.md)。本页首版 149 帧的图表/数字保留为历史归档。
 
-> **Case Study 更新（2026-12-26 15:40）：** R7 修正版 148 帧逐图页见 [Case Study 案例库 · 状态 148](../case-study/index.html#state)；本页仍是 149 首版归档（含重复帧 `lol_cs05`）。
+> **Case Study 更新（2026-12-26 15:40）：** R7 修正版 148 帧逐图页见 [Case Study 案例库 · 状态 148](../../case-study/index.html#state)；本页仍是 149 首版归档（含重复帧 `lol_cs05`）。
 
 ## 一眼看结果
 
@@ -50,7 +50,7 @@
 - [site/index.html](site/index.html)（交互看板：总榜 / 热图 / 覆盖审计 / 多场景 / 提示词 / Case Study）
 - [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
 - [round6-summary.json](round6-summary.json) · [round6-dataset-manifest.json](round6-dataset-manifest.json)
-- [raw/round6_results.json](raw/round6_results.json) · [raw/round6-eval.log](raw/round6-eval.log)
+- [raw/round6_results.json](raw/round6_results.json) · 首轮审计日志仅本地保留（未随仓库分发）
 - [raw/round6_augment_results.json](raw/round6_augment_results.json) · [raw/round6_augment_summary.json](raw/round6_augment_summary.json)
 - `images/` 149 张 1024px 图 · `logos/` 模型 Logo · `source/` 评测/分析/建站脚本
 

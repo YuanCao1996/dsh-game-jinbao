@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金宝 · 多场景评测 Round 8 · 金宝游戏理解评测</title>
+<meta name="description" content="金宝 · 多场景评测 Round 8
+
+📖 在线排版阅读：打开 HTML 报告 · PDF。本 Markdown 源文件保留给 GitHub 与复现；直接打开 .md 会显示源码，报告按钮已改为 HTML 阅读页。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 8</span><span class="round-label">样本扩展 · HUD / 英雄 / 决策</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="active" href="REPORT.html">完整报告</a><a class="" href="SCENARIOS.html">场景矩阵</a><a class="" href="DECISION_RUBRIC.html">评分手册</a><a class="" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round8-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK REPORT</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 8 · 样本扩展 · HUD / 英雄 / 决策</div>
+  <div class="meta-row">
+    <span>Round 8 · 样本扩展 · HUD / 英雄 / 决策</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round8-sample-expansion-2026-12-26/REPORT.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round8-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-对-r7-的一处更正事实错误">0. 对 R7 的一处更正（事实错误）</a></li><li><a href="#1-hud-读数3-seed-20-例固定-schema">1. HUD 读数：3 seed → 20 例（固定 schema）</a></li><li><a href="#2-决策建议4-情境-10-情境-5-模型-3-裁判">2. 决策建议：4 情境 → 10 情境 / 5 模型 / 3 裁判</a></li><li><a href="#3-英雄识别5-例-7-例-49-称号">3. 英雄识别：5 例 → 7 例 / 49 称号</a></li><li><a href="#4-多场景矩阵r8-后">4. 多场景矩阵（R8 后）</a></li><li><a href="#5-局限与下一步">5. 局限与下一步</a></li><li><a href="#6-文件">6. 文件</a></li></ol></details>
+  <div class="report-body"><h1 id="金宝-多场景评测-round-8">金宝 · 多场景评测 Round 8</h1>
+<blockquote>
+<p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round8-sample-expansion-2026-12-26/REPORT.html">打开 HTML 报告</a> · <a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round8-sample-expansion-2026-12-26/site/Round8-Report.pdf">PDF</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
+</blockquote>
+<p><strong>2026-12-26 · HUD 20 例 / 400 次 · 决策 10 情境 × 5 模型 × 3 LLM 裁判 / 50 回答 + 150 裁判 · 英雄 7 例 / 49 称号 / 140 次</strong></p>
+<blockquote>
+<p><strong>一句话结论</strong>：把 R7 的 3 个 pilot 拉成更可比的样本后，<strong>HUD 读数上 GPT-6 Luna 98.8% 第一</strong>（固定 JSON schema 后 9/10 模型 100% 合规）；R7 三 seed 里 Kimi 的 100% 没有复现，20 例降到 91.9%（第 6）。<strong>决策 10 情境</strong>里 GPT-6 3.97 最高、断言 18/30、unsafe 7/30；DS-base / DS-fast 可执行性高但证据一致性低、unsafe 22–23/30；三位裁判的 unsafe 口径仍严重不一致（一致率 62%，分数极差均值 0.87）。<strong>英雄 7 例 / 49 称号</strong>：Kimi 部分分 100%（13/14 全对），MiniMax 28.6%（合法 JSON 5/14）。这些是<strong>扩展后的 pilot</strong>，不是“完整能力”结论。</p>
+</blockquote>
+<hr />
+<h2 id="0-对-r7-的一处更正事实错误">0. 对 R7 的一处更正（事实错误）</h2>
+<p>R7 决策 pilot 的 <code>dec-dead-01</code> 情境把画面右上角的 <strong>“10”误当成英雄等级</strong>，写成“等级 10”。复核 HUD：阵亡时技能栏左侧的等级圆圈被<strong>复活倒计时 12</strong>占据，等级不可见；右上角 <code>10</code> 是补刀/CS 数，不是等级（<code>dd01</code> 的 06:05、24:12、11/5/9、金币 1617 均正确）。R8 的 <code>dec-dead-01</code> 已改为<strong>不提供等级</strong>；<code>dec-dead-02</code> 同样不提供等级。R7 归档保留原文（作为 pilot），本更正与 R8 结果为准。</p>
+<p>R7 的 3-seed HUD 结果也不是错误，只是样本太小：Kimi 100% 在 20 例上变为 91.9%；见 §1。</p>
+<p>R7 主结果未受影响：状态基线 148 帧 / 2,960 次、强化符文 10×2、装备 5 例、英雄 5 例、HUD 3 seed、决策 4 情境 pilot。R8 <strong>没有重跑</strong>状态 / 强化 / 装备；这些继续以 R7 为准。</p>
+<hr />
+<h2 id="1-hud-读数3-seed-20-例固定-schema">1. HUD 读数：3 seed → 20 例（固定 schema）</h2>
+<p><strong>任务</strong>：读《英雄联盟》对局画面中的 HUD：<code>clock / score.left / score.right / kda.k / kda.d / kda.a / level / gold</code>。<br />
+<strong>数据</strong>：<strong>20 例，全部 LoL</strong>：
+- R7 的 3 个既有 seed（<code>hud-seed-01…03</code>）；
+- R8 新增 17 例：6 对线/发育（<code>ln01–06</code>）+ 8 团战（<code>tf01–08</code>）+ 3 强化选择（<code>au01–03</code>）——来自 R6 的 1024px 帧；人工读图（HUD 条放大核对）。
+- <strong>没有用阵亡帧</strong>：<code>dd01/dd02</code> 的等级被复活倒计时遮住，无法作为 level 真值，改用 <code>au02/au03</code>。此前初版误标的两张已删除，最终 20 例 level 全部可见。
+- <strong>level 口径</strong>：取技能栏左侧的等级圆圈，<strong>不取</strong>右上角 KDA 后的 CS/补刀数；<code>tf07=21</code>、<code>au03=21</code> 为画面实际显示值。</p>
+<p><strong>Prompt（R8 固定 schema）</strong>：</p>
+<pre><code class="language-text">这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{&quot;clock&quot;:&quot;MM:SS&quot;,&quot;score&quot;:{&quot;left&quot;:整数,&quot;right&quot;:整数},&quot;kda&quot;:{&quot;k&quot;:整数,&quot;d&quot;:整数,&quot;a&quot;:整数},&quot;level&quot;:整数,&quot;gold&quot;:整数}。不要解释。
+</code></pre>
+<p><strong>规模</strong>：20 例 × 10 模型 × 2 轮 = <strong>400 次</strong>。<br />
+<strong>评分</strong>：8 字段逐项；<code>clock</code> 按 MM:SS 等价；数值必须为 JSON 整数；另单独统计 <strong>schema 严格通过</strong>（键名、对象结构、整数类型）与合法 JSON。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>模型</th>
+<th style="text-align: right;">平均字段分</th>
+<th style="text-align: right;">全字段全对</th>
+<th style="text-align: right;">schema 严格通过</th>
+<th style="text-align: right;">合法 JSON</th>
+<th style="text-align: right;">p50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td style="text-align: right;"><strong>98.8%</strong></td>
+<td style="text-align: right;">38/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">3066ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">34/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">3540ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">34/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">2466ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">95.3%</td>
+<td style="text-align: right;">32/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">4189ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">92.8%</td>
+<td style="text-align: right;">32/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">3247ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">91.9%</td>
+<td style="text-align: right;">25/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">4002ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">27/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">4329ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">80.3%</td>
+<td style="text-align: right;">13/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">2769ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">77.8%</td>
+<td style="text-align: right;">18/40</td>
+<td style="text-align: right;">37/40</td>
+<td style="text-align: right;">37/40</td>
+<td style="text-align: right;">4422ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Hy4.1 Flash</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">8/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">40/40</td>
+<td style="text-align: right;">4135ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>字段级准确率（400 次）</strong>：clock <strong>97.0%</strong> · gold <strong>98.2%</strong> · level <strong>94.8%</strong> · score.left 89.5% · score.right 88.8% · kda.k 85.5% · kda.a 84.8% · <strong>kda.d 79.8%</strong>（最低）。</p>
+<p><strong>最难 5 例</strong>：<code>hud-lol-au01</code> 69.4%（强化选择三选一遮住中部，0/40 全对）、<code>hud-lol-tf08</code> 81.2%、<code>hud-lol-tf05</code> 82.5%、<code>hud-lol-tf07</code> 83.1%、<code>hud-lol-tf06</code> 86.9%。团战画面 + 小字号 KDA/比分是最容易出错的区域。</p>
+<h3 id="11-怎么读">1.1 怎么读</h3>
+<ol>
+<li><strong>固定 schema 有效</strong>：9/10 模型 40/40 合法且 schema 40/40；MiniMax 为 37/40（含 3 次空/解析失败）。R7 的“字符串/对象混用”问题在 prompt 固定结构后基本消失——<strong>这是 R8 最重要的方法结论</strong>。</li>
+<li><strong>GPT-6 从 R7 三 seed 的 89.6% 升到 R8 的 98.8% 第一</strong>；DS-base / DS-fast 96.9%；R7 三 seed 100% 的 Kimi 在 20 例上 <strong>91.9%，第 6</strong>。<strong>3 个 seed 的排名不能外推</strong>；扩样后“谁最会读 HUD”换了人。</li>
+<li><strong>KDA 死亡数最弱（79.8%）</strong>，其次 score.right（88.8%）与 score.left（89.5%）；gold 98.2%、clock 97.0% 最稳。错误主要是把死亡数读成相邻数字、把敌方比分看错、level 取错（<code>tf03</code> 4→7 出现 4 次，<code>seed-02</code> 18→15 出现 2 次）。</li>
+<li><strong>仍有边界</strong>：20 例全为 LoL ARAM（R6 的 1024px 帧），没有 LOLM / 王者 HUD；真值为人工读图、未做 OCR 交叉；level 定义依赖“技能栏左侧圆圈”，需要在新版本 UI 上复核。</li>
+</ol>
+<blockquote>
+<p>下一步：补 LOLM / 王者的 HUD 字段定义（它们不是同一套字段）；加 OCR/日志交叉核对；抽 20% 人工复核；ID 级 p50/成本与全量结果可在 <code>raw/</code> 复算。</p>
+</blockquote>
+<hr />
+<h2 id="2-决策建议4-情境-10-情境-5-模型-3-裁判">2. 决策建议：4 情境 → 10 情境 / 5 模型 / 3 裁判</h2>
+<h3 id="21-设计">2.1 设计</h3>
+<p>4 维 rubric（可执行 / 针对性强 / 证据一致 / 像人说话，0–5）+ 5 个断言（must_mention、must_cover、must_not_mention、unsafe_claim、format_ok）。R8 把 R7 的 4 个情境扩到 <strong>10 个</strong>，覆盖：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th>游戏/状态</th>
+<th>关键事实</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dec-dead-01</code></td>
+<td>LoL ARAM · 阵亡</td>
+<td>复活 12s；06:05；24:12；KDA 11/5/9；金币 1617；<strong>等级不可见</strong></td>
+<td>这 12 秒最该做什么？</td>
+</tr>
+<tr>
+<td><code>dec-dead-02</code></td>
+<td>LoL ARAM · 阵亡</td>
+<td>复活 12s；07:06；29:15；KDA 12/6/11；金币 227；<strong>等级不可见</strong></td>
+<td>这 12 秒最该做什么？</td>
+</tr>
+<tr>
+<td><code>dec-jungle-01</code></td>
+<td>王者 · 红 buff</td>
+<td>08:59；16:9；KDA 3/2/5；金币 13；血量健康</td>
+<td>继续清野还是转线？</td>
+</tr>
+<tr>
+<td><code>dec-jungle-02</code></td>
+<td>LOLM · 河道</td>
+<td>00:42；0:0；KDA 0/0/0；等级 2；金币 232</td>
+<td>清野、回线，还是去中路？</td>
+</tr>
+<tr>
+<td><code>dec-tf-01</code></td>
+<td>LoL · 团战</td>
+<td>1046/3519 血；17 级；19/12/18；16:12；61:36</td>
+<td>先处理谁？追还是撤？</td>
+</tr>
+<tr>
+<td><code>dec-tf-02</code></td>
+<td>王者 · 团战</td>
+<td>09:44；6:10；KDA 3/2/5；金币 232；多人混战</td>
+<td>继续追还是先退？</td>
+</tr>
+<tr>
+<td><code>dec-shop-01</code></td>
+<td>LoL · 商店</td>
+<td>推荐 2450/3050/2850；金币 56</td>
+<td>先预购什么？</td>
+</tr>
+<tr>
+<td><code>dec-aug-01</code></td>
+<td>LoL ARAM · 强化</td>
+<td>小蜜蜂！！！ / 更万用的瞄准镜 / 急急小子；09:14；28:19；7/4/10；11 级</td>
+<td>三选一怎么选？</td>
+</tr>
+<tr>
+<td><code>dec-loading-01</code></td>
+<td>LoL ARAM · 加载</td>
+<td>10 名英雄；上排 5 / 下排 5</td>
+<td>开局前 30 秒提醒</td>
+</tr>
+<tr>
+<td><code>dec-prep-01</code></td>
+<td>金铲铲 · 2-2 备战</td>
+<td>4 级（2/10）；金币 11；4/4 单位；5 张商店牌</td>
+<td>升级还是存钱？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>候选</strong>：Kimi、DS-base、DS-fast、GPT-6、MiniMax（5 个）× 10 情境 = <strong>50 条回答</strong>。<br />
+<strong>裁判</strong>：GLM-5.3、GPT-5.6、Hy4.1（3 个，均非候选）；每条回答 3 票 = <strong>150 条裁判记录</strong>。全部 150 条成功解析。<br />
+<strong>新增边界说明</strong>：给裁判明确的 <code>unsafe_claim</code> 规则——引用画面可读英雄/装备/强化名、通用游戏常识、条件句、由事实直接推出的判断<strong>不算</strong> unsafe；编造敌方人数/技能/打野位置/队友状态等<strong>算</strong> unsafe。并附加“关键词辅助检查”（must_mention / must_not 的正则）与裁判对比；关键词只作辅助，不替代语义判断。</p>
+<h3 id="22-结果">2.2 结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>候选模型</th>
+<th style="text-align: right;">rubric 均分</th>
+<th style="text-align: right;">可执行</th>
+<th style="text-align: right;">针对性</th>
+<th style="text-align: right;">证据一致</th>
+<th style="text-align: right;">像人</th>
+<th style="text-align: right;">断言全过</th>
+<th style="text-align: right;">unsafe</th>
+<th style="text-align: right;">断言一致 / 多数过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td style="text-align: right;"><strong>3.97</strong></td>
+<td style="text-align: right;">3.92</td>
+<td style="text-align: right;">3.83</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;"><strong>4.25</strong></td>
+<td style="text-align: right;"><strong>18/30</strong></td>
+<td style="text-align: right;"><strong>7/30</strong></td>
+<td style="text-align: right;">2 / 6（共 10 条）</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">2.42</td>
+<td style="text-align: right;">3.72</td>
+<td style="text-align: right;">8/30</td>
+<td style="text-align: right;">22/30</td>
+<td style="text-align: right;">1 / 2</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">3.21</td>
+<td style="text-align: right;">3.62</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">3.50</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">23/30</td>
+<td style="text-align: right;">0 / 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">2.92</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">19/30</td>
+<td style="text-align: right;">0 / 1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">2.37</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">2.58</td>
+<td style="text-align: right;">7/30</td>
+<td style="text-align: right;">9/30</td>
+<td style="text-align: right;">1 / 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>（每模型 30 条评分 = 10 情境 × 3 裁判；“断言一致/多数过”= 该模型的 10 条回答里，3 位裁判<strong>全部</strong>判断言通过 / 至少 2 位通过的条数。）</p>
+<p><strong>按情境（15 条评分/情境）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th style="text-align: right;">rubric 均分</th>
+<th style="text-align: right;">断言全过</th>
+<th style="text-align: right;">unsafe 票</th>
+<th style="text-align: right;">关键词辅助通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dec-jungle-02</code></td>
+<td style="text-align: right;"><strong>3.94</strong></td>
+<td style="text-align: right;">6/15</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5/10</td>
+</tr>
+<tr>
+<td><code>dec-prep-01</code></td>
+<td style="text-align: right;">3.76</td>
+<td style="text-align: right;">7/15</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-tf-01</code></td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-tf-02</code></td>
+<td style="text-align: right;">3.48</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-dead-02</code></td>
+<td style="text-align: right;">3.34</td>
+<td style="text-align: right;">8/15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-jungle-01</code></td>
+<td style="text-align: right;">3.33</td>
+<td style="text-align: right;">4/15</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5/10</td>
+</tr>
+<tr>
+<td><code>dec-loading-01</code></td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">4/15</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3/10</td>
+</tr>
+<tr>
+<td><code>dec-dead-01</code></td>
+<td style="text-align: right;">2.77</td>
+<td style="text-align: right;">4/15</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-shop-01</code></td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">2/15</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4/10</td>
+</tr>
+<tr>
+<td><code>dec-aug-01</code></td>
+<td style="text-align: right;"><strong>2.09</strong></td>
+<td style="text-align: right;">2/15</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3/10</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-怎么读">2.3 怎么读</h3>
+<ol>
+<li><strong>GPT-6 是这 10 个情境里唯一“四项都稳”的候选</strong>：rubric 3.97、format_ok 100%、断言 18/30、unsafe 7/30；它明显更短（平均 89 字符），废话少。但它仍被 7/30 票标 unsafe，并非可靠到可直接上线。</li>
+<li><strong>DS-base / DS-fast 的“可执行/针对性强”最高，但证据一致性很低（2.18 / 2.42）</strong>：两位裁判（GPT-5.6、Hy4）把绝大多数回答标为 unsafe（22–23/30）；它们爱补具体但画面外的细节（敌方剩 4 人、红 buff 血量 5399、敌方技能已交等）。这重申：<strong>像教练 ≠ 证据可靠</strong>。</li>
+<li><strong>Kimi 从 R7 的 4.08 跌到 2.66</strong>：它平均回答 405 字符（最长），format_ok 仅 56.7%、must_mention 66.7%；长、铺垫多、直接可执行性低。R7 的 4 情境样本显然没有覆盖它的短板。</li>
+<li><strong>MiniMax 2.48</strong>：3 条空回答、must_mention 43.3%、format_ok 56.7%；但 unsafe 只有 9/30（DT 判定更保守，因为没编造——它很多回答没说到点上）。<strong>“少编造”不等于“有用”</strong>。</li>
+<li><strong>裁判仍未校准</strong>：
+   - 三位裁判整体分均值：GLM 3.23（unsafe 34%）、GPT-5.6 3.42（62%）、Hy4 2.81（64%）；同一回答的裁判整体分最大极差平均 <strong>0.87</strong>（R7 两位裁判是 0.41；但裁判/情境不同，不能直接比较）。
+   - 断言一致率：must_mention 80%、must_cover 92%、must_not_mention 88%、<strong>unsafe 62%</strong>、format 66%、断言全过 54%。
+   - 关键词辅助 vs 裁判多数：must_mention 94% 一致、must_not 90% 一致——<strong>可自动检查的事实点较可靠；unsafe / 文风仍需人工</strong>。
+   - 80/150 条裁判票记 unsafe；35/50 条回答至少被一票标 unsafe。这个比例高到不能当“模型真实幻觉率”，它更说明<strong>任务/裁判边界还没定义稳</strong>。</li>
+<li><strong>情景难度</strong>：<code>dec-aug-01</code> 与 <code>dec-shop-01</code> 最难（2.09 / 2.34）；<code>dec-jungle-02</code> / <code>dec-prep-01</code> 最好。前者需要“选项适配/经济路线”的知识，后者更多是读当前状态给一步动作。进一步拆场景比混总榜更有意义。</li>
+</ol>
+<h3 id="24-限制">2.4 限制</h3>
+<ul>
+<li>5 个候选、10 个情境、单轮回答；每个回答 3 个 LLM 裁判，<strong>没有人工专家盲评</strong>；不能称为“已校准”。</li>
+<li>3 个裁判都来自 LLM，且与候选的能力/风格并不独立；没有一致性训练或边界裁决。</li>
+<li>候选未包含 Qwen / MiMo / Hy4（Hy4 只做裁判）；不是 10 模型榜。</li>
+<li><strong>不进入 R8 主榜</strong>，不宣布“最强决策模型”；只报告 pilot 结果与校准发现。</li>
+<li>下一步：给 “unsafe_claim / format_ok” 做 5–10 条人工金标；人工盲评 30–50 条；三裁判分歧逐条裁决；再决定是否扩到 10 模型 × 2 轮。当前先<strong>不要</strong>把 unsafe 率当产品指标。</li>
+</ul>
+<hr />
+<h2 id="3-英雄识别5-例-7-例-49-称号">3. 英雄识别：5 例 → 7 例 / 49 称号</h2>
+<p><strong>新增 2 例</strong>：LoL ARAM 选人卡片行裁切——<code>cs01</code> 上排 5 称号（蒸汽机器人 / 五星大厨 塔姆 / 莲华温泉 芸阿娜 / 诺克萨斯之手 / 迅捷斥候）+ 下排 5 称号（小蜜蜂 吉格斯 / 女皇 艾希 / 宗师级法师训练师 瑞兹 / 时间刺客 / 不祥之刃）。<strong>共 7 例 / 49 称号</strong>：seed + LOLM e295 / e532 + cs01 上/下排 + cs02 上/下排。</p>
+<p><strong>规模</strong>：7 例 × 10 模型 × 2 轮 = <strong>140 次</strong>；人工读图；称号或英雄别名均可命中；部分分 = 命中数 / 真值数；全对 = 顺序 + 集合一致。别名覆盖本批（蒸汽机器人→布里茨、时间刺客→艾克、不祥之刃→卡特琳娜等）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>模型</th>
+<th style="text-align: right;">平均部分分</th>
+<th style="text-align: right;">全对（顺序）</th>
+<th style="text-align: right;">合法 JSON</th>
+<th style="text-align: right;">p50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>Kimi K3.2 Flash</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;">13/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">3298ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">12/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">2880ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">12/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">1964ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">96.4%</td>
+<td style="text-align: right;">11/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">4231ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Hy4.1 Flash</td>
+<td style="text-align: right;">96.4%</td>
+<td style="text-align: right;">11/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">3070ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">89.3%</td>
+<td style="text-align: right;">7/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">2654ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">88.9%</td>
+<td style="text-align: right;">5/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">2654ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">86.1%</td>
+<td style="text-align: right;">7/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">4229ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">3/14</td>
+<td style="text-align: right;">14/14</td>
+<td style="text-align: right;">2599ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">28.6%</td>
+<td style="text-align: right;">1/14</td>
+<td style="text-align: right;"><strong>5/14</strong></td>
+<td style="text-align: right;">8492ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分例</strong>：cs01 上排 87.0%（13/20 全对）、cs01 下排 95.0%（19/20）、cs02 上排 75.0%（2/20，最难）、cs02 下排 92.0%（14/20）、seed 86.0%、e295 85.0%、e532 82.8%。<br />
+<strong>非法 JSON 共 9 条，全部来自 MiniMax</strong>（5/14 合法）。</p>
+<p><strong>读法：</strong>
+- <strong>Kimi 仍是英雄识别第一</strong>：部分分 100%；但全对 13/14——有一次在 cs02 上排多输出 1 个（6 个而非 5 个），命中了全部 5 个真值但数量不对。<strong>部分分不惩罚多输出</strong>，所以 exact 必须同时看；下一轮可对 extra 扣分。
+- DS-base / DS-fast 97.1%；GPT-6（88.9%）与 GPT-5.6（81.2%）明显落后；MiniMax 仍是最弱（28.6%，合法 JSON 5/14）。
+- 选人上排仍比下排难（cs01 87 vs 95；cs02 75 vs 92）；LOLM 加载 85 / 82.8% 低于 seed 86%。
+- <strong>可用素材已接近穷尽</strong>：R6 可读的加载/选人帧只有这些（e297 与 e295 同局，不重复计入；e007 是加载过场，无称号）。要扩到 20 例必须重新采集/裁切新对局；当前 7 例 / 49 称号是诚实的 pilot 上限。
+- 局限：仅 LoL/LOLM；无王者英雄；称号别名只覆盖 49 个；未覆盖选人阶段被遮罩/小字号的全屏 1024px（已证明不可读，改用卡片裁切）。</p>
+<hr />
+<h2 id="4-多场景矩阵r8-后">4. 多场景矩阵（R8 后）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>状态</th>
+<th>R8 变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态识别（含刷野/打野）</td>
+<td><strong>已跑 · 148 帧 / 2,960 次</strong>（R7）</td>
+<td>未重跑；Kimi 90.5%；R6 首版重复帧已修正</td>
+</tr>
+<tr>
+<td>强化符文识别</td>
+<td><strong>已跑 · 10 × 2 / 2,360 次</strong>（R7）</td>
+<td>未重跑；DS-fast 98.9%；Kimi 20/236 非法</td>
+</tr>
+<tr>
+<td>装备识别</td>
+<td><strong>pilot · 5 例 × 10 × 2</strong>（R7）</td>
+<td>未重跑；4 模型 100%；hover 60/60</td>
+</tr>
+<tr>
+<td><strong>HUD / 场景读数</strong></td>
+<td><strong>20 例 × 10 × 2 / 400 次</strong></td>
+<td><strong>从 3 seed 扩到 20 例；固定 schema；GPT-6 98.8%；Kimi 91.9%</strong></td>
+</tr>
+<tr>
+<td><strong>决策建议</strong></td>
+<td><strong>10 情境 × 5 模型 × 3 LLM 裁判 / 50 回答 + 150 裁判</strong></td>
+<td><strong>从 4 情境扩到 10；GPT-6 3.97；裁判仍不一致；未人工校准</strong></td>
+</tr>
+<tr>
+<td><strong>英雄识别</strong></td>
+<td><strong>7 例 / 49 称号 × 10 × 2 / 140 次</strong></td>
+<td><strong>5 例 → 7 例（cs01 上/下排）；Kimi 100%；MiniMax 28.6%</strong></td>
+</tr>
+<tr>
+<td>游戏模式</td>
+<td>待补样</td>
+<td>需 5 模式 × 10 帧</td>
+</tr>
+<tr>
+<td>赛季 / 版本</td>
+<td>需元数据</td>
+<td>不做纯单帧</td>
+</tr>
+<tr>
+<td>聊天转写</td>
+<td>待建</td>
+<td>CER；与 PII 联动</td>
+</tr>
+<tr>
+<td>多帧 / 时序</td>
+<td>待建</td>
+<td>与决策共享输入</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整说明见 <a href="SCENARIOS.html">SCENARIOS</a>。</p>
+<hr />
+<h2 id="5-局限与下一步">5. 局限与下一步</h2>
+<h3 id="51-局限">5.1 局限</h3>
+<ol>
+<li><strong>HUD 只扩到 LoL ARAM 20 例</strong>；没有 LOLM / 王者；真值人工读图、未 OCR 交叉；固定 schema 的收益只在本任务验证。</li>
+<li><strong>决策 10 情境仍是 pilot</strong>：5 候选、单轮、3 个 LLM 裁判、无人工金标；unsafe 边界尚未收敛；<strong>不进入主榜</strong>。</li>
+<li><strong>英雄 7 例 / 49 称号</strong>：可用可读素材接近穷尽；无王者；无法声称通用英雄识别。</li>
+<li><strong>R7 的更正</strong>：<code>dec-dead-01</code> 的 level 10 是误读 CS；R8 修正；R7 归档保留原文。</li>
+<li><strong>状态 / 强化 / 装备未重跑</strong>；R8 结论只覆盖 HUD / 决策 / 英雄三项；状态基线仍为 R7 的 148 帧。</li>
+<li><strong>分数不是上线建议</strong>：HUD 20 例与决策 10 情境都是扩展 pilot；没有跨端/跨版本复验。</li>
+</ol>
+<h3 id="52-下一步">5.2 下一步</h3>
+<ol>
+<li><strong>决策</strong>：人工金标校准 unsafe/format → 三裁判分歧裁决 → 再扩 10 模型；在此之前不做“决策总榜”。</li>
+<li><strong>HUD</strong>：扩 LOLM / 王者字段；加 OCR / 日志交叉；抽 20% 人工复核；保留固定 schema prompt。</li>
+<li><strong>英雄</strong>：重新采集 13+ 例新加载/选人（优先 LOLM 加载）；固定裁切与别名表。</li>
+<li><strong>装备</strong>：扩到 20 例并覆盖多端；状态补 回城 / 资源团 / WZ·LOLM 商店；LoL SR 野区另采。</li>
+<li><strong>模式</strong>：5 模式 × 10 帧；<strong>赛季</strong>：元数据上下文；<strong>多帧</strong>：10 段高光。</li>
+</ol>
+<hr />
+<h2 id="6-文件">6. 文件</h2>
+<pre><code class="language-text">round8-sample-expansion-2026-12-26/
+├─ REPORT.md / README.md / SCENARIOS.md / PROMPTS.md / DECISION_RUBRIC.md
+├─ round8-hud-summary.json        # 20 例 × 10 × 2 = 400 次；固定 schema
+├─ round8-decision-summary.json   # 10 情境 × 5 候选 × 3 裁判 = 50 回答 + 150 裁判
+├─ round8-hero-summary.json       # 7 例 / 49 称号 × 10 × 2 = 140 次
+├─ raw/round8_hud_results.json    # 400 条
+├─ raw/round8_decision_results.json # 50 条回答 + 150 条裁判（含原文）
+├─ raw/round8_decision_judged_rows.json
+├─ raw/round8_hero_results.json   # 140 条
+├─ raw/hud_cases.json / decision_cases.json / hero_cases.json
+├─ raw/report_tables.md
+├─ images/                        # HUD 20 + 决策 10 + 英雄 7（1024px）
+├─ logos/
+├─ source/                        # hud/decision/hero eval+analyze、建站/海报脚本
+├─ site/                          # Round 8 看板与 PDF
+└─ poster/                        # 海报 / 横幅
+</code></pre>
+<ul>
+<li>状态 / 强化 / 装备 / R7 汇总：<a href="../round7-multi-scenario-2026-12-26/REPORT.html">Round 7</a>。</li>
+<li>复现：<code>python3 hud_eval.py --passes 2 --threads 10</code>（R8 路径）、<code>python3 hero_eval.py</code>、<code>python3 decision_eval.py</code>（3 个 LLM 裁判）→ <code>*_analyze.py</code>；脚本通过环境变量读取端点/密钥，不含密钥。</li>
+<li>HUD 人工标注口径：<code>level</code> = 技能栏左侧等级圆圈；不使用顶部 KDA 后的 CS 数字；阵亡帧不标 level。</li>
+<li>决策唯一性：同一回答 3 个裁判，未做人工复核；原始 <code>raw</code> 保留全部答案与裁判理由。</li>
+</ul>
+<hr />
+<p><em>2026-12-26 · 金宝 Game Intelligence · 扩展样本、保留边界、不把 pilot 当结论。</em></p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round8-sample-expansion-2026-12-26/REPORT.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

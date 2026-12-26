@@ -1,6 +1,6 @@
 # Round 5 · 提示词清单 & ROI 裁剪 A/B（补充实验）
 
-> **案例入口（2026-12-26）：** R5 没有独立逐例页；ROI 案例变化见本报告。各轮逐例见 [Case Study 案例库](../case-study/index.html)。
+> **案例入口（2026-12-26）：** R5 没有独立逐例页；ROI 案例变化见本报告。各轮逐例见 [Case Study 案例库](../../case-study/index.html)。
 
 **R4 之后继续推进的聚焦实验**：在同样的 147 帧、5 个代表模型（Kimi / Qwen / GLM / MiMo / GPT-6 Luna）、同样的 R4 请求配置上，先测“只加状态判定清单”，再测“ROI 裁剪 + 清单”。
 
