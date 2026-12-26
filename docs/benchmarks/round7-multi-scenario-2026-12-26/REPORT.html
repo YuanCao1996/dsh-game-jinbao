@@ -121,7 +121,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
     <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round7-multi-scenario-2026-12-26/REPORT.md">GitHub 源 Markdown ↗</a>
     <a class="pdf-link" href="site/Round7-Report.pdf">PDF 下载</a>
   </div>
-  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-先更正round-6-基线为-148-帧-2960-次">0. 先更正：Round 6 基线为 148 帧 / 2,960 次</a></li><li><a href="#1-强化符文识别全部-10-模型-2-轮">1. 强化符文识别：全部 10 模型 × 2 轮</a></li><li><a href="#2-装备识别5-例-pilot">2. 装备识别：5 例 pilot</a></li><li><a href="#3-hud-场景读数3-例-seed-pilot">3. HUD / 场景读数：3 例 seed pilot</a></li><li><a href="#4-英雄识别5-例-39-称号-pilot">4. 英雄识别：5 例 / 39 称号 pilot</a></li><li><a href="#5-决策建议rubric-4-情境-pilot未人工校准">5. 决策建议：rubric + 4 情境 pilot（未人工校准）</a></li><li><a href="#6-多场景矩阵更新">6. 多场景矩阵（更新）</a></li><li><a href="#7-局限与下一步">7. 局限与下一步</a></li><li><a href="#8-文件">8. 文件</a></li></ol></details>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-先更正148-帧基线-2-帧标签更正">0. 先更正：148 帧基线 + 2 帧标签更正</a></li><li><a href="#1-强化符文识别全部-10-模型-2-轮">1. 强化符文识别：全部 10 模型 × 2 轮</a></li><li><a href="#2-装备识别5-例-pilot">2. 装备识别：5 例 pilot</a></li><li><a href="#3-hud-场景读数3-例-seed-pilot">3. HUD / 场景读数：3 例 seed pilot</a></li><li><a href="#4-英雄识别5-例-39-称号-pilot">4. 英雄识别：5 例 / 39 称号 pilot</a></li><li><a href="#5-决策建议rubric-4-情境-pilot未人工校准">5. 决策建议：rubric + 4 情境 pilot（未人工校准）</a></li><li><a href="#6-多场景矩阵更新">6. 多场景矩阵（更新）</a></li><li><a href="#7-局限与下一步">7. 局限与下一步</a></li><li><a href="#8-文件">8. 文件</a></li></ol></details>
   <div class="report-body"><blockquote>
 <p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round7-multi-scenario-2026-12-26/REPORT.html">打开 HTML 报告</a> · <a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round7-multi-scenario-2026-12-26/site/Round7-Report.pdf">PDF</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
 </blockquote>
@@ -136,14 +136,15 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <p><strong>R8 更正（2026-12-26）：</strong> R7 决策 pilot 的 <code>dec-dead-01</code> 把顶部 CS 数字 10 误写成“等级 10”；阵亡时技能栏左侧等级圆圈被复活倒计时 12 占据，等级不可见。R8 已修正（阵亡情境不再提供等级）；R7 归档保留原文，主口径见 <a href="../round8-sample-expansion-2026-12-26/REPORT.html">Round 8 报告</a>。其余 R7 结果不受影响。</p>
 </blockquote>
 <hr />
-<h2 id="0-先更正round-6-基线为-148-帧-2960-次">0. 先更正：Round 6 基线为 148 帧 / 2,960 次</h2>
+<h2 id="0-先更正148-帧基线-2-帧标签更正">0. 先更正：148 帧基线 + 2 帧标签更正</h2>
 <p>R6 首版（2026-12-26 02:09 发布）包含 <strong>1 张重复帧</strong>：<code>lol_cs05</code> 与既有 <code>lol_cs02</code> 同源（<code>shot-215504.jpg</code>），两张图 SHA-256 一致。R7 复核发现后：</p>
 <ul>
 <li>移除 <code>lol_cs05</code>，<strong>修正基线为 148 帧</strong>（LoL 32、LOLM 44、王者 31、JCC 21、JCCA 20）；<strong>2,960 次计分调用</strong>（148 × 2 轮 × 10 模型）。</li>
 <li>状态识别与 R6 相同的 10 个模型、同一批预测；只是去掉重复帧后重算。R6 首版 149 帧的图表、海报、报告保留为历史归档，<strong>主口径以本报告为准</strong>。</li>
-<li>修正后总榜：<strong>Kimi 90.5%</strong>（宏平均 90.2）&gt; <strong>GPT-6 Luna 88.8%</strong>（88.7）&gt; <strong>DeepSeek V4.1 Flash 88.2%</strong>（87.3）；GPT-6 不再与 DS-base 并列，独占第 2。</li>
+<li><strong>2026-12-26 标签更正（21:35 CST）</strong>：逐帧复核发现 <code>lolm_e315</code>、<code>lolm_e434</code> 是<strong>复活出门</strong>——玩家从基地/水晶附近走出，并没有在野区攻击野怪。按「刷野 = 英雄在普通峡谷模式的野区攻击野怪」口径，两帧从 <code>jungle</code> 改回 <code>laning</code>；修正后 <strong>jungle 5 帧（王者 3、LOLM 2）</strong>、<strong>laning 15 帧</strong>。预测未重跑，仅重算 correctness 与全部汇总；R6 归档（149 首版）也同步更正并重算。</li>
+<li>修正后总榜：<strong>Kimi 91.9%</strong>（宏平均 91.1）&gt; <strong>GPT-6 Luna 90.2%</strong>（89.6）&gt; <strong>DeepSeek V4.1 Flash 89.5%</strong>（88.2）&gt; DS-fast 89.2%（87.2）；GPT-6 独占第 2。</li>
 <li>R6 归档：<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">round6-state-v2-2026-12-26</a>；其 README/REPORT 顶部已加更正说明。</li>
-<li>其余标签审计（剔除 5 张刷野/打野候选、4 张对线/发育重标为刷野/打野）不变；刷野/打野 7 帧、pooled 48.6%，共享选秀最高 50%。</li>
+<li>其余标签审计（剔除 5 张刷野/打野候选、4 张对线/发育重标为刷野/打野）不变；修正后刷野/打野 <strong>5 帧、pooled 68.0%（68/100）</strong>：Qwen 100%（10/10）、MiniMax 90%、DS-fast/Hy4 80%；共享选秀最高 Kimi 50%。</li>
 </ul>
 <h3 id="01-修正后的状态总榜">0.1 修正后的状态总榜</h3>
 <div class="table-wrap"><table>
@@ -164,10 +165,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">1</td>
 <td><strong>Kimi K3.2 Flash</strong></td>
-<td style="text-align: right;"><strong>90.5%</strong> (268/296)</td>
-<td style="text-align: right;"><strong>90.2%</strong></td>
+<td style="text-align: right;"><strong>91.9%</strong> (272/296)</td>
+<td style="text-align: right;"><strong>91.1%</strong></td>
 <td style="text-align: right;">87.5%</td>
-<td style="text-align: right;"><strong>94.3%</strong></td>
+<td style="text-align: right;"><strong>98.9%</strong></td>
 <td style="text-align: right;">88.7%</td>
 <td style="text-align: right;">92.9%</td>
 <td style="text-align: right;"><strong>87.5%</strong></td>
@@ -175,10 +176,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">2</td>
 <td><strong>GPT-6 Luna</strong></td>
-<td style="text-align: right;">88.8% (263/296)</td>
-<td style="text-align: right;">88.7%</td>
+<td style="text-align: right;">90.2% (267/296)</td>
+<td style="text-align: right;">89.6%</td>
 <td style="text-align: right;">85.9%</td>
-<td style="text-align: right;">88.6%</td>
+<td style="text-align: right;">93.2%</td>
 <td style="text-align: right;">93.5%</td>
 <td style="text-align: right;"><strong>95.2%</strong></td>
 <td style="text-align: right;">80.0%</td>
@@ -186,10 +187,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">3</td>
 <td>DeepSeek V4.1 Flash</td>
-<td style="text-align: right;">88.2% (261/296)</td>
-<td style="text-align: right;">87.3%</td>
+<td style="text-align: right;">89.5% (265/296)</td>
+<td style="text-align: right;">88.2%</td>
 <td style="text-align: right;"><strong>93.8%</strong></td>
-<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">90.9%</td>
 <td style="text-align: right;"><strong>95.2%</strong></td>
 <td style="text-align: right;">76.2%</td>
 <td style="text-align: right;">85.0%</td>
@@ -197,10 +198,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">4</td>
 <td>DeepSeek V4.1 Flash Fast</td>
-<td style="text-align: right;">87.8% (260/296)</td>
-<td style="text-align: right;">86.3%</td>
+<td style="text-align: right;">89.2% (264/296)</td>
+<td style="text-align: right;">87.2%</td>
 <td style="text-align: right;">90.6%</td>
-<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">95.5%</td>
 <td style="text-align: right;">93.5%</td>
 <td style="text-align: right;">71.4%</td>
 <td style="text-align: right;">85.0%</td>
@@ -208,10 +209,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">5</td>
 <td>MiniMax M3.1 Flash</td>
-<td style="text-align: right;">87.5% (259/296)</td>
-<td style="text-align: right;">86.0%</td>
+<td style="text-align: right;">88.5% (262/296)</td>
+<td style="text-align: right;">86.7%</td>
 <td style="text-align: right;">90.6%</td>
-<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">94.3%</td>
 <td style="text-align: right;">90.3%</td>
 <td style="text-align: right;">83.3%</td>
 <td style="text-align: right;">75.0%</td>
@@ -219,10 +220,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">6</td>
 <td>GLM-5.3 Flash</td>
-<td style="text-align: right;">86.8% (257/296)</td>
-<td style="text-align: right;">86.1%</td>
+<td style="text-align: right;">88.2% (261/296)</td>
+<td style="text-align: right;">87.0%</td>
 <td style="text-align: right;">87.5%</td>
-<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">95.5%</td>
 <td style="text-align: right;">83.9%</td>
 <td style="text-align: right;">88.1%</td>
 <td style="text-align: right;">80.0%</td>
@@ -230,10 +231,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">7</td>
 <td>MiMo V2.6 Flash</td>
-<td style="text-align: right;">86.8% (257/296)</td>
-<td style="text-align: right;">85.9%</td>
+<td style="text-align: right;">88.2% (261/296)</td>
+<td style="text-align: right;">86.8%</td>
 <td style="text-align: right;">89.1%</td>
-<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">95.5%</td>
 <td style="text-align: right;">83.9%</td>
 <td style="text-align: right;">85.7%</td>
 <td style="text-align: right;">80.0%</td>
@@ -241,10 +242,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">8</td>
 <td>Qwen3.8 Flash</td>
-<td style="text-align: right;">86.2% (255/296)</td>
-<td style="text-align: right;">85.4%</td>
+<td style="text-align: right;">87.5% (259/296)</td>
+<td style="text-align: right;">86.3%</td>
 <td style="text-align: right;">82.8%</td>
-<td style="text-align: right;">89.8%</td>
+<td style="text-align: right;">94.3%</td>
 <td style="text-align: right;">88.7%</td>
 <td style="text-align: right;">90.5%</td>
 <td style="text-align: right;">75.0%</td>
@@ -252,10 +253,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">9</td>
 <td>GPT-5.6 Luna</td>
-<td style="text-align: right;">83.5% (247/296)</td>
-<td style="text-align: right;">82.3%</td>
+<td style="text-align: right;">84.8% (251/296)</td>
+<td style="text-align: right;">83.2%</td>
 <td style="text-align: right;">82.8%</td>
-<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">90.9%</td>
 <td style="text-align: right;">88.7%</td>
 <td style="text-align: right;">81.0%</td>
 <td style="text-align: right;">72.5%</td>
@@ -263,10 +264,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td style="text-align: right;">10</td>
 <td>Hy4.1 Flash</td>
-<td style="text-align: right;">80.1% (237/296)</td>
-<td style="text-align: right;">79.1%</td>
+<td style="text-align: right;">81.4% (241/296)</td>
+<td style="text-align: right;">80.0%</td>
 <td style="text-align: right;">85.9%</td>
-<td style="text-align: right;">79.5%</td>
+<td style="text-align: right;">84.1%</td>
 <td style="text-align: right;">83.9%</td>
 <td style="text-align: right;">76.2%</td>
 <td style="text-align: right;">70.0%</td>
@@ -274,7 +275,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>状态 148 修正版逐图 Case Study</strong> 已重建，见 <a href="../../case-study/index.html#state">Case Study 案例库</a>；R6 归档仍是 149 首版。分状态、延迟、成本、置信度汇总见 <code>round7-state-summary.json</code>。状态基线未重新调用模型，因此 p50/成本沿用 R6 预测记录的统计。</p>
+<p><strong>状态 148 修正版逐图 Case Study</strong> 已重建，见 <a href="../../case-study/index.html#state">Case Study 案例库</a>；R6 归档保留 149 首版（含重复帧，但标签与分数已同步更正重算）。分状态、延迟、成本、置信度汇总见 <code>round7-state-summary.json</code>。状态基线未重新调用模型，因此 p50/成本沿用 R6 预测记录的统计。</p>
 </blockquote>
 <hr />
 <h2 id="1-强化符文识别全部-10-模型-2-轮">1. 强化符文识别：全部 10 模型 × 2 轮</h2>
@@ -908,7 +909,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td>状态识别（含刷野/打野）</td>
 <td><strong>已跑（修正基线）</strong></td>
-<td>148 帧 / 2,960 次；Kimi 90.5%；刷野/打野 48.6%</td>
+<td>148 帧 / 2,960 次；Kimi 91.9%；刷野/打野 68.0%（5 帧，2026-12-26 标签更正后重算）</td>
 </tr>
 <tr>
 <td>强化符文识别</td>
@@ -1009,7 +1010,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <ul>
 <li><strong>状态 Case Study 已补（2026-12-26 15:40 更新）</strong>：R7 148 帧修正版逐图页在 <a href="../../case-study/index.html#state">Case Study 案例库</a>（10 模型 × 2 轮；已去重 <code>lol_cs05</code>）；R6 的 149 首版 Case Study 只作归档。热图/汇总仍以 <code>round7-state-summary.json</code> 为准。</li>
 <li><strong>强化符文图片已补（2026-12-26 15:40 更新）</strong>：118 张原图已放入 <code>images/augment/</code>（此前 R7 写“不在公开仓库”）；逐例在 <a href="../../case-study/index.html#augment">Case Study 案例库</a>。<code>raw/round7-augment-cases.json</code> 仍记录真值来源。</li>
-<li>复现：<code>python3 augment_eval.py --passes 2 --threads 10</code>、<code>python3 equip_eval.py</code>、<code>python3 hud_eval.py</code>、<code>python3 hero_eval.py</code>、<code>python3 decision_eval.py</code>（2 个 LLM 裁判；非人工校准）；状态基线用 <code>r6_finalize.py</code> 删除 <code>lol_cs05</code> 后重算。脚本通过环境变量读取端点/密钥，不含密钥。</li>
+<li>复现：<code>python3 augment_eval.py --passes 2 --threads 10</code>、<code>python3 equip_eval.py</code>、<code>python3 hud_eval.py</code>、<code>python3 hero_eval.py</code>、<code>python3 decision_eval.py</code>（2 个 LLM 裁判；非人工校准）；状态基线用 <code>r6_finalize.py</code> 删除 <code>lol_cs05</code>，并用 <code>docs/benchmarks/tools/recalc_state_correction_20261226.py --apply</code> 完成 2026-12-26 的 2 帧标签更正与重算。脚本通过环境变量读取端点/密钥，不含密钥。</li>
 </ul>
 <hr />
 <p><em>2026-12-26 · 金宝 Game Intelligence · 数据、标签与脚本可复现。</em></p></div>

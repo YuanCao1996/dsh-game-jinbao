@@ -126,6 +126,8 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
   <div class="report-body"><h1 id="round-6-完整提示词">Round 6 · 完整提示词</h1>
 <blockquote>
 <p>公开报告里显示评测实际使用的 system / user prompt；R6 的 MOBA prompt 在 R3 基础上新增刷野/打野状态，JCC / JCCA 与 R3 相同。</p>
+<p><strong>2026-12-26 口径更正（未改写 R6/R7 实际使用的 prompt）</strong>：本轮与 R7 实际调用的是下方引用的原文，其中 <code>jungle</code> 只写“玩家在野区清理野怪或拿 buff”，没有明确“必须正在攻击野怪”以及“复活/出生出门不算”，导致 <code>lolm_e315</code> / <code>lolm_e434</code> 两张复活出门被误标为 <code>jungle</code>。现更正为：<strong>刷野/打野 = 英雄在普通峡谷模式（非 ARAM/大乱斗）的野区攻击/清理野怪或拿 buff</strong>；仅路过野区、在野区草丛蹲伏/游走、复活/出生后从基地出门都不算（按画面归 <code>laning</code> / <code>dead</code> / <code>teamfight</code> 等；ARAM 无经典野区，标 N/A）。两帧已由 <code>jungle</code> 改回 <code>laning</code>，预测未重跑、分数重算。<strong>后续版本建议将 MOBA prompt 的 jungle 行改为</strong>：<br />
+<code>- jungle：打野/刷野：在普通峡谷模式（非 ARAM/大乱斗）的野区，玩家正在攻击/清理中立野怪或拿 buff（非对线补刀、非多人团战、非大型资源团；复活/出生后出门、仅路过野区、草丛蹲守/游走都不算 jungle，应按画面归 laning/dead/teamfight 等）</code></p>
 <p>注：MOBA prompt 中“部分文字/头像/聊天可能被马赛克遮挡”是沿用 R3 的措辞；R6 图像实际使用轻量高斯模糊（不再有块状马赛克）。为保持与 R4 的可比性，本轮未改这句话。</p>
 <p><strong>状态键说明</strong>：提示词代码块是模型实际收到的原文，状态键保留英文机器键；本报告正文、看板与 Case Study 的可见状态名统一用中文。</p>
 </blockquote>

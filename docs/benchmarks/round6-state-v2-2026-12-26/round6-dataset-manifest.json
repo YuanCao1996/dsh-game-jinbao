@@ -1,2728 +1,2732 @@
 [
- {
-  "id": "lol_cs01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "champ_select",
-  "source": "D:\\JinbaoData\\highlights\\select-1794667120332\\01-Ace.jpg",
-  "note": "ARAM champ select (clean capture) [round1]",
-  "image": "images/r6_lol_cs01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_cs02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "champ_select",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215504.jpg",
-  "note": "ARAM champ select (overlay capture) [round1]",
-  "image": "images/r6_lol_cs02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ld01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "loading",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162052.jpg",
-  "note": "Loading screen before match 2026-12-19 [round1]",
-  "image": "images/r6_lol_ld01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215605.jpg",
-  "note": "In-game 00:59, traversal/CS [round1]",
-  "image": "images/r6_lol_ln01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162455.jpg",
-  "note": "In-game 04:03, quiet lane/recall [round1]",
-  "image": "images/r6_lol_ln02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln03",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163804.jpg",
-  "note": "In-game 17:12, quiet lane/push [round1]",
-  "image": "images/r6_lol_ln03.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln04",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-224357.jpg",
-  "note": "In-game 04:22, quiet top lane [round1]",
-  "image": "images/r6_lol_ln04.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln05",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163300.jpg",
-  "note": "In-game 12:09, quiet lane [round1]",
-  "image": "images/r6_lol_ln05.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_ln06",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "laning",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163401.jpg",
-  "note": "In-game 13:10, quiet lane/base [round1]",
-  "image": "images/r6_lol_ln06.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\highlights\\lol-live-1797668435201.jsonl\\05-Ace.jpg",
-  "note": "Ace highlight 2026-12-19 (clean capture) [round1]",
-  "image": "images/r6_lol_tf01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\highlights\\lol-live-1797604762899.jsonl\\04-Ace.jpg",
-  "note": "Ace highlight 2026-12-18 (clean capture) [round1]",
-  "image": "images/r6_lol_tf02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf03",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162253.jpg",
-  "note": "In-game 02:02 multi-hero skirmish [round1]",
-  "image": "images/r6_lol_tf03.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf04",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163059.jpg",
-  "note": "In-game 10:08 multi-hero fight [round1]",
-  "image": "images/r6_lol_tf04.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf05",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163703.jpg",
-  "note": "In-game 16:11 teamfight [round1]",
-  "image": "images/r6_lol_tf05.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf06",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-164108.jpg",
-  "note": "In-game 20:17 teamfight [round1]",
-  "image": "images/r6_lol_tf06.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf07",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-221218.jpg",
-  "note": "In-game 17:11 teamfight near tower [round1]",
-  "image": "images/r6_lol_tf07.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_tf08",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "teamfight",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220916.jpg",
-  "note": "In-game 14:10 multi-hero fight [round1]",
-  "image": "images/r6_lol_tf08.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_sh01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "shop",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220412.jpg",
-  "note": "In-game shop panel open 09:04 [round1]",
-  "image": "images/r6_lol_sh01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_sh02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "shop",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-222240.jpg",
-  "note": "In-game shop panel open 08:00 [round1]",
-  "image": "images/r6_lol_sh02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_sh03",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "shop",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-224457.jpg",
-  "note": "In-game shop panel open 05:23 [round1]",
-  "image": "images/r6_lol_sh03.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_sh04",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "shop",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215806.jpg",
-  "note": "Shop panel open while dead (shop priority) [round1]",
-  "image": "images/r6_lol_sh04.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_sh05",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "shop",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220815.jpg",
-  "note": "Shop panel open while dead (shop priority) [round1]",
-  "image": "images/r6_lol_sh05.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261219-211908-488\\panel.jpg",
-  "note": "Augment choice panel 2026-12-19 [round1]",
-  "image": "images/r6_lol_au01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261218-224730-967\\panel.jpg",
-  "note": "Augment choice panel 2026-12-18 [round1]",
-  "image": "images/r6_lol_au02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au03",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261213-230623-891\\panel.jpg",
-  "note": "Augment choice panel (4 cards) 2026-12-13 [round1]",
-  "image": "images/r6_lol_au03.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au04",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261212-231409-587\\panel.jpg",
-  "note": "Augment choice panel 2026-12-12 [round1]",
-  "image": "images/r6_lol_au04.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au05",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261210-232352-817\\panel.jpg",
-  "note": "Augment choice panel 2026-12-10 [round1]",
-  "image": "images/r6_lol_au05.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_au06",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "augment",
-  "source": "D:\\JinbaoData\\augment-frames\\20261208-231426-396\\panel.jpg",
-  "note": "Augment choice panel 2026-12-08 [round1]",
-  "image": "images/r6_lol_au06.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_dd01",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "dead",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162656.jpg",
-  "note": "Respawn countdown 12s, 06:05 [round1]",
-  "image": "images/r6_lol_dd01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_dd02",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "dead",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162757.jpg",
-  "note": "Respawn countdown 8s, 07:06 [round1]",
-  "image": "images/r6_lol_dd02.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_dd03",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "dead",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-222946.jpg",
-  "note": "Respawn countdown 33s, 15:05 [round1]",
-  "image": "images/r6_lol_dd03.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_dd04",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "dead",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-223349.jpg",
-  "note": "Respawn countdown 19s, 19:08 [round1]",
-  "image": "images/r6_lol_dd04.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e019",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00020.png",
-  "note": "LOLM 2026-12-15 session, frame idx 19 (21:34:50)",
-  "image": "images/r6_lolm_e019.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e044",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00045.png",
-  "note": "LOLM 2026-12-15 session, frame idx 44 (21:36:20)",
-  "image": "images/r6_lolm_e044.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e046",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00047.png",
-  "note": "LOLM 2026-12-15 session, frame idx 46 (21:36:29)",
-  "image": "images/r6_lolm_e046.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e048",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00049.png",
-  "note": "LOLM 2026-12-15 session, frame idx 48 (21:36:37)",
-  "image": "images/r6_lolm_e048.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e058",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ready",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00059.png",
-  "note": "LOLM 2026-12-15 session, frame idx 58 (21:37:18)",
-  "image": "images/r6_lolm_e058.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e059",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ready",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00060.png",
-  "note": "LOLM 2026-12-15 session, frame idx 59 (21:37:22)",
-  "image": "images/r6_lolm_e059.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e273",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ready",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00274.png",
-  "note": "LOLM 2026-12-15 session, frame idx 273 (21:53:57)",
-  "image": "images/r6_lolm_e273.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e274",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ready",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00275.png",
-  "note": "LOLM 2026-12-15 session, frame idx 274 (21:54:00)",
-  "image": "images/r6_lolm_e274.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e062",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00063.png",
-  "note": "LOLM 2026-12-15 session, frame idx 62 (21:37:32)",
-  "image": "images/r6_lolm_e062.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e063",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00064.png",
-  "note": "LOLM 2026-12-15 session, frame idx 63 (21:37:37)",
-  "image": "images/r6_lolm_e063.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e064",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00065.png",
-  "note": "LOLM 2026-12-15 session, frame idx 64 (21:37:41)",
-  "image": "images/r6_lolm_e064.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e067",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00068.png",
-  "note": "LOLM 2026-12-15 session, frame idx 67 (21:37:53)",
-  "image": "images/r6_lolm_e067.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e276",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00277.png",
-  "note": "LOLM 2026-12-15 session, frame idx 276 (21:54:08)",
-  "image": "images/r6_lolm_e276.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e278",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "champ_select",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00279.png",
-  "note": "LOLM 2026-12-15 session, frame idx 278 (21:54:16)",
-  "image": "images/r6_lolm_e278.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e007",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "loading",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00008.png",
-  "note": "LOLM 2026-12-15 session, frame idx 7 (21:34:05)",
-  "image": "images/r6_lolm_e007.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e295",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "loading",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00296.png",
-  "note": "LOLM 2026-12-15 session, frame idx 295 (21:55:30)",
-  "image": "images/r6_lolm_e295.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e297",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "loading",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00298.png",
-  "note": "LOLM 2026-12-15 session, frame idx 297 (21:55:40)",
-  "image": "images/r6_lolm_e297.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e532",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "loading",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00533.png",
-  "note": "LOLM 2026-12-15 session, frame idx 532 (22:13:48)",
-  "image": "images/r6_lolm_e532.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e084",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00085.png",
-  "note": "LOLM 2026-12-15 session, frame idx 84 (21:39:08)",
-  "image": "images/r6_lolm_e084.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e088",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00089.png",
-  "note": "LOLM 2026-12-15 session, frame idx 88 (21:39:29)",
-  "image": "images/r6_lolm_e088.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e106",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00107.png",
-  "note": "LOLM 2026-12-15 session, frame idx 106 (21:40:59)",
-  "image": "images/r6_lolm_e106.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e130",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00131.png",
-  "note": "LOLM 2026-12-15 session, frame idx 130 (21:42:58)",
-  "image": "images/r6_lolm_e130.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e156",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00157.png",
-  "note": "LOLM 2026-12-15 session, frame idx 156 (21:45:08)",
-  "image": "images/r6_lolm_e156.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e185",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00186.png",
-  "note": "LOLM 2026-12-15 session, frame idx 185 (21:47:35)",
-  "image": "images/r6_lolm_e185.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e301",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00302.png",
-  "note": "LOLM 2026-12-15 session, frame idx 301 (21:56:02)",
-  "image": "images/r6_lolm_e301.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e324",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00325.png",
-  "note": "LOLM 2026-12-15 session, frame idx 324 (21:57:47)",
-  "image": "images/r6_lolm_e324.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e237",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00238.png",
-  "note": "LOLM 2026-12-15 session, frame idx 237 (21:51:49)",
-  "image": "images/r6_lolm_e237.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e238",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00239.png",
-  "note": "LOLM 2026-12-15 session, frame idx 238 (21:51:54)",
-  "image": "images/r6_lolm_e238.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e239",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00240.png",
-  "note": "LOLM 2026-12-15 session, frame idx 239 (21:51:57)",
-  "image": "images/r6_lolm_e239.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e718",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00719.png",
-  "note": "LOLM 2026-12-15 session, frame idx 718 (22:29:36)",
-  "image": "images/r6_lolm_e718.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e230",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "laning",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00231.png",
-  "note": "LOLM 2026-12-15 session, frame idx 230 (21:51:19)",
-  "image": "images/r6_lolm_e230.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e410",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "dead",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00411.png",
-  "note": "LOLM 2026-12-15 session, frame idx 410 (22:04:44)；2026-12-21 标签复核：原标 laning，实为顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线，更正为 dead",
-  "image": "images/r6_lolm_e410.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "label_history": [
-   {
-    "date": "2026-12-21",
-    "from": "laning",
-    "to": "dead",
-    "reason": "顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线"
-   }
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e540",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "laning",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00541.png",
-  "note": "LOLM 2026-12-15 session, frame idx 540 (22:14:30)",
-  "image": "images/r6_lolm_e540.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e544",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "jungle",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00545.png",
-  "note": "LOLM 2026-12-15 session, frame idx 544 (22:14:51) [R6 label audit: relabeled from laning to jungle]",
-  "image": "images/r6_lolm_e544.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
-  "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
- },
- {
-  "id": "lolm_e557",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "laning",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00558.png",
-  "note": "LOLM 2026-12-15 session, frame idx 557 (22:15:57)",
-  "image": "images/r6_lolm_e557.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e610",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "jungle",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00611.png",
-  "note": "LOLM 2026-12-15 session, frame idx 610 (22:20:36) [R6 label audit: relabeled from laning to jungle]",
-  "image": "images/r6_lolm_e610.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
-  "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
- },
- {
-  "id": "lolm_e096",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00097.png",
-  "note": "LOLM 2026-12-15 session, frame idx 96 (21:40:10)",
-  "image": "images/r6_lolm_e096.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e142",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00143.png",
-  "note": "LOLM 2026-12-15 session, frame idx 142 (21:44:00)",
-  "image": "images/r6_lolm_e142.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e330",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00331.png",
-  "note": "LOLM 2026-12-15 session, frame idx 330 (21:58:14)",
-  "image": "images/r6_lolm_e330.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e376",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00377.png",
-  "note": "LOLM 2026-12-15 session, frame idx 376 (22:02:03)",
-  "image": "images/r6_lolm_e376.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e637",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00638.png",
-  "note": "LOLM 2026-12-15 session, frame idx 637 (22:22:54)",
-  "image": "images/r6_lolm_e637.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e640",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "teamfight",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00641.png",
-  "note": "LOLM 2026-12-15 session, frame idx 640 (22:23:09)",
-  "image": "images/r6_lolm_e640.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f001",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "lobby",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120273202_0000012.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 1",
-  "image": "images/r6_wz_f001.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f013",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "lobby",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120297203_0000024.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 13",
-  "image": "images/r6_wz_f013.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f022",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "lobby",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120315203_0000033.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 22",
-  "image": "images/r6_wz_f022.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f043",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ready",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120357202_0000004.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 43",
-  "image": "images/r6_wz_f043.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f046",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ready",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120361202_0000007.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 46",
-  "image": "images/r6_wz_f046.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f052",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ready",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120367202_0000013.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 52",
-  "image": "images/r6_wz_f052.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f055",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ready",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120371218_0000016.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 55",
-  "image": "images/r6_wz_f055.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f061",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "champ_select",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120380219_0000022.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 61",
-  "image": "images/r6_wz_f061.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f065",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "champ_select",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120392217_0000026.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 65",
-  "image": "images/r6_wz_f065.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f070",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "champ_select",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120407219_0000031.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 70",
-  "image": "images/r6_wz_f070.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f073",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "champ_select",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120416219_0000034.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 73",
-  "image": "images/r6_wz_f073.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f079",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "champ_select",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120434218_0000040.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 79",
-  "image": "images/r6_wz_f079.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f081",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "loading",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120440220_0000042.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 81",
-  "image": "images/r6_wz_f081.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f082",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "loading",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120445219_0000043.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 82",
-  "image": "images/r6_wz_f082.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f091",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "laning",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120546586_0000002.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 91",
-  "image": "images/r6_wz_f091.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f118",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "laning",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120907138_0000029.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 118",
-  "image": "images/r6_wz_f118.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f124",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "jungle",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120990912_0000035.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 124 [R6 label audit: relabeled from laning to jungle]",
-  "image": "images/r6_wz_f124.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
-  "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
- },
- {
-  "id": "wz_f134",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "laning",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121124881_0000045.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 134",
-  "image": "images/r6_wz_f134.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f140",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "laning",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121205429_0000001.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 140",
-  "image": "images/r6_wz_f140.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f148",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "jungle",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121298600_0000009.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 148 [R6 label audit: relabeled from laning to jungle]",
-  "image": "images/r6_wz_f148.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
-  "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
- },
- {
-  "id": "wz_f127",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121035915_0000038.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 127",
-  "image": "images/r6_wz_f127.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f133",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121107687_0000044.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 133",
-  "image": "images/r6_wz_f133.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f136",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121154879_0000047.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 136",
-  "image": "images/r6_wz_f136.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f139",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121190430_0000050.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 139",
-  "image": "images/r6_wz_f139.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f142",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121235427_0000003.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 142",
-  "image": "images/r6_wz_f142.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f161",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "teamfight",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121495687_0000022.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 161",
-  "image": "images/r6_wz_f161.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f129",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "dead",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121057095_0000040.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 129",
-  "image": "images/r6_wz_f129.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f130",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "dead",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121072093_0000041.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 130；2026-12-21 标签复核：原标 shop，实为顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店，更正为 dead",
-  "image": "images/r6_wz_f130.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "label_history": [
-   {
-    "date": "2026-12-21",
-    "from": "shop",
-    "to": "dead",
-    "reason": "顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店"
-   }
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f163",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ended",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121525687_0000024.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 163",
-  "image": "images/r6_wz_f163.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f165",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "ended",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121560722_0000026.jpg",
-  "note": "王者荣耀 2026-07-15 205751, 1-based frame 165",
-  "image": "images/r6_wz_f165.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s00",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\00_205742_205936.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 00",
-  "image": "images/r6_jcc_s00.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s01",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\01_205936_205946.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 01",
-  "image": "images/r6_jcc_s01.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s50",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "lobby",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\50_213632_214013.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 50",
-  "image": "images/r6_jcc_s50.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s05",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "ready",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\05_210016_210037.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 05",
-  "image": "images/r6_jcc_s05.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s11",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\11_210438_210512.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 11",
-  "image": "images/r6_jcc_s11.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s13",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\13_210551_210703.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 13",
-  "image": "images/r6_jcc_s13.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s32",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\32_212302_212343.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 32",
-  "image": "images/r6_jcc_s32.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s08",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\08_210300_210333.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 08",
-  "image": "images/r6_jcc_s08.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s18",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\18_211154_211223.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 18",
-  "image": "images/r6_jcc_s18.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s26",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "augment",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\26_211948_212008.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 26",
-  "image": "images/r6_jcc_s26.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s14",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "carousel",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\14_210703_210738.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 14",
-  "image": "images/r6_jcc_s14.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s28",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\28_212156_212206.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 28；2026-12-21 标签复核：原标 combat，实为备战阶段打开装备/物品说明浮层，无战斗，不是战斗，更正为 preparation",
-  "image": "images/r6_jcc_s28.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "label_history": [
-   {
-    "date": "2026-12-21",
-    "from": "combat",
-    "to": "preparation",
-    "reason": "备战阶段打开装备/物品说明浮层，无战斗，不是战斗"
-   }
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s10",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\10_210353_210438.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 10；2026-12-21 标签复核：原标 combat，实为备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗，更正为 preparation",
-  "image": "images/r6_jcc_s10.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "label_history": [
-   {
-    "date": "2026-12-21",
-    "from": "combat",
-    "to": "preparation",
-    "reason": "备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗"
-   }
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s15",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "combat",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\15_210738_210905.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 15",
-  "image": "images/r6_jcc_s15.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s20",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "combat",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\20_211359_211440.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 20",
-  "image": "images/r6_jcc_s20.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s29",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "combat",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\29_212206_212235.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 29",
-  "image": "images/r6_jcc_s29.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s43",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "combat",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\43_213500_213522.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 43",
-  "image": "images/r6_jcc_s43.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s25",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "combat",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\25_211758_211948.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 25",
-  "image": "images/r6_jcc_s25.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s41",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "preparation",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\41_213032_213139.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 41；2026-12-21 标签复核：原标 combat，实为备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗，更正为 preparation",
-  "image": "images/r6_jcc_s41.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "label_history": [
-   {
-    "date": "2026-12-21",
-    "from": "combat",
-    "to": "preparation",
-    "reason": "备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗"
-   }
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s45",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\45_213538_213548.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 45",
-  "image": "images/r6_jcc_s45.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcc_s44",
-  "game": "jcc",
-  "game_cn": "金铲铲之战 PC 版",
-  "label": "ended",
-  "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\44_213522_213538.jpg",
-  "note": "金铲铲 PC 2026-12-03 segment 44",
-  "image": "images/r6_jcc_s44.jpg",
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "display_size": [
-   1024,
-   576
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_lobby_menu",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "lobby",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000005.jpg",
-  "note": "App 2026-09-16 root 0000005 main lobby",
-  "image": "images/r6_jcca_lobby_menu.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_lobby_room",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "lobby",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000008.jpg",
-  "note": "App 2026-09-20 root 0000008 team room",
-  "image": "images/r6_jcca_lobby_room.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_ready_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "ready",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000008.jpg",
-  "note": "App 2026-09-16 root 0000008 对局已找到",
-  "image": "images/r6_jcca_ready_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_ready_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "ready",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000009.jpg",
-  "note": "App 2026-09-20 root 0000009 对局已找到",
-  "image": "images/r6_jcca_ready_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_loading_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "loading",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000049.jpg",
-  "note": "App 2026-09-20 root 0000049 loading tip/progress",
-  "image": "images/r6_jcca_loading_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_prep_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "preparation",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085440354_0000035.jpg",
-  "note": "App 2026-09-22 session m_20260922_214305 frame 013",
-  "image": "images/r6_jcca_prep_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_prep_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "preparation",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086739960_0000009.jpg",
-  "note": "App 2026-09-22 frame 187 calm prep board",
-  "image": "images/r6_jcca_prep_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_prep_03",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "preparation",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865271084_0000014.jpg",
-  "note": "App 2026-09-20 frame 094 calm prep board",
-  "image": "images/r6_jcca_prep_03.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_augment_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "augment",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085400158_0000023.jpg",
-  "note": "App 2026-09-22 frame 001 augment 3 cards",
-  "image": "images/r6_jcca_augment_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_augment_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "augment",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789477994489_0000019.jpg",
-  "note": "App 2026-09-15 frame 058 augment 3 cards",
-  "image": "images/r6_jcca_augment_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_augment_03",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "augment",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865174458_0000032.jpg",
-  "note": "App 2026-09-20 frame 062 augment 3 cards",
-  "image": "images/r6_jcca_augment_03.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_carousel_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "carousel",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085576596_0000049.jpg",
-  "note": "App 2026-09-22 frame 027 carousel 3-4",
-  "image": "images/r6_jcca_carousel_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_carousel_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "carousel",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086082847_0000040.jpg",
-  "note": "App 2026-09-22 frame 118 carousel 4-4",
-  "image": "images/r6_jcca_carousel_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_carousel_03",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "carousel",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789864878612_0000029.jpg",
-  "note": "App 2026-09-20 frame 009 carousel 2-4",
-  "image": "images/r6_jcca_carousel_03.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_combat_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "combat",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085648724_0000009.jpg",
-  "note": "App 2026-09-22 frame 037 active combat",
-  "image": "images/r6_jcca_combat_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_combat_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "combat",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085851124_0000042.jpg",
-  "note": "App 2026-09-22 frame 070 active combat",
-  "image": "images/r6_jcca_combat_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_combat_03",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "combat",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479182158_0000039.jpg",
-  "note": "App 2026-09-15 frame 228 active combat",
-  "image": "images/r6_jcca_combat_03.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_ended_01",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "ended",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790087111524_0000008.jpg",
-  "note": "App 2026-09-22 frame 236 第1名",
-  "image": "images/r6_jcca_ended_01.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_ended_02",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "ended",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789866203229_0000010.jpg",
-  "note": "App 2026-09-20 frame 240 第五名",
-  "image": "images/r6_jcca_ended_02.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "jcca_ended_03",
-  "game": "jcca",
-  "game_cn": "金铲铲之战 App 版",
-  "label": "ended",
-  "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479382493_0000001.jpg",
-  "note": "App 2026-09-15 frame 240 第二名",
-  "image": "images/r6_jcca_ended_03.jpg",
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "display_size": [
-   1024,
-   461
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lol_cs05",
-  "game": "lol",
-  "game_cn": "英雄联盟（LoL PC）",
-  "label": "champ_select",
-  "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215504.jpg",
-  "note": "ARAM champ select, high-res clean capture (R6 replacement for legacy heavy-mosaic cs03/cs04) [round6]",
-  "image": "images/r6_lol_cs05.jpg",
-  "display_size": [
-   1024,
-   576
-  ],
-  "orig_size": [
-   1920,
-   1080
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "wz_f116",
-  "game": "wzry",
-  "game_cn": "王者荣耀",
-  "label": "jungle",
-  "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120877144_0000027.jpg",
-  "note": "王者荣耀 2026-07-15 205751, frame 116; blue-side jungle camp [round6]",
-  "image": "images/r6_wz_f116.jpg",
-  "display_size": [
-   1024,
-   461
-  ],
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e315",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "jungle",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00316.png",
-  "note": "LOLM 2026-12-15 session, frame idx 315; blue-side jungle camp [round6]",
-  "image": "images/r6_lolm_e315.jpg",
-  "display_size": [
-   1024,
-   461
-  ],
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- },
- {
-  "id": "lolm_e434",
-  "game": "lolm",
-  "game_cn": "英雄联盟手游（LOLM）",
-  "label": "jungle",
-  "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00435.png",
-  "note": "LOLM 2026-12-15 session, frame idx 434; jungle camp [round6]",
-  "image": "images/r6_lolm_e434.jpg",
-  "display_size": [
-   1024,
-   461
-  ],
-  "orig_size": [
-   3200,
-   1440
-  ],
-  "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
- }
+  {
+    "id": "lol_cs01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\JinbaoData\\highlights\\select-1794667120332\\01-Ace.jpg",
+    "note": "ARAM champ select (clean capture) [round1]",
+    "image": "images/r6_lol_cs01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_cs02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215504.jpg",
+    "note": "ARAM champ select (overlay capture) [round1]",
+    "image": "images/r6_lol_cs02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ld01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "loading",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162052.jpg",
+    "note": "Loading screen before match 2026-12-19 [round1]",
+    "image": "images/r6_lol_ld01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215605.jpg",
+    "note": "In-game 00:59, traversal/CS [round1]",
+    "image": "images/r6_lol_ln01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162455.jpg",
+    "note": "In-game 04:03, quiet lane/recall [round1]",
+    "image": "images/r6_lol_ln02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163804.jpg",
+    "note": "In-game 17:12, quiet lane/push [round1]",
+    "image": "images/r6_lol_ln03.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-224357.jpg",
+    "note": "In-game 04:22, quiet top lane [round1]",
+    "image": "images/r6_lol_ln04.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln05",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163300.jpg",
+    "note": "In-game 12:09, quiet lane [round1]",
+    "image": "images/r6_lol_ln05.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_ln06",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "laning",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163401.jpg",
+    "note": "In-game 13:10, quiet lane/base [round1]",
+    "image": "images/r6_lol_ln06.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\highlights\\lol-live-1797668435201.jsonl\\05-Ace.jpg",
+    "note": "Ace highlight 2026-12-19 (clean capture) [round1]",
+    "image": "images/r6_lol_tf01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\highlights\\lol-live-1797604762899.jsonl\\04-Ace.jpg",
+    "note": "Ace highlight 2026-12-18 (clean capture) [round1]",
+    "image": "images/r6_lol_tf02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162253.jpg",
+    "note": "In-game 02:02 multi-hero skirmish [round1]",
+    "image": "images/r6_lol_tf03.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163059.jpg",
+    "note": "In-game 10:08 multi-hero fight [round1]",
+    "image": "images/r6_lol_tf04.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf05",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-163703.jpg",
+    "note": "In-game 16:11 teamfight [round1]",
+    "image": "images/r6_lol_tf05.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf06",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-164108.jpg",
+    "note": "In-game 20:17 teamfight [round1]",
+    "image": "images/r6_lol_tf06.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf07",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-221218.jpg",
+    "note": "In-game 17:11 teamfight near tower [round1]",
+    "image": "images/r6_lol_tf07.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_tf08",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "teamfight",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220916.jpg",
+    "note": "In-game 14:10 multi-hero fight [round1]",
+    "image": "images/r6_lol_tf08.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_sh01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "shop",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220412.jpg",
+    "note": "In-game shop panel open 09:04 [round1]",
+    "image": "images/r6_lol_sh01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_sh02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "shop",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-222240.jpg",
+    "note": "In-game shop panel open 08:00 [round1]",
+    "image": "images/r6_lol_sh02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_sh03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "shop",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-224457.jpg",
+    "note": "In-game shop panel open 05:23 [round1]",
+    "image": "images/r6_lol_sh03.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_sh04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "shop",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215806.jpg",
+    "note": "Shop panel open while dead (shop priority) [round1]",
+    "image": "images/r6_lol_sh04.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_sh05",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "shop",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-220815.jpg",
+    "note": "Shop panel open while dead (shop priority) [round1]",
+    "image": "images/r6_lol_sh05.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261219-211908-488\\panel.jpg",
+    "note": "Augment choice panel 2026-12-19 [round1]",
+    "image": "images/r6_lol_au01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261218-224730-967\\panel.jpg",
+    "note": "Augment choice panel 2026-12-18 [round1]",
+    "image": "images/r6_lol_au02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261213-230623-891\\panel.jpg",
+    "note": "Augment choice panel (4 cards) 2026-12-13 [round1]",
+    "image": "images/r6_lol_au03.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261212-231409-587\\panel.jpg",
+    "note": "Augment choice panel 2026-12-12 [round1]",
+    "image": "images/r6_lol_au04.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au05",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261210-232352-817\\panel.jpg",
+    "note": "Augment choice panel 2026-12-10 [round1]",
+    "image": "images/r6_lol_au05.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_au06",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "augment",
+    "source": "D:\\JinbaoData\\augment-frames\\20261208-231426-396\\panel.jpg",
+    "note": "Augment choice panel 2026-12-08 [round1]",
+    "image": "images/r6_lol_au06.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_dd01",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162656.jpg",
+    "note": "Respawn countdown 12s, 06:05 [round1]",
+    "image": "images/r6_lol_dd01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_dd02",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261219\\shot-162757.jpg",
+    "note": "Respawn countdown 8s, 07:06 [round1]",
+    "image": "images/r6_lol_dd02.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_dd03",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-222946.jpg",
+    "note": "Respawn countdown 33s, 15:05 [round1]",
+    "image": "images/r6_lol_dd03.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_dd04",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "dead",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-223349.jpg",
+    "note": "Respawn countdown 19s, 19:08 [round1]",
+    "image": "images/r6_lol_dd04.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e019",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00020.png",
+    "note": "LOLM 2026-12-15 session, frame idx 19 (21:34:50)",
+    "image": "images/r6_lolm_e019.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e044",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00045.png",
+    "note": "LOLM 2026-12-15 session, frame idx 44 (21:36:20)",
+    "image": "images/r6_lolm_e044.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e046",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00047.png",
+    "note": "LOLM 2026-12-15 session, frame idx 46 (21:36:29)",
+    "image": "images/r6_lolm_e046.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e048",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00049.png",
+    "note": "LOLM 2026-12-15 session, frame idx 48 (21:36:37)",
+    "image": "images/r6_lolm_e048.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e058",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ready",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00059.png",
+    "note": "LOLM 2026-12-15 session, frame idx 58 (21:37:18)",
+    "image": "images/r6_lolm_e058.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e059",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ready",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00060.png",
+    "note": "LOLM 2026-12-15 session, frame idx 59 (21:37:22)",
+    "image": "images/r6_lolm_e059.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e273",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ready",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00274.png",
+    "note": "LOLM 2026-12-15 session, frame idx 273 (21:53:57)",
+    "image": "images/r6_lolm_e273.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e274",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ready",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00275.png",
+    "note": "LOLM 2026-12-15 session, frame idx 274 (21:54:00)",
+    "image": "images/r6_lolm_e274.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e062",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00063.png",
+    "note": "LOLM 2026-12-15 session, frame idx 62 (21:37:32)",
+    "image": "images/r6_lolm_e062.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e063",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00064.png",
+    "note": "LOLM 2026-12-15 session, frame idx 63 (21:37:37)",
+    "image": "images/r6_lolm_e063.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e064",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00065.png",
+    "note": "LOLM 2026-12-15 session, frame idx 64 (21:37:41)",
+    "image": "images/r6_lolm_e064.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e067",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00068.png",
+    "note": "LOLM 2026-12-15 session, frame idx 67 (21:37:53)",
+    "image": "images/r6_lolm_e067.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e276",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00277.png",
+    "note": "LOLM 2026-12-15 session, frame idx 276 (21:54:08)",
+    "image": "images/r6_lolm_e276.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e278",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "champ_select",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00279.png",
+    "note": "LOLM 2026-12-15 session, frame idx 278 (21:54:16)",
+    "image": "images/r6_lolm_e278.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e007",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "loading",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00008.png",
+    "note": "LOLM 2026-12-15 session, frame idx 7 (21:34:05)",
+    "image": "images/r6_lolm_e007.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e295",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "loading",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00296.png",
+    "note": "LOLM 2026-12-15 session, frame idx 295 (21:55:30)",
+    "image": "images/r6_lolm_e295.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e297",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "loading",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00298.png",
+    "note": "LOLM 2026-12-15 session, frame idx 297 (21:55:40)",
+    "image": "images/r6_lolm_e297.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e532",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "loading",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00533.png",
+    "note": "LOLM 2026-12-15 session, frame idx 532 (22:13:48)",
+    "image": "images/r6_lolm_e532.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e084",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00085.png",
+    "note": "LOLM 2026-12-15 session, frame idx 84 (21:39:08)",
+    "image": "images/r6_lolm_e084.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e088",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00089.png",
+    "note": "LOLM 2026-12-15 session, frame idx 88 (21:39:29)",
+    "image": "images/r6_lolm_e088.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e106",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00107.png",
+    "note": "LOLM 2026-12-15 session, frame idx 106 (21:40:59)",
+    "image": "images/r6_lolm_e106.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e130",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00131.png",
+    "note": "LOLM 2026-12-15 session, frame idx 130 (21:42:58)",
+    "image": "images/r6_lolm_e130.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e156",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00157.png",
+    "note": "LOLM 2026-12-15 session, frame idx 156 (21:45:08)",
+    "image": "images/r6_lolm_e156.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e185",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00186.png",
+    "note": "LOLM 2026-12-15 session, frame idx 185 (21:47:35)",
+    "image": "images/r6_lolm_e185.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e301",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00302.png",
+    "note": "LOLM 2026-12-15 session, frame idx 301 (21:56:02)",
+    "image": "images/r6_lolm_e301.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e324",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00325.png",
+    "note": "LOLM 2026-12-15 session, frame idx 324 (21:57:47)",
+    "image": "images/r6_lolm_e324.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e237",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00238.png",
+    "note": "LOLM 2026-12-15 session, frame idx 237 (21:51:49)",
+    "image": "images/r6_lolm_e237.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e238",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00239.png",
+    "note": "LOLM 2026-12-15 session, frame idx 238 (21:51:54)",
+    "image": "images/r6_lolm_e238.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e239",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00240.png",
+    "note": "LOLM 2026-12-15 session, frame idx 239 (21:51:57)",
+    "image": "images/r6_lolm_e239.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e718",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00719.png",
+    "note": "LOLM 2026-12-15 session, frame idx 718 (22:29:36)",
+    "image": "images/r6_lolm_e718.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e230",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "laning",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00231.png",
+    "note": "LOLM 2026-12-15 session, frame idx 230 (21:51:19)",
+    "image": "images/r6_lolm_e230.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e410",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "dead",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00411.png",
+    "note": "LOLM 2026-12-15 session, frame idx 410 (22:04:44)；2026-12-21 标签复核：原标 laning，实为顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线，更正为 dead",
+    "image": "images/r6_lolm_e410.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "laning",
+        "to": "dead",
+        "reason": "顶部显示“查看死亡回放 27”，画面为阵亡/复活等待状态，不是对线"
+      }
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e540",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "laning",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00541.png",
+    "note": "LOLM 2026-12-15 session, frame idx 540 (22:14:30)",
+    "image": "images/r6_lolm_e540.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e544",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "jungle",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00545.png",
+    "note": "LOLM 2026-12-15 session, frame idx 544 (22:14:51) [R6 label audit: relabeled from laning to jungle]",
+    "image": "images/r6_lolm_e544.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
+  },
+  {
+    "id": "lolm_e557",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "laning",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00558.png",
+    "note": "LOLM 2026-12-15 session, frame idx 557 (22:15:57)",
+    "image": "images/r6_lolm_e557.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e610",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "jungle",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00611.png",
+    "note": "LOLM 2026-12-15 session, frame idx 610 (22:20:36) [R6 label audit: relabeled from laning to jungle]",
+    "image": "images/r6_lolm_e610.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
+  },
+  {
+    "id": "lolm_e096",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00097.png",
+    "note": "LOLM 2026-12-15 session, frame idx 96 (21:40:10)",
+    "image": "images/r6_lolm_e096.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e142",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00143.png",
+    "note": "LOLM 2026-12-15 session, frame idx 142 (21:44:00)",
+    "image": "images/r6_lolm_e142.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e330",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00331.png",
+    "note": "LOLM 2026-12-15 session, frame idx 330 (21:58:14)",
+    "image": "images/r6_lolm_e330.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e376",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00377.png",
+    "note": "LOLM 2026-12-15 session, frame idx 376 (22:02:03)",
+    "image": "images/r6_lolm_e376.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e637",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00638.png",
+    "note": "LOLM 2026-12-15 session, frame idx 637 (22:22:54)",
+    "image": "images/r6_lolm_e637.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e640",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "teamfight",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00641.png",
+    "note": "LOLM 2026-12-15 session, frame idx 640 (22:23:09)",
+    "image": "images/r6_lolm_e640.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f001",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "lobby",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120273202_0000012.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 1",
+    "image": "images/r6_wz_f001.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f013",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "lobby",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120297203_0000024.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 13",
+    "image": "images/r6_wz_f013.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f022",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "lobby",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120315203_0000033.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 22",
+    "image": "images/r6_wz_f022.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f043",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ready",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120357202_0000004.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 43",
+    "image": "images/r6_wz_f043.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f046",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ready",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120361202_0000007.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 46",
+    "image": "images/r6_wz_f046.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f052",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ready",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120367202_0000013.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 52",
+    "image": "images/r6_wz_f052.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f055",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ready",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120371218_0000016.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 55",
+    "image": "images/r6_wz_f055.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f061",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120380219_0000022.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 61",
+    "image": "images/r6_wz_f061.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f065",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120392217_0000026.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 65",
+    "image": "images/r6_wz_f065.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f070",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120407219_0000031.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 70",
+    "image": "images/r6_wz_f070.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f073",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120416219_0000034.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 73",
+    "image": "images/r6_wz_f073.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f079",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "champ_select",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120434218_0000040.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 79",
+    "image": "images/r6_wz_f079.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f081",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "loading",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120440220_0000042.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 81",
+    "image": "images/r6_wz_f081.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f082",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "loading",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120445219_0000043.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 82",
+    "image": "images/r6_wz_f082.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f091",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "laning",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120546586_0000002.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 91",
+    "image": "images/r6_wz_f091.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f118",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "laning",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120907138_0000029.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 118",
+    "image": "images/r6_wz_f118.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f124",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "jungle",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120990912_0000035.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 124 [R6 label audit: relabeled from laning to jungle]",
+    "image": "images/r6_wz_f124.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
+  },
+  {
+    "id": "wz_f134",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "laning",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121124881_0000045.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 134",
+    "image": "images/r6_wz_f134.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f140",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "laning",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121205429_0000001.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 140",
+    "image": "images/r6_wz_f140.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f148",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "jungle",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121298600_0000009.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 148 [R6 label audit: relabeled from laning to jungle]",
+    "image": "images/r6_wz_f148.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "R6 audit: laning -> jungle (neutral camp clear visible)"
+  },
+  {
+    "id": "wz_f127",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121035915_0000038.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 127",
+    "image": "images/r6_wz_f127.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f133",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121107687_0000044.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 133",
+    "image": "images/r6_wz_f133.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f136",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121154879_0000047.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 136",
+    "image": "images/r6_wz_f136.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f139",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121190430_0000050.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 139",
+    "image": "images/r6_wz_f139.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f142",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121235427_0000003.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 142",
+    "image": "images/r6_wz_f142.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f161",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "teamfight",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121495687_0000022.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 161",
+    "image": "images/r6_wz_f161.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f129",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "dead",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121057095_0000040.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 129",
+    "image": "images/r6_wz_f129.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f130",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "dead",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121072093_0000041.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 130；2026-12-21 标签复核：原标 shop，实为顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店，更正为 dead",
+    "image": "images/r6_wz_f130.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "shop",
+        "to": "dead",
+        "reason": "顶部显示“查看死亡回放 4”，是阵亡时打开计分板，不是装备商店"
+      }
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f163",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ended",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121525687_0000024.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 163",
+    "image": "images/r6_wz_f163.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f165",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "ended",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784121560722_0000026.jpg",
+    "note": "王者荣耀 2026-07-15 205751, 1-based frame 165",
+    "image": "images/r6_wz_f165.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s00",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\00_205742_205936.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 00",
+    "image": "images/r6_jcc_s00.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s01",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\01_205936_205946.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 01",
+    "image": "images/r6_jcc_s01.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s50",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "lobby",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\50_213632_214013.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 50",
+    "image": "images/r6_jcc_s50.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s05",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "ready",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\05_210016_210037.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 05",
+    "image": "images/r6_jcc_s05.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s11",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\11_210438_210512.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 11",
+    "image": "images/r6_jcc_s11.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s13",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\13_210551_210703.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 13",
+    "image": "images/r6_jcc_s13.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s32",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\32_212302_212343.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 32",
+    "image": "images/r6_jcc_s32.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s08",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\08_210300_210333.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 08",
+    "image": "images/r6_jcc_s08.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s18",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\18_211154_211223.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 18",
+    "image": "images/r6_jcc_s18.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s26",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "augment",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\26_211948_212008.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 26",
+    "image": "images/r6_jcc_s26.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s14",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "carousel",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\14_210703_210738.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 14",
+    "image": "images/r6_jcc_s14.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s28",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\28_212156_212206.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 28；2026-12-21 标签复核：原标 combat，实为备战阶段打开装备/物品说明浮层，无战斗，不是战斗，更正为 preparation",
+    "image": "images/r6_jcc_s28.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战阶段打开装备/物品说明浮层，无战斗，不是战斗"
+      }
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s10",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\10_210353_210438.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 10；2026-12-21 标签复核：原标 combat，实为备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗，更正为 preparation",
+    "image": "images/r6_jcc_s10.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战布阵画面（商店/购买经验在底部、棋子站位整齐、无交战与伤害数字），不是战斗"
+      }
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s15",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "combat",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\15_210738_210905.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 15",
+    "image": "images/r6_jcc_s15.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s20",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "combat",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\20_211359_211440.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 20",
+    "image": "images/r6_jcc_s20.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s29",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "combat",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\29_212206_212235.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 29",
+    "image": "images/r6_jcc_s29.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s43",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "combat",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\43_213500_213522.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 43",
+    "image": "images/r6_jcc_s43.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s25",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "combat",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\25_211758_211948.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 25",
+    "image": "images/r6_jcc_s25.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s41",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "preparation",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\41_213032_213139.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 41；2026-12-21 标签复核：原标 combat，实为备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗，更正为 preparation",
+    "image": "images/r6_jcc_s41.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "label_history": [
+      {
+        "date": "2026-12-21",
+        "from": "combat",
+        "to": "preparation",
+        "reason": "备战布阵画面（底部商店/购买经验、棋子整齐站位、无交战和伤害数字），不是战斗"
+      }
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s45",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\45_213538_213548.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 45",
+    "image": "images/r6_jcc_s45.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcc_s44",
+    "game": "jcc",
+    "game_cn": "金铲铲之战 PC 版",
+    "label": "ended",
+    "source": "D:\\work\\DSH\\artifacts\\jcc-pc-game-20261203\\segments\\44_213522_213538.jpg",
+    "note": "金铲铲 PC 2026-12-03 segment 44",
+    "image": "images/r6_jcc_s44.jpg",
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "display_size": [
+      1024,
+      576
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_lobby_menu",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "lobby",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000005.jpg",
+    "note": "App 2026-09-16 root 0000005 main lobby",
+    "image": "images/r6_jcca_lobby_menu.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_lobby_room",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "lobby",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000008.jpg",
+    "note": "App 2026-09-20 root 0000008 team room",
+    "image": "images/r6_jcca_lobby_room.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_ready_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "ready",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs97\\images\\root\\0000008.jpg",
+    "note": "App 2026-09-16 root 0000008 对局已找到",
+    "image": "images/r6_jcca_ready_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_ready_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "ready",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000009.jpg",
+    "note": "App 2026-09-20 root 0000009 对局已找到",
+    "image": "images/r6_jcca_ready_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_loading_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "loading",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\root\\0000049.jpg",
+    "note": "App 2026-09-20 root 0000049 loading tip/progress",
+    "image": "images/r6_jcca_loading_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_prep_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085440354_0000035.jpg",
+    "note": "App 2026-09-22 session m_20260922_214305 frame 013",
+    "image": "images/r6_jcca_prep_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_prep_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086739960_0000009.jpg",
+    "note": "App 2026-09-22 frame 187 calm prep board",
+    "image": "images/r6_jcca_prep_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_prep_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "preparation",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865271084_0000014.jpg",
+    "note": "App 2026-09-20 frame 094 calm prep board",
+    "image": "images/r6_jcca_prep_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_augment_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "augment",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085400158_0000023.jpg",
+    "note": "App 2026-09-22 frame 001 augment 3 cards",
+    "image": "images/r6_jcca_augment_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_augment_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "augment",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789477994489_0000019.jpg",
+    "note": "App 2026-09-15 frame 058 augment 3 cards",
+    "image": "images/r6_jcca_augment_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_augment_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "augment",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789865174458_0000032.jpg",
+    "note": "App 2026-09-20 frame 062 augment 3 cards",
+    "image": "images/r6_jcca_augment_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_carousel_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085576596_0000049.jpg",
+    "note": "App 2026-09-22 frame 027 carousel 3-4",
+    "image": "images/r6_jcca_carousel_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_carousel_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790086082847_0000040.jpg",
+    "note": "App 2026-09-22 frame 118 carousel 4-4",
+    "image": "images/r6_jcca_carousel_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_carousel_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "carousel",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789864878612_0000029.jpg",
+    "note": "App 2026-09-20 frame 009 carousel 2-4",
+    "image": "images/r6_jcca_carousel_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_combat_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "combat",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085648724_0000009.jpg",
+    "note": "App 2026-09-22 frame 037 active combat",
+    "image": "images/r6_jcca_combat_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_combat_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "combat",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790085851124_0000042.jpg",
+    "note": "App 2026-09-22 frame 070 active combat",
+    "image": "images/r6_jcca_combat_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_combat_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "combat",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479182158_0000039.jpg",
+    "note": "App 2026-09-15 frame 228 active combat",
+    "image": "images/r6_jcca_combat_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_ended_01",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "ended",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs104\\images\\sessions\\m_20260922_214305\\1790087111524_0000008.jpg",
+    "note": "App 2026-09-22 frame 236 第1名",
+    "image": "images/r6_jcca_ended_01.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_ended_02",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "ended",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs99\\images\\sessions\\m_20260920_083250\\1789866203229_0000010.jpg",
+    "note": "App 2026-09-20 frame 240 第五名",
+    "image": "images/r6_jcca_ended_02.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "jcca_ended_03",
+    "game": "jcca",
+    "game_cn": "金铲铲之战 App 版",
+    "label": "ended",
+    "source": "D:\\tools\\capture\\AutoScreenshot\\android_logs\\logs95\\images\\sessions\\m_20260915_205845\\m_20260915_205845\\1789479382493_0000001.jpg",
+    "note": "App 2026-09-15 frame 240 第二名",
+    "image": "images/r6_jcca_ended_03.jpg",
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "display_size": [
+      1024,
+      461
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lol_cs05",
+    "game": "lol",
+    "game_cn": "英雄联盟（LoL PC）",
+    "label": "champ_select",
+    "source": "D:\\JinbaoData\\overlay-shots\\20261218\\shot-215504.jpg",
+    "note": "ARAM champ select, high-res clean capture (R6 replacement for legacy heavy-mosaic cs03/cs04) [round6]",
+    "image": "images/r6_lol_cs05.jpg",
+    "display_size": [
+      1024,
+      576
+    ],
+    "orig_size": [
+      1920,
+      1080
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "wz_f116",
+    "game": "wzry",
+    "game_cn": "王者荣耀",
+    "label": "jungle",
+    "source": "D:\\work\\Ubuntu\\training\\OCR\\手机复盘截图和ocr文件\\备份_20260718_125210\\手机复盘截图\\sessions\\m_20260715_205751\\1784120877144_0000027.jpg",
+    "note": "王者荣耀 2026-07-15 205751, frame 116; blue-side jungle camp [round6]",
+    "image": "images/r6_wz_f116.jpg",
+    "display_size": [
+      1024,
+      461
+    ],
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)"
+  },
+  {
+    "id": "lolm_e315",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "laning",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00316.png",
+    "note": "LOLM 2026-12-15 session, frame idx 315; respawn walk-out from base [2026-12-26 correction: jungle → laning；复活出门，不是刷野]",
+    "image": "images/r6_lolm_e315.jpg",
+    "display_size": [
+      1024,
+      461
+    ],
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "2026-12-26 correction: jungle -> laning (respawn walk-out from base; no jungle monster attack)",
+    "label_corrected_from": "jungle"
+  },
+  {
+    "id": "lolm_e434",
+    "game": "lolm",
+    "game_cn": "英雄联盟手游（LOLM）",
+    "label": "laning",
+    "source": "D:\\work\\DSH\\.tmp\\lolm-materials\\session-20261215-213254\\frames\\snap-00435.png",
+    "note": "LOLM 2026-12-15 session, frame idx 434; respawn walk-out from base [2026-12-26 correction: jungle → laning；复活出门，不是刷野]",
+    "image": "images/r6_lolm_e434.jpg",
+    "display_size": [
+      1024,
+      461
+    ],
+    "orig_size": [
+      3200,
+      1440
+    ],
+    "redaction": "light Gaussian blur (old mask zones; no block mosaic)",
+    "label_audit": "2026-12-26 correction: jungle -> laning (respawn walk-out from base; no jungle monster attack)",
+    "label_corrected_from": "jungle"
+  }
 ]

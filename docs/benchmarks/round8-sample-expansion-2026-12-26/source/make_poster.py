@@ -22,7 +22,7 @@ META = {
 
 def logo(k, size=22):
     _, slug, color = META[k]
-    return f'<span class="logo" style="width:{size}px;height:{size}px;background:{color}"><img src="../logos/{slug}.svg" alt=""></span>'
+    return f'<span class="logo" style="width:{size}px;height:{size}px;background:{color}"><img src="../logos/{slug}.svg?v=2" alt=""></span>'
 
 
 def css_of(path):
@@ -94,7 +94,7 @@ body = f"""
     <div class="win"><div class="g">HUD 20</div><div class="w">GPT-6 Luna</div><div class="v">98.8%</div></div>
     <div class="win"><div class="g">决策 10</div><div class="w">GPT-6 · 断言 18/30</div><div class="v">3.97</div></div>
     <div class="win"><div class="g">英雄 7</div><div class="w">Kimi K3.2 Flash</div><div class="v">100%</div></div>
-    <div class="win"><div class="g">状态 · R7</div><div class="w">Kimi K3.2 Flash</div><div class="v">90.5%</div></div>
+    <div class="win"><div class="g">状态 · R7</div><div class="w">Kimi K3.2 Flash</div><div class="v">91.9%</div></div>
     <div class="win"><div class="g">强化 · R7</div><div class="w">DeepSeek V4.1 Flash Fast</div><div class="v">98.9%</div></div>
     <div class="win"><div class="g">装备 · R7</div><div class="w">4 models · 100%</div><div class="v">hover 60/60</div></div>
   </div>
@@ -154,7 +154,7 @@ banner_body = f"""
     <div class="left">
       <div class="eye">游戏理解能力评测 · 样本扩展 · 对外发布版</div>
       <h1>把 pilot，<em>变成样本。</em></h1>
-      <p><b>HUD 3 → 20 例</b> · 400 次 · <b>决策 4 → 10 情境</b> × 3 LLM 裁判 · <b>英雄 5 → 7 例 / 49 称号</b><br>固定 schema；R7 dead-01 等级更正；状态 148 帧 / 强化 10×2 / 装备 5 例沿用 R7。</p>
+      <p><b>HUD 3 → 20 例</b> · 400 次 · <b>决策 4 → 10 情境</b> × 3 LLM 裁判 · <b>英雄 5 → 7 例 / 49 称号</b><br>固定 schema；R7 dead-01 等级更正；2026-12-26 状态 2 帧标签更正；状态 148 帧 / 强化 10×2 / 装备 5 例沿用 R7。</p>
     </div>
     <div class="right">
       <div class="k">HUD · 20 CASES · TOP FIELD SCORE</div>

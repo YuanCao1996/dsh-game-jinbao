@@ -254,7 +254,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <li><strong>说得流畅 ≠ 证据可靠</strong>；pilot 未人工校准、只 4/10 情境，不进入主榜。见 <a href="DECISION_RUBRIC.html">评分手册</a>。</li>
 </ul>
 <h3 id="6-状态基线修正148-帧-2960-次">6. 状态基线修正：148 帧 / 2,960 次</h3>
-<p>R6 首版含 1 张重复帧（<code>lol_cs05</code> = <code>lol_cs02</code>，同源同哈希）；R7 移除后重算：<strong>Kimi 90.5%</strong>（宏平均 90.2）&gt; <strong>GPT-6 Luna 88.8%</strong>（88.7）&gt; <strong>DS-base 88.2%</strong>（87.3）&gt; DS-fast 87.8 &gt; MiniMax 87.5 &gt; GLM 86.8 &gt; MiMo 86.8 &gt; Qwen 86.2 &gt; GPT-5.6 83.5 &gt; Hy4 80.1。R6 归档保留首版 149 帧图表；主口径以本报告为准。</p>
+<p>R6 首版含 1 张重复帧（<code>lol_cs05</code> = <code>lol_cs02</code>，同源同哈希）；R7 移除后重算。<strong>2026-12-26 21:35 再更正 2 帧标签</strong>：<code>lolm_e315</code>、<code>lolm_e434</code> 是复活出门，不是刷野，由 <code>jungle</code> 改回 <code>laning</code>（jungle 5 帧：王者 3、LOLM 2；laning 15 帧），预测未重跑、正确率与汇总重算。修正后：<strong>Kimi 91.9%</strong>（宏平均 91.1）&gt; <strong>GPT-6 Luna 90.2%</strong>（89.6）&gt; <strong>DS-base 89.5%</strong>（88.2）&gt; DS-fast 89.2 &gt; MiniMax 88.5 &gt; GLM 88.2 &gt; MiMo 88.2 &gt; Qwen 87.5 &gt; GPT-5.6 84.8 &gt; Hy4 81.4。R6 归档（149 首版）已同步更正标签并重算；主口径以本报告为准。</p>
 <h2 id="这一轮的新东西">这一轮的新东西</h2>
 <ul>
 <li><strong>强化符文全量</strong>：R6 的 5 模型 × 1 轮 pilot → 10 模型 × 2 轮；同时报告部分分、exact、合法 JSON、成本。</li>

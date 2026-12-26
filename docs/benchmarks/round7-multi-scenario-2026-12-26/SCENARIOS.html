@@ -222,10 +222,10 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <h2 id="1-状态识别148-帧修正基线">1. 状态识别：148 帧修正基线</h2>
 <ul>
 <li>R6 首版公开时包含 1 张重复帧：<code>lol_cs05</code> 与 <code>lol_cs02</code> 同源（<code>shot-215504.jpg</code>），图片哈希一致。R7 已移除 <code>lol_cs05</code>，<strong>不再把重复帧计入</strong>。</li>
-<li>修正后：<strong>148 帧 / 5 端 / 14 状态 / 10 模型 × 2 轮 = 2,960 次</strong>；LoL 32、LOLM 44、王者 31、JCC 21、JCCA 20；选人 13、刷野/打野 7。</li>
-<li>排名：Kimi <strong>90.5%</strong>（宏平均 90.2）&gt; GPT-6 <strong>88.8%</strong>（88.7）&gt; DS-base <strong>88.2%</strong>（87.3）&gt; DS-fast 87.8 &gt; MiniMax 87.5 &gt; GLM 86.8 &gt; MiMo 86.8 &gt; Qwen 86.2 &gt; GPT-5.6 83.5 &gt; Hy4 80.1。</li>
+<li>修正后：<strong>148 帧 / 5 端 / 14 状态 / 10 模型 × 2 轮 = 2,960 次</strong>；LoL 32、LOLM 44、王者 31、JCC 21、JCCA 20；选人 13、<strong>刷野/打野 5</strong>（2026-12-26 将 2 帧复活出门由 jungle 改回 laning，laning 由 13 改 15）。</li>
+<li>排名：Kimi <strong>91.9%</strong>（宏平均 91.1）&gt; GPT-6 <strong>90.2%</strong>（89.6）&gt; DS-base <strong>89.5%</strong>（88.2）&gt; DS-fast 89.2 &gt; MiniMax 88.5 &gt; GLM 88.2 &gt; MiMo 88.2 &gt; Qwen 87.5 &gt; GPT-5.6 84.8 &gt; Hy4 81.4。</li>
 <li>R6 归档保留首版 149 帧图表与数字；<strong>主口径以 R7 为准</strong>。R7 的状态原始结果由 R6 预测重打分（删除重复帧，未重跑模型调用）。R6 归档保留 149 首版热图/逐图 Case Study；<strong>R7 148 修正版逐图 Case Study 已重建</strong> → <a href="../../case-study/index.html#state">Case Study 案例库</a>；R7 报告给出修正后总榜与分状态。</li>
-<li><strong>LoL PC 当前为 ARAM 样本</strong>（无经典野区，刷野/打野标 N/A）；LOLM 4 帧 + 王者 3 帧刷野/打野。</li>
+<li><strong>LoL PC 当前为 ARAM 样本</strong>（无经典野区，刷野/打野标 N/A）；刷野/打野 <strong>5 帧 = LOLM 2 + 王者 3</strong>（仅指英雄在普通峡谷野区攻击野怪；复活出门不算）。</li>
 </ul>
 <h2 id="2-强化符文识别扩到-10-模型-2-轮">2. 强化符文识别：扩到 10 模型 × 2 轮</h2>
 <ul>

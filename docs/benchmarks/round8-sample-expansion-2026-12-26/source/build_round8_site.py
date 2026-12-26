@@ -37,7 +37,7 @@ def logo(k):
     m = META.get(k)
     if not m:
         return ""
-    return '<span class="model-logo" style="background:%s"><img src="../logos/%s.svg" alt=""></span>' % (m[2], m[1])
+    return '<span class="model-logo" style="background:%s"><img src="../logos/%s.svg?v=2" alt=""></span>' % (m[2], m[1])
 
 
 def chips():
@@ -106,7 +106,7 @@ def hero_cases_table():
 
 def scenarios_table():
     rows = [
-        ("状态识别（含 jungle）", "live", "已跑 · 148 帧 / 2,960 次（R7）", "Kimi 90.5%；R6 首版重复帧已修正；未重跑"),
+        ("状态识别（含 jungle）", "live", "已跑 · 148 帧 / 2,960 次（R7）", "Kimi 91.9%；2026-12-26 2 帧复活出门标签更正后重算；未重跑"),
         ("强化符文识别", "live", "已跑 · 10 × 2 / 2,360 次（R7）", "DS-fast 98.9%；Kimi 20 非法 JSON；未重跑"),
         ("装备识别", "pilot", "pilot · 5 例 × 10 × 2（R7）", "4 模型 100%；hover 60/60；未重跑"),
         ("HUD / 场景读数", "live", "20 例 × 10 × 2 = 400 次", "GPT-6 98.8%；固定 schema；kda.d 最弱"),
@@ -271,7 +271,7 @@ def page():
     <div class="links"><a class="btn btn-gold" href="../REPORT.md">完整 REPORT.md ↗</a><a class="btn btn-ghost" href="../SCENARIOS.md">场景矩阵</a><a class="btn btn-ghost" href="../poster/poster.png">海报</a><a class="btn btn-ghost" href="../round8-hud-summary.json">HUD summary</a></div></div>
 </div></section>
 
-<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 08 · 样本扩展 · 2026-12-26<br>HUD 20 例 / 400 次 · 决策 10 情境 / 50 回答 + 150 裁判 · 英雄 7 例 / 49 称号 / 140 次</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐条结果与脚本可复现。状态 148 帧 / 强化 10×2 / 装备 5 例沿用 R7；R6 首版重复帧已由 R7 修正为 148 帧。HUD 20 例、英雄 7 例为 LoL/LOLM pilot；决策为 10 情境、3 个 LLM 裁判、无人工校准；均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="../README.md">README</a> · <a href="../PROMPTS.md">PROMPTS.md</a> · <a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md</a> · <a href="../SCENARIOS.md">SCENARIOS.md</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 08 · 样本扩展 · 2026-12-26<br>HUD 20 例 / 400 次 · 决策 10 情境 / 50 回答 + 150 裁判 · 英雄 7 例 / 49 称号 / 140 次</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐条结果与脚本可复现。状态 148 帧 / 强化 10×2 / 装备 5 例沿用 R7；R6 首版重复帧已由 R7 修正为 148 帧，2026-12-26 再将 2 帧复活出门由 jungle 改回 laning 并重算（R7 现行：Kimi 91.9%、刷野/打野 68.0% / 5 帧）。HUD 20 例、英雄 7 例为 LoL/LOLM pilot；决策为 10 情境、3 个 LLM 裁判、无人工校准；均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="../README.md">README</a> · <a href="../PROMPTS.md">PROMPTS.md</a> · <a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md</a> · <a href="../SCENARIOS.md">SCENARIOS.md</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
 </body></html>"""
     return head
 

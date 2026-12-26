@@ -43,7 +43,7 @@ def logo(k):
     meta = META.get(k)
     if not meta:
         return ""
-    return '<span class="model-logo" style="background:%s"><img src="../logos/%s.svg" alt=""></span>' % (meta[3], meta[2])
+    return '<span class="model-logo" style="background:%s"><img src="../logos/%s.svg?v=2" alt=""></span>' % (meta[3], meta[2])
 
 
 def chips():
@@ -128,7 +128,7 @@ def gallery(ids, captions):
 
 def scenarios_table():
     rows = [
-        ("状态识别（含 jungle）", "live", "已跑 · 148 帧修正基线", "Kimi 90.5%；jungle 48.6%；LoL PC ARAM，N/A"),
+        ("状态识别（含 jungle）", "live", "已跑 · 148 帧修正基线", "Kimi 91.9%；jungle 68.0%；LoL PC ARAM，N/A"),
         ("强化符文识别", "live", "已跑 · 10 模型 × 2 轮", "2,360 次；DS-fast 98.9%；Kimi 20 非法 JSON"),
         ("装备识别", "pilot", "pilot · 5 例 × 10 × 2", "hover 60/60；rec3 差异；4 模型 100%"),
         ("HUD / 场景读数", "pilot", "seed pilot · 3 例 × 10 × 2", "Kimi 100%；需固定 schema + 扩样"),
@@ -182,7 +182,7 @@ def page():
   </div>
   <div class="hero-grid">
     <div class="hstat"><div class="k">Augment · top partial</div><div class="v">98.9%<small>DS-fast</small></div><div class="d">2,360 次 · 10 模型 × 2 轮<br>DS-base 98.5% · Qwen 96.8%</div></div>
-    <div class="hstat"><div class="k">State · corrected baseline</div><div class="v">90.5%<small>Kimi</small></div><div class="d">148 帧 / 2,960 次 · 宏平均 90.2%<br>GPT-6 88.8% · DS-base 88.2%</div></div>
+    <div class="hstat"><div class="k">State · corrected baseline</div><div class="v">91.9%<small>Kimi</small></div><div class="d">148 帧 / 2,960 次 · 宏平均 91.1%<br>GPT-6 90.2% · DS-base 89.5%</div></div>
     <div class="hstat"><div class="k">Equipment pilot</div><div class="v">100%<small>4 models</small></div><div class="d">5 例 × 10 × 2 = 100 次 · hover 60/60<br>rec3 才有效区分</div></div>
     <div class="hstat"><div class="k">HUD seed pilot</div><div class="v">100%<small>Kimi</small></div><div class="d">3 例 × 10 × 2 = 60 次 · 8 字段<br>需固定 schema + 扩样</div></div>
     <div class="hstat"><div class="k">Hero pilot</div><div class="v">100%<small>Kimi</small></div><div class="d">5 例 / 39 称号 × 10 × 2 = 100 次<br>MiniMax 33.0%（合法 5/10）</div></div>
@@ -211,17 +211,17 @@ def page():
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 多场景评测<small>ROUND 07 / 2026.12.26</small></a><nav class="nav"><a href="#state">状态基线</a><a href="#augment">强化符文</a><a href="#equipment">装备</a><a href="#hud">HUD</a><a href="#hero">英雄</a><a href="#scenarios">场景矩阵</a><a href="#decision">决策 pilot</a><a href="#prompts">提示词</a><a class="nav-cta" href="../REPORT.md">报告 ↗</a></nav></div></header>
 {hero}
-<section class="section tight"><div class="wrap"><div class="notice"><b>更正 · 148 帧基线：</b>R6 首版包含 1 张重复帧 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源同哈希）；R7 已移除并重算，状态识别为 <b>148 帧 / 2,960 次</b>。R6 首版 149 帧图表保留为历史归档（<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">R6 归档</a>）；本页与 R7 报告为修正后主口径。</div></div></section>
+<section class="section tight"><div class="wrap"><div class="notice"><b>更正 · 148 帧基线：</b>R6 首版包含 1 张重复帧 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源同哈希）；R7 已移除并重算，状态识别为 <b>148 帧 / 2,960 次</b>。<b>2026-12-26 21:35 追加标签更正：</b><code>lolm_e315</code> / <code>lolm_e434</code> 是复活出门，并非在野区攻击野怪；两帧由 <code>jungle</code> 改回 <code>laning</code>，预测不变、正确率与汇总重算。修正后 jungle 5 帧（王者 3、LOLM 2），laning 15 帧。R6 首版 149 帧图表保留为历史归档（<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">R6 归档</a>）；本页与 R7 报告为修正后主口径。</div></div></section>
 
 <section class="section" id="state"><div class="wrap">
   <div class="section-head"><div><div class="kicker">01 — State baseline · corrected</div><h2>状态识别：148 帧 / 2,960 次 <small>10 模型 × 2 轮</small></h2>
-  <p class="section-sub">修正后的状态总榜。去掉重复选人帧后，Kimi 90.5% 第一、GPT-6 88.8% 第 2、DS-base 88.2% 第 3；LoL PC 32 帧为 ARAM 样本，jungle 标 N/A。完整热图与 149 首版 Case Study 在 R6 归档。</p></div>
+  <p class="section-sub">修正后的状态总榜。去掉重复选人帧、并把 2 帧复活出门从 jungle 改回 laning 后，Kimi 91.9% 第一、GPT-6 90.2% 第 2、DS-base 89.5% 第 3；LoL PC 32 帧为 ARAM 样本，jungle 标 N/A。完整热图与 149 首版 Case Study 在 R6 归档。</p></div>
   <div class="side">148 帧 / 5 端 / 14 状态<br>2,960 次计分调用</div></div>
   <div class="panel"><div style="overflow:auto">{state_table()}</div>
-  <div class="pad" style="padding:12px 16px 14px"><div class="geo-note">LoL 当前为 ARAM 样本（无经典野区）；jungle 7 帧：王者 3 / LOLM 4；pooled 48.6%。状态修正仅删除重复帧并重算，未重新调用模型。</div></div></div>
+  <div class="pad" style="padding:12px 16px 14px"><div class="geo-note">LoL 当前为 ARAM 样本（无经典野区）；jungle 5 帧：王者 3 / LOLM 2；pooled 68.0%（68/100；Qwen 100% 最高、MiniMax 90%）。2026-12-26 更正：<code>lolm_e315</code>、<code>lolm_e434</code> 为复活出门，已由 jungle 改回 laning。状态修正是对既有预测重评分（含去重与标签更正），未重新调用模型。</div></div></div>
   <div class="audit-grid" style="margin-top:14px">
-    <div class="audit-card"><div class="tagline">WHAT CHANGED</div><h4>149 → 148 帧，去重后重算</h4><p>删除 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源）；不重跑模型，仅按 148 帧重算正确率。Kimi 90.5%、GPT-6 88.8%、DS-base 88.2%。</p></div>
-    <div class="audit-card"><div class="tagline">STILL HARD</div><h4>jungle 48.6% · carousel 50%</h4><p>新状态 jungle 仍是短板；carousel 最高 Kimi 50%；dead 从 R4 最高 57.1% 提升到 GPT-6 100%。</p></div>
+    <div class="audit-card"><div class="tagline">WHAT CHANGED</div><h4>149 → 148 帧；2 帧 jungle → laning</h4><p>删除 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源）；<code>lolm_e315</code> / <code>lolm_e434</code> 是复活出门，不是刷野，已改回 <code>laning</code>。不重跑模型，按 148 帧重算正确率：Kimi 91.9%、GPT-6 90.2%、DS-base 89.5%。</p></div>
+    <div class="audit-card"><div class="tagline">STILL HARD</div><h4>carousel 50% · jungle 小样本 68.0%</h4><p>修正后 jungle 5 帧 / 100 次，pooled 68.0%：Qwen 100%（10/10）、MiniMax 90%；样本太小，只作观察。carousel 最高 Kimi 50%；dead 从 R4 最高 57.1% 提升到 GPT-6 100%。</p></div>
     <div class="audit-card"><div class="tagline">NEXT STATE GAPS</div><h4>recall / objective / shop / loading</h4><p>MOBA 缺 recall、objective、WZ/LOLM shop；LoL 缺 lobby/ready/ended；JCC PC 缺 loading。LoL SR 野区需另采对局。</p></div>
   </div>
 </div></section>
