@@ -17,6 +17,16 @@ const D = window.R6;
     return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
   function stateZh(s) { return (D.stateZh && D.stateZh[s]) || s; }
+  function noteZh(n) {
+    if (!n) return '';
+    let s = String(n);
+    s = s.replace(/R6 label audit:\s*relabeled from ([a-z_]+) to ([a-z_]+)/gi, function(m,a,b){ return 'R6 标签审计：重标 ' + stateZh(a) + ' → ' + stateZh(b); });
+    s = s.replace(/blue-side jungle camp/gi, '蓝色方野区营地').replace(/jungle camp/gi, '野区营地');
+    s = s.replace(/\bcarousel (\d+-\d+)/gi, '共享选秀 $1').replace(/\baugment 3 cards\b/gi, '强化选择三选一');
+    s = s.replace(/\bCombat\b/g, '自动战斗').replace(/\bLoading screen before match\b/gi, '对局前加载画面').replace(/\bIn-game\b/gi, '局内');
+    s = s.replace(/\b(lobby|ready|champ_select|loading|laning|jungle|teamfight|shop|dead|augment|carousel|preparation|combat|ended|unknown)\b/gi, function(m){ return stateZh(m.toLowerCase()); });
+    return s;
+  }
   function gameZh(g) { return (D.gameZh && D.gameZh[g]) || g; }
   function modelDisplay(k) { const m = modelByKey.get(k); return m ? m.display : k; }
   function fmtMs(v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US') + 'ms'; }
@@ -85,7 +95,7 @@ const D = window.R6;
   function predictionHtml(r, pass) {
     const p = r.preds[pass];
     const ok = r.ok[pass];
-    return '<span class="pred ' + (ok ? 'ok' : 'no') + '">' + esc(stateZh(p)) + ' <code>' + esc(p) + '</code></span>';
+    return '<span class="pred ' + (ok ? 'ok' : 'no') + '">' + esc(stateZh(p)) + '</span>';
   }
 
   function renderDetail(list) {
@@ -112,7 +122,7 @@ const D = window.R6;
         '<td><span class="score-badge s' + r.ok_n + '">' + (r.ok_n === 2 ? '✓✓' : (r.ok_n === 1 ? '1 / 2' : '✗')) + '</span></td></tr>';
     }).join('');
     el.innerHTML = '<div class="detail-head"><div><div class="detail-title"><span class="cid">' + esc(c.id) + '</span><span class="g">' + esc(gameZh(c.game)) + '</span><span class="st">' + esc(stateZh(c.label)) + '</span></div>' +
-      '<div class="detail-note">' + esc(c.note || '') + '</div></div>' +
+      '<div class="detail-note">' + esc(noteZh(c.note || '')) + '</div></div>' +
       '<div class="detail-actions"><button type="button" class="mini-btn" data-copy>复制链接</button></div></div>' +
       '<div class="detail-body"><div class="case-figure" data-zoom><img loading="lazy" src="../images/r6_' + esc(c.id) + '.jpg" alt="' + esc(c.id) + '"><span class="hint">点击放大</span></div>' +
       '<div class="case-summary"><span class="metric"><b>' + c.ok_models + '</b>/10 模型两轮全对</span><span class="metric"><b>' + c.ok_calls + '</b>/20 次调用正确</span><span class="metric"><b>' + esc(stateZh(c.label)) + '</b> 标注</span></div>' +
@@ -185,7 +195,7 @@ const D = window.R6;
     const z = $('#zoom');
       $('#zoom-img').src = '../images/r6_' + c.id + '.jpg';
     $('#zoom-img').alt = c.id;
-    $('#zoom-cap').textContent = c.id + ' · ' + gameZh(c.game) + ' · 标注：' + stateZh(c.label) + '（' + c.label + '）';
+    $('#zoom-cap').textContent = c.id + ' · ' + gameZh(c.game) + ' · 标注：' + stateZh(c.label) + '）';
     z.classList.add('on');
   }
 
@@ -210,7 +220,7 @@ const D = window.R6;
     if (ss) {
       D.stateOrder.forEach(s => {
         const o = document.createElement('option');
-        o.value = s; o.textContent = stateZh(s) + ' · ' + s;
+        o.value = s; o.textContent = stateZh(s);
         ss.appendChild(o);
       });
       ss.value = 'all';

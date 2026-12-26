@@ -6,7 +6,7 @@
 
 > 🌐 **R4 在线交互看板（直达）**：<https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html> · **全部轮次总览**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **GitHub**：<https://github.com/YuanCao1996/dsh-game-jinbao>
 
-> **继续推进 · Round 5**：提示词清单 +0.95pt / dead +8.6pt，但 ended −4.5pt、成本 +30–35%；ROI 裁剪 v1 −3.7pt 不成立 → [Round 5 报告](../round5-roi-prompt-2026-12-25/README.md)
+> **继续推进 · Round 5**：提示词清单 +0.95pt / 阵亡 +8.6pt，但结算 −4.5pt、成本 +30–35%；ROI 裁剪 v1 −3.7pt 不成立 → [Round 5 报告](../round5-roi-prompt-2026-12-25/README.md)
 
 ## 先看结论
 
@@ -26,11 +26,11 @@
 **要点**
 
 - **Kimi K3.2 Flash 第一**：91.2% / 宏平均 90.3%，比 Qwen3.8 高 3.8pt；LOLM 84/84 全对、王者 96.7%、JCCA 87.5%；但 LoL 79.4%，不是每个端都第一。
-- **GPT-Luna 没有成为答案**：GPT-6 Luna 84.0%（第 5、宏平均第 7），GPT-5.6 Luna 78.2%（第 9）；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。GPT-6 强在 loading/teamfight/dead，弱在 laning 67.7%、preparation 55.6%、carousel 0%。
-- **GLM-5.3 Flash 是速度/成本最均衡**：86.4%、p50 868ms / p95 1616ms（准确率 ≥86% 的第一梯队里最快）、$0.1914/千张；但 dead 0%、carousel 25%、combat 75%。
+- **GPT-Luna 没有成为答案**：GPT-6 Luna 84.0%（第 5、宏平均第 7），GPT-5.6 Luna 78.2%（第 9）；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。GPT-6 强在加载/团战/阵亡，弱在对线/发育 67.7%、备战/布阵 55.6%、共享选秀 0%。
+- **GLM-5.3 Flash 是速度/成本最均衡**：86.4%、p50 868ms / p95 1616ms（准确率 ≥86% 的第一梯队里最快）、$0.1914/千张；但阵亡 0%、共享选秀 25%、自动战斗 75%。
 - **Qwen3.8 Flash 质量没掉**：87.4% / 88.1%，与 R3 DashScope 基本一致；但切到 模型网关 后 p50 从 778ms 变为 2273ms，$0.1308→$0.1723/千张。
-- **dead / carousel 仍是全模型硬伤**：dead 最高 Kimi 57.1%（多数 0–50%）；carousel 最高 Kimi 75%，多数 0–37.5%；不能靠任何单模型裸判。
-- **此前工作**：R1/R2 做过 dead/loading 提示词清单探针（R2 dead 6/20→17/20），R3 把优先级写进常规 prompt；生产端已有按需 ROI 裁剪（minimap/KDA/TFT/阵亡），但 **R1–R4 评测均为 512px 宽全图，未做裁剪对照**。详见报告 §6.1。
+- **阵亡 / 共享选秀仍是全模型硬伤**：阵亡最高 Kimi 57.1%（多数 0–50%）；共享选秀最高 Kimi 75%，多数 0–37.5%；不能靠任何单模型裸判。
+- **此前工作**：R1/R2 做过阵亡/加载提示词清单探针（R2 阵亡 6/20→17/20），R3 把优先级写进常规 prompt；生产端已有按需 ROI 裁剪（minimap/KDA/TFT/阵亡），但 **R1–R4 评测均为 512px 宽全图，未做裁剪对照**。详见报告 §6.1。
 
 ## 文件与入口
 

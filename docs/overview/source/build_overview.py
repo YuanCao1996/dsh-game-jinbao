@@ -95,9 +95,9 @@ def pills(text, cls): return f'<span class="pill {cls}">{text}</span>'
 def timeline():
     cards = [
         ("06", "12-26", "状态 v2 首版", "首版 149 帧状态（1024px 轻量模糊）、强化 5 模型 pilot；发现重复选人帧 <code>lol_cs05 = lol_cs02</code>。", ["已归档", "被 R7 修正"], "bad", [("看板", f"{R6}/site/index.html"), ("报告", f"{R6}/REPORT.md"), ("海报", f"{R6}/poster/poster.png")]),
-        ("07", "12-26", "多场景扩展", "修正状态基线 <b>148 帧 / 2,960 次</b>；强化 <b>10×2 / 2,360 次</b>；装备 / HUD / 英雄 / 决策 pilot；jungle 仍只有 48.6%。", ["状态 / 强化 / 装备现行", "基线"], "ok", [("看板", f"{R7}/site/index.html"), ("报告", f"{R7}/REPORT.md"), ("海报", f"{R7}/poster/poster.png")]),
+        ("07", "12-26", "多场景扩展", "修正状态基线 <b>148 帧 / 2,960 次</b>；强化 <b>10×2 / 2,360 次</b>；装备 / HUD / 英雄 / 决策 pilot；刷野/打野仍只有 48.6%。", ["状态 / 强化 / 装备现行", "基线"], "ok", [("看板", f"{R7}/site/index.html"), ("报告", f"{R7}/REPORT.md"), ("海报", f"{R7}/poster/poster.png")]),
         ("08", "12-26", "把 pilot 变样本", "HUD <b>20 例</b>固定 schema（400 次）；决策 <b>10 情境 × 5 候选 × 3 裁判</b>（150 票）；英雄 <b>7 例 / 49 称号</b>（140 次）；暴露裁判 unsafe 一致率仅 62%。", ["HUD / 决策 / 英雄现行", "扩样"], "ok", [("看板", f"{R8}/site/index.html"), ("报告", f"{R8}/REPORT.md"), ("海报", f"{R8}/poster/poster.png")]),
-        ("09", "12-26", "校准尺子 + SR 状态", "决策 <b>20 条作者参考 / 100 标签</b>；3 裁判基线 vs 校准 120 票（多数 90→92%、unsafe 60→65%、一致率 70→40%）；附 <b>LoL SR 20 帧</b>状态（laning 50%、纯 jungle 0）。", ["最新", "只校准 / 补 SR", "不重排"], "new", [("看板", f"{R9}/site/index.html"), ("报告", f"{R9}/REPORT.md"), ("海报", f"{R9}/poster/poster.png")]),
+        ("09", "12-26", "校准尺子 + SR 状态", "决策 <b>20 条作者参考 / 100 标签</b>；3 裁判基线 vs 校准 120 票（多数 90→92%、unsafe 60→65%、一致率 70→40%）；附 <b>LoL SR 20 帧</b>状态（对线/发育 50%、纯刷野 0）。", ["最新", "只校准 / 补 SR", "不重排"], "new", [("看板", f"{R9}/site/index.html"), ("报告", f"{R9}/REPORT.md"), ("海报", f"{R9}/poster/poster.png")]),
     ]
     out = []
     for n, date, ttl, desc, tags, cls, links in cards:
@@ -109,13 +109,13 @@ def timeline():
 
 def valid_rows():
     rows = [
-        ("状态识别", "R7 · 148 帧 / 2,960 次", "Kimi <b>90.5%</b> 第一；GPT-6 88.8%；jungle pooled <b>48.6%</b>；LoL PC 为 ARAM，无 SR 野区。", f"{R7}/site/index.html", "现行基线", "green"),
+        ("状态识别", "R7 · 148 帧 / 2,960 次", "Kimi <b>90.5%</b> 第一；GPT-6 88.8%；刷野/打野 pooled <b>48.6%</b>；LoL PC 为 ARAM，无 SR 野区。", f"{R7}/site/index.html", "现行基线", "green"),
         ("HUD 读数", "R8 · 20 例 × 10 × 2 / 400 次", "GPT-6 <b>98.8%</b>（38/40）；Kimi 91.9%；固定 schema 后 9/10 模型 40/40 合规；kda.d 79.8% 最弱。", f"{R8}/site/index.html", "现行", "green"),
         ("强化符文", "R7 · 118 例 × 10 × 2 / 2,360 次", "DS-fast <b>98.9%</b>；DS-base 98.5%；Kimi 90.0%（20/236 非法 JSON，exact 86.9%）。", f"{R7}/site/index.html", "现行", "green"),
         ("装备识别", "R7 · 5 例 pilot", "4 模型 100%；hover 60/60；仅有 LoL 商店，无 WZ / LOLM。", f"{R7}/REPORT.md", "pilot", "blue"),
         ("决策建议", "R8 · 10 情境 × 5 × 3；R9 校准 20 条 / 100 标签", "R8：GPT-6 rubric <b>3.97</b> 最高；R9：多数 acc 90→92%、unsafe 60→65%、一致率 <b>70→40%</b>；<b>不重排模型</b>；AI 单标注不是人工金标。", f"{R9}/site/index.html", "pilot + 校准", "blue"),
         ("英雄识别", "R8 · 7 例 / 49 称号 × 10 × 2 / 140 次", "Kimi <b>100%</b>（13/14 全对）；MiniMax 28.6%；素材上限，缺王者英雄。", f"{R8}/site/index.html", "现行", "green"),
-        ("LoL SR 状态", "R9 附 · 20 帧 × 10 × 2 / 400 次", "GLM / Hy4 / MiMo / Qwen <b>90.0%</b>；teamfight 88.2%；<b>laning 50.0%</b>；2 帧野区团战 62.5%；<b>纯 jungle 0</b>。", f"{R9}/site/index.html#sr", "补充集 · 不并 R6", "gold"),
+        ("LoL SR 状态", "R9 附 · 20 帧 × 10 × 2 / 400 次", "GLM / Hy4 / MiMo / Qwen <b>90.0%</b>；团战 88.2%；<b>对线/发育 50.0%</b>；2 帧野区团战 62.5%；<b>纯刷野 0</b>。", f"{R9}/site/index.html#sr", "补充集 · 不并 R6", "gold"),
         ("模式 / 赛季 / 聊天 / 多帧", "未跑", "只有设计；没有模型分数；不拿单帧状态冒充。", f"{R8}/SCENARIOS.md", "待做", "gray"),
     ]
     out = []
@@ -126,12 +126,12 @@ def valid_rows():
 def caseband():
     items = [
         ("State · R7 修正", "状态", "148", "148 帧 × 10 模型 × 2 轮；已去重 R6 重复帧；可筛状态/端/错题；逐图原图 + 两轮预测。", f"{CS}#state"),
-        ("Augment · R7", "强化", "118", "118 例 × 10 × 2；原始三选一图已补入公开仓库；按部分分/命中看读漏。", f"{CS}#augment"),
+        ("强化选择 · R7", "强化", "118", "118 例 × 10 × 2；原始三选一图已补入公开仓库；按部分分/命中看读漏。", f"{CS}#augment"),
         ("Equipment · R7", "装备", "5", "5 例（rec3 2 + hover 3）；商店原图 + 10 模型两轮输出。", f"{CS}#equipp"),
         ("HUD · R8", "HUD", "20", "20 例 × 10 × 2；8 字段命中；点开看每个模型错在 kda.d / score / level 哪一项。", f"{CS}#hud"),
         ("Hero · R8", "英雄", "7", "7 例 / 49 称号；称号、别名、多输出、非法 JSON 都在逐例里。", f"{CS}#hero"),
         ("Decision · R8 + R9", "决策", "50", "10 情境 × 5 候选回答 + 150 裁判票；R9 4 情景 20 条叠加作者参考 + 校准前后。", f"{CS}#decision"),
-        ("LoL SR · R9", "SR 状态", "20", "20 帧 × 10 × 2；纯 jungle 0；2 帧野区团战单列；laning 仅 50%。", f"{CS}#sr"),
+        ("LoL SR · R9", "SR 状态", "20", "20 帧 × 10 × 2；纯刷野 0；2 帧野区团战单列；对线/发育仅 50%。", f"{CS}#sr"),
         ("R4 / R6 完整旧页", "旧页", "2", "R4 147 张 + R6 149 张首版完整逐图页；R6 含重复帧，仅作归档。", f"{CS}#legacy"),
     ]
     return '<div class="caseband">' + "".join(f'<a class="cg" href="{href}"><div class="t">{t}</div><h4>{n}<em>{cnt}</em></h4><p>{desc}</p></a>' for t, n, cnt, desc, href in items) + '</div>'
@@ -139,15 +139,15 @@ def caseband():
 def corrections():
     rows = [
         ("R6 → R7", "<b>重复帧</b>", "<code>lol_cs05 = lol_cs02</code>（同源 shot-215504）；R7 移除后重算 <b>148 帧</b>（R6 首版 149 帧数字保留为历史）。", f"{R7}/REPORT.md", "R6 归档已加更正说明"),
-        ("R7 → R8", "<b>level 误读</b>", "<code>dec-dead-01</code> 曾把顶部 CS 10 写成“等级 10”；阵亡时等级不可见。R8 改为不提供等级，R7 归档加更正。", f"{R8}/REPORT.md", "R7 主结果不受影响"),
+        ("R7 → R8", "<b>等级误读</b>", "<code>dec-dead-01</code> 曾把顶部 CS 10 写成“等级 10”；阵亡时等级不可见。R8 改为不提供等级，R7 归档加更正。", f"{R8}/REPORT.md", "R7 主结果不受影响"),
         ("R8 内部", "<b>HUD 重标</b>", "曾把 <code>dd01/dd02</code> 误标，后删除并换用 <code>au02/au03</code>；最终 HUD 20 例为修正版。", f"{R8}/REPORT.md", "最终 20 例已重算"),
-        ("R9 内部", "<b>SR 帧重标</b>", "<code>sr-17-225916_884</code> 初标 laning，复核画面变暗 + 复活 17s → <b>dead</b>；同次 400 次调用重算。", f"{R9}/REPORT.md", "不补跑、不删样本"),
+        ("R9 内部", "<b>SR 帧重标</b>", "<code>sr-17-225916_884</code> 初标对线/发育，复核画面变暗 + 复活 17s → <b>阵亡</b>；同次 400 次调用重算。", f"{R9}/REPORT.md", "不补跑、不删样本"),
     ]
     return '<table class="corr"><thead><tr><th>轮次</th><th>更正</th><th>发生了什么</th><th>影响 / 处理</th><th>留痕</th></tr></thead><tbody>' + "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{e}</td><td><a href="{d}">查看 ↗</a></td></tr>' for a, b, c, d, e in rows) + '</tbody></table>'
 
 def early():
     cards = [
-        ("R01 · 12-19", "LoL 首轮", "34 帧首轮 + dead/loading 提示词探针。", None),
+        ("R01 · 12-19", "LoL 首轮", "34 帧首轮 + 阵亡/加载提示词探针。", None),
         ("R02 · 12-20", "隐私补丁复测", "四游戏 31 帧，隐私补丁后重测。", None),
         ("R03 · 12-20", "四游戏五端", "147 帧细粒度状态；金铲铲 App；R3 摘要见 R4 raw。", f"../benchmarks/round4-flash-luna-2026-12-25/raw/r3-reference-summary.json"),
         ("R04 · 12-25", "Flash + Luna", "10 模型画面状态理解；游戏理解评测主档案起点。", f"../benchmarks/round4-flash-luna-2026-12-25/README.md"),
@@ -193,7 +193,7 @@ def page():
 <header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 评测总览<small>ALL ROUNDS / R6–R9</small></a><nav class="nav"><a href="#timeline">时间线</a><a href="#cases">案例库</a><a href="#valid">有效结果</a><a href="#corrections">更正记录</a><a href="#early">早期轮次</a><a href="#dashboards">全部看板</a><a class="nav-cta" href="{CS}">Case Study ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
-  <div class="notice"><b>这是总览页，不是新榜单。</b>每轮的任务、样本、模型组合不同：不合成跨任务总分；R9 只校准裁判，不重排模型名次；作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标；LoL SR 只补了 20 帧状态，<b>纯 jungle 0</b>。<b>R9 仍为最新一页</b>；每轮看板独立保留，点卡片直达。</div>
+  <div class="notice"><b>这是总览页，不是新榜单。</b>每轮的任务、样本、模型组合不同：不合成跨任务总分；R9 只校准裁判，不重排模型名次；作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标；LoL SR 只补了 20 帧状态，<b>纯刷野 0</b>。<b>状态名统一用中文</b>（raw 与 prompt 保留英文键）。<b>R9 仍为最新一页</b>；每轮看板独立保留，点卡片直达。</div>
   <div class="warnbox"><b>读法：</b>先看下方「现在什么还有效」按能力域取最新口径 → 需要核对数字/边界时点进对应轮次 → 想逐例看“错在哪”进 <a href="{CS}">Case Study 案例库（328 个逐例）</a> → 旧轮数字如果被替代（R6 149 帧、R7 4 情境决策、R7 HUD 3 seed 等）只作历史，不拿来拼总榜。</div>
 </div></section>
 
@@ -232,7 +232,7 @@ def page():
   <div class="audit-grid three">
     <div class="audit-card"><div class="tagline">NOT A LEADERBOARD</div><h4>没有跨任务总分</h4><p>状态、强化、HUD、英雄、决策是不同任务；虽然大多用同一 10 模型池，样本量与题型不同。<b>不合成一个“最强模型”总榜</b>，R9 也不重排。</p></div>
     <div class="audit-card"><div class="tagline">USE THE LATEST, NOT THE LOUDEST</div><h4>旧轮只作历史</h4><p>R6 149 帧 / Kimi 89.9% 已被 R7 148 帧 / 90.5% 替代；R7 决策 4 情境 → R8 10 情境；R7 HUD 3 seed → R8 20 例。看“最新有效”表，不拼跨轮总分。</p></div>
-    <div class="audit-card"><div class="tagline">GAPS ARE GAPS</div><h4>缺口写进结果</h4><p>LoL SR <b>纯 jungle 0</b>；装备只 5 例；英雄 7 例 / 49 称号；R9 参考是 AI 单标注、in-sample、4 情境；没有独立人工、没有 held-out。补上之前不当结论。</p></div>
+  <div class="audit-card"><div class="tagline">GAPS ARE GAPS</div><h4>缺口写进结果</h4><p>LoL SR <b>纯刷野 0</b>；装备只 5 例；英雄 7 例 / 49 称号；R9 参考是 AI 单标注、in-sample、4 情境；没有独立人工、没有 held-out。补上之前不当结论。</p></div>
   </div>
 </div></section>
 
@@ -250,10 +250,10 @@ def page():
   {dashboards()}
   <div class="panel" style="margin-top:12px"><div class="pad"><div class="chart-kicker">图片里的四轮（4 张）</div>
   <div class="pilot-gallery four">
-    <figure class="pilot-shot"><img src="{R9}/images/decision_lol_dead.jpg" alt="R9 决策 dead 情境"><figcaption>R9 · 决策校准：dead-01 复活 12s / 金币 1617</figcaption></figure>
-    <figure class="pilot-shot"><img src="{R9}/images/decision_lol_augment.jpg" alt="R9 决策 augment 情境"><figcaption>R9 · 决策校准：augment 三选一</figcaption></figure>
-    <figure class="pilot-shot"><img src="{R9}/images/sr/sr_13_230005_029.jpg" alt="R9 LoL SR 野区团战"><figcaption>R9 · LoL SR 野区团战（标 teamfight；不是纯 jungle）</figcaption></figure>
-    <figure class="pilot-shot"><img src="{R9}/images/sr/sr_18_230041_145.jpg" alt="R9 LoL SR augment"><figcaption>R9 · LoL SR augment 选择面板</figcaption></figure>
+    <figure class="pilot-shot"><img src="{R9}/images/decision_lol_dead.jpg" alt="R9 决策阵亡情境"><figcaption>R9 · 决策校准：阵亡 12s / 金币 1617</figcaption></figure>
+    <figure class="pilot-shot"><img src="{R9}/images/decision_lol_augment.jpg" alt="R9 决策强化选择情境"><figcaption>R9 · 决策校准：强化选择三选一</figcaption></figure>
+    <figure class="pilot-shot"><img src="{R9}/images/sr/sr_13_230005_029.jpg" alt="R9 LoL SR 野区团战"><figcaption>R9 · LoL SR 野区团战（标团战；不是纯刷野）</figcaption></figure>
+    <figure class="pilot-shot"><img src="{R9}/images/sr/sr_18_230041_145.jpg" alt="R9 LoL SR 强化选择"><figcaption>R9 · LoL SR 强化选择面板</figcaption></figure>
   </div>
   <div class="geo-note">完整海报：<a href="{R9}/poster/poster.png">R9</a> · <a href="{R8}/poster/poster.png">R8</a> · <a href="{R7}/poster/poster.png">R7</a> · <a href="{R6}/poster/poster.png">R6</a>　|　完整报告：<a href="{R9}/REPORT.md">R9</a> · <a href="{R8}/REPORT.md">R8</a> · <a href="{R7}/REPORT.md">R7</a> · <a href="{R6}/REPORT.md">R6</a></div>
   </div></div>
@@ -263,7 +263,7 @@ def page():
   <div class="section-head"><div><div class="kicker">08 — What remains</div><h2>下一步，按缺口排</h2></div></div>
   <div class="audit-grid three">
     <div class="audit-card"><div class="tagline">FIRST · DECISION</div><h4>独立人工 + held-out</h4><p>2+ 独立人工盲评 R9 的 20 条 → κ / 人工-裁判一致性 → 第三人裁决 → 另 20 条 held-out。达标前不扩 10 模型，不宣布“已校准”。</p></div>
-    <div class="audit-card"><div class="tagline">SECOND · LOL SR</div><h4>新采纯 jungle</h4><p>现有 20 帧纯 jungle 0；新采 ≥10 帧单独清野 + ≥5 laning + recall/objective + SR HUD；双标 + 裁决后再并入 R6 148 帧或另立 SR 基线。</p></div>
+    <div class="audit-card"><div class="tagline">SECOND · LOL SR</div><h4>新采纯刷野</h4><p>现有 20 帧纯刷野 0；新采 ≥10 帧单独清野 + ≥5 对线/发育 + 回城/资源团 + SR HUD；双标 + 裁决后再并入 R6 148 帧或另立 SR 基线。</p></div>
     <div class="audit-card"><div class="tagline">THEN · COVERAGE</div><h4>HUD 多端 / 英雄 20 / 装备 20</h4><p>HUD 扩 LOLM / 王者字段 + OCR 交叉；英雄至少 +13 例；装备 5→20 例；模式 5×10、赛季元数据、聊天转写、多帧 10 段。</p></div>
   </div>
 </div></section>

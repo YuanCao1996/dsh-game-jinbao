@@ -17,20 +17,20 @@
 
 | 状态 | 帧 | 最佳 | 最低 | 说明 |
 |---|---:|---|---|---|
-| 大厅 `lobby` | 12 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
-| 准备确认 `ready` | 11 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
-| 选人 `champ_select` | 14 | glm-5.3-flash 100.0% | gpt-5.6-luna 67.9% | |
-| 加载 `loading` | 8 | mimo-v2.6-flash 100.0% | hy4-flash 56.2% | |
-| 对线/发育 `laning` | 13 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 61.5% | |
-| 刷野/打野 `jungle` | 7 | qwen3.8-flash 71.4% | mimo-v2.6-flash 28.6% | |
-| 团战 `teamfight` | 20 | gpt-5.6-luna 100.0% | glm-5.3-flash 95.0% | |
-| 商店 `shop` | 5 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
-| 阵亡 `dead` | 7 | gpt-6-luna 100.0% | hy4-flash 28.6% | |
-| 强化选择 `augment` | 20 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
-| 共享选秀 `carousel` | 4 | kimi-k3.2-flash 50.0% | qwen3.8-flash 0.0% | |
-| 备战/布阵 `preparation` | 9 | deepseek-v4.1-flash 88.9% | hy4-flash 22.2% | |
-| 自动战斗 `combat` | 8 | gpt-5.6-luna 100.0% | deepseek-v4.1-flash-fast 56.2% | |
-| 结算 `ended` | 11 | deepseek-v4.1-flash 100.0% | minimax-m3.1-flash 95.5% | |
+| 大厅 | 12 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
+| 准备确认 | 11 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
+| 选人 | 14 | glm-5.3-flash 100.0% | gpt-5.6-luna 67.9% | |
+| 加载 | 8 | mimo-v2.6-flash 100.0% | hy4-flash 56.2% | |
+| 对线/发育 | 13 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 61.5% | |
+| 刷野/打野 | 7 | qwen3.8-flash 71.4% | mimo-v2.6-flash 28.6% | |
+| 团战 | 20 | gpt-5.6-luna 100.0% | glm-5.3-flash 95.0% | |
+| 商店 | 5 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
+| 阵亡 | 7 | gpt-6-luna 100.0% | hy4-flash 28.6% | |
+| 强化选择 | 20 | deepseek-v4.1-flash 100.0% | qwen3.8-flash 100.0% | |
+| 共享选秀 | 4 | kimi-k3.2-flash 50.0% | qwen3.8-flash 0.0% | |
+| 备战/布阵 | 9 | deepseek-v4.1-flash 88.9% | hy4-flash 22.2% | |
+| 自动战斗 | 8 | gpt-5.6-luna 100.0% | deepseek-v4.1-flash-fast 56.2% | |
+| 结算 | 11 | deepseek-v4.1-flash 100.0% | minimax-m3.1-flash 95.5% | |
 
 ### 共同 141 帧 R4→R6
 

@@ -2,6 +2,8 @@
 
 > 状态 / 强化 / 装备提示词沿用 [Round 7 PROMPTS](../round7-multi-scenario-2026-12-26/PROMPTS.md)；本文件只列 R8 的 HUD、决策、英雄三项。所有任务都通过环境变量读取端点/密钥，脚本不含密钥。
 
+> **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文（lobby / ready / …）；本报告正文、看板与 Case Study 的可见状态名统一用中文。
+
 ## 1. HUD 读数（20 例，固定 schema）
 
 **System**：`你是游戏画面读数器。只输出严格符合给定结构的 JSON 对象，不要解释、不要 Markdown。`
@@ -14,7 +16,7 @@
 
 **评分**：8 字段（clock 按 MM:SS 等价；数值必须 JSON 整数）；`schema_ok` 单独统计键名/结构/类型；`valid_json` 统计能否解析为 JSON 对象；全字段一致 = exact。**level 口径**：技能栏左侧等级圆圈，不取顶部 KDA 后的 CS 数字；阵亡帧不纳入（等级被复活倒计时遮住）。
 
-**标注来源**：20 例 = 3 个既有 seed + 17 个 R6 1024px 帧（6 laning / 8 teamfight / 3 augment）；人工读图，HUD 条放大核对。`raw/hud_cases.json` 存每例真值与来源。
+**标注来源**：20 例 = 3 个既有 seed + 17 个 R6 1024px 帧（6 对线/发育 / 8 团战 / 3 强化选择）；人工读图，HUD 条放大核对。`raw/hud_cases.json` 存每例真值与来源。
 
 ## 2. 决策建议（10 情境 × 5 候选 × 3 裁判）
 

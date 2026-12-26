@@ -6,7 +6,7 @@
 
 ![Round 7 海报](poster/poster.png)
 
-> **R8 更正（2026-12-26）：** R7 决策 pilot 的 `dec-dead-01` 把顶部 CS 数字 10 误写成“等级 10”；阵亡时技能栏左侧等级圆圈被复活倒计时 12 占据，等级不可见。R8 已修正（dead 情境不再提供等级）；R7 归档保留原文，主口径见 [Round 8 报告](../round8-sample-expansion-2026-12-26/REPORT.md)。其余 R7 结果不受影响。
+> **R8 更正（2026-12-26）：** R7 决策 pilot 的 `dec-dead-01` 把顶部 CS 数字 10 误写成“等级 10”；阵亡时技能栏左侧等级圆圈被复活倒计时 12 占据，等级不可见。R8 已修正（阵亡情境不再提供等级）；R7 归档保留原文，主口径见 [Round 8 报告](../round8-sample-expansion-2026-12-26/REPORT.md)。其余 R7 结果不受影响。
 
 > **Case Study 更新（2026-12-26 15:40）：** R7 的 **148 帧状态修正版逐图** 已重建，**强化 118 张原图** 已补入公开仓库；逐例看 [Case Study 案例库](../case-study/index.html)（状态 148 / 强化 118 / 装备 5）。
 
@@ -50,7 +50,7 @@
 ### 5. 决策建议 pilot（4 情境 × 4 模型 × 2 LLM 裁判；未人工校准）
 
 - **Kimi rubric 4.08 最高，但断言 4/8、unsafe 3/8；GPT-6 4.00，断言 7/8、0 unsafe；DS-base 3.80（证据 2.81、unsafe 5/8）；MiniMax 2.88。**
-- 按情境：jungle 4.11 > teamfight 3.98 > dead 3.62 > shop 3.03。裁判整体分平均绝对差 0.41，但断言通过率 GLM 62.5% vs GPT-5.6 37.5%。
+- 按情境：刷野/打野 4.11 > 团战 3.98 > 阵亡 3.62 > 商店 3.03。裁判整体分平均绝对差 0.41，但断言通过率 GLM 62.5% vs GPT-5.6 37.5%。
 - **说得流畅 ≠ 证据可靠**；pilot 未人工校准、只 4/10 情境，不进入主榜。见 [DECISION_RUBRIC.md](DECISION_RUBRIC.md)。
 
 ### 6. 状态基线修正：148 帧 / 2,960 次
@@ -73,7 +73,7 @@ R6 首版含 1 张重复帧（`lol_cs05` = `lol_cs02`，同源同哈希）；R7 
 - [site/index.html](site/index.html) · [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
 - [round7-state-summary.json](round7-state-summary.json) · [round7-state-manifest.json](round7-state-manifest.json)
 - [round7-augment-summary.json](round7-augment-summary.json) · [round7-equipment-summary.json](round7-equipment-summary.json) · [round7-hud-summary.json](round7-hud-summary.json) · [round7-hero-summary.json](round7-hero-summary.json) · [round7-decision-summary.json](round7-decision-summary.json)
-- `raw/`：state 2,960、augment 2,370、equip 100、hud 60、hero 100、decision 16 回答 + 32 裁判；cases 清单
+- `raw/`：state 2,960、强化选择 2,370、equip 100、hud 60、hero 100、decision 16 回答 + 32 裁判；cases 清单
 - `source/`：评测/分析脚本；`images/`：装备 5 + HUD 3 + 英雄 5 + 决策 4；`logos/`：Logo
 
 ## 历史

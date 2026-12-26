@@ -80,7 +80,7 @@ body = f"""
       {rows}
       <div class="note-list">
         <div><b>多数逐断言：</b>must_mention 95→100 · must_cover 100→100 · must_not 95→95 · unsafe 60→65 · format 100→100</div>
-        <div><b>残差错误：</b>7 条 unsafe 假阳性（Kimi/DS-fast 安全回答被 GPT-5.6 / Hy4 过判）+ 1 条 must_not 漏判（DS-fast dead）</div>
+        <div><b>残差错误：</b>7 条 unsafe 假阳性（Kimi/DS-fast 安全回答被 GPT-5.6 / Hy4 过判）+ 1 条 must_not 漏判（DS-fast 阵亡）</div>
         <div><b>合取判定：</b>多数“断言全过” 10→6；作者参考 11/20；0 条 unsafe 假阴性</div>
         <div><b>为什么一致率降：</b>GLM unsafe 95%，GPT-5.6 50%，Hy4 60% → 三裁判 unsafe 一致率 70→40%</div>
       </div>
@@ -115,8 +115,8 @@ body = f"""
 
   <div class="srband">
     <div class="tag">ADDENDUM · LoL SR 20 帧 · 400 次</div>
-    <div class="txt"><b>补到的不是野区，是 SR 状态样本。</b> teamfight 14（含 2 帧野区团战）· laning 2 · dead 1 · augment 2 · shop 1 · <b>纯 jungle 0</b>；不并入 R6 148 帧。laning 仅 50%；野区团战 62.5%（标 teamfight），<b>不是 jungle 准确率</b>。</div>
-    <div class="nums"><div><b>90%</b>4 模型并列</div><div><b>50%</b>laning</div><div><b>0</b>纯 jungle</div></div>
+    <div class="txt"><b>补到的不是野区，是 SR 状态样本。</b> 团战 14（含 2 帧野区团战）· 对线/发育 2 · 阵亡 1 · 强化选择 2 · 商店 1 · <b>纯刷野 0</b>；不并入 R6 148 帧。对线/发育仅 50%；野区团战 62.5%（标团战），<b>不是纯刷野准确率</b>。</div>
+    <div class="nums"><div><b>90%</b>4 模型并列</div><div><b>50%</b>对线/发育</div><div><b>0</b>纯刷野</div></div>
   </div>
 
   <div class="qr-card">
@@ -161,7 +161,7 @@ banner_body = f"""
     <div class="k">AUTHOR REFERENCE · IN-SAMPLE · NOT HUMAN GOLD</div>
     <div class="big">94<small>%</small></div>
     <div class="who">GLM-5.3 Flash <span>vs 作者参考 · unsafe 95%</span></div>
-    <div class="d">校准准确率小升、unsafe 一致率反降 70→40%；GPT-6 作者参考 4/4；仍先要独立人工 + held-out。<br>附 LoL SR 20 帧：4 模型 90%，laning 50%，野区团战 62.5%，纯 jungle 0。</div>
+    <div class="d">校准准确率小升、unsafe 一致率反降 70→40%；GPT-6 作者参考 4/4；仍先要独立人工 + held-out。<br>附 LoL SR 20 帧：4 模型 90%，对线/发育 50%，野区团战 62.5%，纯刷野 0。</div>
     <div class="logos">{logos}</div>
   </div></div>
   <div class="bottom"><div class="chips"><span class="chip">20 条参考</span><span class="chip">100 标签</span><span class="chip">3 裁判</span><span class="chip">基线 vs 校准</span><span class="chip">附 LoL SR 20 帧</span><span class="chip">AI 单标注</span><span class="chip">MIT</span></div><div class="url">github.com/YuanCao1996/dsh-game-jinbao</div></div>

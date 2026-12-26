@@ -415,7 +415,7 @@ def heatmap_html():
             cls = "best" if (best is not None and abs(v - best) < 1e-9) else ""
             cells.append('<td class="%s" style="background:%s;color:%s" title="%s · %s: %s (%d/%d)">%s</td>' % (
                 cls, bg, fg, esc(MODEL_META[k]["display"]), esc(st), pct(v), MODELS[k]["per_state"][st]["correct"], n, pct(v)))
-        rows.append('<tr><td class="state">%s<small>%s</small></td>%s</tr>' % (esc(STATE_ZH[st]), esc(st), "".join(cells)))
+        rows.append('<tr><td class="state">%s</td>%s</tr>' % (esc(STATE_ZH[st]), "".join(cells)))
     return """
 <section class="section" id="states"><div class="wrap">
   <div class="section-head"><div><div class="kicker">02 — State heatmap</div><h2>状态 × 模型 <small>13 状态 · 10 模型</small></h2>
