@@ -1,8 +1,10 @@
 # 游戏理解能力评测 · Round 4（2026-12-25）
 
+> **全部案例入口（2026-12-26）：** R4 的 147 张逐图 Case Study 仍保留在本页看板；所有轮次逐例见 [Case Study 案例库](../case-study/index.html)（R6 149 首版归档 + R7 148 修正版 + R8/R9）。
+
 **模型网关 全部 8 个 Flash 模型 + GPT-Luna 两档**，沿用 Round 3 的四游戏五端细粒度画面状态理解评测：**147 帧、5 端、13 状态、2 轮、每模型 294 次、共 2,940 次计分调用**。0 无效 JSON、0 HTTP 错误。
 
-> 🌐 **在线交互看板**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **GitHub**：<https://github.com/YuanCao1996/dsh-game-jinbao>
+> 🌐 **R4 在线交互看板（直达）**：<https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html> · **全部轮次总览**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **GitHub**：<https://github.com/YuanCao1996/dsh-game-jinbao>
 
 > **继续推进 · Round 5**：提示词清单 +0.95pt / dead +8.6pt，但 ended −4.5pt、成本 +30–35%；ROI 裁剪 v1 −3.7pt 不成立 → [Round 5 报告](../round5-roi-prompt-2026-12-25/README.md)
 
@@ -35,7 +37,7 @@
 | 文件 | 说明 |
 |---|---|
 | [REPORT.md](REPORT.md) | 完整报告：总榜、状态矩阵、按端选型、GPT-Luna 专题、错因、置信度、成本、R3 对照、局限 |
-| [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) / [site/index.html](site/index.html) | 对外发布版交互看板：总榜、热力、Pareto 效率图、GPT-Luna 专题、难样本、**147 张逐图 × 10 模型 Case Study**（筛选/搜索/聚焦模型/翻页/放大/分享链接）；自包含，克隆后也可直接打开 |
+| [🌐 R4 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html) / [site/index.html](site/index.html) | 对外发布版交互看板：总榜、热力、Pareto 效率图、GPT-Luna 专题、难样本、**147 张逐图 × 10 模型 Case Study**（筛选/搜索/聚焦模型/翻页/放大/分享链接）；自包含，克隆后也可直接打开 |
 | [site/Round4-Report.pdf](site/Round4-Report.pdf) | 9 页打印版（自动导出；交互 Case Study 用 HTML 版） |
 | [poster/poster.png](poster/poster.png) | 宣发海报（2400×3600；底部含仓库二维码与链接） |
 | [poster/banner.png](poster/banner.png) | README 顶部横幅 |

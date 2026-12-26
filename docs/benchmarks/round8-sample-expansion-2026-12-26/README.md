@@ -8,6 +8,8 @@
 
 ![Round 8 海报](poster/poster.png)
 
+> **Case Study（2026-12-26 更新）：** HUD 20 / 英雄 7 / 决策 10 的逐例原图、真值、10 模型两轮输出与裁判票，见 [Case Study 案例库](../case-study/index.html)（HUD 20 / 英雄 7 / 决策 50 回答）。
+
 ## 一眼看结果
 
 ### 1. HUD 读数：20 例（3 seed + 17 新增）× 10 模型 × 2 轮 = 400 次

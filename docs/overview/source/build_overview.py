@@ -9,6 +9,7 @@ R6 = "../benchmarks/round6-state-v2-2026-12-26"
 R7 = "../benchmarks/round7-multi-scenario-2026-12-26"
 R8 = "../benchmarks/round8-sample-expansion-2026-12-26"
 R9 = "../benchmarks/round9-decision-calibration-2026-12-26"
+CS = "../case-study/"
 REPO = "https://github.com/YuanCao1996/dsh-game-jinbao/blob/main"
 MODELS = [
     ("kimi-k3.2-flash", "Kimi K3.2 Flash", "kimi", "#111827"),
@@ -76,6 +77,16 @@ EXTRA = """
 .corr td b{color:#111827}.corr a{color:#8b6630;font-weight:700;text-decoration:none}
 .corr tr:last-child td{border-bottom:none}
 .small-src{font-size:10px;color:#8a8377;line-height:1.6;margin-top:6px}
+.caseband{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.cg{display:block;text-decoration:none;background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:13px 14px;transition:box-shadow .18s,border-color .18s;min-width:0}
+.cg:hover{border-color:#d8bc84;box-shadow:0 7px 22px rgba(40,35,25,.1)}
+.cg .t{font-family:"JetBrains Mono",Consolas,monospace;font-size:8.5px;letter-spacing:.1em;color:#9a7b45;text-transform:uppercase}
+.cg h4{font-size:14px;color:#111827;margin:2px 0 4px}.cg h4 em{font-style:normal;color:#8b6630;font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;margin-left:4px}
+.cg p{font-size:10.5px;line-height:1.65;color:#5d6674;margin:0}
+.cg p b{color:#2f3742}
+.case-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(160deg,#101b2e,#0c1524);border:1px solid rgba(216,188,132,.3);border-radius:14px;padding:14px 18px;margin-top:12px}
+.case-cta h4{font-family:"Noto Serif SC",serif;font-size:17px;color:#fff8ea;margin:0 0 2px}.case-cta p{font-size:11px;line-height:1.6;color:#aeb9c8;margin:0}.case-cta .btn{flex:0 0 auto}
+@media(max-width:900px){.caseband{grid-template-columns:repeat(2,1fr)}.case-cta{flex-direction:column;align-items:flex-start}}
 @media(max-width:1100px){.tl{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:repeat(2,1fr)}.early{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.tl{grid-template-columns:1fr}.dash{grid-template-columns:1fr}.early{grid-template-columns:1fr 1fr}.audit-grid.three{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.pilot-gallery{grid-template-columns:repeat(2,1fr)}}
 """
@@ -111,6 +122,19 @@ def valid_rows():
     for name, scope, result, href, status, cls in rows:
         out.append(f'<tr><td>{name}</td><td>{scope}</td><td>{result}</td><td class="src"><a href="{href}">看详情 ↗</a></td><td>{pills(status, cls)}</td></tr>')
     return '<table class="scenario-table valid-table"><thead><tr><th>能力域</th><th>当前有效口径</th><th>关键数字</th><th>入口</th><th>状态</th></tr></thead><tbody>' + "".join(out) + '</tbody></table>'
+
+def caseband():
+    items = [
+        ("State · R7 修正", "状态", "148", "148 帧 × 10 模型 × 2 轮；已去重 R6 重复帧；可筛状态/端/错题；逐图原图 + 两轮预测。", f"{CS}#state"),
+        ("Augment · R7", "强化", "118", "118 例 × 10 × 2；原始三选一图已补入公开仓库；按部分分/命中看读漏。", f"{CS}#augment"),
+        ("Equipment · R7", "装备", "5", "5 例（rec3 2 + hover 3）；商店原图 + 10 模型两轮输出。", f"{CS}#equipp"),
+        ("HUD · R8", "HUD", "20", "20 例 × 10 × 2；8 字段命中；点开看每个模型错在 kda.d / score / level 哪一项。", f"{CS}#hud"),
+        ("Hero · R8", "英雄", "7", "7 例 / 49 称号；称号、别名、多输出、非法 JSON 都在逐例里。", f"{CS}#hero"),
+        ("Decision · R8 + R9", "决策", "50", "10 情境 × 5 候选回答 + 150 裁判票；R9 4 情景 20 条叠加作者参考 + 校准前后。", f"{CS}#decision"),
+        ("LoL SR · R9", "SR 状态", "20", "20 帧 × 10 × 2；纯 jungle 0；2 帧野区团战单列；laning 仅 50%。", f"{CS}#sr"),
+        ("R4 / R6 完整旧页", "旧页", "2", "R4 147 张 + R6 149 张首版完整逐图页；R6 含重复帧，仅作归档。", f"{CS}#legacy"),
+    ]
+    return '<div class="caseband">' + "".join(f'<a class="cg" href="{href}"><div class="t">{t}</div><h4>{n}<em>{cnt}</em></h4><p>{desc}</p></a>' for t, n, cnt, desc, href in items) + '</div>'
 
 def corrections():
     rows = [
@@ -150,14 +174,14 @@ def page():
   <div class="eyebrow">JINBAO GAME INTELLIGENCE · ALL ROUNDS · 2026.12.26</div>
   <h1>四轮，<br><em>一张地图。</em></h1>
   <p class="lede">Round 6 → Round 9，从 149 帧状态首版到 20 条决策评审校准：每轮做了什么、什么数字还有效、什么被修正。<b>不是总分榜</b>——按能力域读，才不会被不同题目混在一起。</p>
-  <div class="hero-meta"><span class="chip gold">ALL ROUNDS · R6 → R9 主档案</span><span class="chip">R1–R5 早期归档</span><span class="chip">latest: Round 09</span><span class="chip">0 跨任务总分</span><span class="chip">更新 2026-12-26</span></div>
+  <div class="hero-meta"><span class="chip gold">ALL ROUNDS · R6 → R9 主档案</span><span class="chip">R1–R5 早期归档</span><span class="chip">latest: Round 09</span><span class="chip">328 个 Case Study 逐例</span><span class="chip">0 跨任务总分</span><span class="chip">更新 2026-12-26</span></div>
   <div class="hero-grid">
     <div class="hstat"><div class="k">ROUNDS · 主档案</div><div class="v">04<small>R6–R9</small></div><div class="d">4 轮完整包：报告 / 看板 / 海报 / 原始数据<br>R1–R5 早期轮次在下方索引</div></div>
     <div class="hstat"><div class="k">STATE BASELINE · 现行</div><div class="v">148<small>帧</small></div><div class="d">2,960 次；R7 修正版<br>R6 首版 149 帧已归档</div></div>
     <div class="hstat"><div class="k">CAPABILITY · 已跑 / 待做</div><div class="v">06<small>/ 10</small></div><div class="d">状态 · HUD · 强化 · 装备 · 决策 · 英雄<br>模式 / 赛季 / 聊天 / 多帧待做</div></div>
     <div class="hstat"><div class="k">CORRECTIONS · 公开留痕</div><div class="v">04<small>条</small></div><div class="d">重复帧 · level 误读 · HUD 重标 · SR 重标<br>不藏旧数字；被替代的标灰</div></div>
   </div>
-  <div class="hero-cta"><a class="btn btn-gold" href="#timeline">看四轮时间线 →</a><a class="btn btn-ghost" href="#valid">现在什么还有效</a><a class="btn btn-ghost" href="#corrections">更正记录</a><a class="btn btn-ghost" href="{R9}/site/index.html">直达 R9 最新看板 ↗</a></div>
+  <div class="hero-cta"><a class="btn btn-gold" href="#timeline">看四轮时间线 →</a><a class="btn btn-ghost" href="{CS}">Case Study 328 例 ↗</a><a class="btn btn-ghost" href="#valid">现在什么还有效</a><a class="btn btn-ghost" href="#corrections">更正记录</a><a class="btn btn-ghost" href="{R9}/site/index.html">R9 最新看板 ↗</a></div>
   {model_chips()}
   <div class="hero-meta" style="margin-top:10px"><span class="chip">统一模型池：8 Flash + GPT-6 / GPT-5.6 Luna（10 个）</span><span class="chip">R9 另含 3 位 LLM 裁判</span><span class="chip">R5 为 5 模型补充实验</span></div>
 </div></section>"""
@@ -166,11 +190,11 @@ def page():
 <title>全部轮次总览 · Round 06–09 · 金宝游戏理解评测</title>
 <meta name="description" content="金宝游戏理解评测全部轮次总览：Round 6–9 时间线、各能力域当前有效结论、公开更正记录、所有看板与报告入口。不是统一总分榜。">
 <style>{BASE_CSS}{EXTRA}</style></head><body>
-<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 评测总览<small>ALL ROUNDS / R6–R9</small></a><nav class="nav"><a href="#timeline">时间线</a><a href="#valid">有效结果</a><a href="#corrections">更正记录</a><a href="#early">早期轮次</a><a href="#dashboards">全部看板</a><a class="nav-cta" href="{R9}/site/index.html">R9 最新 ↗</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 评测总览<small>ALL ROUNDS / R6–R9</small></a><nav class="nav"><a href="#timeline">时间线</a><a href="#cases">案例库</a><a href="#valid">有效结果</a><a href="#corrections">更正记录</a><a href="#early">早期轮次</a><a href="#dashboards">全部看板</a><a class="nav-cta" href="{CS}">Case Study ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
   <div class="notice"><b>这是总览页，不是新榜单。</b>每轮的任务、样本、模型组合不同：不合成跨任务总分；R9 只校准裁判，不重排模型名次；作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标；LoL SR 只补了 20 帧状态，<b>纯 jungle 0</b>。<b>R9 仍为最新一页</b>；每轮看板独立保留，点卡片直达。</div>
-  <div class="warnbox"><b>读法：</b>先看下方「现在什么还有效」按能力域取最新口径 → 需要核对数字/边界时点进对应轮次 → 旧轮数字如果被替代（R6 149 帧、R7 4 情境决策、R7 HUD 3 seed 等）只作历史，不拿来拼总榜。</div>
+  <div class="warnbox"><b>读法：</b>先看下方「现在什么还有效」按能力域取最新口径 → 需要核对数字/边界时点进对应轮次 → 想逐例看“错在哪”进 <a href="{CS}">Case Study 案例库（328 个逐例）</a> → 旧轮数字如果被替代（R6 149 帧、R7 4 情境决策、R7 HUD 3 seed 等）只作历史，不拿来拼总榜。</div>
 </div></section>
 
 <section class="section" id="timeline"><div class="wrap">
@@ -181,8 +205,16 @@ def page():
   <div class="geo-note" style="margin-top:10px">注：R6 的 149 帧首版只作历史归档；R7 的 148 帧是状态主基线。R9 的 SR 20 帧是独立补充集，不并入 148 帧。</div>
 </div></section>
 
+<section class="section" id="cases"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 — Case Study hub · 328 cases</div><h2>逐例看：错在哪，怎么错</h2>
+  <p class="section-sub">总览只给“现在什么还有效”；要核对一条回答、一张图、一个字段，进 <a href="{CS}" style="color:#8b6630;font-weight:700">Case Study 案例库</a>。328 个逐例：原图、真值、10 模型 × 2 轮输出、决策 50 回答 + 210 裁判票；按任务筛选、按难度排序、点开即看。R7 状态 148 修正版已重建；R7 强化 118 张原图也补进了公开仓库。</p></div>
+  <div class="side">328 个逐例 · 7 个任务<br>R4/R6 完整旧页直达</div></div>
+  {caseband()}
+  <div class="case-cta"><div><h4>把错题，摊开看。</h4><p>R7 状态 148 修正版 · R7 强化 118 / 装备 5 · R8 HUD 20 / 英雄 7 / 决策 10 · R9 决策校准 20 + SR 20；点卡片展开两轮预测。</p></div><a class="btn btn-gold" href="{CS}">进入 Case Study 案例库 →</a></div>
+</div></section>
+
 <section class="section" id="valid"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 — Latest valid by capability</div><h2>现在什么还有效</h2>
+  <div class="section-head"><div><div class="kicker">03 — Latest valid by capability</div><h2>现在什么还有效</h2>
   <p class="section-sub">一张表取“当前最新有效口径”：状态 / 强化 / 装备 → R7；HUD / 英雄 → R8；决策 → R8 pilot + R9 校准；LoL SR 状态 → R9 附。没有“跨任务总分”。</p></div>
   <div class="side">按能力域读<br>不拼总分榜</div></div>
   <div class="panel"><div style="overflow:auto">{valid_rows()}</div>
@@ -190,13 +222,13 @@ def page():
 </div></section>
 
 <section class="section" id="corrections"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 — Corrections & retractions</div><h2>被修正过的数字，不藏</h2>
+  <div class="section-head"><div><div class="kicker">04 — Corrections & retractions</div><h2>被修正过的数字，不藏</h2>
   <p class="section-sub">评测会出错：重复帧、误读等级、误标 HUD 帧、误标 SR 帧。每一条都在对应归档留痕；主口径用修正后的数字，旧数字只作历史。</p></div></div>
   <div class="panel"><div class="pad" style="overflow:auto">{corrections()}</div></div>
 </div></section>
 
 <section class="section" id="not"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">04 — How not to read this</div><h2>三件不要混着读的事</h2></div></div>
+  <div class="section-head"><div><div class="kicker">05 — How not to read this</div><h2>三件不要混着读的事</h2></div></div>
   <div class="audit-grid three">
     <div class="audit-card"><div class="tagline">NOT A LEADERBOARD</div><h4>没有跨任务总分</h4><p>状态、强化、HUD、英雄、决策是不同任务；虽然大多用同一 10 模型池，样本量与题型不同。<b>不合成一个“最强模型”总榜</b>，R9 也不重排。</p></div>
     <div class="audit-card"><div class="tagline">USE THE LATEST, NOT THE LOUDEST</div><h4>旧轮只作历史</h4><p>R6 149 帧 / Kimi 89.9% 已被 R7 148 帧 / 90.5% 替代；R7 决策 4 情境 → R8 10 情境；R7 HUD 3 seed → R8 20 例。看“最新有效”表，不拼跨轮总分。</p></div>
@@ -205,7 +237,7 @@ def page():
 </div></section>
 
 <section class="section" id="early"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">05 — Earlier rounds</div><h2>R1–R5：更早的轮次</h2>
+  <div class="section-head"><div><div class="kicker">06 — Earlier rounds</div><h2>R1–R5：更早的轮次</h2>
   <p class="section-sub">R4 是游戏理解主档案的起点（Flash + Luna）；R5 是 Prompt checklist × ROI 裁剪补充实验。R1–R3 为历史内部报告，摘要保留在 R4 的 raw 评测索引里；它们不进入 R6–R9 主档案。</p></div>
   <div class="side"><a href="../../docs/benchmarks/README.md">完整 R1–R9 索引 ↗</a></div></div>
   {early()}
@@ -213,7 +245,7 @@ def page():
 </div></section>
 
 <section class="section" id="dashboards"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">06 — Direct links</div><h2>每轮看板，直达</h2>
+  <div class="section-head"><div><div class="kicker">07 — Direct links</div><h2>每轮看板，直达</h2>
   <p class="section-sub">根域名现在打开的是本总览；每轮看板保留原 URL。R6–R8 的索引“在线看板”也曾误指向根域名，已改为各自的直达链接。</p></div></div>
   {dashboards()}
   <div class="panel" style="margin-top:12px"><div class="pad"><div class="chart-kicker">图片里的四轮（4 张）</div>
@@ -228,7 +260,7 @@ def page():
 </div></section>
 
 <section class="section" id="next"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">07 — What remains</div><h2>下一步，按缺口排</h2></div></div>
+  <div class="section-head"><div><div class="kicker">08 — What remains</div><h2>下一步，按缺口排</h2></div></div>
   <div class="audit-grid three">
     <div class="audit-card"><div class="tagline">FIRST · DECISION</div><h4>独立人工 + held-out</h4><p>2+ 独立人工盲评 R9 的 20 条 → κ / 人工-裁判一致性 → 第三人裁决 → 另 20 条 held-out。达标前不扩 10 模型，不宣布“已校准”。</p></div>
     <div class="audit-card"><div class="tagline">SECOND · LOL SR</div><h4>新采纯 jungle</h4><p>现有 20 帧纯 jungle 0；新采 ≥10 帧单独清野 + ≥5 laning + recall/objective + SR HUD；双标 + 裁决后再并入 R6 148 帧或另立 SR 基线。</p></div>

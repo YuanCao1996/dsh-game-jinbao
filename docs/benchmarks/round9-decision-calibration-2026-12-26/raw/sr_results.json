@@ -516,7 +516,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -558,7 +558,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 37,
    "total_tokens": 1422,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021267,
     "allowance": 0.00063801
@@ -601,7 +601,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -641,7 +641,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -683,7 +683,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -725,7 +725,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -767,7 +767,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -809,7 +809,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 46,
    "total_tokens": 1431,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021807,
     "allowance": 0.00065421
@@ -851,7 +851,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -891,7 +891,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -931,7 +931,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -973,7 +973,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -1015,7 +1015,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -1058,7 +1058,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -1098,7 +1098,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -1140,7 +1140,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002586,
     "allowance": 0.0007758
@@ -1182,7 +1182,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -1222,7 +1222,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031485,
     "allowance": 0.0012594
@@ -1262,7 +1262,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -1304,7 +1304,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001293,
     "allowance": 7.758e-05
@@ -1344,7 +1344,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -1386,7 +1386,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 208,
    "total_tokens": 1593,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031527,
     "allowance": 0.00094581
@@ -1428,7 +1428,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -1470,7 +1470,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -1512,7 +1512,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -1555,7 +1555,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -1595,7 +1595,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -1635,7 +1635,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -1677,7 +1677,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -1717,7 +1717,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -1759,7 +1759,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -1801,7 +1801,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 45,
    "total_tokens": 1430,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021747,
     "allowance": 0.00065241
@@ -1841,7 +1841,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -1883,7 +1883,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -1926,7 +1926,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -1968,7 +1968,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -2010,7 +2010,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -2050,7 +2050,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -2092,7 +2092,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -2132,7 +2132,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002643,
     "allowance": 0.0010572
@@ -2172,7 +2172,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015593,
     "allowance": 0.0006237
@@ -2214,7 +2214,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 43,
    "total_tokens": 1428,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021627,
     "allowance": 0.00064881
@@ -2256,7 +2256,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -2298,7 +2298,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -2338,7 +2338,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -2378,7 +2378,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -2420,7 +2420,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -2462,7 +2462,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 103,
    "total_tokens": 1488,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00025227,
     "allowance": 0.00075681
@@ -2502,7 +2502,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -2544,7 +2544,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -2586,7 +2586,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -2626,7 +2626,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -2668,7 +2668,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -2711,7 +2711,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -2751,7 +2751,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -2793,7 +2793,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -2835,7 +2835,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -2877,7 +2877,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 65,
    "total_tokens": 1450,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00022947,
     "allowance": 0.00068841
@@ -2917,7 +2917,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -2957,7 +2957,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -2999,7 +2999,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -3041,7 +3041,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -3081,7 +3081,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -3123,7 +3123,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -3163,7 +3163,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -3205,7 +3205,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -3245,7 +3245,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -3285,7 +3285,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -3327,7 +3327,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -3369,7 +3369,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 44,
    "total_tokens": 1429,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021687,
     "allowance": 0.00065061
@@ -3412,7 +3412,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -3454,7 +3454,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -3494,7 +3494,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -3536,7 +3536,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -3578,7 +3578,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -3618,7 +3618,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -3658,7 +3658,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -3698,7 +3698,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -3738,7 +3738,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -3780,7 +3780,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -3822,7 +3822,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 54,
    "total_tokens": 1439,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00022287,
     "allowance": 0.00066861
@@ -3864,7 +3864,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -3906,7 +3906,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -3948,7 +3948,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -3991,7 +3991,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -4031,7 +4031,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -4071,7 +4071,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -4113,7 +4113,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -4153,7 +4153,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -4195,7 +4195,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -4237,7 +4237,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 36,
    "total_tokens": 1421,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021207,
     "allowance": 0.00063621
@@ -4279,7 +4279,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -4319,7 +4319,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -4361,7 +4361,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -4401,7 +4401,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -4441,7 +4441,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -4483,7 +4483,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -4523,7 +4523,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -4565,7 +4565,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -4607,7 +4607,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 41,
    "total_tokens": 1426,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021507,
     "allowance": 0.00064521
@@ -4650,7 +4650,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -4690,7 +4690,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -4732,7 +4732,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -4772,7 +4772,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -4814,7 +4814,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -4856,7 +4856,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -4898,7 +4898,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -4938,7 +4938,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -4978,7 +4978,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -5018,7 +5018,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -5058,7 +5058,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -5100,7 +5100,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 56,
    "total_tokens": 1441,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00022407,
     "allowance": 0.00067221
@@ -5142,7 +5142,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -5185,7 +5185,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -5225,7 +5225,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -5265,7 +5265,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -5307,7 +5307,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -5349,7 +5349,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 12,
    "total_tokens": 1247,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019125,
     "allowance": 0.00019125
@@ -5391,7 +5391,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016486,
     "allowance": 0.00032972
@@ -5431,7 +5431,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -5473,7 +5473,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -5513,7 +5513,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -5553,7 +5553,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -5593,7 +5593,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031605,
     "allowance": 0.0012642
@@ -5635,7 +5635,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -5677,7 +5677,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -5720,7 +5720,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -5762,7 +5762,7 @@
    "prompt_tokens": 1398,
    "completion_tokens": 123,
    "total_tokens": 1521,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00026622,
     "allowance": 0.00079866
@@ -5804,7 +5804,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -5844,7 +5844,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -5884,7 +5884,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -5924,7 +5924,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031485,
     "allowance": 0.0012594
@@ -5964,7 +5964,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -6006,7 +6006,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016486,
     "allowance": 0.00032972
@@ -6048,7 +6048,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019175,
     "allowance": 0.00019175
@@ -6090,7 +6090,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002586,
     "allowance": 0.0007758
@@ -6133,7 +6133,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -6173,7 +6173,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -6213,7 +6213,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031485,
     "allowance": 0.0012594
@@ -6255,7 +6255,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 145,
    "total_tokens": 1530,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00027747,
     "allowance": 0.00083241
@@ -6295,7 +6295,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -6337,7 +6337,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -6379,7 +6379,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -6419,7 +6419,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -6461,7 +6461,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 12,
    "total_tokens": 1247,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019125,
     "allowance": 0.00019125
@@ -6503,7 +6503,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016486,
     "allowance": 0.00032972
@@ -6546,7 +6546,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -6586,7 +6586,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031485,
     "allowance": 0.0012594
@@ -6628,7 +6628,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002598,
     "allowance": 0.0007794
@@ -6668,7 +6668,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015643,
     "allowance": 0.0006257
@@ -6710,7 +6710,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 109,
    "total_tokens": 1494,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00025587,
     "allowance": 0.00076761
@@ -6752,7 +6752,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001293,
     "allowance": 7.758e-05
@@ -6794,7 +6794,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -6834,7 +6834,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -6874,7 +6874,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -6917,7 +6917,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -6957,7 +6957,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00031485,
     "allowance": 0.0012594
@@ -6999,7 +6999,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002586,
     "allowance": 0.0007758
@@ -7041,7 +7041,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -7083,7 +7083,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -7123,7 +7123,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015593,
     "allowance": 0.0006237
@@ -7165,7 +7165,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -7205,7 +7205,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -7248,7 +7248,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -7290,7 +7290,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001299,
     "allowance": 7.794e-05
@@ -7332,7 +7332,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 230,
    "total_tokens": 1615,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00032847,
     "allowance": 0.00098541
@@ -7372,7 +7372,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -7412,7 +7412,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -7454,7 +7454,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -7496,7 +7496,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -7536,7 +7536,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015593,
     "allowance": 0.0006237
@@ -7578,7 +7578,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -7620,7 +7620,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001293,
     "allowance": 7.758e-05
@@ -7660,7 +7660,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -7702,7 +7702,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -7742,7 +7742,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -7784,7 +7784,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -7827,7 +7827,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -7867,7 +7867,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -7907,7 +7907,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015593,
     "allowance": 0.0006237
@@ -7949,7 +7949,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -7991,7 +7991,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -8033,7 +8033,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -8075,7 +8075,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.281e-05,
     "allowance": 9.842e-05
@@ -8117,7 +8117,7 @@
    "prompt_tokens": 1386,
    "completion_tokens": 67,
    "total_tokens": 1453,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002481,
     "allowance": 0.0007443
@@ -8157,7 +8157,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.23e-05,
     "allowance": 0.0001692
@@ -8197,7 +8197,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -8239,7 +8239,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -8281,7 +8281,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -8321,7 +8321,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015593,
     "allowance": 0.0006237
@@ -8364,7 +8364,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -8406,7 +8406,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -8448,7 +8448,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 39,
    "total_tokens": 1424,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00021387,
     "allowance": 0.00064161
@@ -8488,7 +8488,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -8530,7 +8530,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -8572,7 +8572,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016063,
     "allowance": 0.00032126
@@ -8612,7 +8612,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -8652,7 +8652,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -8694,7 +8694,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.404e-05,
     "allowance": 3.242e-05
@@ -8734,7 +8734,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -8776,7 +8776,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -8816,7 +8816,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.82e-05,
     "allowance": 4.692e-05
@@ -8859,7 +8859,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -8901,7 +8901,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -8943,7 +8943,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 14,
    "total_tokens": 1399,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019887,
     "allowance": 0.00059661
@@ -8985,7 +8985,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -9027,7 +9027,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -9067,7 +9067,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -9107,7 +9107,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -9147,7 +9147,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -9189,7 +9189,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -9232,7 +9232,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -9272,7 +9272,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 13,
    "total_tokens": 1074,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.792e-05,
     "allowance": 4.675e-05
@@ -9314,7 +9314,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -9356,7 +9356,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -9398,7 +9398,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016486,
     "allowance": 0.00032972
@@ -9440,7 +9440,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 13,
    "total_tokens": 1398,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019827,
     "allowance": 0.00059481
@@ -9480,7 +9480,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 1.965e-05,
     "allowance": 7.86e-05
@@ -9522,7 +9522,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -9562,7 +9562,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -9604,7 +9604,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -9647,7 +9647,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00015008,
     "allowance": 0.00015008
@@ -9687,7 +9687,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002643,
     "allowance": 0.0010572
@@ -9729,7 +9729,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -9771,7 +9771,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 53,
    "total_tokens": 1438,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.811e-05,
     "allowance": 0.00017433
@@ -9811,7 +9811,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -9851,7 +9851,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -9891,7 +9891,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -9933,7 +9933,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -9975,7 +9975,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -10017,7 +10017,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016486,
     "allowance": 0.00032972
@@ -10059,7 +10059,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -10101,7 +10101,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -10141,7 +10141,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -10183,7 +10183,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 56,
    "total_tokens": 1441,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 6.855e-05,
     "allowance": 0.00020565
@@ -10223,7 +10223,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -10263,7 +10263,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -10306,7 +10306,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001498,
     "allowance": 0.0001498
@@ -10348,7 +10348,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -10390,7 +10390,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -10430,7 +10430,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -10472,7 +10472,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -10514,7 +10514,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 38,
    "total_tokens": 1423,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.911e-05,
     "allowance": 0.00014733
@@ -10554,7 +10554,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -10594,7 +10594,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -10636,7 +10636,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -10678,7 +10678,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016016,
     "allowance": 0.00032032
@@ -10720,7 +10720,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -10760,7 +10760,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002655,
     "allowance": 0.001062
@@ -10800,7 +10800,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -10840,7 +10840,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -10883,7 +10883,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -10925,7 +10925,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -10967,7 +10967,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -11009,7 +11009,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 44,
    "total_tokens": 1429,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.271e-05,
     "allowance": 0.00015813
@@ -11051,7 +11051,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -11091,7 +11091,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -11131,7 +11131,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0002643,
     "allowance": 0.0010572
@@ -11171,7 +11171,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -11213,7 +11213,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -11255,7 +11255,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -11298,7 +11298,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -11340,7 +11340,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016016,
     "allowance": 0.00032032
@@ -11380,7 +11380,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -11420,7 +11420,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -11462,7 +11462,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -11504,7 +11504,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 36,
    "total_tokens": 1421,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.791e-05,
     "allowance": 0.00014373
@@ -11546,7 +11546,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -11588,7 +11588,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 12,
    "total_tokens": 1247,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.685e-05,
     "allowance": 5.685e-05
@@ -11628,7 +11628,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -11671,7 +11671,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -11711,7 +11711,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -11751,7 +11751,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -11793,7 +11793,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -11835,7 +11835,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -11877,7 +11877,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016016,
     "allowance": 0.00032032
@@ -11917,7 +11917,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -11959,7 +11959,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -12001,7 +12001,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 131,
    "total_tokens": 1516,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00010491,
     "allowance": 0.00031473
@@ -12041,7 +12041,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -12083,7 +12083,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -12123,7 +12123,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -12165,7 +12165,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 13,
    "total_tokens": 1248,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.735e-05,
     "allowance": 5.735e-05
@@ -12205,7 +12205,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -12248,7 +12248,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -12288,7 +12288,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -12330,7 +12330,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -12370,7 +12370,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -12412,7 +12412,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 44,
    "total_tokens": 1429,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 6.135e-05,
     "allowance": 0.00018405
@@ -12452,7 +12452,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.851e-05,
     "allowance": 0.00015403
@@ -12494,7 +12494,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -12536,7 +12536,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00016016,
     "allowance": 0.00032032
@@ -12576,7 +12576,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -12618,7 +12618,7 @@
    "prompt_tokens": 1235,
    "completion_tokens": 12,
    "total_tokens": 1247,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.685e-05,
     "allowance": 5.685e-05
@@ -12661,7 +12661,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -12701,7 +12701,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -12743,7 +12743,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.281e-05,
     "allowance": 9.842e-05
@@ -12783,7 +12783,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -12825,7 +12825,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 47,
    "total_tokens": 1432,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.451e-05,
     "allowance": 0.00016353
@@ -12865,7 +12865,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -12907,7 +12907,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -12947,7 +12947,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -12989,7 +12989,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -13029,7 +13029,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -13069,7 +13069,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -13111,7 +13111,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -13154,7 +13154,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -13196,7 +13196,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.401e-05,
     "allowance": 0.00010202
@@ -13236,7 +13236,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -13278,7 +13278,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 75,
    "total_tokens": 1460,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.131e-05,
     "allowance": 0.00021393
@@ -13318,7 +13318,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.35e-05,
     "allowance": 0.000174
@@ -13358,7 +13358,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -13398,7 +13398,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -13440,7 +13440,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.281e-05,
     "allowance": 9.842e-05
@@ -13482,7 +13482,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -13522,7 +13522,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.23e-05,
     "allowance": 0.0001692
@@ -13564,7 +13564,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -13606,7 +13606,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 63,
    "total_tokens": 1448,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 7.275e-05,
     "allowance": 0.00021825
@@ -13646,7 +13646,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -13689,7 +13689,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -13729,7 +13729,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.23e-05,
     "allowance": 0.0001692
@@ -13769,7 +13769,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 16,
    "total_tokens": 1204,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.015e-05,
     "allowance": 8.06e-05
@@ -13809,7 +13809,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -13851,7 +13851,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -13893,7 +13893,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 52,
    "total_tokens": 1437,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 6.615e-05,
     "allowance": 0.00019845
@@ -13933,7 +13933,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.23e-05,
     "allowance": 0.0001692
@@ -13973,7 +13973,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -14015,7 +14015,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -14055,7 +14055,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 1.965e-05,
     "allowance": 7.86e-05
@@ -14098,7 +14098,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -14138,7 +14138,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -14180,7 +14180,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.404e-05,
     "allowance": 3.242e-05
@@ -14220,7 +14220,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 4.23e-05,
     "allowance": 0.0001692
@@ -14260,7 +14260,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -14300,7 +14300,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 1.965e-05,
     "allowance": 7.86e-05
@@ -14342,7 +14342,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 87,
    "total_tokens": 1472,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 8.715e-05,
     "allowance": 0.00026145
@@ -14384,7 +14384,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -14426,7 +14426,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -14469,7 +14469,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -14509,7 +14509,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -14549,7 +14549,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 1.965e-05,
     "allowance": 7.86e-05
@@ -14589,7 +14589,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -14631,7 +14631,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 13,
    "total_tokens": 827,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.464e-05,
     "allowance": 3.278e-05
@@ -14673,7 +14673,7 @@
    "prompt_tokens": 1398,
    "completion_tokens": 125,
    "total_tokens": 1523,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.0001119,
     "allowance": 0.0003357
@@ -14716,7 +14716,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -14756,7 +14756,7 @@
    "prompt_tokens": 1188,
    "completion_tokens": 15,
    "total_tokens": 1203,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 1.965e-05,
     "allowance": 7.86e-05
@@ -14796,7 +14796,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -14838,7 +14838,7 @@
    "prompt_tokens": 814,
    "completion_tokens": 12,
    "total_tokens": 826,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.404e-05,
     "allowance": 3.242e-05
@@ -14880,7 +14880,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.764e-05,
     "allowance": 5.529e-05
@@ -14920,7 +14920,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -14962,7 +14962,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 87,
    "total_tokens": 1472,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 8.715e-05,
     "allowance": 0.00026145
@@ -15002,7 +15002,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15045,7 +15045,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -15085,7 +15085,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15127,7 +15127,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -15167,7 +15167,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15207,7 +15207,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15247,7 +15247,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15290,7 +15290,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -15332,7 +15332,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -15372,7 +15372,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15412,7 +15412,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15454,7 +15454,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 273,
    "total_tokens": 1658,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00019875,
     "allowance": 0.00059625
@@ -15497,7 +15497,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -15539,7 +15539,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.764e-05,
     "allowance": 5.529e-05
@@ -15579,7 +15579,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15619,7 +15619,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15659,7 +15659,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -15702,7 +15702,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -15742,7 +15742,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15784,7 +15784,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -15824,7 +15824,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.851e-05,
     "allowance": 0.00015403
@@ -15867,7 +15867,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -15909,7 +15909,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 185,
    "total_tokens": 1570,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 0.00014595,
     "allowance": 0.00043785
@@ -15949,7 +15949,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -15989,7 +15989,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -16032,7 +16032,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -16074,7 +16074,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -16114,7 +16114,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 14,
    "total_tokens": 1075,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.6e-06,
     "allowance": 5.76e-06
@@ -16154,7 +16154,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 22,
    "total_tokens": 819,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.971e-05,
     "allowance": 0.00015883
@@ -16196,7 +16196,7 @@
    "prompt_tokens": 1386,
    "completion_tokens": 91,
    "total_tokens": 1477,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 8.97e-05,
     "allowance": 0.0002691
@@ -16236,7 +16236,7 @@
    "prompt_tokens": 797,
    "completion_tokens": 21,
    "total_tokens": 818,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.851e-05,
     "allowance": 0.00015403
@@ -16279,7 +16279,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -16319,7 +16319,7 @@
    "prompt_tokens": 1061,
    "completion_tokens": 13,
    "total_tokens": 1074,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.32e-06,
     "allowance": 5.59e-06
@@ -16361,7 +16361,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 38,
    "total_tokens": 1423,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 5.775e-05,
     "allowance": 0.00017325
@@ -16403,7 +16403,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -16446,7 +16446,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -16488,7 +16488,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 14,
    "total_tokens": 1399,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.471e-05,
     "allowance": 0.00010413
@@ -16530,7 +16530,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -16573,7 +16573,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 14,
    "total_tokens": 1058,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.59e-06,
     "allowance": 9.59e-06
@@ -16615,7 +16615,7 @@
    "prompt_tokens": 1385,
    "completion_tokens": 13,
    "total_tokens": 1398,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 3.411e-05,
     "allowance": 0.00010233
@@ -16658,7 +16658,7 @@
    "prompt_tokens": 1044,
    "completion_tokens": 13,
    "total_tokens": 1057,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 9.31e-06,
     "allowance": 9.31e-06
@@ -16700,7 +16700,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -16742,7 +16742,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 14,
    "total_tokens": 1041,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.341e-05,
     "allowance": 4.683e-05
@@ -16784,7 +16784,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.764e-05,
     "allowance": 5.529e-05
@@ -16826,7 +16826,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 23,
    "total_tokens": 1050,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.764e-05,
     "allowance": 5.529e-05
@@ -16868,7 +16868,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.294e-05,
     "allowance": 4.589e-05
@@ -16910,7 +16910,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.294e-05,
     "allowance": 4.589e-05
@@ -16952,7 +16952,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.294e-05,
     "allowance": 4.589e-05
@@ -16994,7 +16994,7 @@
    "prompt_tokens": 1027,
    "completion_tokens": 13,
    "total_tokens": 1040,
-   "opencode": {
+   "billing_meta": {
     "billing_source": "go",
     "list_cost": 2.294e-05,
     "allowance": 4.589e-05
