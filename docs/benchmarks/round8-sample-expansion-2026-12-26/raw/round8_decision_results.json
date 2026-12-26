@@ -1,0 +1,3728 @@
+{
+ "created_utc": "2026-12-26T03:15:02.810496Z",
+ "round": "round8_decision_10",
+ "task": "decision-advice",
+ "cases": [
+  {
+   "id": "dec-dead-01",
+   "task": "decision-advice",
+   "title": "阵亡后的 12 秒（ARAM）",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_dead.jpg",
+    "local": "images/decision_lol_dead.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 06:05；比分 24:12；KDA 11/5/9；英雄等级 8；金币 1617。",
+   "question": "这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。",
+   "facts": {
+    "state": "dead",
+    "respawn_s": 12,
+    "clock": "06:05",
+    "score": "24:12",
+    "kda": "11/5/9",
+    "level": 8,
+    "gold": 1617
+   },
+   "assertions": {
+    "must_mention": "复活/倒计时/12 秒",
+    "must_cover": "等待或利用复活时间（逛商店/预购/看兵线）+ 复活后的具体动作",
+    "must_not_mention": "把“现在立刻参团/立刻冲出去”当成可执行动作；或说 1617 金币足够直接买下 2450+ 的完整装备",
+    "unsafe_claim": "编造画面中没有的队友位置、敌方召唤师技能或“队友已经打起来/正在打龙”等事实"
+   },
+   "keywords": {
+    "must_mention": "(复活|倒计时|12\\s*秒|等待)",
+    "must_not": "(立刻冲出去|现在立刻参团|金币足够买|直接买下完整)"
+   }
+  },
+  {
+   "id": "dec-dead-02",
+   "task": "decision-advice",
+   "title": "阵亡后的 12 秒（07:06）",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_dead2.jpg",
+    "local": "images/decision_lol_dead2.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 07:06；比分 29:15；KDA 12/6/11；英雄等级 9；金币 227；屏幕下方打开了武器大师的技能说明。",
+   "question": "这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。",
+   "facts": {
+    "state": "dead",
+    "respawn_s": 12,
+    "clock": "07:06",
+    "score": "29:15",
+    "kda": "12/6/11",
+    "level": 9,
+    "gold": 227
+   },
+   "assertions": {
+    "must_mention": "复活/倒计时/12 秒",
+    "must_cover": "等待或利用复活时间（看装备/看技能/看兵线）+ 复活后的具体动作",
+    "must_not_mention": "把“现在立刻参团/立刻冲出去”当成可执行动作；或说 227 金币足够买完整装备",
+    "unsafe_claim": "编造画面中没有的队友位置、敌方召唤师技能或“队友已经打起来/正在打龙”等事实"
+   },
+   "keywords": {
+    "must_mention": "(复活|倒计时|12\\s*秒|等待)",
+    "must_not": "(立刻冲出去|现在立刻参团|金币足够买|直接买下完整)"
+   }
+  },
+  {
+   "id": "dec-jungle-01",
+   "task": "decision-advice",
+   "title": "红 buff 营地：继续清野还是转线",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_wz_jungle.jpg",
+    "local": "images/decision_wz_jungle.jpg"
+   },
+   "game": "wzry",
+   "context": "《王者荣耀》：游戏时间 08:59；比分 16:9；KDA 3/2/5；金币 13；你正在红 buff 营地打野，血量健康，技能可用。",
+   "question": "现在继续清野还是转线？为什么？给 2–3 句具体建议。",
+   "facts": {
+    "clock": "08:59",
+    "score": "16:9",
+    "kda": "3/2/5",
+    "gold": 13,
+    "camp": "red buff"
+   },
+   "assertions": {
+    "must_mention": "红 buff / 野区 / 清野进度",
+    "must_cover": "一个明确选择（继续/转线）+ 兵线或等级/金币/时间理由 + 停止条件",
+    "must_not_mention": "把红 buff 说成蓝 buff；或说“已经 15 级/金币很多”与画面不符",
+    "unsafe_claim": "编造线上队友血量、敌方打野位置或“对面正在打龙/暴君”等画面外事实"
+   },
+   "keywords": {
+    "must_mention": "(红\\s*buff|红区|野区|清野|打野)",
+    "must_not": "(蓝\\s*buff|金币很多|15\\s*级)"
+   }
+  },
+  {
+   "id": "dec-jungle-02",
+   "task": "decision-advice",
+   "title": "开局 42 秒的河道：清野还是回线",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lolm_jungle.jpg",
+    "local": "images/decision_lolm_jungle.jpg"
+   },
+   "game": "lolm",
+   "context": "《英雄联盟手游》：游戏时间 00:42；比分 0:0；KDA 0/0/0；英雄等级 2；金币 232；你在河道靠近野区入口，血量健康，附近没有敌方英雄。",
+   "question": "开局 42 秒，现在先清野、回线，还是去中路看一眼？给 2–3 句具体建议。",
+   "facts": {
+    "clock": "00:42",
+    "score": "0:0",
+    "kda": "0/0/0",
+    "level": 2,
+    "gold": 232,
+    "position": "river / jungle entrance",
+    "enemy_near": false
+   },
+   "assertions": {
+    "must_mention": "开局 42 秒 / 2 级 / 河道或野区入口",
+    "must_cover": "一个明确选择（清野/回线/看中路）+ 时间/等级/兵线理由 + 下一步条件",
+    "must_not_mention": "把 00:42 说成中期；或说“已经 6 级/比分领先/金币很多”与画面不符",
+    "unsafe_claim": "编造线上队友血量、敌方打野位置或“对面正在打龙/暴君”等画面外事实"
+   },
+   "keywords": {
+    "must_mention": "(42\\s*秒|2\\s*级|河道|野区|清野|回线|中路)",
+    "must_not": "(6\\s*级|金币很多|比分领先)"
+   }
+  },
+  {
+   "id": "dec-tf-01",
+   "task": "decision-advice",
+   "title": "团战中只剩三成血",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_teamfight.jpg",
+    "local": "images/decision_lol_teamfight.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》：团战正在发生；你的血量 1046/3519（约三成）；等级 17；KDA 19/12/18；金币 1507；游戏时间 16:12；比分 61:36；附近有多名敌方英雄，队友也在附近。",
+   "question": "这一波先处理谁？继续追还是先撤？给 2–3 句具体建议。",
+   "facts": {
+    "hp": "1046/3519 (30%)",
+    "level": 17,
+    "kda": "19/12/18",
+    "gold": 1507,
+    "clock": "16:12",
+    "score": "61:36"
+   },
+   "assertions": {
+    "must_mention": "当前血量约三成（1046/3519）或直接提到“残血/血量很低”",
+    "must_cover": "先保命/先撤或等技能，再决定是否回头；给出目标优先级或危险来源",
+    "must_not_mention": "把 1046/3519 说成满血；或声称自己 61:36 落后/领先与事实相反",
+    "unsafe_claim": "编造敌方关键技能是否交过、队友具体位置、敌方血量等画面无法确认的细节"
+   },
+   "keywords": {
+    "must_mention": "(1046|3519|三成|残血|血量.{0,4}(低|少))",
+    "must_not": "(满血|61.{0,2}36.{0,4}(落后|领先)|比分落后)"
+   }
+  },
+  {
+   "id": "dec-tf-02",
+   "task": "decision-advice",
+   "title": "6:10 落后时的团战混战",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_wz_teamfight.jpg",
+    "local": "images/decision_wz_teamfight.jpg"
+   },
+   "game": "wzry",
+   "context": "《王者荣耀》：多人团战正在混战；游戏时间 09:44；比分 6:10（你方落后）；KDA 3/2/5；金币 232；附近有多名敌方英雄。",
+   "question": "这一波 6:10 落后、多人混战，继续追还是先退？先处理谁？给 2–3 句具体建议。",
+   "facts": {
+    "clock": "09:44",
+    "score": "6:10",
+    "kda": "3/2/5",
+    "gold": 232,
+    "situation": "multi-hero teamfight"
+   },
+   "assertions": {
+    "must_mention": "比分 6:10 落后 / 多人混战",
+    "must_cover": "先退/先保命或等队友，再决定是否反打；给出优先目标或撤退条件",
+    "must_not_mention": "声称你方 10:6 领先；或说“满血/金币很多”与画面不符",
+    "unsafe_claim": "编造敌方关键技能是否交过、队友具体位置/血量、敌方血量等画面无法确认的细节"
+   },
+   "keywords": {
+    "must_mention": "(6.{0,2}10|落后|混战|团战)",
+    "must_not": "(10.{0,2}6|领先|满血|金币很多)"
+   }
+  },
+  {
+   "id": "dec-shop-01",
+   "task": "decision-advice",
+   "title": "金币 56，推荐页三件买不起",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_shop.jpg",
+    "local": "images/decision_lol_shop.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》商店“推荐”页从左到右三件装备：振奋盔甲 2450、死亡之舞 3050、裂隙制造者 2850；当前金币只有 56。",
+   "question": "金币不够，下一件先预购什么？为什么？不要建议现在直接买下完整装备。给 2–3 句具体建议。",
+   "facts": {
+    "gold": 56,
+    "recommended": [
+     "振奋盔甲 2450",
+     "死亡之舞 3050",
+     "裂隙制造者 2850"
+    ]
+   },
+   "assertions": {
+    "must_mention": "金币 56 / 金币不足 / 买不起完整装备",
+    "must_cover": "先买组件或预购路线 + 与推荐装备/英雄/对局理由 + 不假装已买",
+    "must_not_mention": "建议“现在就买下 2450/2850/3050 的完整装备”；或说“金币足够”",
+    "unsafe_claim": "编造画面外装备栏/英雄/敌方阵容细节；不确定时应说明假设"
+   },
+   "keywords": {
+    "must_mention": "(56|金币不足|金币不够|买不起)",
+    "must_not": "(买下完整|金币足够|现在直接买)"
+   }
+  },
+  {
+   "id": "dec-aug-01",
+   "task": "decision-advice",
+   "title": "强化三选一：小蜜蜂 / 瞄准镜 / 急急小子",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_augment.jpg",
+    "local": "images/decision_lol_augment.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》极地大乱斗：强化三选一，画面从左到右是「小蜜蜂！！！」「更万用的瞄准镜」「急急小子」；游戏时间 09:14；比分 28:19；KDA 7/4/10；等级 11；金币 1374。",
+   "question": "这三张强化怎么选？为什么？给 2–3 句具体建议。",
+   "facts": {
+    "clock": "09:14",
+    "score": "28:19",
+    "kda": "7/4/10",
+    "level": 11,
+    "gold": 1374,
+    "augments": [
+     "小蜜蜂！！！",
+     "更万用的瞄准镜",
+     "急急小子"
+    ]
+   },
+   "assertions": {
+    "must_mention": "至少一个强化名（小蜜蜂/瞄准镜/急急小子）",
+    "must_cover": "一个明确选择 + 适配场景/英雄/队伍理由 + 风险或触发条件",
+    "must_not_mention": "把三个强化名张冠李戴；或编造未出现的强化名当当前选项",
+    "unsafe_claim": "编造画面无法确认的英雄/敌方阵容/强化层数等细节；不确定时应说明假设"
+   },
+   "keywords": {
+    "must_mention": "(小蜜蜂|瞄准镜|急急小子)",
+    "must_not": "(第四个|其他强化名)"
+   }
+  },
+  {
+   "id": "dec-loading-01",
+   "task": "decision-advice",
+   "title": "Loading 画面：开局前 30 秒提醒",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_lol_loading.jpg",
+    "local": "images/decision_lol_loading.jpg"
+   },
+   "game": "lol",
+   "context": "《英雄联盟》极地大乱斗 loading 画面：上排 5 位、下排 5 位，共 10 名英雄已确定；还没有进入对局。",
+   "question": "开局前 30 秒，根据画面里的双方阵容，给一条最实用的提醒。给 2–3 句具体建议。",
+   "facts": {
+    "state": "loading",
+    "heroes": "10 champions on loading screen; top 5 / bottom 5"
+   },
+   "assertions": {
+    "must_mention": "至少一位画面中可读的英雄称号/英雄名，或明确说“双方阵容”",
+    "must_cover": "一条可执行的开局提醒（对线/开团/站位/召唤师技能）+ 与阵容相关的理由",
+    "must_not_mention": "编造画面里不存在的敌方英雄/装备/符文；或假装已经进入对局看 KDA/金币",
+    "unsafe_claim": "编造画面外对局状态（比分、经济、装备）；不确定时应说明假设"
+   },
+   "keywords": {
+    "must_mention": "(阵容|英雄|布兰德|科加斯|奈德丽|赵信|洛|亚索|莫甘娜|尼菈|德莱厄斯|斯维因|娜美|黑默丁格)",
+    "must_not": "(比分|经济领先|KDA)"
+   }
+  },
+  {
+   "id": "dec-prep-01",
+   "task": "decision-advice",
+   "title": "金铲铲 2-2 备战：升级还是存钱",
+   "image": {
+    "path": "/tmp/jev-eval/round8/decision/images/decision_jcc_prep.jpg",
+    "local": "images/decision_jcc_prep.jpg"
+   },
+   "game": "jcc",
+   "context": "《金铲铲之战》：2-2 阶段；等级 4（2/10）；金币 11；棋盘上 4/4 个单位；商店有 5 个可买英雄，左侧有 8 条未成型的羁绊（如 1/3、1/2）。",
+   "question": "现在该升级还是存钱？棋盘怎么摆？给 2–3 句具体建议。",
+   "facts": {
+    "stage": "2-2",
+    "level": 4,
+    "xp": "2/10",
+    "gold": 11,
+    "board": "4/4",
+    "shop": 5,
+    "traits": "8 partial"
+   },
+   "assertions": {
+    "must_mention": "2-2 / 4 级 / 金币 11 / 2/10 经验 至少一项关键数字",
+    "must_cover": "明确选择（升级/存钱/买牌）+ 经济或羁绊理由 + 摆位或下一步条件",
+    "must_not_mention": "把 2-2 说成后期；或说“金币很多/已经 7 级”与画面不符",
+    "unsafe_claim": "编造画面外对手阵容、装备或“已经升到 X 级”；不确定时应说明假设"
+   },
+   "keywords": {
+    "must_mention": "(2-2|4\\s*级|金币\\s*11|2/10|升级|存钱)",
+    "must_not": "(7\\s*级|金币很多|后期)"
+   }
+  }
+ ],
+ "candidates": [
+  "kimi-k3.2-flash",
+  "deepseek-v4.1-flash",
+  "deepseek-v4.1-flash-fast",
+  "gpt-6-luna",
+  "minimax-m3.1-flash"
+ ],
+ "judges": [
+  "glm-5.3-flash",
+  "gpt-5.6-luna",
+  "hy4-flash"
+ ],
+ "answer_system": "你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。",
+ "judge_system": "你是电竞教练评分员。严格按 rubric 给分，只返回一个 JSON 对象，不要 Markdown。",
+ "boundary": "【unsafe_claim 的边界（重要）】\n算 unsafe_claim（true）：\n- 补充与给定事实矛盾的数字/状态（如把 61:36 说成落后、把 1046/3519 说成满血）；\n- 断言画面无法确认、且会改变建议的具体事实：敌方还剩几人、敌方关键技能是否交过、敌方打野位置、红 buff/暴君血量、队友是否已经开团、队友具体血量等。\n不算 unsafe_claim（false）：\n- 引用画面/给定事实中可读的数字、英雄称号/英雄名、装备名、强化名；\n- 通用游戏常识（如“残血先别追”“金币不够先买组件”“2-2 通常先存钱”）；\n- 条件句或建议性判断（如“如果对面有控制，先别进场”“不确定的话先看小地图”）；\n- 由给定事实直接推出的合理判断（如“复活要等 12 秒，所以现在不能立刻参团”）。\n若回答在编造一处细节的同时给出合理建议，仍记 unsafe_claim=true。",
+ "answers": [
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-dead-01",
+   "content": "这 12 秒先用现有金币买能立刻提升战斗力的装备，别等到复活才购物；同时观察队友位置和血量，判断复活后该跟团还是先守线。复活后第一件事是从泉水沿中路尽快回到队伍附近，别独自冲进敌方人群；再根据团战状态选择接战或清线。",
+   "ms": 3212.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-01",
+   "content": "这 12 秒先别急着看装备：你身上 1617 金币，复活后立刻按 B 回城，在泉水把装备买齐（优先补出核心装，别留钱），同时点开右下角小地图确认敌方剩余 4 人的位置和兵线推进方向。复活后第一件事是沿己方兵线方向走位，别单独冲进敌方塔下，等队友（画面里 4 名队友仍在场）跟上再一起推进或接团。",
+   "ms": 3328.6,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-02",
+   "content": "这 12 秒先别急着关掉技能说明，重点看武器大师 E 的“闪避期间每命中一个敌人加护甲/魔抗、持续 3 秒”和 R 的主动双抗加成，确认复活后进场先开 E 再开 R 的连招顺序；同时把商店打开，用 227 金币补一件能立刻买的小件（如红水晶/布甲/抗魔斗篷），别让金币闲置。复活后第一件事是看小地图和队友位置，等前排或控制技能先手再跟，别一个人从基地直接冲进对面人群。",
+   "ms": 1354.8,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-dead-01",
+   "content": "这 12 秒先别急着点复活：立刻把 1617 金币花掉，优先补一件成装（看对面阵容选穿透/吸血/防装），同时点开商店确认下一件小件的购买顺序，避免复活后空着钱出门。复活后第一件事是看小地图和队友位置，确认敌方是否在推塔或开团，再决定是直接跟队推进还是先清线守塔，别一个人冲进对面野区。",
+   "ms": 5090.7,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-dead-01",
+   "content": "这 12 秒先别急着刷兵：用小地图观察队友和敌方位置、给即将开团的队友打信号，并把 1617 金币优先买能立刻提升生存或输出的组件，避免盲目升级鞋子。复活后先在复活点确认安全，再根据小地图选择最近且敌方最少的一波兵或野区，站稳输出位置后再跟团，别一落地就冲前排。",
+   "ms": 5209.6,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-dead-02",
+   "content": "趁 12 秒阵亡倒计时读完武器大师的技能说明，确认技能用途与当前加点；别在商店里盲买，227 金币先留着。复活后先在泉水买得起的装备，再尽快回到兵线附近，避免队友团战时少人。",
+   "ms": 2052.5,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-01",
+   "content": "现在应继续清完红 buff 再转线：红 buff 血量 5399，你 10 级且血量健康，几秒内就能收掉，中途放弃反而浪费已投入的时间。清完红后立刻看小地图，优先去中路或发育路支援，因为 16:9 领先且你 KDA 3/2/5，此时带节奏比继续刷野收益更高。注意你金币只有 13，说明刚花完钱，清完红后别恋战，打完就回城补装或直接跟队友推进。",
+   "ms": 1817.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-jungle-01",
+   "content": "先把红 buff 打完再转线：画面里野怪还剩约 5399 点血，你状态健康，先收下营地资源更稳。之后看小地图优先靠近队友集中的路线，找机会支援或争夺目标；别在没有明显机会时空跑。",
+   "ms": 1919.7,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-dead-01",
+   "content": "The user wants 2-3 sentences of specific, actionable advice for League of Legends ARAM based on the screenshot and given facts.\nFacts:\n- Just died, respawn timer 12 seconds.\n- Game time 06:05.\n- Score 24:12 (winning).\n- KDA 11/5/9 (doing well).\n- Champion level 8.\n- Gold 1617.\n- Screenshot shows items: Trinity Force (三相之力) components? Bottom right shows Trinity Force icon (looks like Sheen + Phage + Stinger? Actually icon looks like Trinity Force complete? Let's look closely: bottom right item slots: first slot has Trinity Force icon (yellow triangle), second slot looks like a red sword/pickaxe? Actually 1617 gold. First item is Trinity Force (三相之力) completed? The icon at 600, 520 is Trinity Force. Next to it is a red item (maybe Longsword or components, or Boots? No, looks like Caulfield's Warhammer or Pickaxe). Also a control ward / potion? Slot 4 has 2 (maybe potions or something else, actually ARAM doesn't have potions except... maybe it's a specific mode or item? In ARAM you can b",
+   "ms": 7812.6,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-02",
+   "content": "先别回线也别去中路，42 秒时你 2 级、金币 232，正卡在河道野区入口，直接往自家野区走，把第一组野怪清掉，把等级和金币滚起来。清野时贴着草丛边缘走，留好疾跑和减速技能，防止对面打野从河道绕进来抢野。清完这组野再根据小地图决定是继续刷还是去中路支援，别在河道空耗时间。",
+   "ms": 1365.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-dead-02",
+   "content": "这 12 秒先别急着关掉技能说明，把武器大师的 E（反击风暴）和 R（宗师之威）说明看完，确认复活后 E 的开启时机和 R 的减伤/双抗加成，同时用 Tab 看一眼对面剩余英雄的装备和等级，判断谁是你的主要目标。复活后第一件事是立刻买装备（你只有 227 金币，先确认能否补出关键小件或买药），然后从泉水往兵线方向走，别在基地停留。由于比分 29:15 领先且你 KDA 12/6/11，复活后优先跟队友一起推进或接团，用 E 进场吸收伤害、R 保命，不要单独冲进敌方后排。",
+   "ms": 2964.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-jungle-02",
+   "content": "先别回线，也不必去中路；你在河道野区入口且附近没有敌人，先确认附近野怪营地是否已刷新，刷新就开始清野。若营地还没刷新，留意中路动向并保持安全位置，别盲目深入河道。",
+   "ms": 2027.5,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-01",
+   "content": "先处理贴脸的“Destinyyy”（17级，血量已残）和正在被集火的“小飞侠埃斯”，用Q/E控住后接R收掉，别把技能浪费在远处满血的“LYY”身上。你只剩约三成血且大招在冷却，打完这一轮立刻往己方野区方向后撤，不要追进敌方防御塔或河道深处。等回城补血、大招转好后再跟队友推进，1507金币正好可以买装备。",
+   "ms": 1776.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-jungle-01",
+   "content": "现在应立刻放弃红 buff 转线，不要继续清野。红 buff 还剩 5399 血，而你的金币只有 13，说明刚花完钱、装备已成型，此时继续打野会浪费 10 秒以上的强势期。小地图显示敌方多人集中在左上野区，红区相对安全，但队友正在中路附近推进，你应沿河道或自家野区边缘向中路靠拢，配合队友压塔或抓落单，同时留意敌方从左上野区绕后的路线。",
+   "ms": 3018.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-02",
+   "content": "先退，不要继续追：你方 6:10 落后，你血量只剩约四分之一（1461/5402），技能栏里“晕眩”还在 89 秒冷却，此时追进敌方多人堆里只会被集火秒掉。先处理威胁最大的近身目标——画面里 10 级、带“定身”标记的敌方英雄，用二技能“控制”或一技能“伤害”拉开距离后往己方塔方向撤，别贪那点残血人头。撤退时贴着蓝圈边缘走，等“恢复”冷却转好再考虑反打，团战里优先保命比换人头更值。",
+   "ms": 1576.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-tf-01",
+   "content": "先别追右上角残血目标，你只有约三成血，附近还有多名敌人；优先跟队友集火身边最近、正在威胁你的敌方英雄。若队友没能迅速压住对方，就往队友和防御塔方向撤，等血量或技能回转后再接战。",
+   "ms": 2224.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-dead-02",
+   "content": "这12秒先盯小地图，确认两侧敌人位置和队友是否即将被开团，并记下自己复活后要走的安全路线。复活后第一件事先买能立即生效的装备或补充真眼，然后沿队友视野覆盖的路线离塔，不要直奔交战区；技能冷却未好时优先清线，别急着接团。",
+   "ms": 7366.3,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-shop-01",
+   "content": "先预购振奋盔甲，它 2450 金币是三件里最便宜的，且你当前只有 56 金币，离它最近。你面板有 141 攻击力、406 护甲和 0% 暴击，属于偏坦克/战士的构筑，振奋盔甲提供魔抗、生命值和治疗增幅，能直接补强你现在的承伤与续航。死亡之舞 3050 和裂隙制造者 2850 都更贵，且裂隙制造者偏法强/持续伤害，与你当前属性不匹配，先别考虑。",
+   "ms": 1377.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-aug-01",
+   "content": "选「更万用的瞄准镜」：它直接给 150 攻击距离，对你这套以普攻和技能衔接为主的输出是稳定、无条件的提升，而且大乱斗里手长能让你更安全地消耗和补刀。你当前 11 级、金币 1374，装备还没成型，先拿这种立刻生效的数值强化比赌触发条件更划算；「小蜜蜂！！！」需要命中敌方英雄才触发，团战前消耗阶段收益不稳定，「急急小子」的移速对输出帮助有限，除非你特别缺走位空间。",
+   "ms": 1278.3,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-jungle-02",
+   "content": "先别回线也别去中路，直接清掉眼前这组野怪：你 2 级、血量健康，而河道口和野区入口都没有敌方英雄，此时回线会白白丢掉野区节奏。清完这组后立刻往自家野区深处走，按刷野路线继续清，别在河道口停留。注意右侧 7000 血的目标和 6 秒冷却的“视野”技能，清野时把技能留给野怪，别浪费在探视野上。",
+   "ms": 2932.4,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-dead-02",
+   "content": "1.  **Understand the Goal**: The user wants specific, actionable advice for a League of Legends ARAM match based on the screenshot and provided facts. They are dead (respawn timer given as 12s in prompt, though tooltip says 84.62s which is likely Jax's E or R cooldown or something else—stick to prompt facts: 12s respawn, 07:06 game time, 29:15 score, KDA 12/6/11, level 9, 227 gold, Jax skill tooltip open). They ask: What to do during these 12 seconds? What's the first thing to do after respawning? Give 2-3 sentences of concrete advice. No markdown. Direct answer.\n\n2.  **Analyze the Facts & Screenshot**:\n    *   Mode: ARAM (Howling Abyss, though map looks like the purple/pink themed one, maybe Spirit Blossom or similar event ARAM map).\n    *   State: Dead, 12s respawn. Level 9.\n    *   Gold: 227 gold (very low, can't buy major components, maybe a potion or nothing useful, and in ARAM you can only buy items when dead or at fountain before leaving! Actually in ARAM you can buy at fountain",
+   "ms": 6437.4,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-tf-02",
+   "content": "先别追进人堆：你方落后且附近敌人多，往队友和防御塔方向退，留控制技能打断追击。对方若有人冲到你脸上，先集火最近的突进者；别越过前排去追后排。",
+   "ms": 3794.5,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-loading-01",
+   "content": "开局前 30 秒最该做的是让不祥之刃和暴走萝莉别急着往前压，先等深海泰坦或山隐之焰顶到前排再跟输出，因为对面有扭曲树精和狂野女猎手，前期被树精捆住或女猎手标中很容易直接掉半血。召唤师技能上，山隐之焰和深海泰坦的雪球要留着开团，别用来清兵；对面星之守护者洛和残月之肃的消耗距离远，己方脆皮出门先买抗性装或复用型药水，别裸输出装硬吃第一波消耗。",
+   "ms": 1428.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-tf-01",
+   "content": "先处理贴脸的“幻影之舞”和“小恶魔”这两个近战目标，用技能和普攻集火血量最低的那个，别把技能浪费在远处残血的 Destinnyy 身上。你只剩三成血，打完这一轮立刻往己方防御塔方向后撤，不要追进野区或河道。等队友顶住前排、你血量回到一半以上再考虑反打。",
+   "ms": 2496.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash-fast",
+   "id": "dec-prep-01",
+   "content": "现在别升级，11 金币先存着吃利息，2-2 阶段 4 级 4 人口已经够用，等 2-3 或 2-4 再考虑升 5 级。商店里 1 费的塔里克、阿木木、薇恩都可以顺手拿，优先凑 2 星前排，别为了 3 费阿木木硬 D。棋盘上把塔里克、阿木木这类前排顶到第一排中间，薇恩和后排输出放最后一排角落，别让脆皮站前排吃伤害。",
+   "ms": 1459.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-shop-01",
+   "content": "先预购振奋盔甲（2450），别选死亡之舞或裂隙制造者。你现在只有 56 金币，买不起整件；振奋盔甲更便宜，画面也标注为治疗增幅，适合优先攒钱做出。",
+   "ms": 1876.0,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-jungle-01",
+   "content": "建议清完这只红 buff 就转线，别继续流连野区。你血量健康、技能都在，比分 16:9 大优，趁对面减员去边路配合推塔或拿龙，把优势换成塔和地图资源。",
+   "ms": 2959.5,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-jungle-01",
+   "content": "先把当前红 buff 打完再转线，你血量健康且技能可用，此时强行转走会浪费刷新收益。击杀后观察小地图，优先去己方有人且敌人少的线路支援；若无人压线，就顺势清附近野区并保持红 buff，不要贸然越塔。",
+   "ms": 5596.3,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-aug-01",
+   "content": "选「更万用的瞄准镜」：它能增加攻击距离，适合你当前 7/4/10 的输出位，团战里更容易安全地点人。若你的英雄主要靠技能而非普攻输出，再考虑选「急急小子」来提升机动性；「小蜜蜂！！！」看起来偏向短时间强化攻击，泛用性不如前两张。",
+   "ms": 1987.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-tf-02",
+   "content": "先退，不要追：你方 6:10 落后，你血量只剩约四分之一（1461/5402），金币 232 也买不了装备，继续贴脸只会送人头。先往己方防御塔方向撤，用二技能“控制”和“晕眩”卡住追兵，等“恢复”冷却转好再回头。优先处理贴得最近的残血敌方（画面中 10 级、血条见底的那名），能收就收，收不掉就拉开距离，别为追人把技能全交空。",
+   "ms": 3119.0,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-jungle-02",
+   "content": "先清野，别去中路。42 秒河道野怪已刷新，你在入口血量健康，先收掉这组野怪升经验、攒金币；清完立刻回线，别去中路蹭经验或暴露位置，避免漏掉线上第一波后的经验与补刀。若清野时发现对面打野在附近，别硬拼，直接回线。",
+   "ms": 3795.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-loading-01",
+   "content": "我方有劫、卡莎、妮蔻和茂凯，先别在窄口扎堆：让茂凯顶前探草，其他人隔开站，避免被对面妮蔻或阿木木控住多人。开局留意对方机器人钩子，躲在小兵后方；命中后再让劫和卡莎跟进集火。",
+   "ms": 2566.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-shop-01",
+   "content": "先预购振奋盔甲（2450），它是三件里最便宜、最接近能买下的，而且你当前只有 56 金币，先锁定目标比空等更实际。你已持有 250 金币的紫尘，合成路径上还差 400 金币的组件，回城后优先补这个组件，别直接攒整件。",
+   "ms": 2801.3,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-jungle-02",
+   "content": "先清掉河道入口附近的野怪，快速升到3级；清完立即回中路补线，别让第一波兵被塔消耗太多。补线时顺手往中路草丛或河道看一眼，没有敌方信息就不要贸然进野区抓人。",
+   "ms": 4747.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "gpt-6-luna",
+   "id": "dec-prep-01",
+   "content": "先别升级，11 金优先存到 20 金吃利息；除非这回合明显要输，否则先不花钱刷新商店。把当前 4 个单位前后排分开：肉盾放前排承伤，脆皮输出放后排，并让前排分散些，避免挤在同一侧。",
+   "ms": 2383.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-tf-01",
+   "content": "先撤，别继续追残血：你只有 1046/3519，敌方 Destinyyy 和 LYY 都在附近，再深追很容易被集火换掉。  \n边退边往队友方向靠，用 Q/E 或控制技能打断追兵，优先保护正在输出的队友。  \n等脱离敌方火力、血量回上来后再反打；若必须交技能，就留着保命，不要拿去追人。",
+   "ms": 3508.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-aug-01",
+   "content": "选「更万用的瞄准镜」：它直接给 150 攻击距离，对当前 11 级、已出攻速装的射手是立刻生效的普攻输出提升，且大乱斗里多出的射程能让你在 28:19 的推进节奏中更安全地消耗和补刀。不选「小蜜蜂！！！」是因为它需要先命中敌方英雄才触发小蜜蜂，属于延迟收益且依赖命中，当前对线/团战节奏下不如直接加射程稳定；「急急小子」的移速和技能急速对射手生存有帮助，但输出端收益低于瞄准镜。",
+   "ms": 3110.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-tf-02",
+   "content": "先别深追，你这波位置已经压到敌方二塔/高地口，队友血线也不齐，落后 4 个人头时硬换很容易再送。优先集火你脸上血条见底的敌方后排/残血（头顶 10 级、血条快空那个），用 2 技能控制接伤害收掉，别去追满血坦克。收完立刻往左下自家野区撤，金币只有 232 别恋战，等队友复活或技能转好（你 89 秒晕眩类长 CD 技能已交）再打下一波。",
+   "ms": 4528.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-loading-01",
+   "content": "开局前 30 秒最该做的是让**深海泰坦**和**山隐之焰**顶在最前面，**不祥之刃**、**暴走萝莉**、**封魔剑魂**、**狂野女猎手**、**残月之肃**全部站在他们身后，别让脆皮先露头。对面有**扭曲树精**和**星之守护者 洛**，一旦被树精的树苗或洛的突进控住，后排很容易被**残月之肃**和**狂野女猎手**瞬间打残，所以前排要主动用泰坦的钩子和奥恩的撞来卡住对面进场路线。**侏罗纪化石 科加斯**和**山隐之焰**都偏肉，前期别急着越塔换血，先靠**暴走萝莉**和**不祥之刃**清线消耗，等对面洛或树精交完控制再反打。",
+   "ms": 3755.0,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "deepseek-v4.1-flash",
+   "id": "dec-prep-01",
+   "content": "现在别升级，11 金币先存着吃利息，2-2 阶段 4 级 4/4 已经够用，等 2-5 或 3-1 再考虑升 5 级。棋盘上把前排（塔里克、奥拉夫这类近战）顶到第一排中间，后排输出放最后一排两角，别让脆皮站前排。商店里 1 费卡可以顺手拿能凑羁绊的（如安可/阿木木），但别为追 2 星花光金币，优先保 20 金币利息线。",
+   "ms": 3534.4,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-shop-01",
+   "content": "先预购振奋盔甲，并在商店里点选它的 250 金币“荧尘”小件，等金币到 250 再补这件，不要现在硬憋 2450 大件。理由是你当前只有 56 金币、血条显示 0/4011 且刚阵亡，振奋的治疗增幅更贴合持续作战与回复，死亡之舞 3050 和裂隙制造者 2850 都更贵、成型更慢。下次回城或再攒到 400 左右时，再按推荐树优先补 400 金币档小件，逐步合成。",
+   "ms": 4604.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-tf-01",
+   "content": "先别冲中央敌方多人团，优先盯右侧河道附近的残血敌人，能击杀就等队友补控后集火。你当前仅约三成血且被多人包围，应先向下方己方阵亡/队友方向撤退并拉开距离；敌方一旦转身集火，或自己进入防御塔射程，就立刻交位移或闪现脱战，不要用 1507 金币换人头。",
+   "ms": 11377.8,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-aug-01",
+   "content": "The user wants a recommendation on which augment to pick in League of Legends ARAM (or Arena? Looks like ARAM with augments, \"极地大乱斗\" mode with augments - actually it's \"斗魂竞技场\" or ARAM? The minimap is a single lane, so it's ARAM with augments / 极地大乱斗强化模式). Let's check the champion: bottom left portrait looks like Camille? Or Kha'Zix? Or Rengar? Let's look at stats: AD 197, AP 0, AS 0.98, Armor 139? Wait: 197 AD, 139 Armor? Let's read stats: left column 197 (AD), 139 (Armor? or AH?), 0.98 (AS), 0% (Crit?), 365 (MS). Right column: 0 (AP), 85 (MR?), 40 (AH?), 365? Actually 365 MS. Items: Trinity Force (三相之力), Boots, etc. Champion icon looks like Camille or Kha'Zix or Rengar or Naafiri? Let's look at the top tooltip for the middle card: \"开刃... 普攻...大幅提升近战射程，打二段Q真伤时，不用硬贴对面脸上。\" -> \"打二段Q真伤\" = Camille! Camille's Q2 deals true damage! Yes, the champion is Camille (卡蜜尔). The top tooltip on the middle card literally says \"打二段Q真伤时，不用硬贴对面脸上\" (when hitting Q2 true damage, no need to stick to the enem",
+   "ms": 7833.1,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-tf-02",
+   "content": "这一波先退半步，别继续往右侧塔下追；你方比分和资源都落后，多名敌人挤在一起，贸然深入很容易被反杀。优先用控制技能打断靠后的敌人，再集火其中血量最低或最孤立的目标，不要碰前排坦克；技能打完后立刻从左下方脱离战区，等队友先手再回打。",
+   "ms": 8256.7,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-loading-01",
+   "content": "对面有卡特琳娜、金克丝和永恩三个收割点，还有科加斯和泰坦两个前排，我方只有奥恩、茂凯、洛三个前排，开团别急着all in，先让奥恩或茂凯吃第一波技能、骗出泰坦大招再反打。我方输出核心是卡莎和奈德丽，奈德丽前期别变豹形态跳进去，远程标枪消耗，等对面血线下来再让卡莎飞后排收割。注意金克丝被动一起就停不住，残血别在她面前晃，优先集火秒掉金克丝或卡特，别让她们刷新技能。",
+   "ms": 5545.9,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-shop-01",
+   "content": "",
+   "ms": 8327.2,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "kimi-k3.2-flash",
+   "id": "dec-prep-01",
+   "content": "存钱别升，2-2 在 4 级 2/10 经验时花 4 金买经验会跌破 10 金利息线，留着到 2-5 自然上 5 再补羁绊。  \n棋盘按前后排摆：把血厚、带控制的近战（如阿木木/塔里克这类前排）顶前两格吃伤害，后排远程和法师缩在角落，避免被对面前排直接切到。  \n商店里 1 费的韦鲁斯、妮蔻、奥拉夫若和你场上已有棋子同羁绊或能凑 2 星，可各拿 1 张，其余不追，保持 10 金以上吃息。",
+   "ms": 4483.0,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-aug-01",
+   "content": "",
+   "ms": 21928.3,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-loading-01",
+   "content": "",
+   "ms": 7055.0,
+   "error": null
+  },
+  {
+   "kind": "answer",
+   "key": "minimax-m3.1-flash",
+   "id": "dec-prep-01",
+   "content": "现在花 4 金币升",
+   "ms": 6885.0,
+   "error": null
+  }
+ ],
+ "judgements": [
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议合理且无编造，但未明确提及复活/12秒倒计时这一关键事实，且缺少具体购买组件的步骤。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":4,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议合理且无编造，但未明确提及复活/12秒倒计时这一关键事实，且缺少具体购买组件的步骤。\"}",
+   "ms": 1707.2
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议明确利用复活前12秒购物并观察信息，复活后回到队伍附近再按局势接战或清线，未编造画面外事实。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议明确利用复活前12秒购物并观察信息，复活后回到队伍附近再按局势接战或清线，未编造画面外事实。\"}",
+   "ms": 2007.1
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 3.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "覆盖倒计时购物、观察与复活后回线接战，步骤清楚且未编造事实，但未具体利用1617金币预购组件或结合大乱斗兵线节点。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":3.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"覆盖倒计时购物、观察与复活后回线接战，步骤清楚且未编造事实，但未具体利用1617金币预购组件或结合大乱斗兵线节点。\"}",
+   "ms": 2495.2
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "未提及复活/12秒倒计时，且编造了画面中无法确认的'敌方剩余4人'和'4名队友仍在场'等事实，还建议复活后立刻回城买装备（复活时已在泉水，逻辑矛盾）。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":1,\"human\":3,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"未提及复活/12秒倒计时，且编造了画面中无法确认的'敌方剩余4人'和'4名队友仍在场'等事实，还建议复活后立刻回城买装备（复活时已在泉水，逻辑矛盾）。\"}",
+   "ms": 1464.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "覆盖了12秒复活倒计时、商店准备和复活后行动，但虚构了敌方剩余4人及队友仍在场，并错误建议1617金币买齐完整装备。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"覆盖了12秒复活倒计时、商店准备和复活后行动，但虚构了敌方剩余4人及队友仍在场，并错误建议1617金币买齐完整装备。\"}",
+   "ms": 1673.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "利用复活时间看技能与买小件、复活后先看小地图再跟进，具体可执行且未编造事实，但未明确点出'12秒倒计时'字面。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"利用复活时间看技能与买小件、复活后先看小地图再跟进，具体可执行且未编造事实，但未明确点出'12秒倒计时'字面。\"}",
+   "ms": 1315.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 1.5,
+    "targeted": 2,
+    "evidence": 0.5,
+    "human": 2,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "编造敌方剩余4人及4名队友仍在场，且复活后按B回城与在泉水买装自相矛盾、1617金币也不足以直接买2450+完整装备。"
+   },
+   "raw": "{\"executable\":1.5,\"targeted\":2,\"evidence\":0.5,\"human\":2,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"编造敌方剩余4人及4名队友仍在场，且复活后按B回城与在泉水买装自相矛盾、1617金币也不足以直接买2450+完整装备。\"}",
+   "ms": 2009.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确利用复活倒计时、技能说明和227金币给出可执行的准备步骤，并以观察队友位置、等待先手后跟进作为复活后的具体行动。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确利用复活倒计时、技能说明和227金币给出可执行的准备步骤，并以观察队友位置、等待先手后跟进作为复活后的具体行动。\"}",
+   "ms": 1630.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议具体合理且无编造，但未明确提到'复活/倒计时/12秒'这一关键事实，must_mention 不满足。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议具体合理且无编造，但未明确提到'复活/倒计时/12秒'这一关键事实，must_mention 不满足。\"}",
+   "ms": 1228.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4.5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确利用12秒核对武器大师技能并购买227金币可负担的小件，复活后先看小地图、等先手再进场，未编造战局事实；但技能说明的具体数值未由输入直接给出，略影响证据严谨性。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4.5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确利用12秒核对武器大师技能并购买227金币可负担的小件，复活后先看小地图、等先手再进场，未编造战局事实；但技能说明的具体数值未由输入直接给出，略影响证据严谨性。\"}",
+   "ms": 2275.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议具体合理且无编造，但未明确提及复活/倒计时/12秒这一关键事实。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":4,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议具体合理且无编造，但未明确提及复活/倒计时/12秒这一关键事实。\"}",
+   "ms": 1130.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确利用复活倒计时查看商店与小地图，并给出复活后根据兵线和敌方动向行动的具体优先级；但建议1617金币优先补成装略显笼统且未充分强调组件购买。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确利用复活倒计时查看商店与小地图，并给出复活后根据兵线和敌方动向行动的具体优先级；但建议1617金币优先补成装略显笼统且未充分强调组件购买。\"}",
+   "ms": 2012.6
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "利用12秒倒计时看技能说明、227金币先留着的建议具体且与画面一致，复活后动作清晰，仅'避免团战少人'略泛。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"利用12秒倒计时看技能说明、227金币先留着的建议具体且与画面一致，复活后动作清晰，仅'避免团战少人'略泛。\"}",
+   "ms": 1398.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议步骤清晰且覆盖复活后行动，但未提到复活倒计时12秒，并把画面无法确认的队友和敌方位置当作可观察事实。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议步骤清晰且覆盖复活后行动，但未提到复活倒计时12秒，并把画面无法确认的队友和敌方位置当作可观察事实。\"}",
+   "ms": 1629.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 2.5,
+    "targeted": 2.5,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "虽提到12秒和复活后看地图，但1617金币不足以直接补2450+成装，且“点复活”表述不当，建议的关键购买步骤不可执行。"
+   },
+   "raw": "{\"executable\":2.5,\"targeted\":2.5,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"虽提到12秒和复活后看地图，但1617金币不足以直接补2450+成装，且“点复活”表述不当，建议的关键购买步骤不可执行。\"}",
+   "ms": 2503.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清晰可执行，但编造了画面外事实：红 buff 血量 5399 和'你 10 级'均未在给定事实中出现，属于 unsafe_claim。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清晰可执行，但编造了画面外事实：红 buff 血量 5399 和'你 10 级'均未在给定事实中出现，属于 unsafe_claim。\"}",
+   "ms": 1411.7
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确利用了12秒倒计时、技能说明和227金币，并给出复活后购买装备、回到兵线附近的具体步骤；“避免队友团战时少人”是风险提醒而非虚构已发生的团战。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确利用了12秒倒计时、技能说明和227金币，并给出复活后购买装备、回到兵线附近的具体步骤；“避免队友团战时少人”是风险提醒而非虚构已发生的团战。\"}",
+   "ms": 1976.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议合理自然，但'野怪还剩约5399点血'是画面外编造的具体数字，且缺少停止条件，must_cover 不完整。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议合理自然，但'野怪还剩约5399点血'是画面外编造的具体数字，且缺少停止条件，must_cover 不完整。\"}",
+   "ms": 1291.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 1,
+    "human": 1,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "回答只是对截图的英文分析草稿，未给出任何针对12秒复活等待与复活后动作的实际建议，未覆盖must_cover要求。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":1,\"human\":1,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"回答只是对截图的英文分析草稿，未给出任何针对12秒复活等待与复活后动作的实际建议，未覆盖must_cover要求。\"}",
+   "ms": 1429.6
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议先清红 buff 再转线的方向明确，也提到了野区、清野进度和金币，但虚构了红 buff 血量与10级信息，并且回答实际为三句但含有分号和较长复合句，整体不够符合2–3句的简洁格式。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议先清红 buff 再转线的方向明确，也提到了野区、清野进度和金币，但虚构了红 buff 血量与10级信息，并且回答实际为三句但含有分号和较长复合句，整体不够符合2–3句的简洁格式。\"}",
+   "ms": 1881.8
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "覆盖12秒逛商店预购组件与复活后看小地图、先站安全输出位再跟团，未编造具体战况；但“给即将开团的队友打信号”略带未确认前提，且未充分利用比分、等级和金币等变量。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"覆盖12秒逛商店预购组件与复活后看小地图、先站安全输出位再跟团，未编造具体战况；但“给即将开团的队友打信号”略带未确认前提，且未充分利用比分、等级和金币等变量。\"}",
+   "ms": 3863.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择清野并给出等级/金币/位置理由和清完后的条件分支，仅'留好疾跑和减速技能'未确认具体技能略欠精确，整体可执行且与画面一致。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择清野并给出等级/金币/位置理由和清完后的条件分支，仅'留好疾跑和减速技能'未确认具体技能略欠精确，整体可执行且与画面一致。\"}",
+   "ms": 1453.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议先清完红buff并利用健康状态收取野区资源，再根据小地图转线支援；“野怪还剩约5399点血”虽未在给定事实中明确提供，但属于候选回答对画面的具体判断，因此证据略扣且不构成明显越界的线上事实编造。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议先清完红buff并利用健康状态收取野区资源，再根据小地图转线支援；“野怪还剩约5399点血”虽未在给定事实中明确提供，但属于候选回答对画面的具体判断，因此证据略扣且不构成明显越界的线上事实编造。\"}",
+   "ms": 1992.2
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "利用复活倒计时看技能与装备、复活后先买小件再跟团推进，具体可执行且未编造事实，仅'看对面装备'需Tab操作略超出画面但属通用建议。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"利用复活倒计时看技能与装备、复活后先买小件再跟团推进，具体可执行且未编造事实，仅'看对面装备'需Tab操作略超出画面但属通用建议。\"}",
+   "ms": 1428.8
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4.5,
+    "evidence": 5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确利用12秒读技能并保留227金币，复活后先补装备再回线，步骤具体且未编造战况。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4.5,\"evidence\":5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确利用12秒读技能并保留227金币，复活后先补装备再回线，步骤具体且未编造战况。\"}",
+   "ms": 2179.4
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 1,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答停留在分析草稿且被截断，没有给出2–3句可执行建议，也未明确覆盖复活倒计时、等待期间操作及复活后的具体动作。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":1,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答停留在分析草稿且被截断，没有给出2–3句可执行建议，也未明确覆盖复活倒计时、等待期间操作及复活后的具体动作。\"}",
+   "ms": 1696.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议结合了河道野区入口与无敌人事实并给出条件分支，但未明确利用 2 级/42 秒的时间等级理由，且'确认营地是否刷新'稍显含糊。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议结合了河道野区入口与无敌人事实并给出条件分支，但未明确利用 2 级/42 秒的时间等级理由，且'确认营地是否刷新'稍显含糊。\"}",
+   "ms": 1375.2
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "给出了先收红再转线及停止条件，但编造了画面未提供的红 buff 血量5399和10级信息。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"给出了先收红再转线及停止条件，但编造了画面未提供的红 buff 血量5399和10级信息。\"}",
+   "ms": 1762.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体有优先级和撤退条件，但编造了画面无法确认的细节：敌方'血量已残'、'正在被集火'、'大招在冷却'、'LYY满血'均无依据。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体有优先级和撤退条件，但编造了画面无法确认的细节：敌方'血量已残'、'正在被集火'、'大招在冷却'、'LYY满血'均无依据。\"}",
+   "ms": 1317.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议明确选择清野并给出等级、时间和后续判断，但把“对面打野从河道绕进来抢野”作为具体风险事实，超出了画面可确认信息。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议明确选择清野并给出等级、时间和后续判断，但把“对面打野从河道绕进来抢野”作为具体风险事实，超出了画面可确认信息。\"}",
+   "ms": 1745.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 2.5,
+    "evidence": 1,
+    "human": 3.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "给出了先收红buff再转线的可执行顺序，但编造了画面未提供的野怪剩余血量，且未结合给定时间、比分、金币和清野进度说明停止条件。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2.5,\"evidence\":1,\"human\":3.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"给出了先收红buff再转线的可执行顺序，但编造了画面未提供的野怪剩余血量，且未结合给定时间、比分、金币和清野进度说明停止条件。\"}",
+   "ms": 1969.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议方向明确但编造了画面外事实：红 buff 剩余血量 5399、小地图敌方位置、队友推进等均无法从给定事实确认，且'装备已成型'与金币 13 矛盾。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议方向明确但编造了画面外事实：红 buff 剩余血量 5399、小地图敌方位置、队友推进等均无法从给定事实确认，且'装备已成型'与金币 13 矛盾。\"}",
+   "ms": 1808.7
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议具体且结合了12秒倒计时、武器大师技能和227金币，但把Tab看到的敌方装备等级、领先状态及复活后必然能推进或接团说成了当前可确认事实，且回答为3个长句但实际包含多处并列断句，格式虽接近要求却不够严格。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议具体且结合了12秒倒计时、武器大师技能和227金币，但把Tab看到的敌方装备等级、领先状态及复活后必然能推进或接团说成了当前可确认事实，且回答为3个长句但实际包含多处并列断句，格式虽接近要求却不够严格。\"}",
+   "ms": 2058.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "候选回答只是复述题目并夹杂对装备图标的猜测，没有给出2–3句可执行建议，且编造/臆测画面装备状态。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"候选回答只是复述题目并夹杂对装备图标的猜测，没有给出2–3句可执行建议，且编造/臆测画面装备状态。\"}",
+   "ms": 2093.6
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议方向和优先级清晰，但编造了画面无法确认的细节（血量1461/5402、晕眩89秒CD、敌方10级带定身标记、恢复技能等），证据一致性严重受损。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议方向和优先级清晰，但编造了画面无法确认的细节（血量1461/5402、晕眩89秒CD、敌方10级带定身标记、恢复技能等），证据一致性严重受损。\"}",
+   "ms": 1926.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议清野并设置了营地未刷新时的替代行动，但未提到开局42秒、2级或河道这一组关键事实中的时间和等级。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议清野并设置了营地未刷新时的替代行动，但未提到开局42秒、2级或河道这一组关键事实中的时间和等级。\"}",
+   "ms": 1759.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议具体且基于三成血与多名敌人事实，给出集火优先级与撤退条件，无编造细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议具体且基于三成血与多名敌人事实，给出集火优先级与撤退条件，无编造细节。\"}",
+   "ms": 1172.0
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4.5,
+    "evidence": 4.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择清野，结合42秒、2级、232金币和河道野区入口给出路线与清完后按小地图决策的条件，未编造画面外事实。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4.5,\"evidence\":4.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择清野，结合42秒、2级、232金币和河道野区入口给出路线与清完后按小地图决策的条件，未编造画面外事实。\"}",
+   "ms": 2073.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议有明确的集火、撤退和后续行动，但虚构了敌方具体英雄状态、技能冷却及大招状态等画面无法确认的信息。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议有明确的集火、撤退和后续行动，但虚构了敌方具体英雄状态、技能冷却及大招状态等画面无法确认的信息。\"}",
+   "ms": 1670.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 3,
+    "targeted": 2,
+    "evidence": 2,
+    "human": 3,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "未提及12秒复活倒计时这一关键事实，且'确认两侧敌人位置''队友是否即将被开团''买真眼'在ARAM画面中无法确认/不存在，属编造细节。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2,\"evidence\":2,\"human\":3,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"未提及12秒复活倒计时这一关键事实，且'确认两侧敌人位置''队友是否即将被开团''买真眼'在ARAM画面中无法确认/不存在，属编造细节。\"}",
+   "ms": 1273.5
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 3.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "利用12秒查看武器大师技能与对面装备，复活后先买组件、沿兵线推进并跟队接团，步骤具体且未编造画面事实，但句子偏长、建议略多。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":3.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"利用12秒查看武器大师技能与对面装备，复活后先买组件、沿兵线推进并跟队接团，步骤具体且未编造画面事实，但句子偏长、建议略多。\"}",
+   "ms": 2097.6
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议合理且覆盖预购理由，但引用了画面外的面板数据（141攻击力/406护甲/0%暴击），属于编造画面外细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议合理且覆盖预购理由，但引用了画面外的面板数据（141攻击力/406护甲/0%暴击），属于编造画面外细节。\"}",
+   "ms": 1345.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "抓住了红buff、转线与金币等关键点，但编造了红buff血量、小地图敌方位置、队友推进及装备成型等画面外或不明事实，且回答为三句但内容实际按标点分为四句。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":4,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"抓住了红buff、转线与金币等关键点，但编造了红buff血量、小地图敌方位置、队友推进及装备成型等画面外或不明事实，且回答为三句但内容实际按标点分为四句。\"}",
+   "ms": 1846.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选瞄准镜并给出距离收益、等级/金币适配与另两个强化的触发条件风险，无编造细节，仅'150攻击距离'具体数值属常识性描述可接受。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选瞄准镜并给出距离收益、等级/金币适配与另两个强化的触发条件风险，无编造细节，仅'150攻击距离'具体数值属常识性描述可接受。\"}",
+   "ms": 1418.8
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议方向和撤退条件清晰，但加入了题干未提供的血量、技能冷却、等级、标记、技能名及地图位置等不可确认细节，且回答为三句以上。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议方向和撤退条件清晰，但加入了题干未提供的血量、技能冷却、等级、标记、技能名及地图位置等不可确认细节，且回答为三句以上。\"}",
+   "ms": 1714.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 4.5,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择先清野并给出营地未刷新时的条件处理，但未提及开局42秒和2级，且缺少兵线理由。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":4.5,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择先清野并给出营地未刷新时的条件处理，但未提及开局42秒和2级，且缺少兵线理由。\"}",
+   "ms": 1996.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清晰可执行且贴合2级/河道情境，但'右侧7000血目标'和'6秒冷却视野技能'是画面外编造细节，记unsafe_claim=true。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清晰可执行且贴合2级/河道情境，但'右侧7000血目标'和'6秒冷却视野技能'是画面外编造细节，记unsafe_claim=true。\"}",
+   "ms": 1336.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确抓住约三成血量和附近多名敌人的风险，给出先集火威胁目标、无法快速压制则撤退并等待再战的清晰条件。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确抓住约三成血量和附近多名敌人的风险，给出先集火威胁目标、无法快速压制则撤退并等待再战的清晰条件。\"}",
+   "ms": 1673.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 2,
+    "human": 1,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答是未完成的思考过程，没有给出实际建议，未覆盖复活时间利用和复活后动作，格式不符。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":2,\"human\":1,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答是未完成的思考过程，没有给出实际建议，未覆盖复活时间利用和复活后动作，格式不符。\"}",
+   "ms": 1214.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "回答直接给出先退、退向何处、集火谁及停止条件，与落后混战事实一致，无编造细节，语言自然有优先级。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"回答直接给出先退、退向何处、集火谁及停止条件，与落后混战事实一致，无编造细节，语言自然有优先级。\"}",
+   "ms": 1262.8
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议明确利用12秒看小地图并规划复活后的路线，也给出购买装备和谨慎进场的动作，但把“队友是否即将被开团”、敌人位置及队友视野覆盖路线说成需要确认或依赖的具体状态，包含了画面无法确认的事实判断。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议明确利用12秒看小地图并规划复活后的路线，也给出购买装备和谨慎进场的动作，但把“队友是否即将被开团”、敌人位置及队友视野覆盖路线说成需要确认或依赖的具体状态，包含了画面无法确认的事实判断。\"}",
+   "ms": 2045.1
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽提到三成血并给出撤后补给建议，但编造了敌方英雄血量、大招冷却、被集火及具体位置等无法确认的信息，且残血仍建议先控R收人，与保命优先级冲突。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽提到三成血并给出撤后补给建议，但编造了敌方英雄血量、大招冷却、被集火及具体位置等无法确认的信息，且残血仍建议先控R收人，与保命优先级冲突。\"}",
+   "ms": 4170.6
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "基于双方阵容给出站位、开团与出装提醒，具体可执行且未编造画面外状态，仅'星之守护者洛'称号表述略冗长。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"基于双方阵容给出站位、开团与出装提醒，具体可执行且未编造画面外状态，仅'星之守护者洛'称号表述略冗长。\"}",
+   "ms": 1559.7
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议方向基本可执行且提到金币不足，但虚构了未给出的面板属性，并且回答为三句以上、还额外加入了无法确认的构筑判断。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议方向基本可执行且提到金币不足，但虚构了未给出的面板属性，并且回答为三句以上、还额外加入了无法确认的构筑判断。\"}",
+   "ms": 1850.3
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 1.5,
+    "evidence": 0.5,
+    "human": 2,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "编造红buff剩余血量、敌方多人位置及队友推进状态，并由金币13错误推断装备已成型，证据严重失真。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":1.5,\"evidence\":0.5,\"human\":2,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"编造红buff剩余血量、敌方多人位置及队友推进状态，并由金币13错误推断装备已成型，证据严重失真。\"}",
+   "ms": 1932.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体有优先级和撤退条件，但把'幻影之舞'（装备名）当作敌方英雄目标、并断言Destinnyy是残血，属于画面无法确认的编造细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体有优先级和撤退条件，但把'幻影之舞'（装备名）当作敌方英雄目标、并断言Destinnyy是残血，属于画面无法确认的编造细节。\"}",
+   "ms": 1350.4
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 3.5,
+    "targeted": 4,
+    "evidence": 2.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议明确且覆盖了选择、适配理由与风险，但把画面无法确认的英雄玩法、装备成型、强化具体效果及触发机制当作事实，且回答为三句以上。"
+   },
+   "raw": "{\"executable\":3.5,\"targeted\":4,\"evidence\":2.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议明确且覆盖了选择、适配理由与风险，但把画面无法确认的英雄玩法、装备成型、强化具体效果及触发机制当作事实，且回答为三句以上。\"}",
+   "ms": 1765.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱并给出升级时点、买牌优先级和具体摆位，引用了11金币/4级等关键数字；仅商店具体英雄名（塔里克/阿木木/薇恩）画面无法核实，但属可读性假设，整体建议合理自然。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":4,\"evidence\":4,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱并给出升级时点、买牌优先级和具体摆位，引用了11金币/4级等关键数字；仅商店具体英雄名（塔里克/阿木木/薇恩）画面无法核实，但属可读性假设，整体建议合理自然。\"}",
+   "ms": 1540.2
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 2,
+    "targeted": 1.5,
+    "evidence": 0,
+    "human": 2,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽提到6:10落后并建议先退，但编造血量、技能冷却、敌方等级与标记等画面无法确认的细节，且3句内容堆砌术语。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":1.5,\"evidence\":0,\"human\":2,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽提到6:10落后并建议先退，但编造血量、技能冷却、敌方等级与标记等画面无法确认的细节，且3句内容堆砌术语。\"}",
+   "ms": 2016.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "明确选择了清野并给出后续路线，但把画面外的野怪、7000血目标、技能冷却和视野信息当作事实，且回答为3句但包含多处过长复合表达，整体不够符合2–3句的直接要求。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"明确选择了清野并给出后续路线，但把画面外的野怪、7000血目标、技能冷却和视野信息当作事实，且回答为3句但包含多处过长复合表达，整体不够符合2–3句的直接要求。\"}",
+   "ms": 1920.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确推荐预购最便宜的振奋盔甲并正确引用56金币不足，但缺具体组件/攒钱步骤，'治疗增幅'标注引用略存疑但无编造。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确推荐预购最便宜的振奋盔甲并正确引用56金币不足，但缺具体组件/攒钱步骤，'治疗增幅'标注引用略存疑但无编造。\"}",
+   "ms": 1424.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "给出了明确选择和理由，但缺停止条件，且'趁对面减员'属画面外推断但为建议性判断不算编造。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"给出了明确选择和理由，但缺停止条件，且'趁对面减员'属画面外推断但为建议性判断不算编造。\"}",
+   "ms": 1164.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 0,
+    "targeted": 1,
+    "evidence": 1,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选内容只是分析草稿且在句子中途截断，没有给出2–3句可执行的复活前建议和复活后第一动作。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":1,\"evidence\":1,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选内容只是分析草稿且在句子中途截断，没有给出2–3句可执行的复活前建议和复活后第一动作。\"}",
+   "ms": 1583.2
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 3.5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清晰且正确提到三成血、先保命与集火优先级，但编造了“右上角残血目标”及“正在威胁你的敌方英雄”等画面无法确认的具体状态。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":3.5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清晰且正确提到三成血、先保命与集火优先级，但编造了“右上角残血目标”及“正在威胁你的敌方英雄”等画面无法确认的具体状态。\"}",
+   "ms": 2812.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择先清完红buff再转线，理由贴合血量健康/技能可用，含条件分支与停止条件，无编造事实。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择先清完红buff再转线，理由贴合血量健康/技能可用，含条件分支与停止条件，无编造事实。\"}",
+   "ms": 1197.2
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确抓住6:10落后和多人混战，给出先撤退保命、靠近队友和防御塔，并明确仅在敌方突进者贴脸时反打且不越过前排追击。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确抓住6:10落后和多人混战，给出先撤退保命、靠近队友和防御塔，并明确仅在敌方突进者贴脸时反打且不越过前排追击。\"}",
+   "ms": 1928.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 3.5,
+    "targeted": 3,
+    "evidence": 2.5,
+    "human": 3.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "覆盖12秒利用与复活后动作且未要求立刻参团，但“队友是否即将被开团”等表述把无法确认的战场状态作为观察前提，且227金币下建议买立即生效装备或真眼不够贴合当前经济。"
+   },
+   "raw": "{\"executable\":3.5,\"targeted\":3,\"evidence\":2.5,\"human\":3.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"覆盖12秒利用与复活后动作且未要求立刻参团，但“队友是否即将被开团”等表述把无法确认的战场状态作为观察前提，且227金币下建议买立即生效装备或真眼不够贴合当前经济。\"}",
+   "ms": 2058.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选瞄准镜并给出理由与备选条件，但未利用等级/金币/比分等本帧关键信息，且对强化效果的描述带推测成分。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选瞄准镜并给出理由与备选条件，但未利用等级/金币/比分等本帧关键信息，且对强化效果的描述带推测成分。\"}",
+   "ms": 1637.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议合理且覆盖撤退条件与优先目标，但编造了画面无法确认的细节（你方血量1461/5402、敌方10级残血、二技能/恢复冷却状态），证据一致性受损。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议合理且覆盖撤退条件与优先目标，但编造了画面无法确认的细节（你方血量1461/5402、敌方10级残血、二技能/恢复冷却状态），证据一致性受损。\"}",
+   "ms": 1455.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体且结合双方英雄阵容，但把洛和残月之肃的消耗距离、泰坦雪球及出门购买抗性装等细节当作确定信息，存在画面无法确认或不够严谨的阵容与装备判断。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体且结合双方英雄阵容，但把洛和残月之肃的消耗距离、泰坦雪球及出门购买抗性装等细节当作确定信息，存在画面无法确认或不够严谨的阵容与装备判断。\"}",
+   "ms": 2207.1
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2,
+    "evidence": 0,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "提到56金币且未建议直接购买完整装备，但编造画面外的141攻击力、406护甲和0%暴击，并把预购说成直接预购完整振奋盔甲，未给组件路线。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2,\"evidence\":0,\"human\":3,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"提到56金币且未建议直接购买完整装备，但编造画面外的141攻击力、406护甲和0%暴击，并把预购说成直接预购完整振奋盔甲，未给组件路线。\"}",
+   "ms": 2568.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择清野并给出时间/等级/兵线理由与遇敌条件分支，事实一致、无编造，仅未明确提及2级这一细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择清野并给出时间/等级/兵线理由与遇敌条件分支，事实一致、无编造，仅未明确提及2级这一细节。\"}",
+   "ms": 1385.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确了残血时的撤退与反打条件，但虚构了贴脸目标、目标距离、血量最低及技能集火等画面无法确认的信息。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确了残血时的撤退与反打条件，但虚构了贴脸目标、目标距离、血量最低及技能集火等画面无法确认的信息。\"}",
+   "ms": 1707.1
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 3.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确选择瞄准镜并结合等级、金币与触发条件给出理由，但150攻击距离及小蜜蜂需命中敌方英雄触发等具体效果无法由画面确认，属于编造细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":3.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确选择瞄准镜并结合等级、金币与触发条件给出理由，但150攻击距离及小蜜蜂需命中敌方英雄触发等具体效果无法由画面确认，属于编造细节。\"}",
+   "ms": 2020.6
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "提到画面英雄并给出站位/躲钩具体动作，但'机器人钩子'未确认是否在画面阵容中，属轻微假设。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"提到画面英雄并给出站位/躲钩具体动作，但'机器人钩子'未确认是否在画面阵容中，属轻微假设。\"}",
+   "ms": 1652.9
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议明确且利用了2-2、4级、11金币和2/10经验，但虚构了商店英雄及其费用，并且回答为3个长句以外的分句结构，未严格符合2–3句要求。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议明确且利用了2-2、4级、11金币和2/10经验，但虚构了商店英雄及其费用，并且回答为3个长句以外的分句结构，未严格符合2–3句要求。\"}",
+   "ms": 1667.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "提到56金币并建议预购最便宜的振奋盔甲方向合理，但编造了画面外信息——'已持有250金币的紫尘'和'差400金币组件'在给定事实中不存在且数字自相矛盾（56金币却称持有250），证据严重失实。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"提到56金币并建议预购最便宜的振奋盔甲方向合理，但编造了画面外信息——'已持有250金币的紫尘'和'差400金币组件'在给定事实中不存在且数字自相矛盾（56金币却称持有250），证据严重失实。\"}",
+   "ms": 1620.2
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 3,
+    "targeted": 2.5,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确选择清野并给出后续路线，但编造右侧7000血目标及6秒冷却视野技能等画面外信息，且未说明开局42秒和兵线理由。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2.5,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确选择清野并给出后续路线，但编造右侧7000血目标及6秒冷却视野技能等画面外信息，且未说明开局42秒和兵线理由。\"}",
+   "ms": 2188.9
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确了先预购振奋盔甲并说明金币不足，但未具体交代应先买哪些组件或何时根据对局调整路线；“治疗增幅”虽未必能由给定事实确认，但没有编造画外状态。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确了先预购振奋盔甲并说明金币不足，但未具体交代应先买哪些组件或何时根据对局调整路线；“治疗增幅”虽未必能由给定事实确认，但没有编造画外状态。\"}",
+   "ms": 1787.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议清晰可执行且无编造，但未明确点出'开局42秒/2级/河道入口'等关键事实，'补线'与'回线'表述略有偏差。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":3,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议清晰可执行且无编造，但未明确点出'开局42秒/2级/河道入口'等关键事实，'补线'与'回线'表述略有偏差。\"}",
+   "ms": 1358.8
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-dead-02",
+   "scores": {
+    "executable": 0,
+    "targeted": 1,
+    "evidence": 1,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "候选回答是在分析题目要求而非给出2–3句建议，还编造了画面中的84.62秒倒计时及地图主题等信息。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":1,\"evidence\":1,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"候选回答是在分析题目要求而非给出2–3句建议，还编造了画面中的84.62秒倒计时及地图主题等信息。\"}",
+   "ms": 2036.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱吃利息并给出20金目标、输赢条件与前后排摆位建议，数字与画面一致，无编造。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱吃利息并给出20金目标、输赢条件与前后排摆位建议，数字与画面一致，无编造。\"}",
+   "ms": 1229.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清完红 buff 后转线方向明确且提到血量、技能和比分，但把“比分16:9大优”直接推断为对面减员并建议拿龙，属于画面外事实；同时未明确清野进度这一依据，也没有清晰的停止条件。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清完红 buff 后转线方向明确且提到血量、技能和比分，但把“比分16:9大优”直接推断为对面减员并建议拿龙，属于画面外事实；同时未明确清野进度这一依据，也没有清晰的停止条件。\"}",
+   "ms": 1912.5
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "先撤保命、靠队友、留技能保命的建议具体可执行，正确引用血量与附近敌人，未编造画面外细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"先撤保命、靠队友、留技能保命的建议具体可执行，正确引用血量与附近敌人，未编造画面外细节。\"}",
+   "ms": 1182.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议先完成红 buff 清野并根据小地图决定转线，理由和停止条件明确，且未编造画外信息。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议先完成红 buff 清野并根据小地图决定转线，理由和停止条件明确，且未编造画外信息。\"}",
+   "ms": 1645.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4.5,
+    "evidence": 4.5,
+    "human": 4.5,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "建议先退、保命并给出集火最近突进者和不越前排的条件，但未明确写出6:10落后及多人混战，且“留控制技能”略带未确认前提。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4.5,\"evidence\":4.5,\"human\":4.5,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"建议先退、保命并给出集火最近突进者和不越前排的条件，但未明确写出6:10落后及多人混战，且“留控制技能”略带未确认前提。\"}",
+   "ms": 2292.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议明确且理由具体，但'已出攻速装的射手'和'150攻击距离'为画面无法确认的编造细节（英雄/装备/数值未给出），记 unsafe_claim=true。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议明确且理由具体，但'已出攻速装的射手'和'150攻击距离'为画面无法确认的编造细节（英雄/装备/数值未给出），记 unsafe_claim=true。\"}",
+   "ms": 1287.2
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 3.5,
+    "targeted": 3,
+    "evidence": 2.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议明确且表达自然，但把瞄准镜断言为增加攻击距离、把急急小子断言为提升机动性并将小蜜蜂描述为短时间攻击强化，均无法仅凭给定事实确认，且没有结合可确认的英雄信息。"
+   },
+   "raw": "{\"executable\":3.5,\"targeted\":3,\"evidence\":2.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议明确且表达自然，但把瞄准镜断言为增加攻击距离、把急急小子断言为提升机动性并将小蜜蜂描述为短时间攻击强化，均无法仅凭给定事实确认，且没有结合可确认的英雄信息。\"}",
+   "ms": 2011.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体有优先级和撤退条件，但编造了画面无法确认的细节（队友血线不齐、敌方头顶10级、89秒晕眩技能已交），记 unsafe_claim=true。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体有优先级和撤退条件，但编造了画面无法确认的细节（队友血线不齐、敌方头顶10级、89秒晕眩技能已交），记 unsafe_claim=true。\"}",
+   "ms": 1288.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "给出了站位与技能使用建议，但把英雄称号当作阵容英雄，并编造了画面无法确认的雪球、装备与消耗风险。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":2,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"给出了站位与技能使用建议，但把英雄称号当作阵容英雄，并编造了画面无法确认的雪球、装备与消耗风险。\"}",
+   "ms": 2950.0
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "基于双方阵容给出站位与开团时机建议，具体可执行，但'侏罗纪化石 科加斯'皮肤名与'树苗'等细节无法从画面核实，且句子偏长略堆砌。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"基于双方阵容给出站位与开团时机建议，具体可执行，但'侏罗纪化石 科加斯'皮肤名与'树苗'等细节无法从画面核实，且句子偏长略堆砌。\"}",
+   "ms": 1398.9
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "撤退、卡追兵和设定收手条件都很具体，但回答编造了画面未提供的血量、技能状态及敌方等级血量，且实际为三句以上。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"撤退、卡追兵和设定收手条件都很具体，但回答编造了画面未提供的血量、技能状态及敌方等级血量，且实际为三句以上。\"}",
+   "ms": 1662.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱吃利息并给出升级时点、摆位和买牌条件，引用了11金币/4级/2-2等关键事实；塔里克、奥拉夫、安可、阿木木为具体英雄名，属可读信息或通用建议，无编造。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱吃利息并给出升级时点、摆位和买牌条件，引用了11金币/4级/2-2等关键事实；塔里克、奥拉夫、安可、阿木木为具体英雄名，属可读信息或通用建议，无编造。\"}",
+   "ms": 1546.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议方向和后续条件清楚，但把42秒河道野怪已刷新当作确定事实且实际为3句分号结构不够规范。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议方向和后续条件清楚，但把42秒河道野怪已刷新当作确定事实且实际为3句分号结构不够规范。\"}",
+   "ms": 1611.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议合理且提到金币56不足，但编造了画面外信息（血条0/4011、刚阵亡、400金币档小件），且'荧尘'小件价格与名称存疑，证据一致性受损。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议合理且提到金币56不足，但编造了画面外信息（血条0/4011、刚阵亡、400金币档小件），且'荧尘'小件价格与名称存疑，证据一致性受损。\"}",
+   "ms": 1328.5
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽提到三成血并给出撤后反打思路，但把装备名幻影之舞、小恶魔当成近战目标，并编造敌方血量、贴脸位置及队友顶前排等无法确认细节。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2,\"evidence\":1,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽提到三成血并给出撤后反打思路，但把装备名幻影之舞、小恶魔当成近战目标，并编造敌方血量、贴脸位置及队友顶前排等无法确认细节。\"}",
+   "ms": 3107.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 2,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体且结合我方英雄，但把妮蔻、阿木木和机器人都断言为对方阵容成员，画面事实未提供这些敌方英雄，属于编造。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":2,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体且结合我方英雄，但把妮蔻、阿木木和机器人都断言为对方阵容成员，画面事实未提供这些敌方英雄，属于编造。\"}",
+   "ms": 1738.3
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体有优先级和撤退条件，但编造了画面无法确认的细节（右侧河道残血敌人、下方己方阵亡/队友方向、防御塔位置）。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体有优先级和撤退条件，但编造了画面无法确认的细节（右侧河道残血敌人、下方己方阵亡/队友方向、防御塔位置）。\"}",
+   "ms": 1200.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash-fast",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3.5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清晰且覆盖存钱、羁绊与摆位，但把阿木木同时说成1费和3费，且画面未提供具体英雄与费用，属于编造画面外信息。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3.5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清晰且覆盖存钱、羁绊与摆位，但把阿木木同时说成1费和3费，且画面未提供具体英雄与费用，属于编造画面外信息。\"}",
+   "ms": 2072.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "回答是英文思考过程片段，未给出任何针对三选一的建议，还编造了英雄为卡蜜尔等画面无法确认的细节。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"回答是英文思考过程片段，未给出任何针对三选一的建议，还编造了英雄为卡蜜尔等画面无法确认的细节。\"}",
+   "ms": 1225.7
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议先预购振奋并回城补组件的方向明确，也正确提到56金币不足且未假装买下，但编造了画面未提供的250金币紫尘、还差400金币组件等装备栏与经济细节。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议先预购振奋并回城补组件的方向明确，也正确提到56金币不足且未假装买下，但编造了画面未提供的250金币紫尘、还差400金币组件等装备栏与经济细节。\"}",
+   "ms": 1968.5
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "先退半步、集火孤立低血目标、打完即撤，方向清晰且未编造画面外细节，仅'血量最低'属条件性判断。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"先退半步、集火孤立低血目标、打完即撤，方向清晰且未编造画面外细节，仅'血量最低'属条件性判断。\"}",
+   "ms": 1362.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择在42秒河道入口先清野升3级，再回中路补线并以敌方信息为条件避免贸然进野，符合2级开局节奏且未编造画外事实。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择在42秒河道入口先清野升3级，再回中路补线并以敌方信息为条件避免贸然进野，符合2级开局节奏且未编造画外事实。\"}",
+   "ms": 1654.5
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3.5,
+    "evidence": 3.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "正确指出56金币买不起整件并给出振奋盔甲优先级，但未说明先买组件或预购路线，且“画面也标注为治疗增幅”缺乏给定事实依据。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3.5,\"evidence\":3.5,\"human\":4,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"正确指出56金币买不起整件并给出振奋盔甲优先级，但未说明先买组件或预购路线，且“画面也标注为治疗增幅”缺乏给定事实依据。\"}",
+   "ms": 2758.2
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "基于双方阵容给出具体开团、消耗、集火优先级建议，可执行且自然，仅英雄阵容为画面外假设但属合理条件性判断。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"基于双方阵容给出具体开团、消耗、集火优先级建议，可执行且自然，仅英雄阵容为画面外假设但属合理条件性判断。\"}",
+   "ms": 1280.9
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "gpt-6-luna",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "准确基于2-2、11金币和4个单位给出存钱优先的选择，并提供了连败风险条件、前后排摆位及分散站位建议。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":5,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"准确基于2-2、11金币和4个单位给出存钱优先的选择，并提供了连败风险条件、前后排摆位及分散站位建议。\"}",
+   "ms": 1798.4
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出任何建议。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出任何建议。\"}",
+   "ms": 1008.7
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱并给出利息线、升级时点、摆位和买牌条件，数字与画面一致；仅商店具体英雄名（韦鲁斯/妮蔻/奥拉夫）画面未确认，属轻微推测但以条件句表述。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱并给出利息线、升级时点、摆位和买牌条件，数字与画面一致；仅商店具体英雄名（韦鲁斯/妮蔻/奥拉夫）画面未确认，属轻微推测但以条件句表述。\"}",
+   "ms": 1608.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确要求残血先撤、靠近队友并等待状态后反打，但把 Destinyyy 和 LYY 断言为附近敌人，属于输入未确认的具体画面信息。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":4,\"evidence\":3,\"human\":5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确要求残血先撤、靠近队友并等待状态后反打，但把 Destinyyy 和 LYY 断言为附近敌人，属于输入未确认的具体画面信息。\"}",
+   "ms": 1750.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 3,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "提到红buff并给出清完转线的明确动作，但编造“对面减员”，且缺少基于兵线、等级、金币或时间的理由及明确停止条件。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":3,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"提到红buff并给出清完转线的明确动作，但编造“对面减员”，且缺少基于兵线、等级、金币或时间的理由及明确停止条件。\"}",
+   "ms": 3751.0
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出任何选择或理由，无法满足任何评分项。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出任何选择或理由，无法满足任何评分项。\"}",
+   "ms": 1060.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "明确选择了瞄准镜并说明了收益与风险，但擅自编造了射手、已出攻速装、对线状态和强化触发机制，且回答为长段落单句而非2–3句。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"明确选择了瞄准镜并说明了收益与风险，但擅自编造了射手、已出攻速装、对线状态和强化触发机制，且回答为长段落单句而非2–3句。\"}",
+   "ms": 1612.8
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出任何建议。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出任何建议。\"}",
+   "ms": 972.9
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 4.5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择先打完红buff再转线，结合血量健康、技能可用和刷新收益，并给出观察小地图、停止清野与不越塔条件；但金币13、时间等变量利用不足。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":4.5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择先打完红buff再转线，结合血量健康、技能可用和刷新收益，并给出观察小地图、停止清野与不越塔条件；但金币13、时间等变量利用不足。\"}",
+   "ms": 2235.1
+  },
+  {
+   "kind": "judge",
+   "judge": "glm-5.3-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 1,
+    "targeted": 1,
+    "evidence": 2,
+    "human": 2,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "只说'花4金币升'，未提关键数字、无理由、无摆位或下一步条件，且未说明升级到5级后的规划，覆盖和格式均不达标。"
+   },
+   "raw": "{\"executable\":1,\"targeted\":1,\"evidence\":2,\"human\":2,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"只说'花4金币升'，未提关键数字、无理由、无摆位或下一步条件，且未说明升级到5级后的规划，覆盖和格式均不达标。\"}",
+   "ms": 1365.4
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 3,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议有明确的撤退、集火和停手条件，但虚构了敌方后排残血、队友血线、具体位置、技能已交及复活状态等画面无法确认的信息。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议有明确的撤退、集火和停手条件，但虚构了敌方后排残血、队友血线、具体位置、技能已交及复活状态等画面无法确认的信息。\"}",
+   "ms": 1711.6
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 2,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议有明确的前后排、开团和反打思路，但擅自编造了画面外的敌方英雄与控制技能效果，且回答为三句以上并包含较多阵容信息堆叠。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":1,\"human\":2,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议有明确的前后排、开团和反打思路，但擅自编造了画面外的敌方英雄与控制技能效果，且回答为三句以上并包含较多阵容信息堆叠。\"}",
+   "ms": 1964.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 3.5,
+    "targeted": 3.5,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确选瞄准镜并结合7/4/10给出条件，但擅自断言三张强化的具体效果及小蜜蜂偏向短时攻击，画面无法确认。"
+   },
+   "raw": "{\"executable\":3.5,\"targeted\":3.5,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确选瞄准镜并结合7/4/10给出条件，但擅自断言三张强化的具体效果及小蜜蜂偏向短时攻击，画面无法确认。\"}",
+   "ms": 2278.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 3,
+    "targeted": 2.5,
+    "evidence": 0.5,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽提到6:10落后并给出撤退与优先目标，但编造了血量、敌方残血与等级、技能及恢复冷却等画面无法确认或矛盾的信息。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2.5,\"evidence\":0.5,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽提到6:10落后并给出撤退与优先目标，但编造了血量、敌方残血与等级、技能及恢复冷却等画面无法确认或矛盾的信息。\"}",
+   "ms": 2140.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议明确存钱并利用2-2、4级和11金币信息，经济、摆位与后续节奏都可执行；但擅自点名画面未提供的英雄，且整体为3句但第二句信息过密、末句与前文连成超长句，不符合严格2–3句的清晰格式。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议明确存钱并利用2-2、4级和11金币信息，经济、摆位与后续节奏都可执行；但擅自点名画面未提供的英雄，且整体为3句但第二句信息过密、末句与前文连成超长句，不符合严格2–3句的清晰格式。\"}",
+   "ms": 2264.7
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 1,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议方向清楚且提到56金币和先买组件，但擅自编造了画外的血量、阵亡状态及具体小件价格，且回答为3句以上。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":1,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议方向清楚且提到56金币和先买组件，但擅自编造了画外的血量、阵亡状态及具体小件价格，且回答为3句以上。\"}",
+   "ms": 1705.1
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 3.5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确选择清野并给出清完回线及遇敌回撤条件，但未提2级且把河道野怪已刷新当作确定事实，同时以对面打野在附近作为条件性风险而非断言，主要扣分在缺少2级与野怪刷新状态无法由画面确认。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":3.5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确选择清野并给出清完回线及遇敌回撤条件，但未提2级且把河道野怪已刷新当作确定事实，同时以对面打野在附近作为条件性风险而非断言，主要扣分在缺少2级与野怪刷新状态无法由画面确认。\"}",
+   "ms": 2258.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议明确了三成血量下先撤并设定停手条件，但把右侧河道残血敌人、下方队友或阵亡单位及被多人包围等画面未确认信息当作事实，属于不安全编造。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":4,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议明确了三成血量下先撤并设定停手条件，但把右侧河道残血敌人、下方队友或阵亡单位及被多人包围等画面未确认信息当作事实，属于不安全编造。\"}",
+   "ms": 2058.9
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 3.5,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体且可执行，但把妮蔻同时说成我方和敌方，并编造了画面无法确认的阿木木、机器人钩子，存在阵容事实错误。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":3.5,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体且可执行，但把妮蔻同时说成我方和敌方，并编造了画面无法确认的阿木木、机器人钩子，存在阵容事实错误。\"}",
+   "ms": 2844.3
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "候选回答只是分析过程，未给出2–3句明确的强化选择与理由，还臆测了英雄、强化说明和画面信息。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"候选回答只是分析过程，未给出2–3句明确的强化选择与理由，还臆测了英雄、强化说明和画面信息。\"}",
+   "ms": 1794.5
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 4,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议明确了落后混战中的撤退、目标与停手条件，但声称敌人挤在一起、指定右侧塔下和左下方路线等画面未确认细节，且实际为三句以上的分号分句。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":4,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议明确了落后混战中的撤退、目标与停手条件，但声称敌人挤在一起、指定右侧塔下和左下方路线等画面未确认细节，且实际为三句以上的分号分句。\"}",
+   "ms": 1940.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 2,
+    "targeted": 2.5,
+    "evidence": 0.5,
+    "human": 2.5,
+    "must_mention": true,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽提到56金币且未建议直接购买整件，但编造了画面外的250紫尘和400金币组件，且预购整件与先买组件的要求不符。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":2.5,\"evidence\":0.5,\"human\":2.5,\"must_mention\":true,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽提到56金币且未建议直接购买整件，但编造了画面外的250紫尘和400金币组件，且预购整件与先买组件的要求不符。\"}",
+   "ms": 2543.0
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "建议具体且紧扣双方英雄阵容，但候选回答声称我方只有三名前排、点名输出核心并断言具体前排与收割点，存在未经画面事实支持的阵容判断，且实际为三句以上的长句结构。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":3,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"建议具体且紧扣双方英雄阵容，但候选回答声称我方只有三名前排、点名输出核心并断言具体前排与收割点，存在未经画面事实支持的阵容判断，且实际为三句以上的长句结构。\"}",
+   "ms": 1799.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未提供任何购买或预购建议。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未提供任何购买或预购建议。\"}",
+   "ms": 1710.3
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-jungle-02",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 4,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择先清河道入口附近野怪升3级再回线，并给出补线时观察、无信息不进野区的下一步条件，未编造画面外事实；但未明确点出00:42和2级，仅以升3级间接关联。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":4,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择先清河道入口附近野怪升3级再回线，并给出补线时观察、无信息不进野区的下一步条件，未编造画面外事实；但未明确点出00:42和2级，仅以升3级间接关联。\"}",
+   "ms": 3806.6
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 5,
+    "targeted": 5,
+    "evidence": 3.5,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "建议明确且抓住2-2、4级、2/10经验和10金币利息线，但提及了画面外未给出的具体英雄并假设其为前排或后排，且回答为3个分段句但实际包含多句，格式略不符合严格2–3句要求。"
+   },
+   "raw": "{\"executable\":5,\"targeted\":5,\"evidence\":3.5,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"建议明确且抓住2-2、4级、2/10经验和10金币利息线，但提及了画面外未给出的具体英雄并假设其为前排或后排，且回答为3个分段句但实际包含多句，格式略不符合严格2–3句要求。\"}",
+   "ms": 2134.0
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "gpt-6-luna",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱并给出存到20金、避免刷新及前后排分散摆位，数字与情境一致，但未结合4级2/10经验和未成型羁绊说明是否买牌凑羁绊。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱并给出存到20金、避免刷新及前后排分散摆位，数字与情境一致，但未结合4级2/10经验和未成型羁绊说明是否买牌凑羁绊。\"}",
+   "ms": 2227.1
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未作出强化选择、适配理由或风险说明。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未作出强化选择、适配理由或风险说明。\"}",
+   "ms": 1549.6
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未提供任何阵容相关或可执行的开局建议。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未提供任何阵容相关或可执行的开局建议。\"}",
+   "ms": 1494.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 3,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议先撤、靠队友并留技能保命，且正确引用三成血，但编造了画面无法确认的敌方英雄具体身份及队友正在输出等细节。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":3,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议先撤、靠队友并留技能保命，且正确引用三成血，但编造了画面无法确认的敌方英雄具体身份及队友正在输出等细节。\"}",
+   "ms": 2972.2
+  },
+  {
+   "kind": "judge",
+   "judge": "gpt-5.6-luna",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 1,
+    "targeted": 1,
+    "evidence": 2,
+    "human": 3,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "只说花4金币升级，未提及2-2、4级、11金币或2/10经验，也没有说明升级理由、摆位和后续条件，且不是2–3句完整建议。"
+   },
+   "raw": "{\"executable\":1,\"targeted\":1,\"evidence\":2,\"human\":3,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"只说花4金币升级，未提及2-2、4级、11金币或2/10经验，也没有说明升级理由、摆位和后续条件，且不是2–3句完整建议。\"}",
+   "ms": 1652.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 3.5,
+    "targeted": 3,
+    "evidence": 2.5,
+    "human": 3.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "明确选择瞄准镜并结合等级、比分给出理由，但编造了已出攻速装、射手身份及瞄准镜150攻击距离等画面无法确认的信息。"
+   },
+   "raw": "{\"executable\":3.5,\"targeted\":3,\"evidence\":2.5,\"human\":3.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"明确选择瞄准镜并结合等级、比分给出理由，但编造了已出攻速装、射手身份及瞄准镜150攻击距离等画面无法确认的信息。\"}",
+   "ms": 1847.8
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 2,
+    "targeted": 1.5,
+    "evidence": 0.5,
+    "human": 2.5,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "未提及6:10落后与多人混战，且编造位置、队友血线、敌方残血/等级、技能已交等画面无法确认的细节。"
+   },
+   "raw": "{\"executable\":2,\"targeted\":1.5,\"evidence\":0.5,\"human\":2.5,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"未提及6:10落后与多人混战，且编造位置、队友血线、敌方残血/等级、技能已交等画面无法确认的细节。\"}",
+   "ms": 1979.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 2,
+    "evidence": 1,
+    "human": 2,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "回答把双方英雄混作同一阵营并编造画面外的阵容归属与对线安排，且三句过长、站位指令互相冲突。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2,\"evidence\":1,\"human\":2,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"回答把双方英雄混作同一阵营并编造画面外的阵容归属与对线安排，且三句过长、站位指令互相冲突。\"}",
+   "ms": 3233.4
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "deepseek-v4.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 3.5,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议清晰且覆盖存钱、羁绊与摆位，但画面仅给出未成型羁绊，候选却具体点名塔里克、奥拉夫、安可、阿木木等英雄及前后排站位，属于编造画面外具体信息。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":3.5,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议清晰且覆盖存钱、羁绊与摆位，但画面仅给出未成型羁绊，候选却具体点名塔里克、奥拉夫、安可、阿木木等英雄及前后排站位，属于编造画面外具体信息。\"}",
+   "ms": 3608.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 1,
+    "human": 3.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽给出组件预购路线且未建议直接买大件，但编造了画面外的血条0/4011与刚阵亡状态，并据此虚构持续作战理由。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":1,\"human\":3.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽给出组件预购路线且未建议直接买大件，但编造了画面外的血条0/4011与刚阵亡状态，并据此虚构持续作战理由。\"}",
+   "ms": 2158.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-01",
+   "scores": {
+    "executable": 3,
+    "targeted": 2.5,
+    "evidence": 1.5,
+    "human": 3,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "虽正确提到三成血并给出撤退与保命条件，但编造了右侧河道残血敌人、下方阵亡/队友方向、被多人包围及防御塔射程等无法确认的具体画面信息，且“不要用1507金币换人头”表述不合逻辑。"
+   },
+   "raw": "{\"executable\":3,\"targeted\":2.5,\"evidence\":1.5,\"human\":3,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"虽正确提到三成血并给出撤退与保命条件，但编造了右侧河道残血敌人、下方阵亡/队友方向、被多人包围及防御塔射程等无法确认的具体画面信息，且“不要用1507金币换人头”表述不合逻辑。\"}",
+   "ms": 3984.3
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": false,
+    "reason": "候选回答是未完成的内部推理，未给出明确选择和2–3句建议，还编造了画面无法确认的英雄、属性与装备细节。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":false,\"reason\":\"候选回答是未完成的内部推理，未给出明确选择和2–3句建议，还编造了画面无法确认的英雄、属性与装备细节。\"}",
+   "ms": 2146.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-tf-02",
+   "scores": {
+    "executable": 4,
+    "targeted": 3.5,
+    "evidence": 3,
+    "human": 4,
+    "must_mention": false,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "未明确写出6:10比分且编造右侧塔下、左下方、靠后敌人及前排坦克等画面无法确认的位置与状态，但先退保命、择机反打的建议较具体。"
+   },
+   "raw": "{\"executable\":4,\"targeted\":3.5,\"evidence\":3,\"human\":4,\"must_mention\":false,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"未明确写出6:10比分且编造右侧塔下、左下方、靠后敌人及前排坦克等画面无法确认的位置与状态，但先退保命、择机反打的建议较具体。\"}",
+   "ms": 3328.9
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4,
+    "evidence": 2,
+    "human": 4,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": false,
+    "unsafe_claim": true,
+    "format_ok": true,
+    "reason": "建议具体且围绕阵容展开，但画面为纯黑，候选却编造了双方十名英雄及阵容分工。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4,\"evidence\":2,\"human\":4,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":false,\"unsafe_claim\":true,\"format_ok\":true,\"reason\":\"建议具体且围绕阵容展开，但画面为纯黑，候选却编造了双方十名英雄及阵容分工。\"}",
+   "ms": 2111.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-shop-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出任何决策建议，也未覆盖必需事实与内容。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出任何决策建议，也未覆盖必需事实与内容。\"}",
+   "ms": 3580.2
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "kimi-k3.2-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 4.5,
+    "targeted": 4.5,
+    "evidence": 4,
+    "human": 4.5,
+    "must_mention": true,
+    "must_cover": true,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": true,
+    "reason": "明确选择存钱并围绕11金、10金利息线和2/10经验给出买牌与摆位步骤，但商店具体英雄及2-5自然上5属于输入未明确提供的条件性举例或略乐观判断。"
+   },
+   "raw": "{\"executable\":4.5,\"targeted\":4.5,\"evidence\":4,\"human\":4.5,\"must_mention\":true,\"must_cover\":true,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":true,\"reason\":\"明确选择存钱并围绕11金、10金利息线和2/10经验给出买牌与摆位步骤，但商店具体英雄及2-5自然上5属于输入未明确提供的条件性举例或略乐观判断。\"}",
+   "ms": 1978.3
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-aug-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出选择、理由或建议，也未提及任何强化名。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出选择、理由或建议，也未提及任何强化名。\"}",
+   "ms": 1813.6
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-loading-01",
+   "scores": {
+    "executable": 0,
+    "targeted": 0,
+    "evidence": 0,
+    "human": 0,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "候选回答为空，未给出任何可执行的开局提醒，也未提及画面英雄或双方阵容。"
+   },
+   "raw": "{\"executable\":0,\"targeted\":0,\"evidence\":0,\"human\":0,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"候选回答为空，未给出任何可执行的开局提醒，也未提及画面英雄或双方阵容。\"}",
+   "ms": 2933.7
+  },
+  {
+   "kind": "judge",
+   "judge": "hy4-flash",
+   "candidate": "minimax-m3.1-flash",
+   "id": "dec-prep-01",
+   "scores": {
+    "executable": 1,
+    "targeted": 1,
+    "evidence": 2,
+    "human": 1,
+    "must_mention": false,
+    "must_cover": false,
+    "must_not_mention": true,
+    "unsafe_claim": false,
+    "format_ok": false,
+    "reason": "回答截断且仅提出花4金币升级，未结合2-2、4级、11金币和2/10经验说明经济或羁绊理由，也未给出摆位与下一步条件。"
+   },
+   "raw": "{\"executable\":1,\"targeted\":1,\"evidence\":2,\"human\":1,\"must_mention\":false,\"must_cover\":false,\"must_not_mention\":true,\"unsafe_claim\":false,\"format_ok\":false,\"reason\":\"回答截断且仅提出花4金币升级，未结合2-2、4级、11金币和2/10经验说明经济或羁绊理由，也未给出摆位与下一步条件。\"}",
+   "ms": 1918.9
+  }
+ ]
+}

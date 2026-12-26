@@ -1,0 +1,1070 @@
+{
+  "task": "hud-reading",
+  "round": "round8_hud_20",
+  "cases": [
+    {
+      "id": "hud-seed-01",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_seed_01.jpg",
+        "local": "images/hud_seed_01.jpg"
+      },
+      "ground_truth": {
+        "clock": "12:07",
+        "score": {
+          "left": 44,
+          "right": 43
+        },
+        "kda": {
+          "k": 0,
+          "d": 6,
+          "a": 22
+        },
+        "level": 14,
+        "gold": 577
+      },
+      "meta": {
+        "game": "lol",
+        "note": "R7 既有 seed（人工读图）"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-seed-02",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_seed_02.jpg",
+        "local": "images/hud_seed_02.jpg"
+      },
+      "ground_truth": {
+        "clock": "19:33",
+        "score": {
+          "left": 65,
+          "right": 64
+        },
+        "kda": {
+          "k": 0,
+          "d": 9,
+          "a": 34
+        },
+        "level": 18,
+        "gold": 2335
+      },
+      "meta": {
+        "game": "lol",
+        "note": "R7 既有 seed（人工读图）"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-seed-03",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_seed_03.jpg",
+        "local": "images/hud_seed_03.jpg"
+      },
+      "ground_truth": {
+        "clock": "05:12",
+        "score": {
+          "left": 12,
+          "right": 12
+        },
+        "kda": {
+          "k": 4,
+          "d": 2,
+          "a": 6
+        },
+        "level": 7,
+        "gold": 715
+      },
+      "meta": {
+        "game": "lol",
+        "note": "R7 既有 seed（人工读图）"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln01",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln01.jpg",
+        "local": "images/hud_lol_ln01.jpg"
+      },
+      "ground_truth": {
+        "clock": "00:59",
+        "score": {
+          "left": 0,
+          "right": 0
+        },
+        "kda": {
+          "k": 0,
+          "d": 0,
+          "a": 0
+        },
+        "level": 3,
+        "gold": 0
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln01",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln02",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln02.jpg",
+        "local": "images/hud_lol_ln02.jpg"
+      },
+      "ground_truth": {
+        "clock": "04:03",
+        "score": {
+          "left": 13,
+          "right": 8
+        },
+        "kda": {
+          "k": 5,
+          "d": 3,
+          "a": 5
+        },
+        "level": 6,
+        "gold": 682
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln02",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln03",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln03.jpg",
+        "local": "images/hud_lol_ln03.jpg"
+      },
+      "ground_truth": {
+        "clock": "17:13",
+        "score": {
+          "left": 66,
+          "right": 39
+        },
+        "kda": {
+          "k": 21,
+          "d": 13,
+          "a": 20
+        },
+        "level": 18,
+        "gold": 681
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln03",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln04",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln04.jpg",
+        "local": "images/hud_lol_ln04.jpg"
+      },
+      "ground_truth": {
+        "clock": "04:22",
+        "score": {
+          "left": 14,
+          "right": 16
+        },
+        "kda": {
+          "k": 1,
+          "d": 2,
+          "a": 8
+        },
+        "level": 7,
+        "gold": 2149
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln04",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln05",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln05.jpg",
+        "local": "images/hud_lol_ln05.jpg"
+      },
+      "ground_truth": {
+        "clock": "12:09",
+        "score": {
+          "left": 50,
+          "right": 28
+        },
+        "kda": {
+          "k": 16,
+          "d": 10,
+          "a": 16
+        },
+        "level": 13,
+        "gold": 235
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln05",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-ln06",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_ln06.jpg",
+        "local": "images/hud_lol_ln06.jpg"
+      },
+      "ground_truth": {
+        "clock": "13:10",
+        "score": {
+          "left": 54,
+          "right": 30
+        },
+        "kda": {
+          "k": 16,
+          "d": 11,
+          "a": 17
+        },
+        "level": 14,
+        "gold": 470
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_ln06",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf01",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf01.jpg",
+        "local": "images/hud_lol_tf01.jpg"
+      },
+      "ground_truth": {
+        "clock": "17:42",
+        "score": {
+          "left": 74,
+          "right": 40
+        },
+        "kda": {
+          "k": 22,
+          "d": 13,
+          "a": 21
+        },
+        "level": 18,
+        "gold": 1365
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf01",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf02",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf02.jpg",
+        "local": "images/hud_lol_tf02.jpg"
+      },
+      "ground_truth": {
+        "clock": "09:56",
+        "score": {
+          "left": 38,
+          "right": 49
+        },
+        "kda": {
+          "k": 5,
+          "d": 6,
+          "a": 20
+        },
+        "level": 13,
+        "gold": 778
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf02",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf03",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf03.jpg",
+        "local": "images/hud_lol_tf03.jpg"
+      },
+      "ground_truth": {
+        "clock": "02:02",
+        "score": {
+          "left": 4,
+          "right": 3
+        },
+        "kda": {
+          "k": 2,
+          "d": 1,
+          "a": 1
+        },
+        "level": 4,
+        "gold": 756
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf03",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf04",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf04.jpg",
+        "local": "images/hud_lol_tf04.jpg"
+      },
+      "ground_truth": {
+        "clock": "10:08",
+        "score": {
+          "left": 42,
+          "right": 21
+        },
+        "kda": {
+          "k": 14,
+          "d": 8,
+          "a": 13
+        },
+        "level": 12,
+        "gold": 762
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf04",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf05",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf05.jpg",
+        "local": "images/hud_lol_tf05.jpg"
+      },
+      "ground_truth": {
+        "clock": "16:12",
+        "score": {
+          "left": 61,
+          "right": 36
+        },
+        "kda": {
+          "k": 19,
+          "d": 12,
+          "a": 18
+        },
+        "level": 17,
+        "gold": 1507
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf05",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf06",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf06.jpg",
+        "local": "images/hud_lol_tf06.jpg"
+      },
+      "ground_truth": {
+        "clock": "20:17",
+        "score": {
+          "left": 80,
+          "right": 45
+        },
+        "kda": {
+          "k": 25,
+          "d": 14,
+          "a": 24
+        },
+        "level": 18,
+        "gold": 1408
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf06",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf07",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf07.jpg",
+        "local": "images/hud_lol_tf07.jpg"
+      },
+      "ground_truth": {
+        "clock": "17:12",
+        "score": {
+          "left": 56,
+          "right": 47
+        },
+        "kda": {
+          "k": 12,
+          "d": 10,
+          "a": 13
+        },
+        "level": 21,
+        "gold": 1350
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf07",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-tf08",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_tf08.jpg",
+        "local": "images/hud_lol_tf08.jpg"
+      },
+      "ground_truth": {
+        "clock": "14:10",
+        "score": {
+          "left": 47,
+          "right": 37
+        },
+        "kda": {
+          "k": 8,
+          "d": 8,
+          "a": 11
+        },
+        "level": 20,
+        "gold": 1613
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_tf08",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-au01",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_au01.jpg",
+        "local": "images/hud_lol_au01.jpg"
+      },
+      "ground_truth": {
+        "clock": "09:14",
+        "score": {
+          "left": 28,
+          "right": 19
+        },
+        "kda": {
+          "k": 7,
+          "d": 4,
+          "a": 10
+        },
+        "level": 11,
+        "gold": 1374
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_au01",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈，不取顶部 CS/补刀数"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-au02",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_au02.jpg",
+        "local": "images/hud_lol_au02.jpg"
+      },
+      "ground_truth": {
+        "clock": "07:56",
+        "score": {
+          "left": 32,
+          "right": 36
+        },
+        "kda": {
+          "k": 5,
+          "d": 5,
+          "a": 15
+        },
+        "level": 11,
+        "gold": 1825
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_au02",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    },
+    {
+      "id": "hud-lol-au03",
+      "task": "hud-reading",
+      "prompt": "这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{\"clock\":\"MM:SS\",\"score\":{\"left\":整数,\"right\":整数},\"kda\":{\"k\":整数,\"d\":整数,\"a\":整数},\"level\":整数,\"gold\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round8/hud/images/hud_lol_au03.jpg",
+        "local": "images/hud_lol_au03.jpg"
+      },
+      "ground_truth": {
+        "clock": "15:18",
+        "score": {
+          "left": 39,
+          "right": 46
+        },
+        "kda": {
+          "k": 8,
+          "d": 5,
+          "a": 15
+        },
+        "level": 21,
+        "gold": 2324
+      },
+      "meta": {
+        "game": "lol",
+        "source_id": "lol_au03",
+        "note": "R8 新增；人工读 1024px 截图 HUD 条；level 取技能栏左侧等级圆圈"
+      },
+      "scoring": {
+        "type": "fixed-schema",
+        "schema": "clock/score{left,right}/kda{k,d,a}/level/gold"
+      }
+    }
+  ],
+  "passes": 2,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 40,
+      "mean_partial": 0.9688,
+      "exact_all": 34,
+      "fields_ok": 310,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 3540,
+      "cost": 0.00398
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 40,
+      "mean_partial": 0.9688,
+      "exact_all": 34,
+      "fields_ok": 310,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 2466,
+      "cost": 0.008
+    },
+    "glm-5.3-flash": {
+      "n": 40,
+      "mean_partial": 0.8031,
+      "exact_all": 13,
+      "fields_ok": 257,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 2769,
+      "cost": 0.00631
+    },
+    "hy4-flash": {
+      "n": 40,
+      "mean_partial": 0.7625,
+      "exact_all": 8,
+      "fields_ok": 244,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 4135,
+      "cost": 0.00256
+    },
+    "kimi-k3.2-flash": {
+      "n": 40,
+      "mean_partial": 0.9187,
+      "exact_all": 25,
+      "fields_ok": 294,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 4002,
+      "cost": 0.00847
+    },
+    "mimo-v2.6-flash": {
+      "n": 40,
+      "mean_partial": 0.9531,
+      "exact_all": 32,
+      "fields_ok": 305,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 4189,
+      "cost": 0.00459
+    },
+    "minimax-m3.1-flash": {
+      "n": 40,
+      "mean_partial": 0.7781,
+      "exact_all": 18,
+      "fields_ok": 249,
+      "fields_n": 320,
+      "valid_json": 37,
+      "invalid_json": 3,
+      "schema_ok": 37,
+      "p50_ms": 4422,
+      "cost": 0.01086
+    },
+    "qwen3.8-flash": {
+      "n": 40,
+      "mean_partial": 0.9094,
+      "exact_all": 27,
+      "fields_ok": 291,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 4329,
+      "cost": 0.00562
+    },
+    "gpt-6-luna": {
+      "n": 40,
+      "mean_partial": 0.9875,
+      "exact_all": 38,
+      "fields_ok": 316,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 3066,
+      "cost": 0.0042
+    },
+    "gpt-5.6-luna": {
+      "n": 40,
+      "mean_partial": 0.9281,
+      "exact_all": 32,
+      "fields_ok": 297,
+      "fields_n": 320,
+      "valid_json": 40,
+      "invalid_json": 0,
+      "schema_ok": 40,
+      "p50_ms": 3247,
+      "cost": 0.00876
+    }
+  },
+  "ranking": [
+    "gpt-6-luna",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
+    "mimo-v2.6-flash",
+    "gpt-5.6-luna",
+    "kimi-k3.2-flash",
+    "qwen3.8-flash",
+    "glm-5.3-flash",
+    "minimax-m3.1-flash",
+    "hy4-flash"
+  ],
+  "field_breakdown": {
+    "clock": {
+      "ok": 388,
+      "n": 400,
+      "acc": 0.97
+    },
+    "score.left": {
+      "ok": 358,
+      "n": 400,
+      "acc": 0.895
+    },
+    "score.right": {
+      "ok": 355,
+      "n": 400,
+      "acc": 0.8875
+    },
+    "kda.k": {
+      "ok": 342,
+      "n": 400,
+      "acc": 0.855
+    },
+    "kda.d": {
+      "ok": 319,
+      "n": 400,
+      "acc": 0.7975
+    },
+    "kda.a": {
+      "ok": 339,
+      "n": 400,
+      "acc": 0.8475
+    },
+    "level": {
+      "ok": 379,
+      "n": 400,
+      "acc": 0.9475
+    },
+    "gold": {
+      "ok": 393,
+      "n": 400,
+      "acc": 0.9825
+    }
+  },
+  "cases_stats": [
+    {
+      "id": "hud-lol-au01",
+      "n": 20,
+      "mean_partial": 0.6937,
+      "exact": 0,
+      "schema_ok": 20,
+      "level": 11,
+      "gold": 1374
+    },
+    {
+      "id": "hud-lol-tf08",
+      "n": 20,
+      "mean_partial": 0.8125,
+      "exact": 8,
+      "schema_ok": 20,
+      "level": 20,
+      "gold": 1613
+    },
+    {
+      "id": "hud-lol-tf05",
+      "n": 20,
+      "mean_partial": 0.825,
+      "exact": 8,
+      "schema_ok": 20,
+      "level": 17,
+      "gold": 1507
+    },
+    {
+      "id": "hud-lol-tf07",
+      "n": 20,
+      "mean_partial": 0.8313,
+      "exact": 11,
+      "schema_ok": 20,
+      "level": 21,
+      "gold": 1350
+    },
+    {
+      "id": "hud-lol-tf06",
+      "n": 20,
+      "mean_partial": 0.8688,
+      "exact": 14,
+      "schema_ok": 19,
+      "level": 18,
+      "gold": 1408
+    },
+    {
+      "id": "hud-lol-ln06",
+      "n": 20,
+      "mean_partial": 0.875,
+      "exact": 15,
+      "schema_ok": 19,
+      "level": 14,
+      "gold": 470
+    },
+    {
+      "id": "hud-seed-02",
+      "n": 20,
+      "mean_partial": 0.8812,
+      "exact": 10,
+      "schema_ok": 20,
+      "level": 18,
+      "gold": 2335
+    },
+    {
+      "id": "hud-seed-01",
+      "n": 20,
+      "mean_partial": 0.8938,
+      "exact": 8,
+      "schema_ok": 20,
+      "level": 14,
+      "gold": 577
+    },
+    {
+      "id": "hud-lol-tf03",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact": 11,
+      "schema_ok": 20,
+      "level": 4,
+      "gold": 756
+    },
+    {
+      "id": "hud-lol-ln05",
+      "n": 20,
+      "mean_partial": 0.9062,
+      "exact": 14,
+      "schema_ok": 19,
+      "level": 13,
+      "gold": 235
+    },
+    {
+      "id": "hud-lol-ln03",
+      "n": 20,
+      "mean_partial": 0.9187,
+      "exact": 14,
+      "schema_ok": 20,
+      "level": 18,
+      "gold": 681
+    },
+    {
+      "id": "hud-lol-ln04",
+      "n": 20,
+      "mean_partial": 0.9187,
+      "exact": 15,
+      "schema_ok": 20,
+      "level": 7,
+      "gold": 2149
+    },
+    {
+      "id": "hud-lol-tf01",
+      "n": 20,
+      "mean_partial": 0.925,
+      "exact": 15,
+      "schema_ok": 20,
+      "level": 18,
+      "gold": 1365
+    },
+    {
+      "id": "hud-lol-au03",
+      "n": 20,
+      "mean_partial": 0.9313,
+      "exact": 14,
+      "schema_ok": 20,
+      "level": 21,
+      "gold": 2324
+    },
+    {
+      "id": "hud-lol-tf02",
+      "n": 20,
+      "mean_partial": 0.9437,
+      "exact": 15,
+      "schema_ok": 20,
+      "level": 13,
+      "gold": 778
+    },
+    {
+      "id": "hud-lol-tf04",
+      "n": 20,
+      "mean_partial": 0.9437,
+      "exact": 17,
+      "schema_ok": 20,
+      "level": 12,
+      "gold": 762
+    },
+    {
+      "id": "hud-lol-au02",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact": 18,
+      "schema_ok": 20,
+      "level": 11,
+      "gold": 1825
+    },
+    {
+      "id": "hud-lol-ln02",
+      "n": 20,
+      "mean_partial": 0.9625,
+      "exact": 18,
+      "schema_ok": 20,
+      "level": 6,
+      "gold": 682
+    },
+    {
+      "id": "hud-lol-ln01",
+      "n": 20,
+      "mean_partial": 0.975,
+      "exact": 16,
+      "schema_ok": 20,
+      "level": 3,
+      "gold": 0
+    },
+    {
+      "id": "hud-seed-03",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact": 20,
+      "schema_ok": 20,
+      "level": 7,
+      "gold": 715
+    }
+  ],
+  "level_mismatches": [
+    {
+      "id": "hud-lol-tf03",
+      "got": "7",
+      "truth": "4",
+      "n": 4
+    },
+    {
+      "id": "hud-seed-02",
+      "got": "15",
+      "truth": "18",
+      "n": 2
+    },
+    {
+      "id": "hud-lol-ln03",
+      "got": "19",
+      "truth": "18",
+      "n": 2
+    },
+    {
+      "id": "hud-lol-ln02",
+      "got": "8",
+      "truth": "6",
+      "n": 2
+    },
+    {
+      "id": "hud-lol-tf01",
+      "got": "19",
+      "truth": "18",
+      "n": 2
+    },
+    {
+      "id": "hud-seed-02",
+      "got": "16",
+      "truth": "18",
+      "n": 1
+    },
+    {
+      "id": "hud-lol-tf01",
+      "got": "16",
+      "truth": "18",
+      "n": 1
+    },
+    {
+      "id": "hud-lol-au03",
+      "got": "9",
+      "truth": "21",
+      "n": 1
+    },
+    {
+      "id": "hud-seed-02",
+      "got": "19",
+      "truth": "18",
+      "n": 1
+    },
+    {
+      "id": "hud-lol-au03",
+      "got": "12",
+      "truth": "21",
+      "n": 1
+    },
+    {
+      "id": "hud-lol-au03",
+      "got": "13",
+      "truth": "21",
+      "n": 1
+    }
+  ]
+}
