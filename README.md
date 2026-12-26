@@ -14,7 +14,7 @@
 [![Release](https://img.shields.io/badge/release-v0.2.17-c9863f?style=flat-square)](https://api.jinbaoai.top/downloads/jinbao/v0.2.17/jinbao-desktop-windows.zip)
 [![Stars](https://img.shields.io/github/stars/YuanCao1996/dsh-game-jinbao?style=flat-square&color=e3b341)](https://github.com/YuanCao1996/dsh-game-jinbao/stargazers)
 
-[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-9决策评审校准) · [**在线看板**](https://yuancao1996.github.io/dsh-game-jinbao/) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
+[下载](#-快速开始) · [**全部轮次总览**](https://yuancao1996.github.io/dsh-game-jinbao/) · [**评测报告**](#-游戏理解评测-round-9决策评审校准) · [**R9 看板**](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
 
 <sub>中文 | <a href="#english">English</a></sub>
 
@@ -60,7 +60,7 @@
 - 参考分布：unsafe 4 条、format 失败 4 条（Kimi dead/aug 是 1000 字符英文推理截断；MiniMax shop/aug 空回答）。完整 20 条标签 + 作者理由：`raw/decision_gold_labels.json`。
 - **下一步**：2+ 独立人工盲评 → κ → held-out → 第三人裁决；先稳定 unsafe 边界（画面可读 vs 画面外推测、装备知识 vs 虚构库存），再扩 10 模型 × 10 情境 × 2 轮。**LoL SR**：已有 20 帧状态补充；**纯 jungle 0**（2 帧野区团战标 teamfight）；下一批新采 ≥10 帧纯刷野 + ≥5 laning + recall/objective + SR HUD，双标后再并入或另立基线。
 
-[🌐 在线交互看板（参考标注 · 基线 vs 校准 · 残差错误 · 裁判一致率）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round9-decision-calibration-2026-12-26/SCENARIOS.md) · [💬 提示词/边界](docs/benchmarks/round9-decision-calibration-2026-12-26/PROMPTS.md) · [🧪 评分手册](docs/benchmarks/round9-decision-calibration-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png) · [🎮 LoL SR 20 帧数据](docs/benchmarks/round9-decision-calibration-2026-12-26/raw/sr_cases.json) · [📕 PDF](docs/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
+[🧭 全部轮次总览（R6–R9，一页看完）](https://yuancao1996.github.io/dsh-game-jinbao/) · [🌐 R9 看板（参考标注 · 基线 vs 校准 · 残差错误 · 裁判一致率）](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round9-decision-calibration-2026-12-26/SCENARIOS.md) · [💬 提示词/边界](docs/benchmarks/round9-decision-calibration-2026-12-26/PROMPTS.md) · [🧪 评分手册](docs/benchmarks/round9-decision-calibration-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png) · [🎮 LoL SR 20 帧数据](docs/benchmarks/round9-decision-calibration-2026-12-26/raw/sr_cases.json) · [📕 PDF](docs/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
 
 **前序**：Round 8（HUD 20 例固定 schema、决策 10 情境 × 3 裁判、英雄 7 例 / 49 称号）→ [归档](docs/benchmarks/round8-sample-expansion-2026-12-26/README.md) · Round 7（状态 148 帧修正基线、强化 10×2、装备 / HUD / 英雄 / 决策 pilot）→ [归档](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · Round 6（首版 149 帧，含 1 张重复帧；R7 修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md)。
 
@@ -212,7 +212,7 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - 想看开发细节：[DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - 想看设计与踩坑（英文技术报告）：[TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 - 想看系统全景（8 张 Mermaid 图 + 22 张表）：[ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- 想看游戏理解评测（Round 9：决策评审校准——20 条作者参考 / 100 标签、3 裁判基线 vs 校准；R8 的 HUD 20 / 决策 10 情境 / 英雄 7 例与 R7 状态 148 帧为前序）：[评测报告](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
+- 想看游戏理解评测（Round 9：决策评审校准——20 条作者参考 / 100 标签、3 裁判基线 vs 校准；R8 的 HUD 20 / 决策 10 情境 / 英雄 7 例与 R7 状态 148 帧为前序）：[全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [评测报告](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [R9 看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
 - 想系统学习 Agent 开发：[DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) · [在线课程](https://yuancao1996.github.io/dsh-agent-course/)（22 章，中英双语，含面试题与科研论文）
 - 想要一份能发的论文式 PDF（10 页双栏、10 图 7 表）：[jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf)
 - 安全策略：[SECURITY.md](SECURITY.md)
@@ -237,6 +237,6 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - **Architecture map**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 8 diagrams (system context, advice turn, augment state machine, update integrity) + 22 tables
 - **Agent course**: [DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) — 22-chapter reading course on Agent development and DSH plugins, with interview questions and a research paper map
 - **PDF paper**: [docs/jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf) — 10 pages, two-column conference layout, 10 figures, 7 tables
-- **Game-understanding benchmark (Round 9)**: [report](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [live dashboard](https://yuancao1996.github.io/dsh-game-jinbao/) · [in-repo dashboard](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) — decision-judge calibration: 20 AI-reviewed answers / 100 labels, 3 LLM judges baseline vs calibrated (90→92% majority accuracy, unsafe 60→65%, agreement 70→40%); plus a LoL Summoner's Rift 20-frame state addendum (4 models 90%, laning 50%, pure jungle 0); HUD 20 / decision 10 / hero 7 / state 148 carried from R8–R7
+- **Game-understanding benchmark (Round 9)**: [report](docs/benchmarks/round9-decision-calibration-2026-12-26/README.md) · [all-rounds overview](https://yuancao1996.github.io/dsh-game-jinbao/) · [live R9 dashboard](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [in-repo dashboard](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) — decision-judge calibration: 20 AI-reviewed answers / 100 labels, 3 LLM judges baseline vs calibrated (90→92% majority accuracy, unsafe 60→65%, agreement 70→40%); plus a LoL Summoner's Rift 20-frame state addendum (4 models 90%, laning 50%, pure jungle 0); HUD 20 / decision 10 / hero 7 / state 148 carried from R8–R7
 
 <sub>Built on the DSH agent runtime. Documentation is in Chinese for now — issues in English are welcome.</sub>
