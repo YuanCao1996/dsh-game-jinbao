@@ -426,7 +426,7 @@ round6-state-v2-2026-12-26/
 ├─ source/build_round6_site.py      看板生成
 ├─ source/site.css / site.js        看板样式与交互
 ├─ site/index.html / data.js        交互看板（总榜/热图/覆盖/提示词/场景/Case Study）
-└─ poster/poster.png / banner.png   海报与横幅
+└─ poster/poster.png?v=2 / banner.png   海报与横幅
 ```
 
 - 交互看板：`site/index.html`（或 GitHub Pages）

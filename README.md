@@ -1,11 +1,12 @@
 <div align="center">
 
 <a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md">
-<img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/banner.png" alt="金宝游戏理解评测 · Round 9：决策评审校准 + LoL SR 20 帧状态" width="100%">
+<img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/banner.png?v=2" alt="金宝游戏理解评测 · Round 9：AI 裁判，也会看走眼（含扫码二维码）" width="100%">
 </a>
 
 **游戏理解评测 · Round 9 已发布** — 20 条作者参考 / 100 标签 · 3 位 LLM 裁判基线 vs 校准 · 附 LoL SR 20 帧状态  
-[🏆 分能力域榜单](https://yuancao1996.github.io/dsh-game-jinbao/leaderboard/) · [🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🖼 评测海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png)
+📱 **扫码 / 长按识别上方二维码**，或 [打开高清扫码海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png?v=2) → 看完整评测  
+[🏆 分能力域榜单](https://yuancao1996.github.io/dsh-game-jinbao/leaderboard/) · [🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🖼 扫码海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png?v=2)
 
 ---
 
@@ -33,7 +34,7 @@
 
 ## 🧪 游戏理解评测 · Round 9（决策评审校准）
 
-<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md"><img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解评测 Round 9 海报"></a>
+<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md"><img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png?v=2" width="460" align="right" alt="游戏理解评测 Round 9 扫码海报：大二维码，扫码看完整评测"></a>
 
 **R8 发现决策裁判的 unsafe 一致率只有 62%——“判 unsafe” 与 “真编造” 不是一回事。** R9 给 **20 条回答（4 情境 × 5 候选）** 做 **100 个作者参考标签**，再用同一批回答重跑 3 位裁判：基线 prompt vs 校准 prompt（加边界样例 + format 规则）。
 
@@ -65,7 +66,7 @@
 - 参考分布：unsafe 4 条、format 失败 4 条（Kimi 阵亡/强化选择是 1000 字符英文推理截断；MiniMax 商店/强化选择空回答）。完整 20 条标签 + 作者理由：`raw/decision_gold_labels.json`。
 - **下一步**：2+ 独立人工盲评 → κ → held-out → 第三人裁决；先稳定 unsafe 边界（画面可读 vs 画面外推测、装备知识 vs 虚构库存），再扩 10 模型 × 10 情境 × 2 轮。**LoL SR**：已有 20 帧状态补充；**纯刷野 0**（2 帧野区团战标团战）；下一批新采 ≥10 帧纯刷野 + ≥5 对线/发育 + 回城/资源团 + SR HUD，双标后再并入或另立基线。
 
-[🧭 全部轮次总览（R6–R9，一页看完）](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 R9 看板（参考标注 · 基线 vs 校准 · 残差错误 · 裁判一致率）](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round9-decision-calibration-2026-12-26/SCENARIOS.md) · [💬 提示词/边界](docs/benchmarks/round9-decision-calibration-2026-12-26/PROMPTS.md) · [🧪 评分手册](docs/benchmarks/round9-decision-calibration-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png) · [🎮 LoL SR 20 帧数据](docs/benchmarks/round9-decision-calibration-2026-12-26/raw/sr_cases.json) · [📕 PDF](docs/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
+[🧭 全部轮次总览（R6–R9，一页看完）](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 R9 看板（参考标注 · 基线 vs 校准 · 残差错误 · 裁判一致率）](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round9-decision-calibration-2026-12-26/SCENARIOS.md) · [💬 提示词/边界](docs/benchmarks/round9-decision-calibration-2026-12-26/PROMPTS.md) · [🧪 评分手册](docs/benchmarks/round9-decision-calibration-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png?v=2) · [🎮 LoL SR 20 帧数据](docs/benchmarks/round9-decision-calibration-2026-12-26/raw/sr_cases.json) · [📕 PDF](docs/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round9-decision-calibration-2026-12-26/site/index.html)
 
 **前序**：Round 8（HUD 20 例固定 schema、决策 10 情境 × 3 裁判、英雄 7 例 / 49 称号）→ [归档](docs/benchmarks/round8-sample-expansion-2026-12-26/README.md) · Round 7（状态 148 帧修正基线、强化 10×2、装备 / HUD / 英雄 / 决策 pilot）→ [归档](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · Round 6（首版 149 帧，含 1 张重复帧；R7 修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md)。
 

@@ -128,7 +128,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <p>R8 发现决策裁判的 unsafe 一致率只有 62%；R9 先给 20 条回答做作者参考标注，再看裁判错在哪、校准 prompt 有没有用。<strong>不是人工金标</strong>：单标注者（AI 复核）、in-sample、4 情境；只用于暴露口径问题，不重排模型名次。</p>
 <p><strong>一句话结论</strong>：校准后多数断言准确率 <strong>90%→92%</strong>、GLM <strong>89%→94%</strong>（unsafe 75%→95%）；但多数 unsafe 仍只有 <strong>60%→65%</strong>，三裁判 unsafe 一致率反而 <strong>70%→40%</strong>、分差 0.79→0.91。<strong>校准让尺子更接近规则，却没有让裁判更一致。</strong> 附：<strong>LoL SR 20 帧状态补充集</strong>（4 模型 90%、对线/发育仅 50%、野区团战 62.5%；<strong>纯刷野 0 帧</strong>）——补到了 SR 状态样本，但没有把“野区”说成已补。</p>
 </blockquote>
-<p><img alt="Round 9 海报" src="poster/poster.png" /></p>
+<p><img alt="Round 9 海报" src="poster/poster.png?v=2" /></p>
 <blockquote>
 <p><strong>Case Study（2026-12-26 更新）：</strong> R9 的 20 条作者参考 + 校准前后裁判票叠加在 R8 的 4 个校准情境里；LoL SR 20 帧逐例，见 <a href="../../case-study/index.html#decision">Case Study 案例库</a>（决策）与 <a href="../../case-study/index.html#sr">#sr</a>。</p>
 </blockquote>
@@ -294,7 +294,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <h2 id="文件">文件</h2>
 <ul>
 <li><a href="REPORT.html">报告</a> · <a href="DECISION_RUBRIC.html">评分手册</a> · <a href="PROMPTS.html">PROMPTS</a> · <a href="SCENARIOS.html">SCENARIOS</a></li>
-<li><a href="site/index.html">site/index.html</a> · <a href="site/Round9-Report.pdf">site/Round9-Report.pdf</a> · <a href="poster/poster.png">poster/poster.png</a> · <a href="poster/banner.png">poster/banner.png</a></li>
+<li><a href="site/index.html">site/index.html</a> · <a href="site/Round9-Report.pdf">site/Round9-Report.pdf</a> · <a href="poster/poster.png?v=2">poster/poster.png?v=2</a> · <a href="poster/banner.png?v=2">poster/banner.png?v=2</a></li>
 <li><code>raw/decision_gold_labels.json</code>（20 条 × 5 断言 + 理由）· <code>gold_baseline_summary.json</code> · <code>gold_calibrated_summary.json</code> · <code>calibrated_results.json</code> · <code>judge_agreement.json</code> · <code>decision_cases.json</code></li>
 <li><code>raw/sr_cases.json</code> · <code>sr_results.json</code>（400 次）· <code>sr_summary.json</code>（逐模型/逐状态/混淆/野区团战）</li>
 <li><code>source/</code>：gold_analyze / decision_calibrate_eval / calib_analyze / sr_eval / sr_analyze；<code>images/</code>：4 张决策情境 + <code>images/sr/</code> 20 帧；<code>logos/</code></li>

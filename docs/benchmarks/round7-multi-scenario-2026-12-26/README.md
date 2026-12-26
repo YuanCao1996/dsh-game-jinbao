@@ -4,7 +4,7 @@
 
 > 接续 R6 的下一步：**强化符文识别扩到 10 模型 × 2 轮**；新增 **装备识别**、**HUD 读数**、**英雄识别** 三个可客观判定的 pilot；交付 **决策建议 rubric + 4 情境 pilot**；并修正 R6 首版发现的 1 张重复帧（`lol_cs05` 与 `lol_cs02` 同源）。
 
-![Round 7 海报](poster/poster.png)
+![Round 7 海报](poster/poster.png?v=2)
 
 > **R8 更正（2026-12-26）：** R7 决策 pilot 的 `dec-dead-01` 把顶部 CS 数字 10 误写成“等级 10”；阵亡时技能栏左侧等级圆圈被复活倒计时 12 占据，等级不可见。R8 已修正（阵亡情境不再提供等级）；R7 归档保留原文，主口径见 [Round 8 报告](../round8-sample-expansion-2026-12-26/REPORT.md)。其余 R7 结果不受影响。
 
@@ -70,7 +70,7 @@ R6 首版含 1 张重复帧（`lol_cs05` = `lol_cs02`，同源同哈希）；R7 
 ## 文件
 
 - [REPORT.md](REPORT.md) · [SCENARIOS.md](SCENARIOS.md) · [PROMPTS.md](PROMPTS.md) · [DECISION_RUBRIC.md](DECISION_RUBRIC.md)
-- [site/index.html](site/index.html) · [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
+- [site/index.html](site/index.html) · [poster/poster.png?v=2](poster/poster.png?v=2) · [poster/banner.png?v=2](poster/banner.png?v=2)
 - [round7-state-summary.json](round7-state-summary.json) · [round7-state-manifest.json](round7-state-manifest.json)
 - [round7-augment-summary.json](round7-augment-summary.json) · [round7-equipment-summary.json](round7-equipment-summary.json) · [round7-hud-summary.json](round7-hud-summary.json) · [round7-hero-summary.json](round7-hero-summary.json) · [round7-decision-summary.json](round7-decision-summary.json)
 - `raw/`：state 2,960、强化选择 2,370、equip 100、hud 60、hero 100、decision 16 回答 + 32 裁判；cases 清单

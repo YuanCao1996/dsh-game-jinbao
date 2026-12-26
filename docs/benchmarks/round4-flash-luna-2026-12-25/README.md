@@ -39,8 +39,8 @@
 | [REPORT.md](REPORT.md) | 完整报告：总榜、状态矩阵、按端选型、GPT-Luna 专题、错因、置信度、成本、R3 对照、局限 |
 | [🌐 R4 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html) / [site/index.html](site/index.html) | 对外发布版交互看板：总榜、热力、Pareto 效率图、GPT-Luna 专题、难样本、**147 张逐图 × 10 模型 Case Study**（筛选/搜索/聚焦模型/翻页/放大/分享链接）；自包含，克隆后也可直接打开 |
 | [site/Round4-Report.pdf](site/Round4-Report.pdf) | 9 页打印版（自动导出；交互 Case Study 用 HTML 版） |
-| [poster/poster.png](poster/poster.png) | 宣发海报（2400×3600；底部含仓库二维码与链接） |
-| [poster/banner.png](poster/banner.png) | README 顶部横幅 |
+| [poster/poster.png?v=2](poster/poster.png?v=2) | 宣发海报（2400×3600；底部含仓库二维码与链接） |
+| [poster/banner.png?v=2](poster/banner.png?v=2) | README 顶部横幅 |
 | [round4-summary.json](round4-summary.json) | 全部汇总指标（已含 p90） |
 | [round4-dataset-manifest.json](round4-dataset-manifest.json) | 147 帧标签（沿用 R3 2026-12-21 复核版） |
 | [raw/round4_results.json](raw/round4_results.json) | 2,950 条原始记录（含 10 次 warmup、请求配置、tokens、耗时、原始 content） |

@@ -128,7 +128,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <p>R7 交付了可运行的 pilot；R8 把 HUD 从 3 个 seed 扩到 20 例、决策从 4 个情境扩到 10 个并加 3 位 LLM 裁判、英雄从 5 例扩到 7 例 / 49 称号。<strong>没有重跑状态 / 强化 / 装备</strong>，它们继续以 R7 为准。</p>
 <p><strong>一句话结论</strong>：<strong>HUD 上 GPT-6 98.8% 第一</strong>（固定 schema 后 9/10 模型 100% 合规）；<strong>决策上 GPT-6 rubric 3.97 最高、断言 18/30、unsafe 7/30</strong>，但三位裁判的 unsafe 口径仍不一致（一致率 62%，是否 unsafe 是最大分歧）；<strong>英雄上 Kimi 部分分 100%</strong>（13/14 全对），MiniMax 仅 28.6%（合法 JSON 5/14）。这些都还是扩展后的 pilot，不构成完整能力结论。</p>
 </blockquote>
-<p><img alt="Round 8 海报" src="poster/poster.png" /></p>
+<p><img alt="Round 8 海报" src="poster/poster.png?v=2" /></p>
 <blockquote>
 <p><strong>Case Study（2026-12-26 更新）：</strong> HUD 20 / 英雄 7 / 决策 10 的逐例原图、真值、10 模型两轮输出与裁判票，见 <a href="../../case-study/index.html">Case Study 案例库</a>（HUD 20 / 英雄 7 / 决策 50 回答）。</p>
 </blockquote>
@@ -235,7 +235,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <h2 id="文件">文件</h2>
 <ul>
 <li><a href="REPORT.html">报告</a> · <a href="SCENARIOS.html">SCENARIOS</a> · <a href="PROMPTS.html">PROMPTS</a> · <a href="DECISION_RUBRIC.html">评分手册</a></li>
-<li><a href="site/index.html">site/index.html</a> · <a href="site/Round8-Report.pdf">site/Round8-Report.pdf</a> · <a href="poster/poster.png">poster/poster.png</a> · <a href="poster/banner.png">poster/banner.png</a> · <a href="site/Round8-Report.pdf">site/Round8-Report.pdf</a></li>
+<li><a href="site/index.html">site/index.html</a> · <a href="site/Round8-Report.pdf">site/Round8-Report.pdf</a> · <a href="poster/poster.png?v=2">poster/poster.png?v=2</a> · <a href="poster/banner.png?v=2">poster/banner.png?v=2</a> · <a href="site/Round8-Report.pdf">site/Round8-Report.pdf</a></li>
 <li><a href="round8-hud-summary.json">round8-hud-summary.json</a> · <a href="round8-decision-summary.json">round8-decision-summary.json</a> · <a href="round8-hero-summary.json">round8-hero-summary.json</a></li>
 <li><code>raw/</code>：HUD 400、决策 50 回答 + 150 裁判、英雄 140；cases 清单</li>
 <li><code>source/</code>：评测/分析脚本（HUD/决策/英雄）；<code>images/</code>：HUD 20 + 决策 10 + 英雄 7；<code>logos/</code></li>
