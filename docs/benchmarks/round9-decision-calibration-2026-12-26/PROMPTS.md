@@ -2,7 +2,7 @@
 
 > 10 情境的完整回答 prompt、R8 裁判 prompt、HUD/英雄 prompt 见 [Round 8 PROMPTS](../round8-sample-expansion-2026-12-26/PROMPTS.md)。本文件只列 R9 的**裁判校准 prompt** 与作者参考协议。
 
-> **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文（lobby / ready / …）；本报告正文、看板与 Case Study 的可见状态名统一用中文。
+> **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文机器键；本报告正文、看板与 Case Study 的可见状态名统一用中文。
 
 ## 1. 基线与校准的区别
 

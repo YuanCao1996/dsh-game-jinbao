@@ -565,7 +565,7 @@ def prompts_html():
   <div class="section-head"><div><div class="kicker">06 — Prompt transparency</div><h2>把提示词摊开给你看 <small>模型到底被问了什么</small></h2>
   <p class="section-sub">R6 的 MOBA prompt 在 R3 基础上把「打野」从 laning 中拆出，新增 <code>jungle</code> 定义与优先级；JCC / JCCA 与 R3 相同。完整文件见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
   <div class="side">system + 3 个 user prompt<br>+ R5 checklist 参考</div></div>
-  <p class="prompt-note"><b>状态键说明：</b>以下提示词代码块是模型实际收到的原文，状态键保留英文（如 lobby / ready / …）；报告正文、看板筛选与 Case Study 的可见状态名统一用中文。</p>
+  <p class="prompt-note"><b>状态键说明：</b>以下提示词代码块是模型实际收到的原文，状态键保留英文机器键；报告正文、看板筛选与 Case Study 的可见状态名统一用中文。</p>
   <div class="prompt-grid">
     {card("SYSTEM", "系统提示词（所有模型相同）", "system")}
     {card("MOBA", "MOBA 状态判定提示词 · 含 jungle（LoL / LOLM / 王者）", "moba", True)}
