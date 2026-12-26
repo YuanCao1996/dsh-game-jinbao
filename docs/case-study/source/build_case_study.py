@@ -13,6 +13,7 @@ R9 = "../benchmarks/round9-decision-calibration-2026-12-26"
 R4 = "../benchmarks/round4-flash-luna-2026-12-25"
 R5 = "../benchmarks/round5-roi-prompt-2026-12-25"
 OV = "../overview/"
+LB = "../leaderboard/"
 REPO = "https://github.com/YuanCao1996/dsh-game-jinbao/blob/main"
 MODELS = [
     ("deepseek-v4.1-flash", "DeepSeek V4.1 Flash", "deepseek", "#4d6bfe"),
@@ -483,7 +484,7 @@ def page():
 <title>Case Study 案例库 · 逐例看错在哪 · 金宝游戏理解评测</title>
 <meta name="description" content="金宝游戏理解评测 Case Study 案例库：R7 状态148修正版、强化118、装备5、R8 HUD20/英雄7/决策10、R9 决策校准与 LoL SR 20 帧；逐例原图、真值、10模型两轮预测与裁判票，全摊开。">
 <style>{css}</style></head><body>
-<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · Case Study<small>CASE STUDY HUB / 328 CASES</small></a><nav class="nav"><a href="#state">状态 148</a><a href="#augment">强化 118</a><a href="#hud">HUD 20</a><a href="#hero">英雄 7</a><a href="#decision">决策</a><a href="#sr">SR 20</a><a href="#legacy">R4/R6</a><a class="nav-cta" href="{OV}">总览 ↗</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · Case Study<small>CASE STUDY HUB / 328 CASES</small></a><nav class="nav"><a href="#state">状态 148</a><a href="#augment">强化 118</a><a href="#hud">HUD 20</a><a href="#hero">英雄 7</a><a href="#decision">决策</a><a href="#sr">SR 20</a><a href="#legacy">R4/R6</a><a href="{LB}">分榜总览</a><a class="nav-cta" href="{OV}">总览 ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
   <div class="notice"><b>这是逐例案例库，不是新榜单。</b>这里把 328 个案例的图、真值、两轮模型输出摊开；分数仍以各轮报告为准。R7 状态为 <b>148 帧修正版</b>（R6 首版 149 帧含重复帧，只作归档）；R7 强化 118 张原图是本次补进公开仓库；R8 决策未人工校准；R9 作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标。LoL SR <b>纯刷野 0</b>，2 帧野区团战标<b>团战</b>。<b>状态名统一用中文</b>；代码键、raw 数据与 prompt 原文保留英文状态键。</div>

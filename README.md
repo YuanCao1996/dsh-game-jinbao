@@ -5,7 +5,7 @@
 </a>
 
 **游戏理解评测 · Round 9 已发布** — 20 条作者参考 / 100 标签 · 3 位 LLM 裁判基线 vs 校准 · 附 LoL SR 20 帧状态  
-[🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🖼 评测海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png)
+[🏆 分能力域榜单](https://yuancao1996.github.io/dsh-game-jinbao/leaderboard/) · [🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🖼 评测海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png)
 
 ---
 

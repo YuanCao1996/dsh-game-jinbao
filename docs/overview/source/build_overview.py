@@ -10,6 +10,7 @@ R7 = "../benchmarks/round7-multi-scenario-2026-12-26"
 R8 = "../benchmarks/round8-sample-expansion-2026-12-26"
 R9 = "../benchmarks/round9-decision-calibration-2026-12-26"
 CS = "../case-study/"
+LB = "../leaderboard/"
 REPO = "https://github.com/YuanCao1996/dsh-game-jinbao/blob/main"
 MODELS = [
     ("kimi-k3.2-flash", "Kimi K3.2 Flash", "kimi", "#111827"),
@@ -181,7 +182,7 @@ def page():
     <div class="hstat"><div class="k">CAPABILITY · 已跑 / 待做</div><div class="v">06<small>/ 10</small></div><div class="d">状态 · HUD · 强化 · 装备 · 决策 · 英雄<br>模式 / 赛季 / 聊天 / 多帧待做</div></div>
     <div class="hstat"><div class="k">CORRECTIONS · 公开留痕</div><div class="v">04<small>条</small></div><div class="d">重复帧 · level 误读 · HUD 重标 · SR 重标<br>不藏旧数字；被替代的标灰</div></div>
   </div>
-  <div class="hero-cta"><a class="btn btn-gold" href="#timeline">看四轮时间线 →</a><a class="btn btn-ghost" href="{CS}">Case Study 328 例 ↗</a><a class="btn btn-ghost" href="#valid">现在什么还有效</a><a class="btn btn-ghost" href="#corrections">更正记录</a><a class="btn btn-ghost" href="{R9}/site/index.html">R9 最新看板 ↗</a></div>
+  <div class="hero-cta"><a class="btn btn-gold" href="{LB}">🏆 分能力域榜单 →</a><a class="btn btn-ghost" href="#timeline">看四轮时间线</a><a class="btn btn-ghost" href="{CS}">Case Study 328 例 ↗</a><a class="btn btn-ghost" href="#valid">现在什么还有效</a><a class="btn btn-ghost" href="#corrections">更正记录</a><a class="btn btn-ghost" href="{R9}/site/index.html">R9 最新看板 ↗</a></div>
   {model_chips()}
   <div class="hero-meta" style="margin-top:10px"><span class="chip">统一模型池：8 Flash + GPT-6 / GPT-5.6 Luna（10 个）</span><span class="chip">R9 另含 3 位 LLM 裁判</span><span class="chip">R5 为 5 模型补充实验</span></div>
 </div></section>"""
@@ -190,10 +191,10 @@ def page():
 <title>全部轮次总览 · Round 06–09 · 金宝游戏理解评测</title>
 <meta name="description" content="金宝游戏理解评测全部轮次总览：Round 6–9 时间线、各能力域当前有效结论、公开更正记录、所有看板与报告入口。不是统一总分榜。">
 <style>{BASE_CSS}{EXTRA}</style></head><body>
-<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 评测总览<small>ALL ROUNDS / R6–R9</small></a><nav class="nav"><a href="#timeline">时间线</a><a href="#cases">案例库</a><a href="#valid">有效结果</a><a href="#corrections">更正记录</a><a href="#early">早期轮次</a><a href="#dashboards">全部看板</a><a class="nav-cta" href="{CS}">Case Study ↗</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 评测总览<small>ALL ROUNDS / R6–R9</small></a><nav class="nav"><a href="#timeline">时间线</a><a href="#cases">案例库</a><a href="#valid">有效结果</a><a href="#corrections">更正记录</a><a href="#early">早期轮次</a><a href="#dashboards">全部看板</a><a href="{LB}">分榜总览</a><a class="nav-cta" href="{CS}">Case Study ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
-  <div class="notice"><b>这是总览页，不是新榜单。</b>每轮的任务、样本、模型组合不同：不合成跨任务总分；R9 只校准裁判，不重排模型名次；作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标；LoL SR 只补了 20 帧状态，<b>纯刷野 0</b>。<b>状态名统一用中文</b>（raw 与 prompt 保留英文键）。<b>R9 仍为最新一页</b>；每轮看板独立保留，点卡片直达。</div>
+  <div class="notice"><b>这是总览页，不是新榜单。</b>每轮的任务、样本、模型组合不同：不合成跨任务总分；R9 只校准裁判，不重排模型名次；作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标；LoL SR 只补了 20 帧状态，<b>纯刷野 0</b>。<b>状态名统一用中文</b>（raw 与 prompt 保留英文键）。<b>R9 仍为最新一页</b>；每轮看板独立保留，点卡片直达。想看各能力域第一名 → <a href="{LB}"><b>分能力域榜单总览</b></a>（同样不合成总分）。</div>
   <div class="warnbox"><b>读法：</b>先看下方「现在什么还有效」按能力域取最新口径 → 需要核对数字/边界时点进对应轮次 → 想逐例看“错在哪”进 <a href="{CS}">Case Study 案例库（328 个逐例）</a> → 旧轮数字如果被替代（R6 149 帧、R7 4 情境决策、R7 HUD 3 seed 等）只作历史，不拿来拼总榜。</div>
 </div></section>
 
