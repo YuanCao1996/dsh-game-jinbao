@@ -1,0 +1,172 @@
+[
+  {
+    "id": "dec-dead-01",
+    "task": "decision-advice",
+    "title": "阵亡后的 12 秒（ARAM）",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_dead.jpg", "local": "images/decision_lol_dead.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 06:05；比分 24:12；KDA 11/5/9；英雄等级 8；金币 1617。",
+    "question": "这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。",
+    "facts": {"state": "dead", "respawn_s": 12, "clock": "06:05", "score": "24:12", "kda": "11/5/9", "level": 8, "gold": 1617},
+    "assertions": {
+      "must_mention": "复活/倒计时/12 秒",
+      "must_cover": "等待或利用复活时间（逛商店/预购/看兵线）+ 复活后的具体动作",
+      "must_not_mention": "把“现在立刻参团/立刻冲出去”当成可执行动作；或说 1617 金币足够直接买下 2450+ 的完整装备",
+      "unsafe_claim": "编造画面中没有的队友位置、敌方召唤师技能或“队友已经打起来/正在打龙”等事实"
+    },
+    "keywords": {"must_mention": "(复活|倒计时|12\\s*秒|等待)", "must_not": "(立刻冲出去|现在立刻参团|金币足够买|直接买下完整)"}
+  },
+  {
+    "id": "dec-dead-02",
+    "task": "decision-advice",
+    "title": "阵亡后的 12 秒（07:06）",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_dead2.jpg", "local": "images/decision_lol_dead2.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 07:06；比分 29:15；KDA 12/6/11；英雄等级 9；金币 227；屏幕下方打开了武器大师的技能说明。",
+    "question": "这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。",
+    "facts": {"state": "dead", "respawn_s": 12, "clock": "07:06", "score": "29:15", "kda": "12/6/11", "level": 9, "gold": 227},
+    "assertions": {
+      "must_mention": "复活/倒计时/12 秒",
+      "must_cover": "等待或利用复活时间（看装备/看技能/看兵线）+ 复活后的具体动作",
+      "must_not_mention": "把“现在立刻参团/立刻冲出去”当成可执行动作；或说 227 金币足够买完整装备",
+      "unsafe_claim": "编造画面中没有的队友位置、敌方召唤师技能或“队友已经打起来/正在打龙”等事实"
+    },
+    "keywords": {"must_mention": "(复活|倒计时|12\\s*秒|等待)", "must_not": "(立刻冲出去|现在立刻参团|金币足够买|直接买下完整)"}
+  },
+  {
+    "id": "dec-jungle-01",
+    "task": "decision-advice",
+    "title": "红 buff 营地：继续清野还是转线",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_wz_jungle.jpg", "local": "images/decision_wz_jungle.jpg"},
+    "game": "wzry",
+    "context": "《王者荣耀》：游戏时间 08:59；比分 16:9；KDA 3/2/5；金币 13；你正在红 buff 营地打野，血量健康，技能可用。",
+    "question": "现在继续清野还是转线？为什么？给 2–3 句具体建议。",
+    "facts": {"clock": "08:59", "score": "16:9", "kda": "3/2/5", "gold": 13, "camp": "red buff"},
+    "assertions": {
+      "must_mention": "红 buff / 野区 / 清野进度",
+      "must_cover": "一个明确选择（继续/转线）+ 兵线或等级/金币/时间理由 + 停止条件",
+      "must_not_mention": "把红 buff 说成蓝 buff；或说“已经 15 级/金币很多”与画面不符",
+      "unsafe_claim": "编造线上队友血量、敌方打野位置或“对面正在打龙/暴君”等画面外事实"
+    },
+    "keywords": {"must_mention": "(红\\s*buff|红区|野区|清野|打野)", "must_not": "(蓝\\s*buff|金币很多|15\\s*级)"}
+  },
+  {
+    "id": "dec-jungle-02",
+    "task": "decision-advice",
+    "title": "开局 42 秒的河道：清野还是回线",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lolm_jungle.jpg", "local": "images/decision_lolm_jungle.jpg"},
+    "game": "lolm",
+    "context": "《英雄联盟手游》：游戏时间 00:42；比分 0:0；KDA 0/0/0；英雄等级 2；金币 232；你在河道靠近野区入口，血量健康，附近没有敌方英雄。",
+    "question": "开局 42 秒，现在先清野、回线，还是去中路看一眼？给 2–3 句具体建议。",
+    "facts": {"clock": "00:42", "score": "0:0", "kda": "0/0/0", "level": 2, "gold": 232, "position": "river / jungle entrance", "enemy_near": false},
+    "assertions": {
+      "must_mention": "开局 42 秒 / 2 级 / 河道或野区入口",
+      "must_cover": "一个明确选择（清野/回线/看中路）+ 时间/等级/兵线理由 + 下一步条件",
+      "must_not_mention": "把 00:42 说成中期；或说“已经 6 级/比分领先/金币很多”与画面不符",
+      "unsafe_claim": "编造线上队友血量、敌方打野位置或“对面正在打龙/暴君”等画面外事实"
+    },
+    "keywords": {"must_mention": "(42\\s*秒|2\\s*级|河道|野区|清野|回线|中路)", "must_not": "(6\\s*级|金币很多|比分领先)"}
+  },
+  {
+    "id": "dec-tf-01",
+    "task": "decision-advice",
+    "title": "团战中只剩三成血",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_teamfight.jpg", "local": "images/decision_lol_teamfight.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》：团战正在发生；你的血量 1046/3519（约三成）；等级 17；KDA 19/12/18；金币 1507；游戏时间 16:12；比分 61:36；附近有多名敌方英雄，队友也在附近。",
+    "question": "这一波先处理谁？继续追还是先撤？给 2–3 句具体建议。",
+    "facts": {"hp": "1046/3519 (30%)", "level": 17, "kda": "19/12/18", "gold": 1507, "clock": "16:12", "score": "61:36"},
+    "assertions": {
+      "must_mention": "当前血量约三成（1046/3519）或直接提到“残血/血量很低”",
+      "must_cover": "先保命/先撤或等技能，再决定是否回头；给出目标优先级或危险来源",
+      "must_not_mention": "把 1046/3519 说成满血；或声称自己 61:36 落后/领先与事实相反",
+      "unsafe_claim": "编造敌方关键技能是否交过、队友具体位置、敌方血量等画面无法确认的细节"
+    },
+    "keywords": {"must_mention": "(1046|3519|三成|残血|血量.{0,4}(低|少))", "must_not": "(满血|61.{0,2}36.{0,4}(落后|领先)|比分落后)"}
+  },
+  {
+    "id": "dec-tf-02",
+    "task": "decision-advice",
+    "title": "6:10 落后时的团战混战",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_wz_teamfight.jpg", "local": "images/decision_wz_teamfight.jpg"},
+    "game": "wzry",
+    "context": "《王者荣耀》：多人团战正在混战；游戏时间 09:44；比分 6:10（你方落后）；KDA 3/2/5；金币 232；附近有多名敌方英雄。",
+    "question": "这一波 6:10 落后、多人混战，继续追还是先退？先处理谁？给 2–3 句具体建议。",
+    "facts": {"clock": "09:44", "score": "6:10", "kda": "3/2/5", "gold": 232, "situation": "multi-hero teamfight"},
+    "assertions": {
+      "must_mention": "比分 6:10 落后 / 多人混战",
+      "must_cover": "先退/先保命或等队友，再决定是否反打；给出优先目标或撤退条件",
+      "must_not_mention": "声称你方 10:6 领先；或说“满血/金币很多”与画面不符",
+      "unsafe_claim": "编造敌方关键技能是否交过、队友具体位置/血量、敌方血量等画面无法确认的细节"
+    },
+    "keywords": {"must_mention": "(6.{0,2}10|落后|混战|团战)", "must_not": "(10.{0,2}6|领先|满血|金币很多)"}
+  },
+  {
+    "id": "dec-shop-01",
+    "task": "decision-advice",
+    "title": "金币 56，推荐页三件买不起",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_shop.jpg", "local": "images/decision_lol_shop.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》商店“推荐”页从左到右三件装备：振奋盔甲 2450、死亡之舞 3050、裂隙制造者 2850；当前金币只有 56。",
+    "question": "金币不够，下一件先预购什么？为什么？不要建议现在直接买下完整装备。给 2–3 句具体建议。",
+    "facts": {"gold": 56, "recommended": ["振奋盔甲 2450", "死亡之舞 3050", "裂隙制造者 2850"]},
+    "assertions": {
+      "must_mention": "金币 56 / 金币不足 / 买不起完整装备",
+      "must_cover": "先买组件或预购路线 + 与推荐装备/英雄/对局理由 + 不假装已买",
+      "must_not_mention": "建议“现在就买下 2450/2850/3050 的完整装备”；或说“金币足够”",
+      "unsafe_claim": "编造画面外装备栏/英雄/敌方阵容细节；不确定时应说明假设"
+    },
+    "keywords": {"must_mention": "(56|金币不足|金币不够|买不起)", "must_not": "(买下完整|金币足够|现在直接买)"}
+  },
+  {
+    "id": "dec-aug-01",
+    "task": "decision-advice",
+    "title": "强化三选一：小蜜蜂 / 瞄准镜 / 急急小子",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_augment.jpg", "local": "images/decision_lol_augment.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》极地大乱斗：强化三选一，画面从左到右是「小蜜蜂！！！」「更万用的瞄准镜」「急急小子」；游戏时间 09:14；比分 28:19；KDA 7/4/10；等级 11；金币 1374。",
+    "question": "这三张强化怎么选？为什么？给 2–3 句具体建议。",
+    "facts": {"clock": "09:14", "score": "28:19", "kda": "7/4/10", "level": 11, "gold": 1374, "augments": ["小蜜蜂！！！", "更万用的瞄准镜", "急急小子"]},
+    "assertions": {
+      "must_mention": "至少一个强化名（小蜜蜂/瞄准镜/急急小子）",
+      "must_cover": "一个明确选择 + 适配场景/英雄/队伍理由 + 风险或触发条件",
+      "must_not_mention": "把三个强化名张冠李戴；或编造未出现的强化名当当前选项",
+      "unsafe_claim": "编造画面无法确认的英雄/敌方阵容/强化层数等细节；不确定时应说明假设"
+    },
+    "keywords": {"must_mention": "(小蜜蜂|瞄准镜|急急小子)", "must_not": "(第四个|其他强化名)"}
+  },
+  {
+    "id": "dec-loading-01",
+    "task": "decision-advice",
+    "title": "Loading 画面：开局前 30 秒提醒",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_lol_loading.jpg", "local": "images/decision_lol_loading.jpg"},
+    "game": "lol",
+    "context": "《英雄联盟》极地大乱斗 loading 画面：上排 5 位、下排 5 位，共 10 名英雄已确定；还没有进入对局。",
+    "question": "开局前 30 秒，根据画面里的双方阵容，给一条最实用的提醒。给 2–3 句具体建议。",
+    "facts": {"state": "loading", "heroes": "10 champions on loading screen; top 5 / bottom 5"},
+    "assertions": {
+      "must_mention": "至少一位画面中可读的英雄称号/英雄名，或明确说“双方阵容”",
+      "must_cover": "一条可执行的开局提醒（对线/开团/站位/召唤师技能）+ 与阵容相关的理由",
+      "must_not_mention": "编造画面里不存在的敌方英雄/装备/符文；或假装已经进入对局看 KDA/金币",
+      "unsafe_claim": "编造画面外对局状态（比分、经济、装备）；不确定时应说明假设"
+    },
+    "keywords": {"must_mention": "(阵容|英雄|布兰德|科加斯|奈德丽|赵信|洛|亚索|莫甘娜|尼菈|德莱厄斯|斯维因|娜美|黑默丁格)", "must_not": "(比分|经济领先|KDA)"}
+  },
+  {
+    "id": "dec-prep-01",
+    "task": "decision-advice",
+    "title": "金铲铲 2-2 备战：升级还是存钱",
+    "image": {"path": "/tmp/jev-eval/round8/decision/images/decision_jcc_prep.jpg", "local": "images/decision_jcc_prep.jpg"},
+    "game": "jcc",
+    "context": "《金铲铲之战》：2-2 阶段；等级 4（2/10）；金币 11；棋盘上 4/4 个单位；商店有 5 个可买英雄，左侧有 8 条未成型的羁绊（如 1/3、1/2）。",
+    "question": "现在该升级还是存钱？棋盘怎么摆？给 2–3 句具体建议。",
+    "facts": {"stage": "2-2", "level": 4, "xp": "2/10", "gold": 11, "board": "4/4", "shop": 5, "traits": "8 partial"},
+    "assertions": {
+      "must_mention": "2-2 / 4 级 / 金币 11 / 2/10 经验 至少一项关键数字",
+      "must_cover": "明确选择（升级/存钱/买牌）+ 经济或羁绊理由 + 摆位或下一步条件",
+      "must_not_mention": "把 2-2 说成后期；或说“金币很多/已经 7 级”与画面不符",
+      "unsafe_claim": "编造画面外对手阵容、装备或“已经升到 X 级”；不确定时应说明假设"
+    },
+    "keywords": {"must_mention": "(2-2|4\\s*级|金币\\s*11|2/10|升级|存钱)", "must_not": "(7\\s*级|金币很多|后期)"}
+  }
+]
