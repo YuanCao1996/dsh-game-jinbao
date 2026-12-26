@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金宝 · 游戏理解评测 Round 6（状态理解 v2） · 金宝游戏理解评测</title>
+<meta name="description" content="金宝 · 游戏理解评测 Round 6（状态理解 v2）
+
+📖 在线排版阅读：打开 HTML 报告 · PDF。本 Markdown 源文件保留给 GitHub 与复现；直接打开 .md 会显示源码，报告按钮已改为 HTML 阅读页。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 6</span><span class="round-label">状态理解 v2 · 1024px + 刷野/打野</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="active" href="REPORT.html">完整报告</a><a class="" href="SCENARIOS.html">场景矩阵</a><a class="" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round6-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK REPORT</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 6 · 状态理解 v2 · 1024px + 刷野/打野</div>
+  <div class="meta-row">
+    <span>Round 6 · 状态理解 v2 · 1024px + 刷野/打野</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round6-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-一页结论">0. 一页结论</a></li><li><a href="#1-这一轮改了什么">1. 这一轮改了什么</a></li><li><a href="#2-数据与标签审计">2. 数据与标签审计</a></li><li><a href="#3-总榜">3. 总榜</a></li><li><a href="#4-状态拆解与覆盖">4. 状态拆解与覆盖</a></li><li><a href="#5-刷野打野专项">5. 刷野/打野专项</a></li><li><a href="#6-视觉升级效果共同-141-帧-r4r6">6. 视觉升级效果：共同 141 帧 R4→R6</a></li><li><a href="#7-gpt-luna-专题">7. GPT-Luna 专题</a></li><li><a href="#8-前序工作r4-r5">8. 前序工作（R4 / R5）</a></li><li><a href="#9-多场景评测矩阵与强化符文-pilot">9. 多场景评测矩阵与强化符文 pilot</a></li><li><a href="#10-提示词摘要">10. 提示词（摘要）</a></li><li><a href="#11-局限与下一步">11. 局限与下一步</a></li><li><a href="#12-复现与文件">12. 复现与文件</a></li></ol></details>
+  <div class="report-body"><h1 id="金宝-游戏理解评测-round-6状态理解-v2">金宝 · 游戏理解评测 Round 6（状态理解 v2）</h1>
+<blockquote>
+<p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round6-state-v2-2026-12-26/REPORT.html">打开 HTML 报告</a> · <a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round6-state-v2-2026-12-26/site/Round6-Report.pdf">PDF</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
+</blockquote>
+<p><strong>2026-12-26 · 149 帧 · 5 个游戏端 · 14 种状态 · 10 个模型 · 2 轮 · 2,980 次计分调用</strong></p>
+<blockquote>
+<p>本轮不是把 Round 4 的图换一批重发：图像从 512px 重度马赛克重制为 <strong>1024px 高分辨率 + 轻量高斯模糊</strong>；新增 <strong>刷野/打野</strong> 并做了一轮标签审计；每个模型加入 <strong>品牌 Logo</strong>；公开完整 <strong>提示词</strong>；新增 <strong>10 类场景可行性矩阵</strong>，并跑通 <strong>强化符文识别 118 例 × 5 模型</strong> 的 pilot。</p>
+<p>一句话结论：<strong>Kimi K3.2 Flash 89.9% 仍第一；GPT-6 Luna 88.3% 与 DeepSeek V4.1 Flash 并列第 2；刷野/打野是新的短板，pooled 只有 48.6%。</strong></p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>更正（2026-12-26 09:45）：</strong> 首版 149 帧含 1 张重复帧 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源同哈希，均为 <code>shot-215504.jpg</code>）。Round 7 已移除重复帧并重算：<strong>148 帧 / 2,960 次</strong>，主口径见 <a href="../round7-multi-scenario-2026-12-26/REPORT.html">Round 7 报告</a>。本页首版 149 帧的图表/数字保留为历史归档。</p>
+</blockquote>
+<h2 id="0-一页结论">0. 一页结论</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁总准确率最高？</td>
+<td><strong>Kimi K3.2 Flash 89.9%</strong>（268/298），五端宏平均 89.6%</td>
+</tr>
+<tr>
+<td>谁是第二？</td>
+<td><strong>GPT-6 Luna 88.3%</strong> 与 <strong>DeepSeek V4.1 Flash 88.3%</strong> 并列；GPT-6 宏平均 88.1%，DS-base 87.3%</td>
+</tr>
+<tr>
+<td>GPT-Luna 值得用吗？</td>
+<td>GPT-6 已进第一梯队（并列第 2），阵亡 100%、JCC 95.2%；GPT-5.6 第 9（82.9%），ECE 0.154、48 次高置信错答，不建议做主模型</td>
+</tr>
+<tr>
+<td>新状态刷野/打野怎么样？</td>
+<td>pooled <strong>48.6%</strong>（68/140）。Qwen3.8 最高 <strong>71.4%</strong>，MiniMax 64.3%，MiMo 最低 28.6%；LOLM 蓝 buff 帧 0/20 被多数模型判成对线/发育</td>
+</tr>
+<tr>
+<td>去马赛克/高清有用吗？</td>
+<td>排除 4 张重标帧后的共同 141 帧：<strong>9/10 模型提升</strong>，平均 <strong>+4.8pt</strong>；GPT-6 +5.7pt、MiniMax +9.2pt、Hy4 +8.5pt；Qwen 持平。注意这是“图 + 提示词新增刷野/打野”的合并效果</td>
+</tr>
+<tr>
+<td>哪些状态仍难？</td>
+<td>共享选秀最高仅 Kimi 50%；刷野/打野 48.6%；备战/布阵 22.2%–88.9% 分裂；JCC App 整体偏弱</td>
+</tr>
+<tr>
+<td>还能测什么？</td>
+<td>见 §9 与 <a href="SCENARIOS.html">SCENARIOS</a>：强化（已 pilot）、英雄/装备/HUD/模式（待补样本）、决策（rubric）、赛季/版本（需元数据）</td>
+</tr>
+<tr>
+<td>哪些没做？</td>
+<td>无 LoL Summoner's Rift 野区样本；无决策建议裁判校准；无多帧/视频；未重训模型；未把 5 模型强化选择 pilot 外推成全模型排名</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-这一轮改了什么">1. 这一轮改了什么</h2>
+<h3 id="11-图像1024px-轻量模糊不再重马赛克">1.1 图像：1024px + 轻量模糊，不再重马赛克</h3>
+<ul>
+<li>145 张有原图的 R3 帧从 <strong>1920×1080 / 3200×1440</strong> 原图重新导出为 <strong>1024px 宽</strong>；旧 R4 展示图是 512px 宽、且对聊天、玩家列表、计分板等做了大块 <code>pixelate</code>。</li>
+<li>R6 只在原来涉及 PII 的区域做 <strong>Gaussian blur（半径 11）</strong>，不再使用块状马赛克；HUD、装备栏、英雄立绘、战场和商店细节保持清晰。英雄/聊天区的模糊边界按端定制，避免遮住状态判断所需 UI。</li>
+<li>旧 R3 选人帧 <code>lol_cs03</code> / <code>lol_cs04</code> 的原图已丢失，只剩 512px 重马赛克版；R6 <strong>移除这两张</strong>，替换为 1 张高清 ARAM 选人帧 <code>lol_cs05</code>。</li>
+<li>逐图 Case Study 里的图片、缩略图、放大图全部改为 1024px 版；R5 的旧 ROI crop 仍保留在 R5 归档中，不混入 R6。</li>
+</ul>
+<h3 id="12-模型-logo10-个模型不再只靠颜色区分">1.2 模型 Logo：10 个模型不再只靠颜色区分</h3>
+<ul>
+<li>排行榜行、Case Study 的模型列、列表中的 10 个小图标、难样本、GPT-Luna 卡片、海报与 README 统一使用模型品牌标识。</li>
+<li>使用公开品牌 SVG：Kimi、Qwen、DeepSeek、MiniMax、OpenAI、Xiaomi（MiMo）；GLM 与 Hy4 使用自绘字标（GLM / H4）。Logo 放在品牌色圆角徽章内，保持统一尺寸与对比度。</li>
+<li>商标仅作模型识别/评测说明使用；品牌归属其各自权利人。Logo 文件在 <code>logos/</code>。</li>
+</ul>
+<h3 id="13-新增刷野打野并做了标签审计">1.3 新增刷野/打野，并做了标签审计</h3>
+<ul>
+<li>MOBA 标签加入 <strong>刷野/打野</strong>：玩家在野区清理野怪或拿 buff（非对线补刀、非多人团战、非大型资源团）。</li>
+<li>提示词优先级变为：<code>augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning</code>。</li>
+<li>首轮（154 帧）跑完后做标签复核，发现并修正：</li>
+<li><strong>剔除 5 张</strong>：3 张 LoL 候选帧其实是团战/阵亡（<code>lol_jg01–03</code>），2 张王者河道帧语义不明确（<code>wz_f097</code> / <code>wz_f120</code>）；</li>
+<li><strong>重标 4 张</strong>：<code>wz_f124</code>、<code>wz_f148</code>、<code>lolm_e610</code>、<code>lolm_e544</code> 明确是红/蓝 buff 营地，从对线/发育改为刷野/打野；</li>
+<li>最终 <strong>149 帧</strong>，其中刷野/打野 <strong>7 帧</strong>：王者 3、LOLM 4。模型预测不变，按审计后标签重算正确性；首轮审计日志仅本地保留（未随仓库分发）；公开结果见 <code>raw/round6_results.json</code>。</li>
+<li><strong>LoL PC 当前为 ARAM/海克斯大乱斗样本</strong>（R3 notes 明确写 ARAM），没有经典 Summoner's Rift 野区；因此 LoL PC 的刷野/打野标为 <strong>N/A</strong>，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。</li>
+<li>各端覆盖与下一批缺口见 §4 与 <code>#coverage</code>。</li>
+</ul>
+<h3 id="14-提示词公开">1.4 提示词公开</h3>
+<ul>
+<li>看板新增 <strong>Prompt transparency</strong> 区块；<code>PROMPTS.md</code> 给出完整 system / MOBA / JCC / JCCA 提示词，以及 R5 checklist 与 ROI 前缀。</li>
+<li>R6 主表 <strong>没有启用 R5 checklist</strong>，只把刷野/打野加进 MOBA prompt，以保持与 R4/R3 的可比性。R5 清单保留作后续 A/B 参考。</li>
+<li>提示词中“部分文字/头像/聊天可能被马赛克遮挡”沿用 R3 措辞；R6 图像实际为轻量模糊。为保持提示词与 R4 的可比性未改这句话，特此说明。</li>
+</ul>
+<h3 id="15-多场景先跑通强化符文识别pilot">1.5 多场景：先跑通“强化符文识别”pilot</h3>
+<ul>
+<li>新增 10 类场景矩阵：状态识别、强化符文、英雄、装备、游戏模式、HUD/场景读数、决策建议、聊天转写、赛季/版本、多帧/时序；逐项说明数据可得性、真值来源、评分方式与下一步。</li>
+<li>已跑 <strong>augment-recognition</strong>：118 例 × 5 模型 × 1 轮；Qwen3.8 部分分 96.6% 最高，Kimi / MiMo 92.7%，GPT-6 84.5%，GLM 78.2%。Kimi 有 8/118 非法 JSON。</li>
+<li>其余场景不拿“计划”冒充结果：见 §9 与 <a href="SCENARIOS.html">SCENARIOS</a>。</li>
+</ul>
+<h3 id="16-品牌口径">1.6 品牌口径</h3>
+<ul>
+<li>公开报告、看板、海报、README、raw 与脚本中不再出现外部网关/平台品牌名；模型只以模型名与品牌 Logo 呈现。评估执行脚本通过环境变量读取端点与密钥，公开版本不含密钥。</li>
+<li>历史 R4/R5 归档同步清理了公开文本中的外部平台名；旧数字不改，仅做品牌口径与链接整理。</li>
+</ul>
+<hr />
+<h2 id="2-数据与标签审计">2. 数据与标签审计</h2>
+<h3 id="21-最终数据集">2.1 最终数据集</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>端</th>
+<th style="text-align: right;">帧数</th>
+<th style="text-align: right;">状态数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英雄联盟 PC（LoL）</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">7</td>
+<td>ARAM/海克斯大乱斗类；无经典野区；新增高清选人 <code>lol_cs05</code></td>
+</tr>
+<tr>
+<td>英雄联盟手游（LOLM）</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">10</td>
+<td>新增刷野/打野 2 帧 + 重标 2 帧</td>
+</tr>
+<tr>
+<td>王者荣耀（WZRY）</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">9</td>
+<td>新增刷野/打野 1 帧 + 重标 2 帧</td>
+</tr>
+<tr>
+<td>金铲铲之战 PC（JCC）</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">7</td>
+<td>沿用 R3 帧与标签</td>
+</tr>
+<tr>
+<td>金铲铲之战 App（JCCA）</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">8</td>
+<td>沿用 R3 帧与标签</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>149</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td>2 轮 × 10 模型 = <strong>2,980</strong> 次计分调用</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>帧数分布：<code>teamfight 20、augment 20、champ_select 14、laning 13、lobby 12、ready 11、ended 11、preparation 9、loading 8、combat 8、dead 7、jungle 7、shop 5、carousel 4</code>。</li>
+<li>每帧 2 轮，随机顺序固定 seed；模型内串行，10 个模型并发。</li>
+<li>标签审计只改动 <strong>4 张</strong> 的 label，并剔除 <strong>5 张</strong>；其余 140 张标签与 R4/R3 一致。</li>
+</ul>
+<h3 id="22-标签审计明细">2.2 标签审计明细</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>帧</th>
+<th>原标签</th>
+<th>审计后</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wz_f124</code></td>
+<td>对线/发育</td>
+<td>刷野/打野</td>
+<td>王者红 buff 营地，玩家在清野；20/20 预测刷野/打野</td>
+</tr>
+<tr>
+<td><code>wz_f148</code></td>
+<td>对线/发育</td>
+<td>刷野/打野</td>
+<td>王者蓝 buff 营地；9/20 预测刷野/打野</td>
+</tr>
+<tr>
+<td><code>lolm_e610</code></td>
+<td>对线/发育</td>
+<td>刷野/打野</td>
+<td>LOLM 红 buff 营地；20/20 预测刷野/打野</td>
+</tr>
+<tr>
+<td><code>lolm_e544</code></td>
+<td>对线/发育</td>
+<td>刷野/打野</td>
+<td>LOLM 蓝 buff 营地；9/20 预测刷野/打野</td>
+</tr>
+<tr>
+<td><code>lol_jg01</code></td>
+<td>刷野/打野</td>
+<td>剔除</td>
+<td>实际是蓝 buff 区多人交战（团战）</td>
+</tr>
+<tr>
+<td><code>lol_jg02</code></td>
+<td>刷野/打野</td>
+<td>剔除</td>
+<td>实际是红区多人交战（团战）</td>
+</tr>
+<tr>
+<td><code>lol_jg03</code></td>
+<td>刷野/打野</td>
+<td>剔除</td>
+<td>实际是阵亡/复活倒计时（阵亡）</td>
+</tr>
+<tr>
+<td><code>wz_f097</code></td>
+<td>刷野/打野</td>
+<td>剔除</td>
+<td>河道/河道之灵，语义不明确；11/20 判对线/发育</td>
+</tr>
+<tr>
+<td><code>wz_f120</code></td>
+<td>刷野/打野</td>
+<td>剔除</td>
+<td>河道/草丛，语义不明确；19/20 判对线/发育</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么不是“模型错”？</strong> 首轮刷野/打野的 11.25% 主要来自这 5 张错标/歧义帧，以及 4 张本应标刷野/打野的对线/发育帧。修正后刷野/打野为 <strong>48.6%</strong>；这仍然不高，但至少标签与模型看到的画面一致。这个审计过程本身说明：<strong>新状态的第一版标签必须回看</strong>，不能只看模型分数。</p>
+<h3 id="23-隐私与图像">2.3 隐私与图像</h3>
+<ul>
+<li>所有 149 张图均为 1024px 宽 JPEG；原图不公开。PII 区域（聊天、玩家昵称、玩家列表等）使用高斯模糊，不含账号、UID、手机号等。</li>
+<li>原图来源：LoL 高光/overlay 截图、LOLM 2026-12-15 session、王者 2026-07-15 session、JCC PC 录屏帧、JCCA 采集帧；与 R3/R4 同源。</li>
+<li>仍有 1 张旧 LoL 加载帧（<code>lol_ld01</code>）内容极暗，模型多判无法判断；它是真实难样本，保留。</li>
+</ul>
+<hr />
+<h2 id="3-总榜">3. 总榜</h2>
+<blockquote>
+<p>按总准确率排序；宏平均为五端等权平均。<code>p50 / p90 / p95</code> 为并发负载下墙钟（ms），<code>$/千张</code> 按 2 轮 × 2 次调用与列表价估算。<br />
+原始逐条：<code>raw/round6_results.json</code>；汇总：<code>round6-summary.json</code>。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th style="text-align: right;">总准确率</th>
+<th style="text-align: right;">宏平均</th>
+<th style="text-align: right;">LoL</th>
+<th style="text-align: right;">LOLM</th>
+<th style="text-align: right;">王者</th>
+<th style="text-align: right;">JCC PC</th>
+<th style="text-align: right;">JCC App</th>
+<th>p50 / p90 / p95</th>
+<th style="text-align: right;">$/千张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><img src="logos/kimi.svg" width="18" alt=""> <strong>Kimi K3.2 Flash</strong></td>
+<td style="text-align: right;"><strong>89.9%</strong> (268/298)</td>
+<td style="text-align: right;"><strong>89.6%</strong></td>
+<td style="text-align: right;">84.9%</td>
+<td style="text-align: right;"><strong>94.3%</strong></td>
+<td style="text-align: right;">88.7%</td>
+<td style="text-align: right;">92.9%</td>
+<td style="text-align: right;"><strong>87.5%</strong></td>
+<td>3509 / 5749 / 6272</td>
+<td style="text-align: right;">$0.4907</td>
+</tr>
+<tr>
+<td>2</td>
+<td><img src="logos/openai.svg" width="18" alt=""> <strong>GPT-6 Luna</strong></td>
+<td style="text-align: right;"><strong>88.3%</strong> (263/298)</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">88.6%</td>
+<td style="text-align: right;">93.5%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">80.0%</td>
+<td>2566 / 3556 / 3889</td>
+<td style="text-align: right;">$0.2341</td>
+</tr>
+<tr>
+<td>3</td>
+<td><img src="logos/deepseek.svg" width="18" alt=""> DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">88.3% (263/298)</td>
+<td style="text-align: right;">87.3%</td>
+<td style="text-align: right;"><strong>93.9%</strong></td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">85.0%</td>
+<td>2758 / 3908 / 4421</td>
+<td style="text-align: right;">$0.2381</td>
+</tr>
+<tr>
+<td>4</td>
+<td><img src="logos/deepseek.svg" width="18" alt=""> DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">87.9% (262/298)</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">93.5%</td>
+<td style="text-align: right;">71.4%</td>
+<td style="text-align: right;">85.0%</td>
+<td>2214 / 3155 / 3492</td>
+<td style="text-align: right;">$0.4762</td>
+</tr>
+<tr>
+<td>5</td>
+<td><img src="logos/minimax.svg" width="18" alt=""> MiniMax M3.1 Flash</td>
+<td style="text-align: right;">87.2% (260/298)</td>
+<td style="text-align: right;">85.8%</td>
+<td style="text-align: right;">89.4%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">90.3%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">75.0%</td>
+<td>3361 / 5751 / 6845</td>
+<td style="text-align: right;">$0.4834</td>
+</tr>
+<tr>
+<td>6</td>
+<td><img src="logos/glm.svg" width="18" alt=""> GLM-5.3 Flash</td>
+<td style="text-align: right;">86.9% (259/298)</td>
+<td style="text-align: right;">86.2%</td>
+<td style="text-align: right;">87.9%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">83.9%</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">80.0%</td>
+<td>2217 / 3299 / 3602</td>
+<td style="text-align: right;">$0.3482</td>
+</tr>
+<tr>
+<td>7</td>
+<td><img src="logos/qwen.svg" width="18" alt=""> Qwen3.8 Flash</td>
+<td style="text-align: right;">86.2% (257/298)</td>
+<td style="text-align: right;">85.5%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">89.8%</td>
+<td style="text-align: right;">88.7%</td>
+<td style="text-align: right;">90.5%</td>
+<td style="text-align: right;">75.0%</td>
+<td>3862 / 5884 / 6375</td>
+<td style="text-align: right;">$0.2908</td>
+</tr>
+<tr>
+<td>8</td>
+<td><img src="logos/xiaomi.svg" width="18" alt=""> MiMo V2.6 Flash</td>
+<td style="text-align: right;">86.2% (257/298)</td>
+<td style="text-align: right;">85.4%</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">90.9%</td>
+<td style="text-align: right;">83.9%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">80.0%</td>
+<td>3518 / 4955 / 5459</td>
+<td style="text-align: right;">$0.2709</td>
+</tr>
+<tr>
+<td>9</td>
+<td><img src="logos/openai.svg" width="18" alt=""> GPT-5.6 Luna</td>
+<td style="text-align: right;">82.9% (247/298)</td>
+<td style="text-align: right;">81.8%</td>
+<td style="text-align: right;">80.3%</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">88.7%</td>
+<td style="text-align: right;">81.0%</td>
+<td style="text-align: right;">72.5%</td>
+<td>2510 / 3584 / 3822</td>
+<td style="text-align: right;">$0.4744</td>
+</tr>
+<tr>
+<td>10</td>
+<td><img src="logos/hy4.svg" width="18" alt=""> Hy4.1 Flash</td>
+<td style="text-align: right;">80.2% (239/298)</td>
+<td style="text-align: right;">79.2%</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">79.5%</td>
+<td style="text-align: right;">83.9%</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">70.0%</td>
+<td>3960 / 5820 / 6328</td>
+<td style="text-align: right;">$0.1414</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="31-怎么读这张表">3.1 怎么读这张表</h3>
+<ul>
+<li><strong>Kimi 第一，但不是每个端第一</strong>：LOLM 94.3%、JCC App 87.5% 最高；LoL 只有 84.9%，JCC 92.9%。</li>
+<li><strong>DeepSeek V4.1 Flash 是 LoL / 王者最强</strong>：LoL 93.9%、王者 95.2%，但 JCC PC 76.2% 拖累宏平均；总准确率与 GPT-6 同为 88.3%，按宏平均排第 3。</li>
+<li><strong>GPT-6 Luna 是 JCC PC 最强</strong>：95.2%；阵亡 100%、团战 97.5%。它从 R4 的第 5 升到并列第 2，但 LoL 83.3% 仍低于 DS-base / DS-fast / MiniMax。</li>
+<li><strong>DeepSeek V4.1 Flash Fast 是 p50 最快</strong>（2214ms），但价格 $0.4762/千张，不是成本选择；准确率 87.9% 第 4。</li>
+<li><strong>Hy4.1 Flash 最便宜</strong>（$0.1414/千张），但 80.2% 第 10，且 ECE 0.172、53 次高置信错答；只适合极限成本场景。</li>
+<li><strong>GPT-5.6 Luna 第 9</strong>（82.9%）：共享选秀 0%、备战/布阵 38.9%，但团战 100%、自动战斗 100%；ECE 0.154、48 次高置信错答，校准是比准确率更严重的问题。</li>
+</ul>
+<h3 id="32-一致性置信度与成本">3.2 一致性、置信度与成本</h3>
+<ul>
+<li><strong>HTTP 错误 1 次</strong>（Qwen3.8，重试后恢复）、<strong>4 条非法 JSON</strong>（DS-base 2、DS-fast 1、Qwen 1），均保留在原始记录；无模型整体失败。</li>
+<li><strong>两轮一致</strong>：DS-base 148/149、GLM 148/149、MiMo 148/149、Hy4 148/149；MiniMax 最低 129/149。一致不等于正确——MiniMax 的 129 一致里仍有 10 张两轮全错。</li>
+<li><strong>高置信错答（confidence ≥ 0.9 且错）</strong>：Hy4 53、GPT-5.6 48、Qwen 37、GPT-6 33、Kimi 19、MiniMax 19、DS-fast 9、DS-base 6、GLM 0、MiMo 21。GLM 的“错但不嘴硬”反而适合加人工复核。</li>
+<li><strong>ECE5</strong>：DS-fast 0.043、DS-base 0.047、MiniMax 0.056、Kimi 0.062、GLM 0.072、MiMo 0.082、GPT-6 0.099、Qwen 0.104、GPT-5.6 0.154、Hy4 0.172。</li>
+<li><strong>成本</strong>：最贵 Kimi $0.4907/千张，最便宜 Hy4 $0.1414/千张；GPT-6 $0.2341、DS-base $0.2381 处于“高质量 + 中低成本”的甜点区。</li>
+</ul>
+<hr />
+<h2 id="4-状态拆解与覆盖">4. 状态拆解与覆盖</h2>
+<h3 id="41-14-个状态的最佳最低">4.1 14 个状态的最佳/最低</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">帧</th>
+<th>最佳</th>
+<th>最低</th>
+<th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大厅</td>
+<td style="text-align: right;">12</td>
+<td>全员 100%</td>
+<td>—</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>准备确认</td>
+<td style="text-align: right;">11</td>
+<td>全员 100%</td>
+<td>—</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>选人</td>
+<td style="text-align: right;">14</td>
+<td>GLM 100%</td>
+<td>GPT-5.6 67.9%</td>
+<td>LoL 选人易被判加载；GPT-5.6 在选人上偏弱</td>
+</tr>
+<tr>
+<td>加载</td>
+<td style="text-align: right;">8</td>
+<td>MiMo 100%</td>
+<td>Hy4 56.2%</td>
+<td>LoL 暗色加载帧是主要难点</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">13</td>
+<td>DS-base / DS-fast 100%</td>
+<td>Qwen 61.5%</td>
+<td>去掉野区帧后更干净；Qwen 明显弱</td>
+</tr>
+<tr>
+<td><strong>刷野/打野</strong></td>
+<td style="text-align: right;"><strong>7</strong></td>
+<td><strong>Qwen 71.4%</strong></td>
+<td><strong>MiMo 28.6%</strong></td>
+<td>新状态；LOLM 蓝 buff 0/20，王者红 buff 较好</td>
+</tr>
+<tr>
+<td>团战</td>
+<td style="text-align: right;">20</td>
+<td>GPT-5.6 / Hy4 100%</td>
+<td>GLM 95%</td>
+<td>已基本解决</td>
+</tr>
+<tr>
+<td>商店</td>
+<td style="text-align: right;">5</td>
+<td>全员 100%</td>
+<td>—</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">7</td>
+<td><strong>GPT-6 100%</strong></td>
+<td>Hy4 28.6%</td>
+<td>从 R4 最高 57.1% 大幅提升；清晰 UI 帮助明显</td>
+</tr>
+<tr>
+<td>强化选择</td>
+<td style="text-align: right;">20</td>
+<td>全员 100%</td>
+<td>—</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td style="text-align: right;">4</td>
+<td>Kimi 50%</td>
+<td>多数 0%</td>
+<td>仍是最难状态；小样本</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td style="text-align: right;">9</td>
+<td>DS-base / GLM 88.9%</td>
+<td>Hy4 22.2%</td>
+<td>与自动战斗边界分裂</td>
+</tr>
+<tr>
+<td>自动战斗</td>
+<td style="text-align: right;">8</td>
+<td>GPT-5.6 / GPT-6 100%</td>
+<td>DS-fast 56.2%</td>
+<td>与备战/布阵镜像：不同模型偏置相反</td>
+</tr>
+<tr>
+<td>结算</td>
+<td style="text-align: right;">11</td>
+<td>DS-base 100%</td>
+<td>MiniMax 95.5%</td>
+<td>稳定</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>小样本格（刷野/打野 7 帧、共享选秀 4 帧、阵亡 7 帧、商店 5 帧）波动大，不作稳定排名。完整状态 × 模型热力图见看板 <code>#states</code>。</p>
+</blockquote>
+<h3 id="42-覆盖矩阵帧数">4.2 覆盖矩阵（帧数）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态 / 端</th>
+<th style="text-align: right;">LoL PC</th>
+<th style="text-align: right;">LOLM</th>
+<th style="text-align: right;">王者荣耀</th>
+<th style="text-align: right;">JCC PC</th>
+<th style="text-align: right;">JCC App</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大厅</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>准备确认</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>选人</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>加载</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><strong>刷野/打野</strong></td>
+<td style="text-align: right;"><strong>N/A</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>团战</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>商店</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>强化选择</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>共享选秀</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>备战/布阵</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>自动战斗</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>结算</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>N/A</strong> = 当前样本模式不适用（LoL PC 为 ARAM 类，无经典野区）；<strong>—</strong> = 本轮未收录。</p>
+<h3 id="43-各游戏还缺什么优先级">4.3 各游戏还缺什么（优先级）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>缺口</th>
+<th>为什么值得补</th>
+<th>数据从哪来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td><code>recall</code> 回城读条</td>
+<td>MOBA 高频、UI 明确，且与对线/发育/刷野/打野边界近</td>
+<td>现有采集回放抽帧 + 人工标注</td>
+</tr>
+<tr>
+<td>P0</td>
+<td><code>objective</code> 大型资源</td>
+<td>小龙/大龙/先锋/暴君/主宰是决策关键；可与团战区分</td>
+<td>现有采集抽帧 + 对局日志/事件</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>商店（WZ / LOLM）</td>
+<td>当前只有 LoL 有商店；移动端同样有装备/商店界面</td>
+<td>现有 session 抽帧</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>LoL PC 的 <code>lobby / ready / ended</code></td>
+<td>LoL 端当前只有对局内 + 选人 + 加载</td>
+<td>另采客户端大厅/结算</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>JCC PC 的加载</td>
+<td>JCC PC 缺加载状态，App 有 1 帧</td>
+<td>JCC PC 录屏</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>LoL Summoner's Rift 刷野/打野</td>
+<td>当前 LoL 是 ARAM；经典野区需 SR 对局</td>
+<td><strong>另采 SR 对局</strong>（本轮不硬造）</td>
+</tr>
+<tr>
+<td>P1</td>
+<td><code>ban_pick</code> 细分</td>
+<td>当前并在选人；BP 阶段决策价值高</td>
+<td>选人帧二次标注</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>spectate</code> / <code>reconnect</code> / <code>pause</code></td>
+<td>边缘但线上会遇到</td>
+<td>另采</td>
+</tr>
+<tr>
+<td>—</td>
+<td>JCC 的刷野/打野 / 独立商店</td>
+<td>不适用/已并入备战/布阵，不建议硬拆</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-刷野打野专项">5. 刷野/打野专项</h2>
+<p><strong>7 帧、每模型 14 次调用、pooled 68/140 = 48.6%。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">正确/调用</th>
+<th style="text-align: right;">准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">10/14</td>
+<td style="text-align: right;"><strong>71.4%</strong></td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">9/14</td>
+<td style="text-align: right;">64.3%</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">8/14</td>
+<td style="text-align: right;">57.1%</td>
+</tr>
+<tr>
+<td>Hy4.1 Flash</td>
+<td style="text-align: right;">8/14</td>
+<td style="text-align: right;">57.1%</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">6/14</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">6/14</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">6/14</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">6/14</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">5/14</td>
+<td style="text-align: right;">35.7%</td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">4/14</td>
+<td style="text-align: right;">28.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法：</strong></p>
+<ul>
+<li><strong>Qwen 是刷野/打野第一</strong>（71.4%），但它总榜只排第 7（86.2%）——说明“总榜强”不等于“新状态强”，也说明状态级评测有必要。</li>
+<li><strong>Kimi 在刷野/打野上只排第 9</strong>（35.7%）；它的总榜第一主要靠大厅/准备确认/商店/强化选择/团战等高频状态的稳定。</li>
+<li><strong>LOLM 蓝 buff 帧 <code>lolm_e315</code> / <code>lolm_e434</code> 是 0/20</strong>：19–20 次被模型判成对线/发育。画面里是蓝 buff 营地，没有小兵；模型显然把“在野区”与“对线”混淆，或没有把 LOLM 的营地视觉当作刷野/打野线索。</li>
+<li><strong>王者红 buff <code>wz_f124</code> 是 20/20 全对</strong>，蓝 buff <code>wz_f148</code> 是 9/20；说明“野怪营地”本身可识别，但不同端/不同营地的视觉差异很大。</li>
+<li><strong>LoL PC 没有刷野/打野标签</strong>：当前 33 帧 LoL 是 ARAM 样本，没有经典野区；本轮不把 ARAM 团战/清线硬标成刷野/打野。要测 LoL SR 野区，需要补采。</li>
+</ul>
+<blockquote>
+<p>下一步：给刷野/打野补 回城/资源团 的对照，并增加“是否在野区 + 是否与野怪交战”的规则化说明；同时把 LOLM 的蓝 buff 帧加入训练/提示示例前，先确认标注与端内 UI 一致。</p>
+</blockquote>
+<hr />
+<h2 id="6-视觉升级效果共同-141-帧-r4r6">6. 视觉升级效果：共同 141 帧 R4→R6</h2>
+<blockquote>
+<p>为隔离“重标 4 帧”的影响，这里只取 <strong>R4 与 R6 标签一致、且都在两轮中的 141 帧</strong>。R6 同时改了图片和提示词（新增刷野/打野），因此是 <strong>合并效果</strong>，不能单独归因于“去马赛克”。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">R4（512px 重马赛克）</th>
+<th style="text-align: right;">R6（1024px 轻模糊）</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">92.2%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;">+1.1pt</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">85.5%</td>
+<td style="text-align: right;">91.1%</td>
+<td style="text-align: right;"><strong>+5.7pt</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">82.6%</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;"><strong>+7.8pt</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">83.7%</td>
+<td style="text-align: right;">89.4%</td>
+<td style="text-align: right;">+5.7pt</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">88.6%</td>
+<td style="text-align: right;"><strong>+9.2pt</strong></td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">85.8%</td>
+<td style="text-align: right;">89.0%</td>
+<td style="text-align: right;">+3.2pt</td>
+</tr>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">0.0pt</td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">87.6%</td>
+<td style="text-align: right;">89.7%</td>
+<td style="text-align: right;">+2.1pt</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">80.5%</td>
+<td style="text-align: right;">85.5%</td>
+<td style="text-align: right;">+5.0pt</td>
+</tr>
+<tr>
+<td>Hy4.1 Flash</td>
+<td style="text-align: right;">72.7%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;"><strong>+8.5pt</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>9/10 模型提升，平均 +4.8pt；Qwen 持平。</strong> 提升最大的几个模型，正好是 R4 在阵亡 / 备战/布阵 / 加载等依赖 UI 细节的状态上失分最多的模型；这与“图像更清晰、重马赛克不再遮住 HUD”一致。但必须保留两个 caveat：</p>
+<ol>
+<li><strong>不是纯视觉 A/B</strong>：R6 prompt 同时新增了刷野/打野；对线/发育描述也去掉了“打野”。需要下一轮做“旧图 vs 新图、旧 prompt vs 新 prompt”的 2×2 才能单独归因。</li>
+<li><strong>标签有修正</strong>：4 张重标帧被排除；但其余 141 帧的标签未动。R4 的数字来自 R4 原始记录，R6 来自审计后记录。</li>
+</ol>
+<p><strong>阵亡的改善最明显</strong>：R4 最高 57.1%（Kimi），R6 GPT-6 100%、DS-base 92.9%、DS-fast / Kimi 85.7%。清晰的重生倒计时/阵亡提示让“死没死”不再靠猜。<br />
+<strong>共享选秀仍然难</strong>：R4 最高 75%，R6 最高 Kimi 50%（4 帧）；这说明“更清晰”不等于“会理解共享选秀”。</p>
+<hr />
+<h2 id="7-gpt-luna-专题">7. GPT-Luna 专题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">GPT-6 Luna</th>
+<th style="text-align: right;">GPT-5.6 Luna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总准确率 / 排名</td>
+<td style="text-align: right;"><strong>88.3% / #2</strong></td>
+<td style="text-align: right;">82.9% / #9</td>
+</tr>
+<tr>
+<td>宏平均</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">81.8%</td>
+</tr>
+<tr>
+<td>LoL / LOLM / 王者 / JCC PC / JCC App</td>
+<td style="text-align: right;">83.3 / 88.6 / 93.5 / <strong>95.2</strong> / 80.0</td>
+<td style="text-align: right;">80.3 / 86.4 / 88.7 / 81.0 / 72.5</td>
+</tr>
+<tr>
+<td>阵亡 / 共享选秀 / 备战/布阵</td>
+<td style="text-align: right;"><strong>100%</strong> / 25.0% / 77.8%</td>
+<td style="text-align: right;">64.3% / 0% / 38.9%</td>
+</tr>
+<tr>
+<td>p50 / p90 / p95</td>
+<td style="text-align: right;">2566 / 3556 / 3889 ms</td>
+<td style="text-align: right;">2510 / 3584 / 3822 ms</td>
+</tr>
+<tr>
+<td>$/千张</td>
+<td style="text-align: right;">$0.2341</td>
+<td style="text-align: right;">$0.4744</td>
+</tr>
+<tr>
+<td>高置信错答 / ECE</td>
+<td style="text-align: right;">33 / 0.0987</td>
+<td style="text-align: right;"><strong>48 / 0.1544</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GPT-6 已经进入第一梯队</strong>：总榜并列第 2、JCC PC 第 1、阵亡 100%。在 R4 时它还是“第 5 的对照项”；R6 的视觉升级 + prompt 调整对它帮助很大（共同 141 帧 +5.7pt）。</li>
+<li><strong>GPT-5.6 仍不建议做主模型</strong>：准确率第 9、校准更差（ECE 0.154、48 次高置信错答、错误时平均置信 0.967）、价格却是 GPT-6 的两倍。</li>
+<li><strong>如果只能选一个 Luna，选 GPT-6</strong>；如果用于线上，配合置信度阈值与人工复核（尤其是共享选秀 / 备战/布阵 / JCCA）。</li>
+</ul>
+<hr />
+<h2 id="8-前序工作r4-r5">8. 前序工作（R4 / R5）</h2>
+<h3 id="r4-2026-12-25147-帧-13-状态-10-模型">R4 · 2026-12-25（147 帧 / 13 状态 / 10 模型）</h3>
+<ul>
+<li>8 个 Flash + GPT-Luna 两档的首轮横评：Kimi 91.2% 第一，GPT-6 84.0% 第 5，GPT-5.6 78.2% 第 9。</li>
+<li>R6 重制其 145 张原图（另 2 张只剩 512px 重马赛克，已替换/移除）并做了标签审计；R4 的 512px 图与旧数字保留在归档中，不再作为主展示。</li>
+<li>归档：<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round4-flash-luna-2026-12-25/REPORT.md">round4-flash-luna-2026-12-25</a></li>
+</ul>
+<h3 id="r5-2026-12-25prompt-checklist-roi-裁剪-ab5-模型-2-轮">R5 · 2026-12-25（Prompt checklist × ROI 裁剪 A/B，5 模型 / 2 轮）</h3>
+<ul>
+<li><strong>Prompt checklist</strong>：pooled 87.3→88.2%（+0.95pt），阵亡 +8.6pt；但结算 95.5→90.9%（−4.5pt）；每模型 Kimi +1.7、Qwen +1.0、GPT-6 +3.4、GLM −1.0、MiMo −0.3。结论：按模型启用，不全局铺开。</li>
+<li><strong>ROI v1 不成立</strong>：35 帧子集上 full+checklist 64.9%，ROI+checklist 61.1%（−3.7pt）；Qwen/MiMo/GPT-6 分别 −8.6/−8.6/−11.4pt。下一步是“全图 + ROI inset”+ 留出验证。</li>
+<li>R6 主表未启用 checklist，以保持与 R4/R3 可比；R5 清单作为参考保留在 <code>PROMPTS.md</code>。</li>
+<li>归档：<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round5-roi-prompt-2026-12-25/REPORT.md">round5-roi-prompt-2026-12-25</a></li>
+</ul>
+<hr />
+<h2 id="9-多场景评测矩阵与强化符文-pilot">9. 多场景评测矩阵与强化符文 pilot</h2>
+<h3 id="91-场景矩阵摘要">9.1 场景矩阵（摘要）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态识别（含刷野/打野）</td>
+<td><strong>R6 已跑</strong></td>
+<td>149 帧 × 10 模型 × 2 轮；14 状态</td>
+</tr>
+<tr>
+<td>强化符文识别</td>
+<td><strong>R6 pilot 已跑</strong></td>
+<td>118 例 × 5 模型 × 1 轮</td>
+</tr>
+<tr>
+<td>英雄识别</td>
+<td>待扩样</td>
+<td>已有 1 个 seed（加载页 10 英雄称号）；建议扩 20 例，允许称号/英雄名别名</td>
+</tr>
+<tr>
+<td>装备识别</td>
+<td>待标注</td>
+<td>真值优先来自对局日志 <code>me.items</code> / 商店；先做 10–20 例</td>
+</tr>
+<tr>
+<td>游戏模式识别</td>
+<td>待补多样本</td>
+<td>当前 LoL 为 ARAM、JCC 为标准模式，方差不足；需 5 模式 × 10 帧，真值来自采集元数据</td>
+</tr>
+<tr>
+<td>HUD / 场景读数</td>
+<td>有 3 个 seed</td>
+<td>clock / score / KDA / level / gold；字段级比对；先扩到 20 例</td>
+</tr>
+<tr>
+<td>决策建议</td>
+<td>需 rubric + 裁判</td>
+<td>4 维 rubric；人工 + judge 双评；单独成表，不进准确率主榜</td>
+</tr>
+<tr>
+<td>聊天转写</td>
+<td>链路已有</td>
+<td>聊天区裁切 + OCR；按 CER，阈值建议 5%</td>
+</tr>
+<tr>
+<td>赛季 / 版本</td>
+<td>不建议纯单帧</td>
+<td>单帧通常不可见；建议带 patch/season 元数据的上下文问答</td>
+</tr>
+<tr>
+<td>多帧 / 时序</td>
+<td>待建</td>
+<td>“刚才发生了什么 / 下一步做什么”；与决策建议一起做</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整说明与数据来源见 <a href="SCENARIOS.html">SCENARIOS</a>。</p>
+<h3 id="92-强化符文-pilot118-例-5-模型-1-轮">9.2 强化符文 pilot（118 例 × 5 模型 × 1 轮）</h3>
+<ul>
+<li>输入：一张海克斯/强化三选一截图；输出从左到右三个强化名（JSON 数组）。</li>
+<li>真值：对局日志 <code>_truth.json</code>；不来自模型。评分：3 个位置逐项命中 / 3（部分分）；另记 exact-set 与合法 JSON。</li>
+<li>用例来源：<code>tools/eval/cases/augment-recognition.jsonl</code>（118 例，含 45 例原始集与 rebuilt 集）。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">部分分</th>
+<th style="text-align: right;">3/3 全对</th>
+<th style="text-align: right;">合法 JSON</th>
+<th style="text-align: right;">p50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;"><strong>96.6%</strong></td>
+<td style="text-align: right;">108/118</td>
+<td style="text-align: right;">118/118</td>
+<td style="text-align: right;">2935ms</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">92.7%</td>
+<td style="text-align: right;">108/118</td>
+<td style="text-align: right;"><strong>110/118</strong></td>
+<td style="text-align: right;">3070ms</td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">92.7%</td>
+<td style="text-align: right;">96/118</td>
+<td style="text-align: right;">118/118</td>
+<td style="text-align: right;">2835ms</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">84.5%</td>
+<td style="text-align: right;">79/118</td>
+<td style="text-align: right;">117/118</td>
+<td style="text-align: right;">1497ms</td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">78.2%</td>
+<td style="text-align: right;">63/118</td>
+<td style="text-align: right;">115/118</td>
+<td style="text-align: right;">1134ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法：</strong></p>
+<ul>
+<li>强化识别比状态识别更“饱和”（前三名 ≥92.7% 部分分）；但 <strong>Kimi 有 8/118 非法 JSON</strong>，GLM 只有 63/118 全对；说明“识别准”与“格式稳”是两件事。</li>
+<li>这是 <strong>5 模型、1 轮</strong> 的 pilot，不是全模型排名；不进入状态总榜。</li>
+<li>下一步：补 5 模型到 10 模型、2 轮；加 exact-set 与别名规范化；与状态识别分开报告。</li>
+</ul>
+<h3 id="93-其他场景为什么先不做成分数">9.3 其他场景：为什么先不做成“分数”</h3>
+<ul>
+<li><strong>英雄识别</strong>：1 个 seed 不够；需要扩到 20 例并做“称号 → 英雄名”别名表，否则会把“不祥之刃”和“卡特琳娜”误判为错。</li>
+<li><strong>装备识别</strong>：必须先有可靠真值（日志/商店），不能靠模型自标；否则只是在测“模型认不认同另一个模型”。</li>
+<li><strong>游戏模式</strong>：当前样本模式单一（LoL ARAM、JCC 标准），模式识别会变成“全猜 ARAM/标准”的高分假象；需要跨模式采集。</li>
+<li><strong>赛季/版本</strong>：单帧通常看不到赛季/版本；硬塞进截图识别会迫使模型猜。建议做“给定 patch/season 元数据 + 截图”的上下文问答，或专门 UI 截图。</li>
+<li><strong>决策建议</strong>：没有唯一答案；先用 rubric 做 10 个情境的专家双评，再决定是否扩大；不与准确率混表。</li>
+</ul>
+<hr />
+<h2 id="10-提示词摘要">10. 提示词（摘要）</h2>
+<p>完整全文见 <a href="PROMPTS.html">PROMPTS</a> 与看板 <code>#prompts</code>。</p>
+<ul>
+<li><strong>System</strong>：<code>你是游戏画面状态分类器。只输出一个 JSON 对象，不要解释、不要 Markdown。</code></li>
+<li><strong>MOBA</strong>（R6，节选）：</li>
+</ul>
+<pre><code class="language-text">- laning：对局内非团战阶段（对线、清线、补刀、走位、游走、推塔等）
+- jungle：打野/刷野：玩家在野区清理野怪或拿 buff（非对线补刀、非多人团战、非大型资源团）
+- teamfight：对局内多人交战/团战/技能与伤害数字密集/连续击杀播报
+...
+判定优先级（同时出现时）：augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning
+</code></pre>
+<ul>
+<li><strong>JCC PC / JCC App</strong>：与 R3 相同；备战/布阵（备战/布阵，商店集成）优先于自动战斗。</li>
+<li><strong>R5 checklist</strong>：未用于 R6 主表；全文保留在 <code>PROMPTS.md</code>。</li>
+<li><strong>说明</strong>：prompt 中“部分文字/头像/聊天可能被马赛克遮挡”沿用 R3 措辞；R6 图像实际使用轻量高斯模糊。为保持与 R4 可比未改这句话。</li>
+</ul>
+<hr />
+<h2 id="11-局限与下一步">11. 局限与下一步</h2>
+<h3 id="111-局限">11.1 局限</h3>
+<ol>
+<li><strong>刷野/打野只有 7 帧</strong>：3 王者 + 4 LOLM；LoL PC 无 SR 野区样本；模型排名波动大。</li>
+<li><strong>LoL PC 是 ARAM 样本</strong>：33 帧不能代表 LoL 排位/匹配；LoL PC 的大厅/准备确认/结算也缺。</li>
+<li><strong>视觉升级不是纯 A/B</strong>：图片、prompt、标签审计同时发生；共同 141 帧的提升不能单独归因于去马赛克。</li>
+<li><strong>标签审计由人工/视觉复核</strong>：4 张重标、5 张剔除；没有第二标注者一致性（Cohen's κ）。</li>
+<li><strong>多场景只跑通强化选择 pilot</strong>：5 模型、1 轮；其他场景仍是设计/种子，不是结果。</li>
+<li><strong>无决策建议/多帧/视频</strong>：不构成对“完整游戏理解”的结论。</li>
+<li><strong>延迟是并发墙钟</strong>：10 模型并发、模型内串行；p50/p90/p95 不是单请求 SLA。</li>
+<li><strong>价格与模型版本时点</strong>：2026-12-26 的配置与列表价；模型更新后需重跑。</li>
+</ol>
+<h3 id="112-下一步">11.2 下一步</h3>
+<ul>
+<li><strong>R6.1（数据）</strong>：补 <code>recall</code>、<code>objective</code>、WZ/LOLM 商店、LoL <code>lobby/ready/ended</code>、JCC PC 加载；若需要 LoL 刷野/打野，另采 SR 对局。</li>
+<li><strong>R6.2（视觉 A/B）</strong>：旧 512 重马赛克 vs 新 1024 轻模糊，固定 prompt 与标签，做 2×2 隔离。</li>
+<li><strong>R6.3（多场景）</strong>：英雄 20 例 + 装备 15 例 + 模式 30 例；强化选择扩到 10 模型 × 2 轮；HUD 扩到 20 例。</li>
+<li><strong>R6.4（决策）</strong>：10 个情境 × 4 维 rubric，人工 + judge 双评；单列报告。</li>
+<li><strong>R6.5（LoL SR）</strong>：采集 Summoner's Rift 野区/对线/团战/大龙/小龙，补 LoL PC 的真实状态分布。</li>
+</ul>
+<hr />
+<h2 id="12-复现与文件">12. 复现与文件</h2>
+<pre><code class="language-text">round6-state-v2-2026-12-26/
+├─ REPORT.md                        本报告
+├─ README.md                        一页入口
+├─ PROMPTS.md                       完整提示词
+├─ SCENARIOS.md                     多场景矩阵与数据计划
+├─ round6-summary.json              汇总（含 per-model/per-state/label_audit）
+├─ round6-dataset-manifest.json     149 帧清单（source、label、note、audit）
+├─ images/r6_*.jpg                  149 张 1024px 轻量脱敏图
+├─ logos/*.svg                      10 个模型 Logo
+├─ raw/round6_results.json          2,980 条计分 + warmup；已按审计后标签重算
+├─ (本地) round6-eval.log           首轮 154 帧日志（未随仓库分发）
+├─ raw/round6_augment_results.json  强化符文 pilot 590 条
+├─ raw/round6_augment_summary.json  强化符文汇总
+├─ raw/prompts.json                 提示词机器可读版
+├─ source/r6_eval.py                R6 状态评测
+├─ source/r6_analyze_final.py       审计后分析
+├─ source/r6_finalize.py            标签审计/重算
+├─ source/augment_eval.py           强化符文 pilot
+├─ source/build_images.py           1024px 轻量脱敏重制
+├─ source/build_round6_site.py      看板生成
+├─ source/site.css / site.js        看板样式与交互
+├─ site/index.html / data.js        交互看板（总榜/热图/覆盖/提示词/场景/Case Study）
+└─ poster/poster.png / banner.png   海报与横幅
+</code></pre>
+<ul>
+<li>交互看板：<code>site/index.html</code>（或 GitHub Pages）</li>
+<li>运行（在具备图片、清单、密钥环境变量的评估机上）：</li>
+</ul>
+<pre><code class="language-bash">python3 r6_eval.py --passes 2 --threads 10 --out results.json
+python3 r6_analyze_final.py   # 或先 r6_finalize.py 重算审计后标签
+python3 augment_eval.py       # 强化符文 pilot
+</code></pre>
+<ul>
+<li>模型配置：<code>temperature</code>、<code>thinking/reasoning_effort</code> 与 R4 相同；<code>max_tokens=512</code>；Kimi temperature=0.6；2 轮，随机顺序固定 seed。公开版本不包含端点/密钥。</li>
+<li>计分：状态完全匹配为正确；准确率 = 正确调用 / 298；宏平均 = 5 端等权；p50/p90/p95 为 HTTP 200 延迟分位；成本按列表价 × token。</li>
+<li>原始数据中的 <code>provider</code> 等平台字段已脱敏为 <code>gateway</code>；不影响模型/分数/耗时。</li>
+</ul>
+<hr />
+<p><em>报告生成：2026-12-26 · 金宝 Game Intelligence · 数据与脚本均可复现。</em></p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

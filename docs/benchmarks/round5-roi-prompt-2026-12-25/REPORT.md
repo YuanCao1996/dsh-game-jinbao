@@ -1,5 +1,9 @@
 # Round 5 · 提示词清单 & ROI 裁剪 A/B（补充实验）
 
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round5-roi-prompt-2026-12-25/REPORT.html)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
+
+
 2026-12-25 23:37–23:55 CST。**这是 Round 4 之后的聚焦补充实验**：R4 发现阵亡 / 共享选秀 / 备战/布阵 / 选人仍是硬伤，且此前从未做过 ROI 裁剪对照。本轮在 **同一批 147 帧、同一批 5 个代表模型、同样的 R4 请求配置** 上做两步 A/B：
 
 1. **Prompt checklist（全量 147 帧）**：R4 baseline → R3 prompt + 状态判定清单。测“只改提示词”能救回多少。

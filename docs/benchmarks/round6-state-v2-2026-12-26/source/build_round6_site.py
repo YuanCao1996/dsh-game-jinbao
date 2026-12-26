@@ -683,7 +683,7 @@ def method_html():
     <div class="panel method-card"><h3>R6 数据与标签审计：我们改了什么</h3>
       <div class="prior">
         <div class="pcard"><div class="tag">Image · 重制</div><b>从原图重出 1024px，轻量模糊替代重马赛克</b><p>145 张原图来自 1920×1080 / 3200×1440 源文件，统一导出 1024px 宽；旧 PII 区域改用 Gaussian blur（半径 11），保留 HUD/英雄/战场细节。替换了 2 张只剩 512px 重马赛克的旧选人帧（cs03/cs04 → 高清 cs05）。</p></div>
-        <div class="pcard"><div class="tag">Label · 审计</div><b>首轮 154 帧 → 149 帧；4 张 laning 重标为 jungle</b><p>首轮尝试的 3 张 LoL jungle 实为团战/阵亡，2 张王者河道帧不明确，已剔除；<code>wz_f124</code> / <code>wz_f148</code> / <code>lolm_e610</code> / <code>lolm_e544</code> 明确是红/蓝 buff 营地，从 laning 改为 jungle。模型预测未变，仅按审计后标签重算正确性；原始首轮日志保留在 <a href="../raw/round6-eval.log">raw/round6-eval.log</a>。</p></div>
+        <div class="pcard"><div class="tag">Label · 审计</div><b>首轮 154 帧 → 149 帧；4 张 laning 重标为 jungle</b><p>首轮尝试的 3 张 LoL jungle 实为团战/阵亡，2 张王者河道帧不明确，已剔除；<code>wz_f124</code> / <code>wz_f148</code> / <code>lolm_e610</code> / <code>lolm_e544</code> 明确是红/蓝 buff 营地，从 laning 改为 jungle。模型预测未变，仅按审计后标签重算正确性；原始首轮日志保留在 <code>raw/round6-eval.log</code>（本地保留）。</p></div>
         <div class="pcard"><div class="tag">Mode · 限制</div><b>LoL PC 当前是 ARAM 样本，没有经典野区</b><p>R3/R4 的 LoL PC 帧来自 ARAM/海克斯大乱斗（notes 明确为 ARAM），没有 Summoner's Rift 野区营地。因此本轮 jungle 只覆盖 LOLM（4 帧）与王者荣耀（3 帧）；LoL PC 的 jungle 标 N/A，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。</p></div>
         <div class="pcard"><div class="tag">Prompt · 变更</div><b>MOBA prompt 新增刷野/打野 与优先级</b><p>把“打野”从 laning 描述中拆出，新增 <code>jungle</code> 定义；优先级变为 augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning。R5 checklist 未启用，完整提示词见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
       </div></div>

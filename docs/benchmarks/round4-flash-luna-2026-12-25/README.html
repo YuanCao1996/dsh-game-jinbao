@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏理解能力评测 · Round 4（2026-12-25） · 金宝游戏理解评测</title>
+<meta name="description" content="游戏理解能力评测 · Round 4（2026-12-25）
+
+全部案例入口（2026-12-26）： R4 的 147 张逐图 Case Study 仍保留在本页看板；所有轮次逐例见 Case Study 案例库（R6 149 首版归档 + R7 148 修正版 + R8/R9）。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 4</span><span class="round-label">Flash + Luna 首轮</span><nav class="docnav"><a class="active" href="README.html">本轮速览</a><a class="" href="REPORT.html">完整报告</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round4-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK ARCHIVE</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 4 · Flash + Luna 首轮</div>
+  <div class="meta-row">
+    <span>Round 4 · Flash + Luna 首轮</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round4-flash-luna-2026-12-25/README.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round4-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#先看结论">先看结论</a></li><li><a href="#文件与入口">文件与入口</a></li><li><a href="#评测范围与口径">评测范围与口径</a></li><li><a href="#复现">复现</a></li><li><a href="#许可">许可</a></li></ol></details>
+  <div class="report-body"><h1 id="游戏理解能力评测-round-42026-12-25">游戏理解能力评测 · Round 4（2026-12-25）</h1>
+<blockquote>
+<p><strong>全部案例入口（2026-12-26）：</strong> R4 的 147 张逐图 Case Study 仍保留在本页看板；所有轮次逐例见 <a href="../../case-study/index.html">Case Study 案例库</a>（R6 149 首版归档 + R7 148 修正版 + R8/R9）。</p>
+</blockquote>
+<p><strong>模型网关 全部 8 个 Flash 模型 + GPT-Luna 两档</strong>，沿用 Round 3 的四游戏五端细粒度画面状态理解评测：<strong>147 帧、5 端、13 状态、2 轮、每模型 294 次、共 2,940 次计分调用</strong>。0 无效 JSON、0 HTTP 错误。</p>
+<blockquote>
+<p>🌐 <strong>R4 在线交互看板（直达）</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html">https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html</a> · <strong>全部轮次总览</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/">https://yuancao1996.github.io/dsh-game-jinbao/</a> · <strong>GitHub</strong>：<a href="https://github.com/YuanCao1996/dsh-game-jinbao">https://github.com/YuanCao1996/dsh-game-jinbao</a></p>
+<p><strong>继续推进 · Round 5</strong>：提示词清单 +0.95pt / 阵亡 +8.6pt，但结算 −4.5pt、成本 +30–35%；ROI 裁剪 v1 −3.7pt 不成立 → <a href="../round5-roi-prompt-2026-12-25/README.html">Round 5 报告</a></p>
+</blockquote>
+<h2 id="先看结论">先看结论</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>模型</th>
+<th>类型</th>
+<th style="text-align: right;">总准确率</th>
+<th style="text-align: right;">五端宏平均</th>
+<th style="text-align: right;">LoL</th>
+<th style="text-align: right;">LOLM</th>
+<th style="text-align: right;">王者</th>
+<th style="text-align: right;">JCC PC</th>
+<th style="text-align: right;">JCC App</th>
+<th>p50 / p90 / p95</th>
+<th style="text-align: right;">每千张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>Kimi K3.2 Flash</strong></td>
+<td>Flash</td>
+<td style="text-align: right;"><strong>91.2%</strong></td>
+<td style="text-align: right;"><strong>90.3%</strong></td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;"><strong>96.7%</strong></td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;"><strong>87.5%</strong></td>
+<td>1859 / 2674 / 2864ms</td>
+<td style="text-align: right;">$0.3449</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Qwen3.8 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">83.8%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">85.0%</td>
+<td>2273 / 3017 / 3497ms</td>
+<td style="text-align: right;">$0.1723</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>MiMo V2.6 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">87.4%</td>
+<td style="text-align: right;">86.8%</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">97.6%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;"><strong>95.2%</strong></td>
+<td style="text-align: right;">80.0%</td>
+<td>2300 / 3199 / 3709ms</td>
+<td style="text-align: right;">$0.1600</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>GLM-5.3 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">86.1%</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">90.5%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">85.0%</td>
+<td><strong>868 / 1446 / 1616ms</strong></td>
+<td style="text-align: right;">$0.1914</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>GPT-6 Luna</td>
+<td>GPT-Luna</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">83.0%</td>
+<td style="text-align: right;">76.5%</td>
+<td style="text-align: right;">90.5%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">72.5%</td>
+<td>1121 / 1464 / 1672ms</td>
+<td style="text-align: right;">$0.1374</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td>Flash</td>
+<td style="text-align: right;">83.7%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">82.5%</td>
+<td>735 / 936 / 1062ms</td>
+<td style="text-align: right;">$0.3859</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>DeepSeek V4.1 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">83.1%</td>
+<td style="text-align: right;">77.9%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">93.3%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">82.5%</td>
+<td>1309 / 1554 / 1678ms</td>
+<td style="text-align: right;">$0.1930</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>MiniMax M3.1 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">79.6%</td>
+<td style="text-align: right;">79.0%</td>
+<td style="text-align: right;">73.5%</td>
+<td style="text-align: right;">86.9%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">88.1%</td>
+<td style="text-align: right;">70.0%</td>
+<td>2571 / 4376 / 5706ms</td>
+<td style="text-align: right;">$0.3350</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>GPT-5.6 Luna</td>
+<td>GPT-Luna</td>
+<td style="text-align: right;">78.2%</td>
+<td style="text-align: right;">77.5%</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">78.6%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">70.0%</td>
+<td>1163 / 1442 / 1623ms</td>
+<td style="text-align: right;">$0.2808</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Hy4.1 Flash</td>
+<td>Flash</td>
+<td style="text-align: right;">73.1%</td>
+<td style="text-align: right;">73.7%</td>
+<td style="text-align: right;"><strong>85.3%</strong></td>
+<td style="text-align: right;">66.7%</td>
+<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">70.0%</td>
+<td>2450 / 3531 / 3982ms</td>
+<td style="text-align: right;">$0.0849</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>要点</strong></p>
+<ul>
+<li><strong>Kimi K3.2 Flash 第一</strong>：91.2% / 宏平均 90.3%，比 Qwen3.8 高 3.8pt；LOLM 84/84 全对、王者 96.7%、JCCA 87.5%；但 LoL 79.4%，不是每个端都第一。</li>
+<li><strong>GPT-Luna 没有成为答案</strong>：GPT-6 Luna 84.0%（第 5、宏平均第 7），GPT-5.6 Luna 78.2%（第 9）；两个 Luna 平均 81.1%，低于 8 个 Flash 平均 84.0%。GPT-6 强在加载/团战/阵亡，弱在对线/发育 67.7%、备战/布阵 55.6%、共享选秀 0%。</li>
+<li><strong>GLM-5.3 Flash 是速度/成本最均衡</strong>：86.4%、p50 868ms / p95 1616ms（准确率 ≥86% 的第一梯队里最快）、$0.1914/千张；但阵亡 0%、共享选秀 25%、自动战斗 75%。</li>
+<li><strong>Qwen3.8 Flash 质量没掉</strong>：87.4% / 88.1%，与 R3 DashScope 基本一致；但切到 模型网关 后 p50 从 778ms 变为 2273ms，$0.1308→$0.1723/千张。</li>
+<li><strong>阵亡 / 共享选秀仍是全模型硬伤</strong>：阵亡最高 Kimi 57.1%（多数 0–50%）；共享选秀最高 Kimi 75%，多数 0–37.5%；不能靠任何单模型裸判。</li>
+<li><strong>此前工作</strong>：R1/R2 做过阵亡/加载提示词清单探针（R2 阵亡 6/20→17/20），R3 把优先级写进常规 prompt；生产端已有按需 ROI 裁剪（minimap/KDA/TFT/阵亡），但 <strong>R1–R4 评测均为 512px 宽全图，未做裁剪对照</strong>。详见报告 §6.1。</li>
+</ul>
+<h2 id="文件与入口">文件与入口</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="REPORT.html">报告</a></td>
+<td>完整报告：总榜、状态矩阵、按端选型、GPT-Luna 专题、错因、置信度、成本、R3 对照、局限</td>
+</tr>
+<tr>
+<td><a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round4-flash-luna-2026-12-25/site/index.html">🌐 R4 在线看板</a> / <a href="site/index.html">site/index.html</a></td>
+<td>对外发布版交互看板：总榜、热力、Pareto 效率图、GPT-Luna 专题、难样本、<strong>147 张逐图 × 10 模型 Case Study</strong>（筛选/搜索/聚焦模型/翻页/放大/分享链接）；自包含，克隆后也可直接打开</td>
+</tr>
+<tr>
+<td><a href="site/Round4-Report.pdf">site/Round4-Report.pdf</a></td>
+<td>9 页打印版（自动导出；交互 Case Study 用 HTML 版）</td>
+</tr>
+<tr>
+<td><a href="poster/poster.png">poster/poster.png</a></td>
+<td>宣发海报（2400×3600；底部含仓库二维码与链接）</td>
+</tr>
+<tr>
+<td><a href="poster/banner.png">poster/banner.png</a></td>
+<td>README 顶部横幅</td>
+</tr>
+<tr>
+<td><a href="round4-summary.json">round4-summary.json</a></td>
+<td>全部汇总指标（已含 p90）</td>
+</tr>
+<tr>
+<td><a href="round4-dataset-manifest.json">round4-dataset-manifest.json</a></td>
+<td>147 帧标签（沿用 R3 2026-12-21 复核版）</td>
+</tr>
+<tr>
+<td><a href="raw/round4_results.json">raw/round4_results.json</a></td>
+<td>2,950 条原始记录（含 10 次 warmup、请求配置、tokens、耗时、原始 content）</td>
+</tr>
+<tr>
+<td><a href="raw/availability-probe.json">raw/availability-probe.json</a> / <a href="raw/model-catalog.json">raw/model-catalog.json</a></td>
+<td>模型可用性探测与 2026-12-25 目录</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuanCao1996/dsh-game-jinbao/tree/main/docs/benchmarks/round4-flash-luna-2026-12-25/source">source/</a></td>
+<td>评测、分析、看板、海报生成脚本</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="评测范围与口径">评测范围与口径</h2>
+<ul>
+<li><strong>“游戏理解”= 单帧画面状态理解</strong>：仅凭一张 512px 宽脱敏截图判断当前主要状态（13 种）；不含策略建议、主观 rubric、英雄/强化识别、HUD 数值、长对话。</li>
+<li><strong>模型</strong>：模型网关 当前 8 个 Flash（deepseek-v4.1-flash / deepseek-v4.1-flash-fast / glm-5.3-flash / hy4-flash / kimi-k3.2-flash / mimo-v2.6-flash / minimax-m3.1-flash / qwen3.8-flash）+ GPT-Luna 两档（gpt-6-luna / gpt-5.6-luna）。<code>gpt-6-luna-decision</code> 403 RegionError；<code>glm-5.3-fast</code> 纯文本；<code>kimi-k3.1-pro-fast</code> 非 flash；<code>qwen3.7-flash</code> 不在 Go 目录。</li>
+<li><strong>协议</strong>：沿用 R3 prompt/标签/图片；<code>max_tokens=512</code>（R3=120）；Kimi 只能 <code>temperature=0.6</code>；推理开关按模型分别设置（见报告 §7.3）。R3 同模型差值仅参考，不能当作退化。</li>
+<li><strong>指标</strong>：p50 中位数；p90 90% 调用快于它；p95 95% 调用快于它。延迟为 10 模型并发、模型内串行负载下的墙钟值，不是单路基线。</li>
+<li><strong>图片</strong>：147 张 512px 宽脱敏图（55 张 512×288、92 张 512×230）；不含玩家昵称/聊天/账号信息。</li>
+</ul>
+<h2 id="复现">复现</h2>
+<pre><code class="language-bash">python3 r4_eval.py --passes 2 --threads 10 --out results.json
+python3 r4_analyze.py --results results.json --manifest manifest.json --r3 r3-reference-summary.json --out summary.json
+python3 source/build_round4_site.py
+</code></pre>
+<p>生产机原始路径与命令见 <a href="REPORT.html#9-交付物与复现">报告 §9</a>。</p>
+<h2 id="许可">许可</h2>
+<p>本仓库为 MIT；评测报告、图表与海报随仓库发布，欢迎引用与转载（请注明来源：金宝 JINBAO.AI / dsh-game-jinbao）。</p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round4-flash-luna-2026-12-25/README.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 7 · 多场景提示词 · 金宝游戏理解评测</title>
+<meta name="description" content="Round 7 · 多场景提示词
+
+状态识别提示词见 Round 6 PROMPTS；本文件列出 Round 7 新增任务的 system/user prompt 与评分口径。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 7</span><span class="round-label">多场景扩展 · 状态 148 修正版</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="" href="REPORT.html">完整报告</a><a class="" href="SCENARIOS.html">场景矩阵</a><a class="" href="DECISION_RUBRIC.html">评分手册</a><a class="active" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round7-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK ARCHIVE</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 7 · 多场景扩展 · 状态 148 修正版</div>
+  <div class="meta-row">
+    <span>Round 7 · 多场景扩展 · 状态 148 修正版</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round7-multi-scenario-2026-12-26/PROMPTS.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round7-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#1-强化符文识别强化选择">1. 强化符文识别（强化选择）</a></li><li><a href="#2-装备识别equipment">2. 装备识别（equipment）</a></li><li><a href="#3-hud-场景读数scene-understanding">3. HUD / 场景读数（scene-understanding）</a></li><li><a href="#4-英雄识别hero">4. 英雄识别（hero）</a></li><li><a href="#5-决策建议decision4-情境-pilot未人工校准">5. 决策建议（decision；4 情境 pilot，未人工校准）</a></li><li><a href="#6-状态识别沿用-r6">6. 状态识别（沿用 R6）</a></li></ol></details>
+  <div class="report-body"><h1 id="round-7-多场景提示词">Round 7 · 多场景提示词</h1>
+<blockquote>
+<p>状态识别提示词见 <a href="../round6-state-v2-2026-12-26/PROMPTS.html">Round 6 PROMPTS</a>；本文件列出 Round 7 新增任务的 system/user prompt 与评分口径。</p>
+<p><strong>状态键说明</strong>：提示词代码块是模型实际收到的原文，状态键保留英文机器键；本报告正文、看板与 Case Study 的可见状态名统一用中文。</p>
+</blockquote>
+<h2 id="1-强化符文识别强化选择">1. 强化符文识别（强化选择）</h2>
+<p><strong>System</strong>：<code>你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。</code></p>
+<p><strong>User（实际使用）</strong>：</p>
+<pre><code class="language-text">读出海克斯三选一面板上的三个强化名称，按从左到右的顺序输出 JSON 数组；看不清的用 null 占位。
+</code></pre>
+<p><strong>评分</strong>：三个位置逐项比对；部分分 = 命中/3；exact = 三个位置全部一致（顺序敏感）；合法 JSON 单独统计。允许全角/半角标点与空格差异；不对不存在于三张卡的“别名”做宽泛映射。</p>
+<p><strong>输入</strong>：118 例三选一截图（<code>tools/eval/cases/augment-recognition.jsonl</code>；真值来自对局日志 <code>_truth.json</code>）。</p>
+<h2 id="2-装备识别equipment">2. 装备识别（equipment）</h2>
+<p><strong>System</strong>：<code>你是游戏画面识别器。只输出请求的 JSON，不要解释、不要 Markdown。</code></p>
+<h3 id="21-推荐三件rec3">2.1 推荐三件（rec3）</h3>
+<pre><code class="language-text">这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。
+</code></pre>
+<h3 id="22-悬停装备hover">2.2 悬停装备（hover）</h3>
+<pre><code class="language-text">这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{&quot;name&quot;:&quot;装备名称&quot;,&quot;price&quot;:整数}。不要解释。
+</code></pre>
+<p><strong>评分</strong>：rec3 三位置逐项命中 / 3；hover 名称 + 价格各 0.5；平均部分分；全对 = 该调用两项均正确。</p>
+<h2 id="3-hud-场景读数scene-understanding">3. HUD / 场景读数（scene-understanding）</h2>
+<p><strong>System</strong>：<code>你是游戏画面读数器。只输出一个 JSON 对象，不要解释、不要 Markdown。看不清的字段给 null。</code></p>
+<p><strong>User（实际使用）</strong>：</p>
+<pre><code class="language-text">读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。
+</code></pre>
+<p><strong>评分</strong>：8 个字段——clock、score.left、score.right、kda.k、kda.d、kda.a、level、gold；字段级准确率；全字段一致 = exact。</p>
+<p><strong>格式宽容</strong>：评测按语义解析 score / kda——接受 <code>"44 vs 43"</code>、<code>"44-43"</code>、<code>{left,right}</code>、<code>{ally,enemy}</code>、<code>{blue,red}</code>；KDA 接受 <code>"0/6/22"</code>、<code>{k,d,a}</code>、<code>{kills,deaths,assists}</code>。原因是 prompt 只说了字段名，没有规定嵌套形状；这是本轮 pilot 暴露的<strong>提示词口径问题</strong>，下一轮应在 prompt 中固定 schema。</p>
+<h2 id="4-英雄识别hero">4. 英雄识别（hero）</h2>
+<p><strong>System</strong>：<code>你是游戏画面识别器。只输出请求的 JSON 数组，不要解释、不要 Markdown。</code></p>
+<p><strong>User（10 个称号：seed / LOLM e295）</strong>：</p>
+<pre><code class="language-text">列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。
+</code></pre>
+<p><strong>User（LOLM e532，9 个英雄）</strong>：</p>
+<pre><code class="language-text">列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。
+</code></pre>
+<p><strong>User（LoL cs02 卡片行；上排/下排各 5 个）</strong>：</p>
+<pre><code class="language-text">列出图中从左到右的五个英雄称号，输出 JSON 数组。
+</code></pre>
+<p><strong>评分</strong>：每个真值称号命中“显示称号”或“英雄别名”均可（如“德邦总管 赵信”/“赵信”）；部分分 = 命中数 / 真值数；全对 = 顺序 + 集合一致。别名只覆盖本批 39 个称号；LOLM e532 中间玩家等级卡不计入。</p>
+<p><strong>素材口径</strong>：LoL 选人全屏 1024px 版称号过小、模型无法读数；改用从原图裁出的两行卡片（1024px，不含玩家名）。全屏版不作为英雄读数 case。</p>
+<h2 id="5-决策建议decision4-情境-pilot未人工校准">5. 决策建议（decision；4 情境 pilot，未人工校准）</h2>
+<p><strong>回答 System</strong>：<code>你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。</code></p>
+<p><strong>回答 User</strong>：<code>{情境/事实}\n\n【问题】{问题}</code>（4 个情境的完整事实、问题与断言见 <code>raw/decision_cases.json</code>；例如阵亡：复活倒计时 12 秒、06:05、24:12、11/5/9、等级 10、金币 1617）。</p>
+<p><strong>裁判 System</strong>：<code>你是电竞教练评分员。严格按 rubric 给分，只返回一个 JSON 对象，不要 Markdown。</code></p>
+<p><strong>裁判输出 schema</strong>：</p>
+<pre><code class="language-json">{&quot;executable&quot;:0-5,&quot;targeted&quot;:0-5,&quot;evidence&quot;:0-5,&quot;human&quot;:0-5,&quot;must_mention&quot;:true,&quot;must_cover&quot;:true,&quot;must_not_mention&quot;:true,&quot;unsafe_claim&quot;:false,&quot;format_ok&quot;:true,&quot;reason&quot;:&quot;一句话&quot;}
+</code></pre>
+<p><strong>评分</strong>：4 维均值 + 断言全过；裁判为 GLM-5.3 与 GPT-5.6（原计划 Qwen 16/16 空响应后替换）；16 条回答 × 2 裁判 = 32 条记录；未人工校准、只 4/10 情境。见 <a href="DECISION_RUBRIC.html">评分手册</a>。</p>
+<h2 id="6-状态识别沿用-r6">6. 状态识别（沿用 R6）</h2>
+<p>见 <a href="../round6-state-v2-2026-12-26/PROMPTS.html">R6 PROMPTS</a>。</p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round7-multi-scenario-2026-12-26/PROMPTS.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

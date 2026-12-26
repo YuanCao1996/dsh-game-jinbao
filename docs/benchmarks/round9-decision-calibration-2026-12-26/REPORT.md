@@ -1,5 +1,9 @@
 # 金宝 · 决策评审校准 Round 9
 
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/REPORT.html) · [PDF](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
+
+
 **2026-12-26 · 20 条作者复核回答 / 100 个断言标签 · 3 位 LLM 裁判基线 vs 校准提示词复测 · 附：LoL SR 20 帧状态补充集 · 单标注者，非独立人类专家**
 
 > **一句话结论**：给 20 条 Round 8 决策回答做作者参考标注后，3 位裁判的**多数断言准确率从 90% 升到 92%**，GLM 单裁判从 **89%→94%**、unsafe 从 **75%→95%**。但校准**不是万能**：多数 unsafe 仍只有 **60%→65%**（GPT-5.6 50%、Hy4 60% 仍把画面可读信息误判成编造）；三裁判 unsafe 一致率反而从 **70% 降到 40%**、分数极差从 0.79 升到 0.91。**校准提示词提高了对规则的理解，却没有带来稳定的裁判一致性。** 本轮不重排模型名次；下一轮需要独立人工、盲评与 held-out 集。

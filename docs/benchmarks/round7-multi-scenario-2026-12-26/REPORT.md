@@ -1,3 +1,5 @@
+> 📖 **在线排版阅读**：[打开 HTML 报告](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round7-multi-scenario-2026-12-26/REPORT.html) · [PDF](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round7-multi-scenario-2026-12-26/site/Round7-Report.pdf)。本 Markdown 源文件保留给 GitHub 与复现；直接打开 `.md` 会显示源码，报告按钮已改为 HTML 阅读页。
+
 ﻿# 金宝 · 多场景评测 Round 7
 
 **2026-12-26 · 状态基线 148 帧 / 2,960 次 · 强化符文 10 模型 × 2 轮 / 2,360 次 · 装备 5 例 pilot · HUD 3 例 seed pilot · 英雄 5 例 / 39 称号 pilot · 决策 4 情境 pilot**
@@ -38,7 +40,7 @@ R6 首版（2026-12-26 02:09 发布）包含 **1 张重复帧**：`lol_cs05` 与
 | 9 | GPT-5.6 Luna | 83.5% (247/296) | 82.3% | 82.8% | 86.4% | 88.7% | 81.0% | 72.5% |
 | 10 | Hy4.1 Flash | 80.1% (237/296) | 79.1% | 85.9% | 79.5% | 83.9% | 76.2% | 70.0% |
 
-> **状态 148 修正版逐图 Case Study** 已重建，见 [Case Study 案例库](../case-study/index.html#state)；R6 归档仍是 149 首版。分状态、延迟、成本、置信度汇总见 `round7-state-summary.json`。状态基线未重新调用模型，因此 p50/成本沿用 R6 预测记录的统计。
+> **状态 148 修正版逐图 Case Study** 已重建，见 [Case Study 案例库](../../case-study/index.html#state)；R6 归档仍是 149 首版。分状态、延迟、成本、置信度汇总见 `round7-state-summary.json`。状态基线未重新调用模型，因此 p50/成本沿用 R6 预测记录的统计。
 
 ---
 
@@ -310,8 +312,8 @@ round7-multi-scenario-2026-12-26/
 └─ poster/                          # 海报 / 横幅
 ```
 
-- **状态 Case Study 已补（2026-12-26 15:40 更新）**：R7 148 帧修正版逐图页在 [Case Study 案例库](../case-study/index.html#state)（10 模型 × 2 轮；已去重 `lol_cs05`）；R6 的 149 首版 Case Study 只作归档。热图/汇总仍以 `round7-state-summary.json` 为准。
-- **强化符文图片已补（2026-12-26 15:40 更新）**：118 张原图已放入 `images/augment/`（此前 R7 写“不在公开仓库”）；逐例在 [Case Study 案例库](../case-study/index.html#augment)。`raw/round7-augment-cases.json` 仍记录真值来源。
+- **状态 Case Study 已补（2026-12-26 15:40 更新）**：R7 148 帧修正版逐图页在 [Case Study 案例库](../../case-study/index.html#state)（10 模型 × 2 轮；已去重 `lol_cs05`）；R6 的 149 首版 Case Study 只作归档。热图/汇总仍以 `round7-state-summary.json` 为准。
+- **强化符文图片已补（2026-12-26 15:40 更新）**：118 张原图已放入 `images/augment/`（此前 R7 写“不在公开仓库”）；逐例在 [Case Study 案例库](../../case-study/index.html#augment)。`raw/round7-augment-cases.json` 仍记录真值来源。
 - 复现：`python3 augment_eval.py --passes 2 --threads 10`、`python3 equip_eval.py`、`python3 hud_eval.py`、`python3 hero_eval.py`、`python3 decision_eval.py`（2 个 LLM 裁判；非人工校准）；状态基线用 `r6_finalize.py` 删除 `lol_cs05` 后重算。脚本通过环境变量读取端点/密钥，不含密钥。
 
 ---

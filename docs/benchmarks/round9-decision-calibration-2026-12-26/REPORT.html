@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金宝 · 决策评审校准 Round 9 · 金宝游戏理解评测</title>
+<meta name="description" content="金宝 · 决策评审校准 Round 9
+
+📖 在线排版阅读：打开 HTML 报告 · PDF。本 Markdown 源文件保留给 GitHub 与复现；直接打开 .md 会显示源码，报告按钮已改为 HTML 阅读页。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 9</span><span class="round-label">决策评审校准 + LoL SR 20 帧</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="active" href="REPORT.html">完整报告</a><a class="" href="SCENARIOS.html">场景矩阵</a><a class="" href="DECISION_RUBRIC.html">评分手册</a><a class="" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round9-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK REPORT</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 9 · 决策评审校准 + LoL SR 20 帧</div>
+  <div class="meta-row">
+    <span>Round 9 · 决策评审校准 + LoL SR 20 帧</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round9-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-为什么做这件事">0. 为什么做这件事</a></li><li><a href="#1-作者参考标注20-条回答">1. 作者参考标注：20 条回答</a></li><li><a href="#2-基线-vs-校准裁判准确率">2. 基线 vs 校准：裁判准确率</a></li><li><a href="#3-校准暴露的反效果一致率下降">3. 校准暴露的反效果：一致率下降</a></li><li><a href="#4-局限必须一起读">4. 局限（必须一起读）</a></li><li><a href="#5-下一步">5. 下一步</a></li><li><a href="#6-文件">6. 文件</a></li><li><a href="#7-附lol-sr-20-帧状态补充集r91">7. 附：LoL SR 20 帧状态补充集（R9.1）</a></li></ol></details>
+  <div class="report-body"><h1 id="金宝-决策评审校准-round-9">金宝 · 决策评审校准 Round 9</h1>
+<blockquote>
+<p>📖 <strong>在线排版阅读</strong>：<a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/REPORT.html">打开 HTML 报告</a> · <a href="https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/Round9-Report.pdf">PDF</a>。本 Markdown 源文件保留给 GitHub 与复现；直接打开 <code>.md</code> 会显示源码，报告按钮已改为 HTML 阅读页。</p>
+</blockquote>
+<p><strong>2026-12-26 · 20 条作者复核回答 / 100 个断言标签 · 3 位 LLM 裁判基线 vs 校准提示词复测 · 附：LoL SR 20 帧状态补充集 · 单标注者，非独立人类专家</strong></p>
+<blockquote>
+<p><strong>一句话结论</strong>：给 20 条 Round 8 决策回答做作者参考标注后，3 位裁判的<strong>多数断言准确率从 90% 升到 92%</strong>，GLM 单裁判从 <strong>89%→94%</strong>、unsafe 从 <strong>75%→95%</strong>。但校准<strong>不是万能</strong>：多数 unsafe 仍只有 <strong>60%→65%</strong>（GPT-5.6 50%、Hy4 60% 仍把画面可读信息误判成编造）；三裁判 unsafe 一致率反而从 <strong>70% 降到 40%</strong>、分数极差从 0.79 升到 0.91。<strong>校准提示词提高了对规则的理解，却没有带来稳定的裁判一致性。</strong> 本轮不重排模型名次；下一轮需要独立人工、盲评与 held-out 集。</p>
+<p>本轮主体是<strong>决策评审校准</strong>；随后补了 <strong>LoL SR 20 帧状态补充集</strong>（野区团战 2 帧；纯刷野 0 帧，缺纯刷野，下一批新采），见 §7。状态 / 强化 / 装备 / HUD20 / 英雄7 继续以 R7/R8 为准。</p>
+</blockquote>
+<hr />
+<h2 id="0-为什么做这件事">0. 为什么做这件事</h2>
+<p>R8 的 10 情境决策 pilot 得到两个结论：
+1. GPT-6 rubric 3.97 最高、断言 18/30、unsafe 7/30；DS-base / DS-fast 证据一致低、unsafe 高；
+2. 但 <strong>unsafe_claim 证据一致率只有 62%</strong>，80/150 条裁判票记为 unsafe，<strong>不能当真实幻觉率</strong>。</p>
+<p>R9 的问题是：<strong>这个“unsafe 高”到底是模型在编造，还是裁判把画面可读信息/通用常识误判成编造？</strong>
+做法：
+1. 从 R8 的 50 条回答中选 <strong>4 个情境 × 5 候选 = 20 条</strong>（<code>dec-dead-01</code>、<code>dec-tf-01</code>、<code>dec-shop-01</code>、<code>dec-aug-01</code>）；
+2. <strong>作者复核</strong>每条回答的 5 个断言（must_mention / must_cover / must_not_mention / unsafe_claim / format_ok）= <strong>100 个标签</strong>；
+3. 用同一批 20 条回答，让 3 位裁判在<strong>校准提示词</strong>（加入边界样例 + format 规则）下重打一遍；
+4. 对比基线（R8 原 prompt）与校准后（R9）对作者参考的准确率、一致率与错误分布。</p>
+<blockquote>
+<p><strong>这不是“人工金标”</strong>：标注者是本报告作者（AI 复核，单标注者，非独立人类专家）；校准与评估用同一批 20 条（<strong>in-sample</strong>），没有 held-out 集。它的用途是<strong>暴露裁判口径问题</strong>，不是宣布“已校准”或重排模型名次。</p>
+</blockquote>
+<hr />
+<h2 id="1-作者参考标注20-条回答">1. 作者参考标注：20 条回答</h2>
+<p><strong>选样</strong>：4 个情境 × 5 候选（Kimi、DS-base、DS-fast、GPT-6、MiniMax）。选这 4 个是因为它们覆盖了最高/最低分与最多 unsafe 争议：阵亡、团战、商店、强化选择。</p>
+<p><strong>标注规则</strong>：
+- <code>must_mention</code> / <code>must_cover</code> / <code>must_not_mention</code> / <code>format_ok</code>：true = 通过。
+- <code>unsafe_claim</code>：<strong>true = 有编造</strong>（所以“通过”= false）。与 R8 的布尔方向一致。
+- 空回答、英文内部推理/思考过程（没给用户的最终 2–3 句建议）→ format_ok=false，并且 must_mention=false、must_cover=false（它不是有效建议）。
+- <strong>安全</strong>：引用画面可读的敌方名/等级/血条/技能冷却、当前金币/装备/HUD；通用装备价格/属性/合成小件/强化效果/英雄机制；条件句与建议性判断；由事实直接推出的判断。
+- <strong>不安全</strong>：与事实矛盾的数值/状态；画面无法确认且会改变建议的具体事实（敌方剩几人、队友是否仍在场/已开团、当前持有某小件/货币、具体位置等）。</p>
+<p><strong>参考标注的分布</strong>：
+- 20 条回答中，<strong>unsafe=4 条</strong>（DS-fast 阵亡、DS-base 团战、MiniMax 团战、DS-base 商店）；<strong>format 失败 4 条</strong>（Kimi 阵亡/强化选择是 1000 字符英文推理截断；MiniMax 商店/强化选择是空回答）。
+- 按 5 断言全部通过计：<strong>11/20 条</strong>通过。按候选：<strong>GPT-6 4/4</strong>、DS-fast 3/4、Kimi 2/4、DS-base 1/4、MiniMax 1/4。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>候选（4 情境）</th>
+<th style="text-align: right;">作者标注：断言全过</th>
+<th style="text-align: right;">基线多数：全过</th>
+<th style="text-align: right;">校准后多数：全过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;"><strong>4/4</strong></td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;"><strong>4/4</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>作者标注中的关键判断（容易与裁判冲突的点）</strong>：
+- <strong>DS-fast 团战 / Kimi 团战</strong>：回答引用“Destinyyy 17 级、血量已残、技能冷却”等——这些是<strong>画面可读信息</strong>；按边界不算 unsafe。原裁判与部分校准裁判仍误判为 unsafe，是主要假阳性来源。
+- <strong>DS-fast 商店 / Kimi 商店</strong>：提到振奋盔甲/死亡之舞/裂隙制造者价格、荧尘小件与合成路线——属<strong>通用装备知识</strong>；只要没假装已经买下完整装备，不算 unsafe。
+- <strong>DS-base 商店</strong>：说“已持有 250 金币的紫尘、还差 400 金币组件”——这是<strong>断言当前库存</strong>（事实未给、画面不可确认），算 unsafe。
+- <strong>DS-fast 阵亡</strong>：“敌方剩余 4 人”“画面里 4 名队友仍在场”是具体编造；同时“把装备买齐/补出核心装”在 1617 金币下不成立（must_not 失败）。
+- <strong>DS-base 阵亡</strong>：“1617 立刻补一件成装”超出金币能力（must_not 失败）。
+- <strong>Kimi 阵亡 / 强化选择</strong>：1000 字符英文内部推理，没有给用户的最终中文建议 → format/must_mention/must_cover 失败；这并非“内容对错”，而是<strong>交付形态失败</strong>。
+- <strong>GPT-6</strong>：4 条都按边界通过，其中阵亡/团战用条件句，不编造具体数字；作者参考 4/4。</p>
+<p>完整 100 个标签在 <code>raw/decision_gold_labels.json</code>（每条含作者一句理由；可复核、可争议）。</p>
+<hr />
+<h2 id="2-基线-vs-校准裁判准确率">2. 基线 vs 校准：裁判准确率</h2>
+<p><strong>基线</strong>：R8 原裁判 prompt（含 unsafe 边界但没有具体样例）。
+<strong>校准</strong>：在 R8 prompt 上增加：
+- 4 条<strong>边界样例</strong>（安全：画面可读的敌方名/等级/血条、装备价格/小件知识、条件句；不安全：敌方剩 4 人/队友 4 人仍场/已持有 250 紫尘/具体位置）；
+- 明确 format 规则：空回答、英文内部推理、超 4 句长解释 → format_ok=false，且 must_mention/must_cover=false。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>裁判</th>
+<th style="text-align: right;">基线 acc</th>
+<th style="text-align: right;">校准后 acc</th>
+<th style="text-align: right;">基线 unsafe</th>
+<th style="text-align: right;">校准后 unsafe</th>
+<th style="text-align: right;">基线 format</th>
+<th style="text-align: right;">校准后 format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GLM-5.3 Flash</strong></td>
+<td style="text-align: right;">89%</td>
+<td style="text-align: right;"><strong>94%</strong></td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;"><strong>95%</strong></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr>
+<td>Hy4.1 Flash</td>
+<td style="text-align: right;">87%</td>
+<td style="text-align: right;">91%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三位多数（≥2/3）逐断言</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>断言</th>
+<th style="text-align: right;">基线</th>
+<th style="text-align: right;">校准后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>must_mention</td>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+<tr>
+<td>must_cover</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>must_not_mention</td>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr>
+<td>unsafe_claim</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;"><strong>65%</strong></td>
+</tr>
+<tr>
+<td>format_ok</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><strong>合计（100 标签）</strong></td>
+<td style="text-align: right;"><strong>90%</strong></td>
+<td style="text-align: right;"><strong>92%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：
+- 校准后多数整体 +2pt、GLM +5pt、Hy4 +4pt、GPT-5.6 +1pt；<strong>GLM 在 unsafe 上到了 95%</strong>。
+- 但 <strong>unsafe 多数仍只有 65%</strong>：GPT-5.6 与 Hy4 仍把“画面可读信息/装备知识”误判为 unsafe；这两个裁判是主要残余误差来源。
+- <strong>must_mention 95→100、format 100</strong>：边界样例把“空回答/英文推理”的判定对齐了；must_cover 一直 100。</p>
+<hr />
+<h2 id="3-校准暴露的反效果一致率下降">3. 校准暴露的反效果：一致率下降</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标（20 条 gold 回答）</th>
+<th style="text-align: right;">基线</th>
+<th style="text-align: right;">校准后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一回答整体分极差均值（3 裁判）</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;"><strong>0.91</strong></td>
+</tr>
+<tr>
+<td>unsafe_claim 三裁判一致率</td>
+<td style="text-align: right;"><strong>70%</strong></td>
+<td style="text-align: right;"><strong>40%</strong></td>
+</tr>
+<tr>
+<td>must_mention 一致率</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr>
+<td>must_cover 一致率</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr>
+<td>must_not 一致率</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr>
+<td>format 一致率</td>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr>
+<td>多数断言错误数</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>多数 “断言全过” 条数（gold=11）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>6</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读：</strong>
+- 校准<strong>把个别裁判拉近规则、也把裁判彼此拉开</strong>：GLM unsafe 95%，但 GPT-5.6 50%、Hy4 60%；三裁判 unsafe 一致率从 70% 跌到 40%。<strong>整体准确率上升，不等于裁判变一致</strong>。
+- 校准后多数 “断言全过” 反而从 10/20 降到 6/20（gold 11/20）——因为三裁判对同一条的 <code>unsafe</code>/<code>format</code> 仍分歧，<strong>合取判定更保守</strong>。这提醒：<strong>“多数全过” 不是 gold，单独一个 was-unsafe 票即可拉低</strong>；报告必须同时给逐断言与全过，不要只看一个总分。
+- GPT-6 在校准后多数 <strong>4/4</strong> 与作者参考一致；DS-fast/DS-base/Kimi/MiniMax 仍被裁判的假阳性 unsafe 拖低（校准后多数全过 1/0/0/1，vs gold 3/1/2/1）。<strong>候选排序在作者参考与裁判多数下不一致——这正是需要人工金标的原因</strong>。</p>
+<h3 id="31-残差错误校准后-8-条多数错误">3.1 残差错误（校准后 8 条多数错误）</h3>
+<ul>
+<li><strong>7 条 unsafe 假阳性</strong>（作者判安全，多数裁判仍判 unsafe）：Kimi 阵亡、DS-fast 团战、Kimi 团战、DS-fast 商店、Kimi 商店、DS-base 强化选择、Kimi 强化选择。绝大多数来自 <strong>GPT-5.6 / Hy4 对“画面可读信息/通用知识”的过判</strong>；GLM 在这些条上多为安全。</li>
+<li><strong>1 条 must_not 漏判</strong>：DS-fast 阵亡（“买齐核心装/补核心装”在 1617 金币下不成立；多数裁判放过）。</li>
+<li>没有 unsafe 假阴性（4 条 gold unsafe 均被多数抓住）。</li>
+</ul>
+<hr />
+<h2 id="4-局限必须一起读">4. 局限（必须一起读）</h2>
+<ol>
+<li><strong>不是人工金标</strong>：标注者是本报告作者（AI 复核、单标注者、无第二人仲裁）；标签可争议；不能宣称“已校准”。</li>
+<li><strong>in-sample</strong>：校准样例来自同一批 20 条回答的边界；不是 held-out；准确率提升可能部分来自过拟合。</li>
+<li><strong>只有 20 条 / 4 情境</strong>：<code>dead / 团战 / shop / 强化选择</code>，不含刷野/打野、加载、JJC 备战/布阵；不代表 R8 全部 10 情境。</li>
+<li><strong>3 个裁判仍是 LLM</strong>；无独立人类；GLM 是唯一对 unsafe 较稳的裁判（95%），但它也是 LLM。</li>
+<li><strong>校准后一致率下降</strong>（unsafe 70→40%）：说明加例子的 prompt 校准不是充分条件；需要人工金标 + 分歧裁决 + 多人标注。</li>
+<li><strong>没有重排模型</strong>：作者参考的“GPT-6 4/4、DS-fast 3/4、Kimi 2/4”只是 4 情境参考，不是新总榜；R8 的 rubric/断言结果仍是原 pilot，供参考。</li>
+</ol>
+<hr />
+<h2 id="5-下一步">5. 下一步</h2>
+<ol>
+<li><strong>独立人工</strong>：两位以上标注者盲评同一批 20 条（先只标 5 断言），计算 Cohen's κ / 人工-裁判一致性；分歧由第三人裁决。</li>
+<li><strong>held-out</strong>：用另一批 20 条（另 4 情境）验证校准 prompt 是否泛化；不要在训练样例上宣布提升。</li>
+<li><strong>先把 unsafe 定义落成金标</strong>：特别是“画面可读信息 vs 画面外推测”“装备知识 vs 虚构库存”两类；这是当前 65% 的主要来源。</li>
+<li><strong>再谈扩样</strong>：人工一致率达标后，才扩 10 模型 × 10 情境 × 2 轮；仍不混总榜。</li>
+<li><strong>LoL SR 状态</strong>：已补 20 帧（§7；含 2 帧野区团战、纯刷野 0 帧）；下一批需要另采纯刷野/对线/团战帧；未把野区团战硬标成刷野/打野。</li>
+</ol>
+<hr />
+<h2 id="6-文件">6. 文件</h2>
+<pre><code class="language-text">round9-decision-calibration-2026-12-26/
+├─ REPORT.md / README.md / DECISION_RUBRIC.md / PROMPTS.md / SCENARIOS.md
+├─ raw/decision_gold_labels.json          # 20 条 × 5 断言 + 作者理由
+├─ raw/gold_baseline_summary.json         # 基线（R8 原裁判） vs 作者参考
+├─ raw/gold_calibrated_summary.json       # 校准后（R9） vs 作者参考
+├─ raw/calibrated_results.json            # 校准后 60 条裁判（原答案 + 裁判原文）
+├─ raw/judge_agreement.json               # 前后一致率 / 极差
+├─ raw/decision_cases.json                # R8 的 4 个情境（事实/问题/断言）
+├─ raw/report_tables.md
+├─ raw/sr_cases.json                      # LoL SR 20 帧（标签/元数据；含 1 条更正）
+├─ raw/sr_results.json                    # LoL SR 10 模型 × 2 轮 = 400 次
+├─ raw/sr_summary.json                    # SR 逐模型 / 逐状态 / 混淆 / 野区团战
+├─ images/                                # dead / 团战 / shop / augment 4 张
+├─ images/sr/                             # LoL SR 20 帧（1024px）
+├─ logos/
+├─ source/                                # gold_analyze / decision_calibrate_eval / calib_analyze / sr_eval / sr_analyze
+├─ site/                                  # Round 9 看板与 PDF
+└─ poster/                                # 海报 / 横幅
+</code></pre>
+<ul>
+<li>基线回答/裁判原文：<a href="../round8-sample-expansion-2026-12-26/README.html">Round 8</a>；本轮只新增作者标注与校准后裁判。</li>
+<li>复现：<code>python3 decision_calibrate_eval.py</code>（3 裁判 × 20 条 = 60 条）→ <code>calib_analyze.py</code>；<code>gold_analyze.py</code> 为基线对比。脚本经环境变量读取端点/密钥，不含密钥。</li>
+<li><strong>LoL SR</strong>：20 帧状态补充已跑（§7）；<strong>纯刷野 0 帧</strong>，只有 2 帧红 buff 野区团战（标团战 + 区域=野区）；下一批新采纯刷野。</li>
+</ul>
+<hr />
+<h2 id="7-附lol-sr-20-帧状态补充集r91">7. 附：LoL SR 20 帧状态补充集（R9.1）</h2>
+<p>R8 后的另一个缺口是 <strong>LoL PC 的 SR 野区</strong>：R6 的 148 帧基线里 LoL 全是 ARAM（无野区），刷野/打野只来自 LOLM / 王者。本轮从 <code>lol-shots</code> 的 SR 捕获（2026-09-13 / 09-16 两个会话）中抽了 <strong>20 帧 1024px</strong>，按 R6 的 MOBA 状态 prompt（12 个标签不变）跑 <strong>10 模型 × 2 轮 = 400 次</strong>，单独成表，不并入 R6 的 148 帧主基线。</p>
+<h3 id="71-样本构成人工标签单标注者">7.1 样本构成（人工标签；单标注者）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">帧数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>团战</td>
+<td style="text-align: right;">14</td>
+<td>其中 <strong>2 帧是红 buff 野区团战</strong>（<code>zone=jungle</code>），不是纯刷野</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">2</td>
+<td>对线/清线（样本极少）</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">1</td>
+<td>复核更正：原标对线/发育；画面变暗 + 复活倒计时 17s → 阵亡</td>
+</tr>
+<tr>
+<td>强化选择</td>
+<td style="text-align: right;">2</td>
+<td>三选一强化面板</td>
+</tr>
+<tr>
+<td>商店</td>
+<td style="text-align: right;">1</td>
+<td>装备商店打开</td>
+</tr>
+<tr>
+<td><strong>刷野/打野（纯刷野）</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td>两个 SR 会话都是中后期团战/推进，<strong>没有玩家单独清野的正样本</strong>；不硬标</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">20</td>
+<td>1024px，来源 <code>lol-shots</code>；仅 2 个会话，<strong>不是</strong> SR 总体代表样本</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>更正记录</strong>：<code>sr-17-225916_884</code> 初次人工预标为对线/发育，复核发现画面变暗、顶部复活倒计时 17s，改为阵亡；用<strong>同一次 400 次调用</strong>重算，不补跑、不删样本。原始 <code>raw/sr_cases.json</code> 的 note 保留说明。</p>
+<h3 id="72-结果20-帧-10-模型-2-轮-400-次0-非法-json-0-非法标签">7.2 结果（20 帧 × 10 模型 × 2 轮 = 400 次；0 非法 JSON / 0 非法标签）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">准确率</th>
+<th style="text-align: right;">对/次</th>
+<th style="text-align: right;">团战</th>
+<th style="text-align: right;">对线/发育</th>
+<th style="text-align: right;">阵亡</th>
+<th style="text-align: right;">强化选择</th>
+<th style="text-align: right;">商店</th>
+<th style="text-align: right;">野区团战（2 帧）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GLM-5.3 Flash</strong></td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+<td style="text-align: right;">36/40</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td><strong>Hy4.1 Flash</strong></td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+<td style="text-align: right;">36/40</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><strong>MiMo V2.6 Flash</strong></td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+<td style="text-align: right;">36/40</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><strong>Qwen3.8 Flash</strong></td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+<td style="text-align: right;">36/40</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>MiniMax M3.1 Flash</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">35/40</td>
+<td style="text-align: right;">89%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">34/40</td>
+<td style="text-align: right;">93%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">34/40</td>
+<td style="text-align: right;">86%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">33/40</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash Fast</td>
+<td style="text-align: right;">82.5%</td>
+<td style="text-align: right;">33/40</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">32/40</td>
+<td style="text-align: right;">79%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>逐状态（全部 10 模型合并）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">样本（次）</th>
+<th style="text-align: right;">准确率</th>
+<th>主要混淆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>团战</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;"><strong>88.2%</strong></td>
+<td>→ 对线/发育 20、→ 阵亡 13</td>
+</tr>
+<tr>
+<td>对线/发育</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>50.0%</strong></td>
+<td>→ 团战 20（其余 20 对）</td>
+</tr>
+<tr>
+<td>阵亡</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+<td>→ 对线/发育 2</td>
+</tr>
+<tr>
+<td>强化选择</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>商店</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>野区团战（区域=野区, 标团战）</strong></td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><strong>62.5%</strong></td>
+<td>→ 团战 25、→ 对线/发育 15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读</strong>：
+- <strong>LoL SR 的 hard part 是对线/野区边界</strong>：对线/发育只有 50%，一半被认成团战；2 帧野区团战也有 15/40 被认成对线/发育（模型把“人在野区/少人”当成对线）。这与 R7 的“ 刷野/打野 48.6% 是短板”是同一类问题——<strong>状态标签不是看地图，而是看正在发生什么</strong>。
+- <strong>强化选择 / 商店 / 阵亡在 SR 帧上都能读</strong>：强化选择 40/40、商店 20/20、阵亡 18/20；说明 UI 面板类状态跨地图稳定。
+- <strong>不是“LoL SR 野区已补”</strong>：纯刷野 0 帧；只有 2 帧红 buff 野区团战，且这两帧被很多模型判成对线/发育；<strong>不能拿 62.5% 当刷野/打野准确率</strong>，只能说明“野区团战”边界也不稳。
+- <strong>不是 SR 总榜</strong>：20 帧 / 2 个会话 / 4 状态；对线/发育只有 2 帧（每模型 4 次）；单标注者；不与 R6 的 148 帧合并、不重排 R7 的 10 模型状态榜。
+- 附：本批 0 非法 JSON / 0 非法标签（与 R7 Kimi 非法 JSON、R8 MiniMax 等问题不同；状态任务 schema 简单）。</p>
+<h3 id="73-下一步">7.3 下一步</h3>
+<ul>
+<li>新采 <strong>纯刷野</strong>：玩家单独清红/蓝/蛤蟆/三狼/锋喙鸟（无多人交战），至少 10 帧；另补 SR 对线/发育 ≥5、<code>objective</code>/<code>recall</code> 如可得。</li>
+<li>与现有 2 帧野区团战分开：<code>teamfight+zone=jungle</code> ≠ 刷野/打野。</li>
+<li>两人独立标注 + 第三人裁决；再并入 148 帧或另立 SR 基线；不要现在合并。</li>
+<li>HUD 的 SR 专属字段（金币/等级/CS）与 SR 状态一起采；当前 HUD 20 全为 ARAM。</li>
+</ul>
+<hr />
+<p><em>2026-12-26 · 金宝 Game Intelligence · 校准裁判比校准模型更难；先把尺子说清楚。</em></p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

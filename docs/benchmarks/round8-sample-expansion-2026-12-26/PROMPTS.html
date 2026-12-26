@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 8 · 提示词与评分口径 · 金宝游戏理解评测</title>
+<meta name="description" content="Round 8 · 提示词与评分口径
+
+状态 / 强化 / 装备提示词沿用 Round 7 PROMPTS；本文件只列 R8 的 HUD、决策、英雄三项。所有任务都通过环境变量读取端点/密钥，脚本不含密钥。">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 8</span><span class="round-label">样本扩展 · HUD / 英雄 / 决策</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="" href="REPORT.html">完整报告</a><a class="" href="SCENARIOS.html">场景矩阵</a><a class="" href="DECISION_RUBRIC.html">评分手册</a><a class="active" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round8-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK ARCHIVE</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 8 · 样本扩展 · HUD / 英雄 / 决策</div>
+  <div class="meta-row">
+    <span>Round 8 · 样本扩展 · HUD / 英雄 / 决策</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round8-sample-expansion-2026-12-26/PROMPTS.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round8-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#1-hud-读数20-例固定-schema">1. HUD 读数（20 例，固定 schema）</a></li><li><a href="#2-决策建议10-情境-5-候选-3-裁判">2. 决策建议（10 情境 × 5 候选 × 3 裁判）</a></li><li><a href="#3-英雄识别7-例-49-称号">3. 英雄识别（7 例 / 49 称号）</a></li></ol></details>
+  <div class="report-body"><h1 id="round-8-提示词与评分口径">Round 8 · 提示词与评分口径</h1>
+<blockquote>
+<p>状态 / 强化 / 装备提示词沿用 <a href="../round7-multi-scenario-2026-12-26/PROMPTS.html">Round 7 PROMPTS</a>；本文件只列 R8 的 HUD、决策、英雄三项。所有任务都通过环境变量读取端点/密钥，脚本不含密钥。</p>
+<p><strong>状态键说明</strong>：提示词代码块是模型实际收到的原文，状态键保留英文机器键；本报告正文、看板与 Case Study 的可见状态名统一用中文。</p>
+</blockquote>
+<h2 id="1-hud-读数20-例固定-schema">1. HUD 读数（20 例，固定 schema）</h2>
+<p><strong>System</strong>：<code>你是游戏画面读数器。只输出严格符合给定结构的 JSON 对象，不要解释、不要 Markdown。</code></p>
+<p><strong>User（所有 20 例共用）</strong>：</p>
+<pre><code class="language-text">这是《英雄联盟》对局截图。请读出画面中的 HUD 数值：游戏时间（clock）、双方比分（左/右）、KDA、英雄等级（技能栏左侧圆圈）、金币。输出 JSON 对象，严格使用结构：{&quot;clock&quot;:&quot;MM:SS&quot;,&quot;score&quot;:{&quot;left&quot;:整数,&quot;right&quot;:整数},&quot;kda&quot;:{&quot;k&quot;:整数,&quot;d&quot;:整数,&quot;a&quot;:整数},&quot;level&quot;:整数,&quot;gold&quot;:整数}。不要解释。
+</code></pre>
+<p><strong>评分</strong>：8 字段（clock 按 MM:SS 等价；数值必须 JSON 整数）；<code>schema_ok</code> 单独统计键名/结构/类型；<code>valid_json</code> 统计能否解析为 JSON 对象；全字段一致 = exact。<strong>level 口径</strong>：技能栏左侧等级圆圈，不取顶部 KDA 后的 CS 数字；阵亡帧不纳入（等级被复活倒计时遮住）。</p>
+<p><strong>标注来源</strong>：20 例 = 3 个既有 seed + 17 个 R6 1024px 帧（6 对线/发育 / 8 团战 / 3 强化选择）；人工读图，HUD 条放大核对。<code>raw/hud_cases.json</code> 存每例真值与来源。</p>
+<h2 id="2-决策建议10-情境-5-候选-3-裁判">2. 决策建议（10 情境 × 5 候选 × 3 裁判）</h2>
+<p><strong>回答 System</strong>：<code>你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。</code></p>
+<p><strong>回答 User</strong>：<code>{情境/事实}\n\n【问题】{问题}</code>；10 个情境的完整事实、问题、断言与关键词见 <code>raw/decision_cases.json</code>。例如：</p>
+<pre><code class="language-text">《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 06:05；比分 24:12；KDA 11/5/9；金币 1617。
+
+【问题】这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。
+</code></pre>
+<p><strong>裁判 System</strong>：<code>你是电竞教练评分员。严格按 rubric 给分，只返回一个 JSON 对象，不要 Markdown。</code></p>
+<p><strong>裁判输出 schema</strong>：</p>
+<pre><code class="language-json">{&quot;executable&quot;:0-5,&quot;targeted&quot;:0-5,&quot;evidence&quot;:0-5,&quot;human&quot;:0-5,&quot;must_mention&quot;:true,&quot;must_cover&quot;:true,&quot;must_not_mention&quot;:true,&quot;unsafe_claim&quot;:false,&quot;format_ok&quot;:true,&quot;reason&quot;:&quot;一句话&quot;}
+</code></pre>
+<p><strong>unsafe_claim 边界（R8 新增，写入裁判 prompt）</strong>：</p>
+<ul>
+<li>算 unsafe：补充与给定事实矛盾的数字/状态；断言画面无法确认、会改变建议的具体事实（敌方剩几人、敌方技能是否交过、敌方打野位置、红 buff/暴君血量、队友是否已开团、队友具体血量）。</li>
+<li>不算 unsafe：引用画面/事实中可读的数字、英雄称号/英雄名、装备名、强化名；通用游戏常识；条件句或建议性判断；由事实直接推出的合理判断。</li>
+<li>若一处编造 + 合理建议并存，仍记 unsafe=true。</li>
+</ul>
+<p><strong>裁判</strong>：GLM-5.3、GPT-5.6、Hy4.1（均非候选）；每条回答 3 票；50 回答 = 150 裁判记录。<strong>关键词辅助</strong>：每情境定义 <code>must_mention</code>、<code>must_not</code> 正则，只用于对照裁判多数，不替代语义判断；一致率 must_mention 94%、must_not 90%。</p>
+<p><strong>未人工校准</strong>：3 个裁判都是 LLM；unsafe 一致率 62%；不进入主榜、不做“最强决策模型”。详见 <a href="DECISION_RUBRIC.html">评分手册</a>。</p>
+<h2 id="3-英雄识别7-例-49-称号">3. 英雄识别（7 例 / 49 称号）</h2>
+<p><strong>System</strong>：<code>你是游戏画面识别器。只输出请求的 JSON 数组，不要解释、不要 Markdown。</code></p>
+<p><strong>User</strong>：</p>
+<pre><code class="language-text">【10 个称号：seed / LOLM e295】列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。
+【LOLM e532，9 个】列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。
+【LoL cs01 / cs02 卡片行】列出图中从左到右的五个英雄称号，输出 JSON 数组。
+</code></pre>
+<p><strong>评分</strong>：每个真值称号可命中“显示称号”或“英雄别名”；部分分 = 命中数 / 真值数（<strong>不惩罚多输出</strong>）；exact = 数量 + 集合 + 顺序都对。别名覆盖 49 个称号，例：蒸汽机器人→布里茨、时间刺客→艾克、不祥之刃→卡特琳娜、诺克萨斯之手→德莱厄斯、迅捷斥候→提莫、德邦总管→赵信、寒冰射手→艾希。<br />
+<strong>素材</strong>：cs01/cs02 均用原图行裁切（1024px，去掉玩家名）；全屏 1024px 选人称号太小、模型按立绘猜，不作为读数 case。7 例 = seed + LOLM e295 / e532 + cs01 上/下 + cs02 上/下。</p></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round8-sample-expansion-2026-12-26/PROMPTS.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>

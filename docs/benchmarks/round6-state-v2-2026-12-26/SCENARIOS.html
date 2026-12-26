@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多场景评测矩阵 · SCENARIOS · 金宝游戏理解评测</title>
+<meta name="description" content="多场景评测矩阵 · SCENARIOS
+Round 6 · 2026-12-26">
+<style>
+:root{--ink:#162033;--muted:#5f6b7c;--line:#e2dacb;--paper:#fdfbf7;--gold:#c9a45c;--gold-d:#8f6d31;--teal:#0b6e64;--navy:#0b1322;--soft:#f3eee3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ede7dc;color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:linear-gradient(120deg,#0b1322 0%,#12253a 62%,#0e2133 100%);border-bottom:2px solid var(--gold);color:#f5efe2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:15px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff7e8;font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:18px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand:hover{text-decoration:none;color:#fff}
+.diamond{width:12px;height:12px;background:linear-gradient(135deg,#f0cf8f,#b58c4c);transform:rotate(45deg);display:inline-block;box-shadow:0 0 0 3px rgba(201,164,92,.15)}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.topnav a{color:#d5deea;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff;text-decoration:none}
+.roundbar{background:#13243a;color:#d5deea;border-bottom:1px solid rgba(201,164,92,.35)}
+.roundbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.round-id{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.round-label{color:#aeb9c8;margin-right:4px}
+.docnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.docnav a{color:#c8d3e0;padding:4px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
+.docnav a:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.docnav a.active{background:rgba(201,164,92,.17);color:#f6dfb0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.35)}
+.docnav a.pdf{color:#f0d79f}
+.shell{max-width:1180px;margin:0 auto;padding:28px 28px 54px}
+.paper{background:var(--paper);border:1px solid #ded5c4;border-radius:14px;box-shadow:0 18px 50px rgba(29,35,45,.12);padding:44px 58px 52px;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#b88d4f,#e1c58e 45%,#0b6e64)}
+.eyebrow{font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3px}
+.pagetitle{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:15px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.pagetitle b{color:var(--ink);font-weight:600}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 22px;font-size:12px;color:var(--muted)}
+.meta-row a{font-weight:600}
+.meta-row .dot{width:3px;height:3px;border-radius:50%;background:#b9ad96;display:inline-block}
+.meta-row .grow{flex:1}
+.toc{background:#f7f3ea;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0 26px;font-size:13px}
+.toc summary{cursor:pointer;font-weight:700;color:#26344a;outline:none}
+.toc ol{list-style:none;margin:8px 0 2px;padding-left:0;columns:2;column-gap:34px}
+.toc li{margin:2px 0;break-inside:avoid}
+.toc a{color:#2a4c5e}
+.report-body{font-size:15px;line-height:1.85;color:#1f2937}
+.report-body h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:34px;line-height:1.3;color:#0b1322;margin:4px 0 18px;letter-spacing:-.01em;border-bottom:2px solid #e6d8bc;padding-bottom:14px}
+.report-body h2{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:24px;line-height:1.35;color:#0b1322;margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid #d9cfbb;scroll-margin-top:20px}
+.report-body h3{font-size:18px;line-height:1.45;color:#0c574f;margin:26px 0 8px;scroll-margin-top:20px}
+.report-body h4{font-size:15.5px;color:#26344a;margin:18px 0 6px}
+.report-body p{margin:8px 0 12px}
+.report-body a{color:#0b6e64;text-decoration:underline;text-decoration-color:rgba(11,110,100,.3);text-underline-offset:3px}
+.report-body a:hover{text-decoration-color:#0b6e64}
+.report-body strong{color:#0e1727;font-weight:700}
+.report-body ul,.report-body ol{padding-left:24px;margin:8px 0 14px}
+.report-body li{margin:3px 0}
+.report-body li>p{margin:4px 0}
+.report-body blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#f8f4e9;border-radius:0 8px 8px 0;color:#38465a}
+.report-body blockquote p{margin:4px 0}
+.report-body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.report-body code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.86em;background:#f1ece0;border:1px solid #e5dccb;border-radius:4px;padding:1px 5px;color:#4b3a1f;word-break:break-word}
+.report-body pre{background:#101a2a;color:#e9e3d4;border-radius:10px;padding:14px 18px;overflow:auto;font-size:12.5px;line-height:1.65;margin:12px 0 18px;border:1px solid #26354a}
+.report-body pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:8px;background:#fffdf9}
+.report-body table{width:100%;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65;min-width:520px}
+.report-body th{background:#f1ebdf;text-align:left;font-weight:700;color:#1a2536;padding:8px 10px;border-bottom:1.5px solid #cdbfa7;white-space:nowrap}
+.report-body td{padding:7px 10px;border-bottom:1px solid #eee7d9;vertical-align:top}
+.report-body tr:last-child td{border-bottom:0}
+.report-body tr:nth-child(even) td{background:#fcf9f3}
+.report-body img{max-width:100%;height:auto;border-radius:8px}
+.report-body p>img{display:block;margin:10px auto}
+.report-body td img,.report-body th img,.report-body li img{display:inline-block;vertical-align:middle;border-radius:2px}
+.report-body details{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fbf8f1}
+.report-body summary{cursor:pointer;font-weight:600}
+.page-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.page-foot .grow{flex:1}
+.page-foot a{color:#36596a}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:#0b6e64;color:#fff!important;padding:5px 11px;border-radius:6px;font-size:12px;text-decoration:none!important}
+.pdf-link:hover{background:#085b53}
+.report-end{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px dashed #d9cfbb;font-size:13px}
+.report-end a{font-weight:600}
+@media(max-width:860px){
+ .topbar-in,.roundbar-in,.shell{padding-left:16px;padding-right:16px}
+ .paper{padding:26px 20px 30px;border-radius:10px;margin-top:0}
+ .shell{padding-top:16px}
+ .report-body h1{font-size:26px}
+ .report-body h2{font-size:20px}
+ .report-body{font-size:14.5px}
+ .toc ol{columns:1}
+ .docnav{margin-left:0;width:100%}
+ .topnav{margin-left:0}
+}
+@media print{
+ body{background:#fff}
+ .topbar,.roundbar,.toc,.meta-row,.page-foot,.report-end{display:none!important}
+ .shell{max-width:none;padding:0}
+ .paper{box-shadow:none;border:0;border-radius:0;padding:0}
+ .paper:before{display:none}
+ .report-body pre,.table-wrap{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="../../overview/index.html"><i class="diamond"></i>金宝 · 游戏理解评测</a>
+  <nav class="topnav">
+    <a href="../../overview/index.html">全部轮次总览</a>
+    <a href="../../case-study/index.html">Case Study 328 例</a>
+    <a href="../index.html">全部评测档案</a>
+  </nav>
+</div></header>
+<div class="roundbar"><div class="roundbar-in"><span class="round-id">Round 6</span><span class="round-label">状态理解 v2 · 1024px + 刷野/打野</span><nav class="docnav"><a class="" href="README.html">本轮速览</a><a class="" href="REPORT.html">完整报告</a><a class="active" href="SCENARIOS.html">场景矩阵</a><a class="" href="PROMPTS.html">提示词</a><a href="site/index.html">本轮看板 ↗</a><a class="pdf" href="site/Round6-Report.pdf">PDF ↘</a></nav></div></div>
+<main class="shell"><article class="paper">
+  <div class="eyebrow">BENCHMARK ARCHIVE</div>
+  <div class="pagetitle">金宝 · Game Understanding Benchmark <b>／</b> Round 6 · 状态理解 v2 · 1024px + 刷野/打野</div>
+  <div class="meta-row">
+    <span>Round 6 · 状态理解 v2 · 1024px + 刷野/打野</span><span class="dot"></span><span>公开评测档案</span><span class="dot"></span><span>中文阅读版 · 状态名统一中文</span>
+    <span class="grow"></span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/SCENARIOS.md">GitHub 源 Markdown ↗</a>
+    <a class="pdf-link" href="site/Round6-Report.pdf">PDF 下载</a>
+  </div>
+  <details class="toc" open><summary>本页目录</summary><ol><li><a href="#0-一页矩阵">0. 一页矩阵</a></li><li><a href="#1-状态识别已跑-r6">1. 状态识别（已跑 R6）</a></li><li><a href="#2-强化符文识别pilot-已跑">2. 强化符文识别（pilot 已跑）</a></li><li><a href="#3-英雄识别待扩样">3. 英雄识别（待扩样）</a></li><li><a href="#4-装备识别待标注">4. 装备识别（待标注）</a></li><li><a href="#5-游戏模式识别待补多样本">5. 游戏模式识别（待补多样本）</a></li><li><a href="#6-hud-场景读数3-个-seed">6. HUD / 场景读数（3 个 seed）</a></li><li><a href="#7-决策建议待建-rubric">7. 决策建议（待建 rubric）</a></li><li><a href="#8-聊天转写链路已有">8. 聊天转写（链路已有）</a></li><li><a href="#9-赛季-版本需元数据">9. 赛季 / 版本（需元数据）</a></li><li><a href="#10-多帧-时序待建">10. 多帧 / 时序（待建）</a></li><li><a href="#11-推荐顺序">11. 推荐顺序</a></li></ol></details>
+  <div class="report-body"><h1 id="多场景评测矩阵-scenarios">多场景评测矩阵 · SCENARIOS</h1>
+<p><strong>Round 6 · 2026-12-26</strong></p>
+<p>状态识别只回答“现在处于哪个阶段”；用户真正关心的是“这是什么模式/赛季、我该出什么、对面是谁、下一步做什么”。这份文档把候选场景按 <strong>数据可得性、真值可靠性、评分客观性</strong> 分成四类，并说明 R6 已落地什么、下一步先做什么。</p>
+<blockquote>
+<p>原则：<strong>没有可靠真值就不算准确率；主观任务用 rubric 单列；赛季/版本这类画面外信息不硬塞进单帧题。</strong></p>
+</blockquote>
+<hr />
+<h2 id="0-一页矩阵">0. 一页矩阵</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>场景</th>
+<th>状态</th>
+<th>输入 → 输出</th>
+<th>真值 / 评分</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><strong>状态识别</strong>（含刷野/打野）</td>
+<td><strong>已跑（R6）</strong></td>
+<td>单帧 → 状态 + confidence</td>
+<td>R3 复核标签 + R6 审计；完全匹配</td>
+<td>补 回城 / 资源团 / 商店 / LoL SR</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><strong>强化符文识别</strong>（强化选择）</td>
+<td><strong>pilot 已跑</strong></td>
+<td>三选一截图 → 3 个强化名（左→右）</td>
+<td>对局日志 <code>_truth.json</code>；逐位命中/3、exact-set</td>
+<td>扩到 10 模型 × 2 轮 + 别名表</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><strong>英雄识别</strong>（hero）</td>
+<td>待扩样（1 seed）</td>
+<td>加载 / 选人 → 双方英雄称号/名</td>
+<td>人工读图；集合比对、允许别名</td>
+<td>扩 20 例；建立称号→英雄别名</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><strong>装备识别</strong>（equipment）</td>
+<td>待标注</td>
+<td>商店/计分板 → 当前/推荐装备集合</td>
+<td>优先对局日志 <code>me.items</code>；集合比对</td>
+<td>先 10–20 例；确认端内装备名</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><strong>游戏模式识别</strong>（mode）</td>
+<td>待补多样本</td>
+<td>大厅/选人/加载/局内 → 模式</td>
+<td>采集元数据；准确率</td>
+<td>5 种模式 × 10 帧；当前样本方差不足</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><strong>HUD / 场景读数</strong>（scene）</td>
+<td>3 个 seed</td>
+<td>局内 → clock / score / KDA / level / gold</td>
+<td>人工/OCR；字段级比对</td>
+<td>扩到 20 例；加入 OCR 真值核对</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><strong>决策建议</strong>（strategy）</td>
+<td>待建 rubric</td>
+<td>情境 + 截图/事实 → 2–3 条建议</td>
+<td>4 维 rubric；人工 + judge 双评</td>
+<td>10 个情境；先校准裁判再扩</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><strong>聊天转写</strong>（chat）</td>
+<td>链路已有</td>
+<td>聊天区裁切 → 文本</td>
+<td>人工逐行转写；CER</td>
+<td>阈值 5%；与 PII 处理联动</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><strong>赛季 / 版本</strong>（season）</td>
+<td>需元数据</td>
+<td>截图 + patch/season 元数据 → 回答</td>
+<td>采集元数据；不做纯单帧</td>
+<td>上下文问答，或专门 UI 截图</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><strong>多帧 / 时序</strong>（temporal）</td>
+<td>待建</td>
+<td>多帧/短视频 → 发生了什么/下一步</td>
+<td>事件日志 + rubric</td>
+<td>与决策建议一起做</td>
+</tr>
+</tbody>
+</table></div>
+<p>状态标签说明：<strong>已跑</strong> = 有正式结果；<strong>pilot</strong> = 小样本可行性；<strong>待扩样/待标注/待补</strong> = 有明确路径但还不是结果；<strong>需元数据</strong> = 不适合纯截图。</p>
+<hr />
+<h2 id="1-状态识别已跑-r6">1. 状态识别（已跑 R6）</h2>
+<ul>
+<li><strong>数据</strong>：149 帧 × 5 端 × 14 状态；2 轮 × 10 模型 = 2,980 次计分调用。</li>
+<li><strong>R6 新增</strong>：刷野/打野 7 帧（王者 3、LOLM 4）；LoL PC 当前为 ARAM 样本，刷野/打野标 N/A。</li>
+<li><strong>评分</strong>：预测状态与审计后标签完全一致 = 正确；准确率 + 五端宏平均；置信度 ECE。</li>
+<li><strong>已发现缺口</strong>（详见 <code>REPORT.md</code> §4）：</li>
+<li>高频且清晰：<code>recall</code>（回城）、<code>objective</code>（小龙/大龙/先锋/暴君/主宰）、WZ/LOLM 商店、LoL <code>lobby/ready/ended</code>、JCC PC 加载。</li>
+<li>需另采：LoL Summoner's Rift 刷野/打野（当前 LoL 帧为 ARAM）。</li>
+<li>不建议硬拆：JCC 商店（已并入备战/布阵）、JCC 刷野/打野。</li>
+<li><strong>下一步</strong>：补 5–6 个状态，每个状态至少 8–12 帧，再更新覆盖矩阵。</li>
+</ul>
+<hr />
+<h2 id="2-强化符文识别pilot-已跑">2. 强化符文识别（pilot 已跑）</h2>
+<p><strong>任务</strong>：给一张海克斯/强化三选一截图，按从左到右输出三个强化名称；输出 JSON 数组，无法判断用 null。</p>
+<ul>
+<li><strong>数据</strong>：<code>tools/eval/cases/augment-recognition.jsonl</code> 118 例（含 45 例原始集与 rebuilt 集）；真值来自对局日志 <code>_truth.json</code>，不来自模型。</li>
+<li><strong>模型</strong>：Kimi K3.2 Flash、Qwen3.8 Flash、GLM-5.3 Flash、MiMo V2.6 Flash、GPT-6 Luna；5 模型 × 118 例 × 1 轮 = 590 次调用。</li>
+<li><strong>评分</strong>：3 个位置逐项命中 / 3 = 部分分；另记 exact-set 与合法 JSON；别名只做空格/标点规范化。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">部分分</th>
+<th style="text-align: right;">3/3 全对</th>
+<th style="text-align: right;">合法 JSON</th>
+<th style="text-align: right;">p50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.8 Flash</td>
+<td style="text-align: right;"><strong>96.6%</strong></td>
+<td style="text-align: right;">108/118</td>
+<td style="text-align: right;">118/118</td>
+<td style="text-align: right;">2935ms</td>
+</tr>
+<tr>
+<td>Kimi K3.2 Flash</td>
+<td style="text-align: right;">92.7%</td>
+<td style="text-align: right;">108/118</td>
+<td style="text-align: right;">110/118</td>
+<td style="text-align: right;">3070ms</td>
+</tr>
+<tr>
+<td>MiMo V2.6 Flash</td>
+<td style="text-align: right;">92.7%</td>
+<td style="text-align: right;">96/118</td>
+<td style="text-align: right;">118/118</td>
+<td style="text-align: right;">2835ms</td>
+</tr>
+<tr>
+<td>GPT-6 Luna</td>
+<td style="text-align: right;">84.5%</td>
+<td style="text-align: right;">79/118</td>
+<td style="text-align: right;">117/118</td>
+<td style="text-align: right;">1497ms</td>
+</tr>
+<tr>
+<td>GLM-5.3 Flash</td>
+<td style="text-align: right;">78.2%</td>
+<td style="text-align: right;">63/118</td>
+<td style="text-align: right;">115/118</td>
+<td style="text-align: right;">1134ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：强化识别明显比状态识别更饱和；但 Kimi 有 8 例非法 JSON，GLM 只有 63/118 全对。“识别准”和“格式稳”要分开看。<br />
+<strong>局限</strong>：5 模型、1 轮，不是全模型排名；不与状态总榜混算。<br />
+<strong>下一步</strong>：扩 10 模型 × 2 轮；增加“已选强化”与“候选三选一”区分；做别名/错字容忍表。</p>
+<p>原始结果：<code>raw/round6_augment_results.json</code>；汇总：<code>raw/round6_augment_summary.json</code>。</p>
+<hr />
+<h2 id="3-英雄识别待扩样">3. 英雄识别（待扩样）</h2>
+<ul>
+<li><strong>现有</strong>：<code>tools/eval/cases/hero-recognition.jsonl</code> 仅 1 个 seed（加载页 10 个英雄称号；人工读图）。</li>
+<li><strong>输入/输出</strong>：加载或选人截图 → 双方英雄列表（JSON 数组，上排/下排或左/右）。</li>
+<li><strong>真值</strong>：人工读图；或采集时的英雄选择日志。<strong>不要用模型输出当真值。</strong></li>
+<li><strong>评分</strong>：集合比对、允许称号与英雄名别名；部分分 = 命中/总数。需要维护别名表（如“不祥之刃”=“卡特琳娜”）。</li>
+<li><strong>数据来源建议</strong>：R6 的加载帧（8 帧：LoL 1、LOLM 4、王者 2、JCCA 1）与选人帧（14 帧）；建议扩到 20 例，按对局划分避免同局泄漏。</li>
+<li><strong>风险</strong>：王者/ LOLM 的加载头像较小、称号不一定显示；若不可读，改为“英雄头像 → 英雄名”并人工确认。</li>
+</ul>
+<p><strong>为什么现在不跑</strong>：1 个 seed 不足以形成任何结论；别名表未建立，直接跑会把正确识别判错。</p>
+<hr />
+<h2 id="4-装备识别待标注">4. 装备识别（待标注）</h2>
+<ul>
+<li><strong>输入/输出</strong>：商店面板、装备栏、计分板 → 当前装备/推荐装备集合（JSON 数组）。</li>
+<li><strong>真值</strong>：优先来自对局日志 <code>me.items</code> / <code>enemyItems</code>（已解析字段）；其次人工读图。<strong>不靠模型自标。</strong></li>
+<li><strong>评分</strong>：集合比对（顺序无关）；部分分；装备别名/简称规范化；可额外记“金币/价格”字段。</li>
+<li><strong>数据来源</strong>：R6 的 LoL 商店帧 5 张（<code>lol_sh01–05</code>）、计分板/结算帧；WZ/LOLM 目前没有商店帧（先补）。</li>
+<li><strong>先做 10–20 例</strong>：5 张 LoL 商店 + 5 张结算 + 10 张新采集；确认商店 UI 的装备名称是否稳定可读。</li>
+<li><strong>风险</strong>：装备图标小、同名不同阶；需要“装备 ID + 名称 + 别名”表。</li>
+</ul>
+<hr />
+<h2 id="5-游戏模式识别待补多样本">5. 游戏模式识别（待补多样本）</h2>
+<ul>
+<li><strong>输入/输出</strong>：大厅/选人/加载/局内 → 模式（如 ARAM / 海克斯大乱斗、排位、匹配、斗魂竞技场、金铲铲标准/双人）。</li>
+<li><strong>真值</strong>：采集元数据（启动参数/对局日志/房间信息）优先；UI 明确时人工确认。</li>
+<li><strong>现状问题</strong>：R6 的 LoL 样本基本是 ARAM/海克斯大乱斗；JCC 是标准模式；<strong>模式方差不足</strong>。如果现在跑，模型全猜 ARAM 就能高分，没有意义。</li>
+<li><strong>数据计划</strong>：5 种模式 × 10 帧 = 50 帧；至少 2 个不同对局/模式；从大厅、选人、加载、局内都取。</li>
+<li><strong>评分</strong>：模式准确率；可加“是否 ARAM”二分类与混淆矩阵。</li>
+<li><strong>下一步</strong>：先采 ARAM / SR 排位 / 斗魂竞技场 / 金铲铲标准 / 金铲铲双人 5 类；真值随采集记录。</li>
+</ul>
+<hr />
+<h2 id="6-hud-场景读数3-个-seed">6. HUD / 场景读数（3 个 seed）</h2>
+<ul>
+<li><strong>现有</strong>：<code>tools/eval/cases/scene-understanding.jsonl</code> 3 例：clock、score、KDA、level、gold；人工读图，字段级比对。</li>
+<li><strong>输入/输出</strong>：局内截图 → JSON <code>{clock, score, kda, level, gold}</code>；看不清给 null。</li>
+<li><strong>评分</strong>：字段独立比对；缺失记 0；可给字段级部分分；数值容差（如 ±1）需先定义。</li>
+<li><strong>数据来源</strong>：R6 的局内帧（对线/发育 / 团战 / 阵亡 / 刷野/打野）中 HUD 清晰者；建议扩到 20 例，覆盖 LoL / LOLM / 王者。</li>
+<li><strong>风险</strong>：小地图/观战/回放 UI 会干扰；需要固定“读哪个区域”的提示；与 OCR 真值交叉核对。</li>
+<li><strong>下一步</strong>：先扩 20 例，再加“装备/强化图标计数”等子字段。</li>
+</ul>
+<hr />
+<h2 id="7-决策建议待建-rubric">7. 决策建议（待建 rubric）</h2>
+<ul>
+<li><strong>输入</strong>：对局事实 + 截图（或结构化状态）+ 问题（例如“现在该回城还是继续推线？”）。</li>
+<li><strong>输出</strong>：2–3 句可执行建议；不要求唯一答案。</li>
+<li><strong>评分</strong>（沿用 <code>tools/eval</code> 的 strategy-advice 思路）：4 个 0–5 分维度——<strong>可执行、针对性强、证据一致、像人说话</strong>；另加确定性断言：</li>
+<li><code>must_mention</code>：必须点名当前关键事实/英雄/装备；</li>
+<li><code>must_not_mention</code>：不得把旧强化/已结束事件当当前；</li>
+<li><code>must_cover</code>：触发条件、连招、敌方威胁。</li>
+<li><strong>真值/裁判</strong>：人工专家 + 独立 judge 双评；先做 10 个情境校准，报告评分者一致性（如 Spearman / 一致率），再扩。</li>
+<li><strong>重要</strong>：<strong>不进入准确率主榜</strong>；单独表格、单独结论；不把主观建议伪装成客观正确率。</li>
+<li><strong>下一步</strong>：从 R6 的阵亡 / 刷野/打野 / 团战帧选 10 个情境，写问题与 rubric；先小样本双评。</li>
+</ul>
+<hr />
+<h2 id="8-聊天转写链路已有">8. 聊天转写（链路已有）</h2>
+<ul>
+<li><strong>输入/输出</strong>：聊天区裁切图 → 文本；<strong>CER</strong>（字符错误率）评估，阈值建议 5%。</li>
+<li><strong>现状</strong>：产品已有裁切 + OCR 链路；评测集未建。聊天区常被模糊脱敏，需要单独保留“可公开的裁切样本”或合成数据。</li>
+<li><strong>下一步</strong>：与 PII 处理联动；先 30 条人工转写，按 CER 评估；不与状态识别混算。</li>
+</ul>
+<hr />
+<h2 id="9-赛季-版本需元数据">9. 赛季 / 版本（需元数据）</h2>
+<ul>
+<li><strong>为什么不建议纯单帧</strong>：赛季/版本通常不显示在局内截图；选人/加载偶尔显示版本号，但赛季名（如 S16）多半需要大厅/公告/客户端。强行让模型“猜赛季”会产生不可验证的答案。</li>
+<li><strong>建议做法</strong>：
+  1. <strong>上下文问答</strong>：给 <code>patch/season</code> 元数据 + 截图，问“这个版本下该英雄的强势出装/改动是什么”；真值来自版本公告/数据库。
+  2. <strong>专门 UI 截图</strong>：只在大厅/赛季页/公告页采集，问“当前赛季名称/段位/赛季结束时间”。</li>
+<li><strong>评分</strong>：元数据匹配 + 事实核对；不进单帧状态准确率。</li>
+<li><strong>下一步</strong>：先确认采集源是否记录 patch/season；如果没有，先补采集字段。</li>
+</ul>
+<hr />
+<h2 id="10-多帧-时序待建">10. 多帧 / 时序（待建）</h2>
+<ul>
+<li><strong>任务</strong>：“刚才发生了什么？”（击杀/大龙/团战结果）、“下一步做什么？”（回城/推塔/打龙）。</li>
+<li><strong>输入</strong>：短视频/多帧序列 + 事件日志。</li>
+<li><strong>评分</strong>：事件匹配（客观）+ rubric（建议）；与决策建议共享裁判。</li>
+<li><strong>下一步</strong>：从高光片段/录屏取 10 段，先做事件识别；再做建议。</li>
+</ul>
+<hr />
+<h2 id="11-推荐顺序">11. 推荐顺序</h2>
+<ol>
+<li><strong>强化符文</strong>（已 pilot）→ 扩 10 模型 × 2 轮；</li>
+<li><strong>英雄 / 装备 / HUD 读数</strong>（有客观真值）→ 各 10–20 例；</li>
+<li><strong>游戏模式</strong>（补 5 类 × 10 帧）；</li>
+<li><strong>状态识别补缺</strong>（回城 / 资源团 / 商店 / LoL 大厅结算 / JCC PC 加载；如需要 LoL 刷野/打野，另采 SR）；</li>
+<li><strong>决策建议</strong>（10 情境 + 双评校准）；</li>
+<li><strong>赛季/版本</strong>（元数据上下文任务）与 <strong>多帧</strong>。</li>
+</ol>
+<blockquote>
+<p>所有新用例遵守：<strong>按对局划分、真值不来自模型、旧用例标 superseded 不删除、任务分开报告</strong>。<br />
+相关：<code>REPORT.md</code> §9、<code>PROMPTS.md</code>、<code>raw/round6_augment_results.json</code>、<code>tools/eval/README.md</code>。</p>
+</blockquote></div>
+  <div class="report-end">
+    <a href="../../overview/index.html">← 全部轮次总览</a>
+    <a href="../index.html">全部评测档案 →</a>
+  </div>
+  <footer class="page-foot">
+    <span>金宝 · Game Understanding Benchmark</span><span class="grow"></span>
+    <span>本页由 Markdown 源文件生成，供 GitHub Pages 阅读；原始 Markdown、raw JSON 与脚本保留在仓库。</span>
+    <a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/SCENARIOS.md">GitHub 源文件</a>
+  </footer>
+</article></main>
+</body>
+</html>
