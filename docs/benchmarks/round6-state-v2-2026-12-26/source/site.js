@@ -21,7 +21,7 @@ const D = window.R6;
     if (!n) return '';
     let s = String(n);
     s = s.replace(/R6 label audit:\s*relabeled from ([a-z_]+) to ([a-z_]+)/gi, function(m,a,b){ return 'R6 标签审计：重标 ' + stateZh(a) + ' → ' + stateZh(b); });
-    s = s.replace(/blue-side jungle camp/gi, '蓝色方野区营地').replace(/jungle camp/gi, '野区营地');
+    s = s.replace(/respawn walk-out from base/gi, '基地复活出门（非野区刷野）').replace(/blue-side jungle camp/gi, '蓝色方野区营地').replace(/jungle camp/gi, '野区营地');
     s = s.replace(/\bcarousel (\d+-\d+)/gi, '共享选秀 $1').replace(/\baugment 3 cards\b/gi, '强化选择三选一');
     s = s.replace(/\bCombat\b/g, '自动战斗').replace(/\bLoading screen before match\b/gi, '对局前加载画面').replace(/\bIn-game\b/gi, '局内');
     s = s.replace(/\b(lobby|ready|champ_select|loading|laning|jungle|teamfight|shop|dead|augment|carousel|preparation|combat|ended|unknown)\b/gi, function(m){ return stateZh(m.toLowerCase()); });

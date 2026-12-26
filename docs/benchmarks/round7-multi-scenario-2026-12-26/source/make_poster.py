@@ -86,14 +86,14 @@ body = f"""
       {rows}
     </div>
     <div class="side">
-      <div class="card luna-card"><div class="tag">STATE BASELINE · 148 帧</div><div class="h">Kimi <em>90.5%</em> 第一</div><div class="d">GPT-6 88.8% · DS-base 88.2%；R6 首版 149 帧含 1 张重复帧，R7 已去重并重算。</div></div>
+      <div class="card luna-card"><div class="tag">STATE BASELINE · 148 帧</div><div class="h">Kimi <em>91.9%</em> 第一</div><div class="d">GPT-6 90.2% · DS-base 89.5%；R6 首版 149 帧含 1 张重复帧，R7 已去重；2026-12-26 再将 2 帧复活出门 jungle→laning 并重算。</div></div>
       <div class="card"><div class="tag">EQUIPMENT · HUD · PILOT</div><div class="h">装备 4 模型 <em>100%</em> · HUD Kimi <em>100%</em></div><div class="d">hover 60/60；HUD 3 seed 需固定 schema；均只 LoL。</div></div>
       <div class="card warn"><div class="tag">HERO · DECISION · PILOT</div><div class="h">英雄 Kimi <em>100%</em> · 决策 Kimi <em>4.08</em></div><div class="d">英雄 MiniMax 33%；决策断言仅 4/8、GPT-6 7/8；2 LLM 裁判、未人工校准。</div></div>
     </div>
   </div>
 
   <div class="winners">
-    <div class="win"><div class="g">状态识别</div><div class="w">Kimi K3.2 Flash</div><div class="v">90.5%</div></div>
+    <div class="win"><div class="g">状态识别</div><div class="w">Kimi K3.2 Flash</div><div class="v">91.9%</div></div>
     <div class="win"><div class="g">强化符文</div><div class="w">DeepSeek V4.1 Flash Fast</div><div class="v">98.9%</div></div>
     <div class="win"><div class="g">装备 pilot</div><div class="w">4 models · 100%</div><div class="v">hover 60/60</div></div>
     <div class="win"><div class="g">HUD seed</div><div class="w">Kimi K3.2 Flash</div><div class="v">100%</div></div>
@@ -102,7 +102,7 @@ body = f"""
   </div>
 
   <div class="newband">
-    <div class="nb"><div class="t">CORRECTION</div><div class="h">R6 149 → R7 148 帧</div><div class="d">移除重复选人帧 lol_cs05；2,960 次重算</div></div>
+    <div class="nb"><div class="t">CORRECTION</div><div class="h">R6 149 → R7 148 帧 + 2 帧更正</div><div class="d">去重 lol_cs05；e315/e434 复活出门 jungle→laning；重算</div></div>
     <div class="nb"><div class="t">强化选择</div><div class="h">10 模型 × 2 轮</div><div class="d">2,360 次；DS-fast 98.9% / DS-base 98.5%</div></div>
     <div class="nb"><div class="t">EQUIPMENT · HUD · HERO</div><div class="h">3 个 pilot</div><div class="d">装备 4 模型 100%；HUD/英雄 Kimi 100%</div></div>
     <div class="nb"><div class="t">DECISION · PILOT</div><div class="h">4 情境 · 2 LLM 裁判</div><div class="d">Kimi 4.08 / 断言 4/8；未人工校准</div></div>
@@ -156,7 +156,7 @@ banner_body = f"""
     <div class="left">
       <div class="eye">游戏理解能力评测 · 多场景扩展 · 对外发布版</div>
       <h1>多场景评测，<em>把理解拆开看。</em></h1>
-      <p><b>强化符文 10 模型 × 2 轮</b> · 2,360 次 · 装备 5 例 · HUD 3 例 · 英雄 5 例 / 39 称号 · 决策 4 情境 pilot<br>状态修正基线 148 帧 / 2,960 次；R6 首版 1 张重复帧已移除。</p>
+      <p><b>强化符文 10 模型 × 2 轮</b> · 2,360 次 · 装备 5 例 · HUD 3 例 · 英雄 5 例 / 39 称号 · 决策 4 情境 pilot<br>状态修正基线 148 帧 / 2,960 次；R6 首版 1 张重复帧已移除；2026-12-26 再将 2 帧复活出门 jungle→laning 并重算。</p>
     </div>
     <div class="right">
       <div class="k">强化选择 · 最高部分分</div>

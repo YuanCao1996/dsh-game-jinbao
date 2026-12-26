@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-25T17:19:40.029776Z",
+  "created_utc": "2026-12-26T13:33:13Z",
   "round": "round6_state_v2",
   "label_audit": {
     "dropped": [
@@ -15,7 +15,12 @@
       "lolm_e610": "jungle",
       "lolm_e544": "jungle"
     },
-    "note": "R6 label audit after first pass: LoL PC source is ARAM/Arena-like (no classic jungle); 3 attempted LoL jungle frames were actually skirmish/death and were removed. 2 ambiguous WZ river frames removed. 4 laning frames clearly showing neutral-camp clears were reclassified as jungle. Predictions unchanged; correctness re-scored."
+    "note": "R6 label audit after first pass: LoL PC source is ARAM/Arena-like (no classic jungle); 3 attempted LoL jungle frames were actually skirmish/death and were removed. 2 ambiguous WZ river frames removed. 4 laning frames clearly showing neutral-camp clears were reclassified as jungle. Predictions unchanged; correctness re-scored. | 2026-12-26 复核更正：lolm_e315 / lolm_e434 画面为复活出门，并非在野区攻击野怪；由 jungle 改回 laning（按「刷野 = 英雄在普通峡谷模式的野区攻击野怪」口径）。预测不变，correctness 与汇总指标全部重算。修正后 jungle 5 帧（王者 3、LOLM 2），laning 15 帧。",
+    "corrected": {
+      "lolm_e315": "laning",
+      "lolm_e434": "laning"
+    },
+    "correction_note": "2026-12-26 复核更正：lolm_e315 / lolm_e434 画面为复活出门，并非在野区攻击野怪；由 jungle 改回 laning（按「刷野 = 英雄在普通峡谷模式的野区攻击野怪」口径）。预测不变，correctness 与汇总指标全部重算。修正后 jungle 5 帧（王者 3、LOLM 2），laning 15 帧。"
   },
   "dataset": {
     "frames": 149,
@@ -31,7 +36,7 @@
     "labels": {
       "champ_select": 14,
       "loading": 8,
-      "laning": 13,
+      "laning": 15,
       "teamfight": 20,
       "shop": 5,
       "augment": 20,
@@ -39,7 +44,7 @@
       "lobby": 12,
       "ready": 11,
       "ended": 11,
-      "jungle": 7,
+      "jungle": 5,
       "preparation": 9,
       "carousel": 4,
       "combat": 8
@@ -66,8 +71,8 @@
         "ready": 4,
         "champ_select": 6,
         "loading": 4,
-        "laning": 3,
-        "jungle": 4,
+        "laning": 5,
+        "jungle": 2,
         "teamfight": 6,
         "shop": 0,
         "dead": 1,
@@ -134,7 +139,7 @@
     ],
     "image_width": 1024,
     "redaction": "light Gaussian blur on old PII zones; no block mosaic",
-    "note": "149 frames = 145 R3 high-res originals + 1 new ARAM champ_select + 3 new jungle frames (lolm 2, wzry 1), with 4 existing laning frames reclassified as jungle after audit; 5 invalid/ambiguous jungle candidates removed. LoL PC current source is ARAM/Arena-like (no classic jungle). Legacy heavy-mosaic lol_cs03/cs04 removed; prompt adds jungle to MOBA."
+    "note": "149 frames = 145 R3 high-res originals + 1 new ARAM champ_select + 3 new R6 frames (wzry jungle 1; LOLM 2 respawn walk-out frames, corrected to laning on 2026-12-26), with 4 existing laning frames reclassified as jungle after audit; 5 invalid/ambiguous jungle candidates removed. Final jungle 5 (wzry 3, lolm 2), laning 15. LoL PC current source is ARAM/Arena-like (no classic jungle). Legacy heavy-mosaic lol_cs03/cs04 removed; prompt adds jungle to MOBA."
   },
   "execution": {
     "mode": "per-model serial, concurrent model threads",
@@ -145,9 +150,9 @@
   "models": {
     "deepseek-v4.1-flash": {
       "n": 298,
-      "ok": 263,
-      "acc": 0.8826,
-      "macro_endpoint_acc": 0.8733,
+      "ok": 267,
+      "acc": 0.896,
+      "macro_endpoint_acc": 0.8824,
       "per_game": {
         "lol": {
           "n": 66,
@@ -156,8 +161,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 76,
-          "acc": 0.8636
+          "ok": 80,
+          "acc": 0.9091
         },
         "wzry": {
           "n": 62,
@@ -197,14 +202,14 @@
           "acc": 0.75
         },
         "laning": {
-          "n": 26,
-          "ok": 26,
+          "n": 30,
+          "ok": 30,
           "acc": 1.0
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 6,
-          "acc": 0.4286
+          "acc": 0.6
         },
         "teamfight": {
           "n": 40,
@@ -254,25 +259,20 @@
       "max_ms": 8908,
       "cost_total_usd": 0.035478,
       "cost_per_1k": 0.2381,
-      "cost_per_correct": 0.0001349,
+      "cost_per_correct": 0.00013288,
       "avg_in_tokens": 742.4,
       "avg_out_tokens": 12.8,
       "invalid_json": 2,
       "http_errors": 0,
       "pass_agree": 148,
-      "both_correct": 131,
+      "both_correct": 133,
       "one_correct": 1,
-      "none_correct": 17,
+      "none_correct": 15,
       "conf_mean": 0.916,
-      "wrong_conf_mean": 0.81,
-      "ece5": 0.0468,
+      "wrong_conf_mean": 0.817,
+      "ece5": 0.0333,
       "conf89_error": 6,
       "confusion": [
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 8
-        },
         {
           "gold": "combat",
           "pred": "preparation",
@@ -291,6 +291,11 @@
         {
           "gold": "champ_select",
           "pred": "lobby",
+          "n": 4
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
           "n": 4
         },
         {
@@ -329,9 +334,9 @@
     },
     "deepseek-v4.1-flash-fast": {
       "n": 298,
-      "ok": 262,
-      "acc": 0.8792,
-      "macro_endpoint_acc": 0.8636,
+      "ok": 266,
+      "acc": 0.8926,
+      "macro_endpoint_acc": 0.8727,
       "per_game": {
         "lol": {
           "n": 66,
@@ -340,8 +345,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 80,
-          "acc": 0.9091
+          "ok": 84,
+          "acc": 0.9545
         },
         "wzry": {
           "n": 62,
@@ -381,14 +386,14 @@
           "acc": 0.75
         },
         "laning": {
-          "n": 26,
-          "ok": 26,
+          "n": 30,
+          "ok": 30,
           "acc": 1.0
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 8,
-          "acc": 0.5714
+          "acc": 0.8
         },
         "teamfight": {
           "n": 40,
@@ -438,29 +443,24 @@
       "max_ms": 8048,
       "cost_total_usd": 0.070954,
       "cost_per_1k": 0.4762,
-      "cost_per_correct": 0.00027082,
+      "cost_per_correct": 0.00026674,
       "avg_in_tokens": 742.4,
       "avg_out_tokens": 12.8,
       "invalid_json": 1,
       "http_errors": 0,
       "pass_agree": 146,
-      "both_correct": 130,
+      "both_correct": 132,
       "one_correct": 2,
-      "none_correct": 17,
+      "none_correct": 15,
       "conf_mean": 0.915,
-      "wrong_conf_mean": 0.807,
-      "ece5": 0.0428,
+      "wrong_conf_mean": 0.815,
+      "ece5": 0.0294,
       "conf89_error": 9,
       "confusion": [
         {
           "gold": "combat",
           "pred": "preparation",
           "n": 7
-        },
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 6
         },
         {
           "gold": "carousel",
@@ -498,6 +498,11 @@
           "n": 2
         },
         {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 2
+        },
+        {
           "gold": "teamfight",
           "pred": "laning",
           "n": 2
@@ -518,9 +523,9 @@
     },
     "glm-5.3-flash": {
       "n": 298,
-      "ok": 259,
-      "acc": 0.8691,
-      "macro_endpoint_acc": 0.8615,
+      "ok": 263,
+      "acc": 0.8826,
+      "macro_endpoint_acc": 0.8706,
       "per_game": {
         "lol": {
           "n": 66,
@@ -529,8 +534,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 80,
-          "acc": 0.9091
+          "ok": 84,
+          "acc": 0.9545
         },
         "wzry": {
           "n": 62,
@@ -570,14 +575,14 @@
           "acc": 0.875
         },
         "laning": {
-          "n": 26,
-          "ok": 22,
-          "acc": 0.8462
+          "n": 30,
+          "ok": 26,
+          "acc": 0.8667
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 6,
-          "acc": 0.4286
+          "acc": 0.6
         },
         "teamfight": {
           "n": 40,
@@ -627,25 +632,20 @@
       "max_ms": 4619,
       "cost_total_usd": 0.051888,
       "cost_per_1k": 0.3482,
-      "cost_per_correct": 0.00020034,
+      "cost_per_correct": 0.00019729,
       "avg_in_tokens": 1118.5,
       "avg_out_tokens": 12.7,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 148,
-      "both_correct": 129,
+      "both_correct": 131,
       "one_correct": 1,
-      "none_correct": 19,
+      "none_correct": 17,
       "conf_mean": 0.851,
-      "wrong_conf_mean": 0.644,
-      "ece5": 0.0715,
+      "wrong_conf_mean": 0.643,
+      "ece5": 0.0581,
       "conf89_error": 0,
       "confusion": [
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 8
-        },
         {
           "gold": "carousel",
           "pred": "combat",
@@ -655,6 +655,11 @@
           "gold": "dead",
           "pred": "teamfight",
           "n": 6
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 4
         },
         {
           "gold": "combat",
@@ -702,14 +707,14 @@
           "n": 2
         }
       ],
-      "rank_acc": 6,
+      "rank_acc": 5,
       "rank_macro": 5
     },
     "hy4-flash": {
       "n": 298,
-      "ok": 239,
-      "acc": 0.802,
-      "macro_endpoint_acc": 0.7919,
+      "ok": 243,
+      "acc": 0.8154,
+      "macro_endpoint_acc": 0.801,
       "per_game": {
         "lol": {
           "n": 66,
@@ -718,8 +723,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 70,
-          "acc": 0.7955
+          "ok": 74,
+          "acc": 0.8409
         },
         "wzry": {
           "n": 62,
@@ -759,14 +764,14 @@
           "acc": 0.5625
         },
         "laning": {
-          "n": 26,
-          "ok": 18,
-          "acc": 0.6923
+          "n": 30,
+          "ok": 22,
+          "acc": 0.7333
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 8,
-          "acc": 0.5714
+          "acc": 0.8
         },
         "teamfight": {
           "n": 40,
@@ -816,19 +821,19 @@
       "max_ms": 8465,
       "cost_total_usd": 0.021076,
       "cost_per_1k": 0.1414,
-      "cost_per_correct": 8.818e-05,
+      "cost_per_correct": 8.673e-05,
       "avg_in_tokens": 954.8,
       "avg_out_tokens": 13.8,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 148,
-      "both_correct": 119,
+      "both_correct": 121,
       "one_correct": 1,
-      "none_correct": 29,
+      "none_correct": 27,
       "conf_mean": 0.961,
-      "wrong_conf_mean": 0.929,
-      "ece5": 0.1721,
-      "conf89_error": 53,
+      "wrong_conf_mean": 0.932,
+      "ece5": 0.1587,
+      "conf89_error": 51,
       "confusion": [
         {
           "gold": "preparation",
@@ -856,11 +861,6 @@
           "n": 6
         },
         {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 6
-        },
-        {
           "gold": "laning",
           "pred": "jungle",
           "n": 4
@@ -874,6 +874,11 @@
           "gold": "dead",
           "pred": "laning",
           "n": 4
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 2
         }
       ],
       "rank_acc": 10,
@@ -881,9 +886,9 @@
     },
     "kimi-k3.2-flash": {
       "n": 298,
-      "ok": 268,
-      "acc": 0.8993,
-      "macro_endpoint_acc": 0.8965,
+      "ok": 272,
+      "acc": 0.9128,
+      "macro_endpoint_acc": 0.9056,
       "per_game": {
         "lol": {
           "n": 66,
@@ -892,8 +897,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 83,
-          "acc": 0.9432
+          "ok": 87,
+          "acc": 0.9886
         },
         "wzry": {
           "n": 62,
@@ -933,14 +938,14 @@
           "acc": 0.875
         },
         "laning": {
-          "n": 26,
-          "ok": 23,
-          "acc": 0.8846
+          "n": 30,
+          "ok": 27,
+          "acc": 0.9
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 5,
-          "acc": 0.3571
+          "acc": 0.5
         },
         "teamfight": {
           "n": 40,
@@ -990,29 +995,29 @@
       "max_ms": 7721,
       "cost_total_usd": 0.073117,
       "cost_per_1k": 0.4907,
-      "cost_per_correct": 0.00027282,
+      "cost_per_correct": 0.00026881,
       "avg_in_tokens": 730.8,
       "avg_out_tokens": 21.8,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 144,
-      "both_correct": 132,
+      "both_correct": 134,
       "one_correct": 4,
-      "none_correct": 13,
+      "none_correct": 11,
       "conf_mean": 0.962,
-      "wrong_conf_mean": 0.874,
-      "ece5": 0.0622,
-      "conf89_error": 19,
+      "wrong_conf_mean": 0.873,
+      "ece5": 0.0488,
+      "conf89_error": 17,
       "confusion": [
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 9
-        },
         {
           "gold": "champ_select",
           "pred": "loading",
           "n": 6
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 5
         },
         {
           "gold": "carousel",
@@ -1055,9 +1060,9 @@
     },
     "mimo-v2.6-flash": {
       "n": 298,
-      "ok": 257,
-      "acc": 0.8624,
-      "macro_endpoint_acc": 0.8537,
+      "ok": 261,
+      "acc": 0.8758,
+      "macro_endpoint_acc": 0.8628,
       "per_game": {
         "lol": {
           "n": 66,
@@ -1066,8 +1071,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 80,
-          "acc": 0.9091
+          "ok": 84,
+          "acc": 0.9545
         },
         "wzry": {
           "n": 62,
@@ -1107,14 +1112,14 @@
           "acc": 1.0
         },
         "laning": {
-          "n": 26,
-          "ok": 19,
-          "acc": 0.7308
+          "n": 30,
+          "ok": 23,
+          "acc": 0.7667
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 4,
-          "acc": 0.2857
+          "acc": 0.4
         },
         "teamfight": {
           "n": 40,
@@ -1164,25 +1169,20 @@
       "max_ms": 7214,
       "cost_total_usd": 0.04037,
       "cost_per_1k": 0.2709,
-      "cost_per_correct": 0.00015708,
+      "cost_per_correct": 0.00015467,
       "avg_in_tokens": 940.5,
       "avg_out_tokens": 13.5,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 148,
-      "both_correct": 128,
+      "both_correct": 130,
       "one_correct": 1,
-      "none_correct": 20,
+      "none_correct": 18,
       "conf_mean": 0.937,
-      "wrong_conf_mean": 0.881,
-      "ece5": 0.0817,
+      "wrong_conf_mean": 0.891,
+      "ece5": 0.0683,
       "conf89_error": 21,
       "confusion": [
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 10
-        },
         {
           "gold": "carousel",
           "pred": "combat",
@@ -1191,6 +1191,11 @@
         {
           "gold": "champ_select",
           "pred": "loading",
+          "n": 6
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
           "n": 6
         },
         {
@@ -1229,9 +1234,9 @@
     },
     "minimax-m3.1-flash": {
       "n": 298,
-      "ok": 260,
-      "acc": 0.8725,
-      "macro_endpoint_acc": 0.8579,
+      "ok": 263,
+      "acc": 0.8826,
+      "macro_endpoint_acc": 0.8647,
       "per_game": {
         "lol": {
           "n": 66,
@@ -1240,8 +1245,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 80,
-          "acc": 0.9091
+          "ok": 83,
+          "acc": 0.9432
         },
         "wzry": {
           "n": 62,
@@ -1281,14 +1286,14 @@
           "acc": 0.875
         },
         "laning": {
-          "n": 26,
-          "ok": 21,
-          "acc": 0.8077
+          "n": 30,
+          "ok": 24,
+          "acc": 0.8
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 9,
-          "acc": 0.6429
+          "acc": 0.9
         },
         "teamfight": {
           "n": 40,
@@ -1338,19 +1343,19 @@
       "max_ms": 11906,
       "cost_total_usd": 0.07203,
       "cost_per_1k": 0.4834,
-      "cost_per_correct": 0.00027704,
+      "cost_per_correct": 0.00027388,
       "avg_in_tokens": 1262.7,
       "avg_out_tokens": 87.2,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 129,
-      "both_correct": 121,
-      "one_correct": 18,
-      "none_correct": 10,
+      "both_correct": 122,
+      "one_correct": 19,
+      "none_correct": 8,
       "conf_mean": 0.929,
-      "wrong_conf_mean": 0.825,
-      "ece5": 0.0561,
-      "conf89_error": 19,
+      "wrong_conf_mean": 0.83,
+      "ece5": 0.0492,
+      "conf89_error": 18,
       "confusion": [
         {
           "gold": "carousel",
@@ -1369,11 +1374,6 @@
         },
         {
           "gold": "dead",
-          "pred": "laning",
-          "n": 4
-        },
-        {
-          "gold": "jungle",
           "pred": "laning",
           "n": 4
         },
@@ -1408,12 +1408,17 @@
           "n": 1
         },
         {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 1
+        },
+        {
           "gold": "champ_select",
           "pred": "lobby",
           "n": 1
         },
         {
-          "gold": "jungle",
+          "gold": "laning",
           "pred": "teamfight",
           "n": 1
         },
@@ -1433,14 +1438,14 @@
           "n": 1
         }
       ],
-      "rank_acc": 5,
+      "rank_acc": 6,
       "rank_macro": 6
     },
     "qwen3.8-flash": {
       "n": 298,
-      "ok": 257,
-      "acc": 0.8624,
-      "macro_endpoint_acc": 0.8546,
+      "ok": 261,
+      "acc": 0.8758,
+      "macro_endpoint_acc": 0.8637,
       "per_game": {
         "lol": {
           "n": 66,
@@ -1449,8 +1454,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 79,
-          "acc": 0.8977
+          "ok": 83,
+          "acc": 0.9432
         },
         "wzry": {
           "n": 62,
@@ -1490,14 +1495,14 @@
           "acc": 0.875
         },
         "laning": {
-          "n": 26,
-          "ok": 16,
-          "acc": 0.6154
+          "n": 30,
+          "ok": 20,
+          "acc": 0.6667
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 10,
-          "acc": 0.7143
+          "acc": 1.0
         },
         "teamfight": {
           "n": 40,
@@ -1547,19 +1552,19 @@
       "max_ms": 13722,
       "cost_total_usd": 0.043326,
       "cost_per_1k": 0.2908,
-      "cost_per_correct": 0.00016859,
+      "cost_per_correct": 0.000166,
       "avg_in_tokens": 921.9,
       "avg_out_tokens": 15.1,
       "invalid_json": 1,
       "http_errors": 1,
       "pass_agree": 141,
-      "both_correct": 125,
+      "both_correct": 127,
       "one_correct": 7,
-      "none_correct": 17,
+      "none_correct": 15,
       "conf_mean": 0.958,
-      "wrong_conf_mean": 0.941,
-      "ece5": 0.1044,
-      "conf89_error": 37,
+      "wrong_conf_mean": 0.94,
+      "ece5": 0.091,
+      "conf89_error": 33,
       "confusion": [
         {
           "gold": "carousel",
@@ -1580,11 +1585,6 @@
           "gold": "preparation",
           "pred": "combat",
           "n": 6
-        },
-        {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 4
         },
         {
           "gold": "laning",
@@ -1622,9 +1622,9 @@
     },
     "gpt-6-luna": {
       "n": 298,
-      "ok": 263,
-      "acc": 0.8826,
-      "macro_endpoint_acc": 0.8815,
+      "ok": 267,
+      "acc": 0.896,
+      "macro_endpoint_acc": 0.8906,
       "per_game": {
         "lol": {
           "n": 66,
@@ -1633,8 +1633,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 78,
-          "acc": 0.8864
+          "ok": 82,
+          "acc": 0.9318
         },
         "wzry": {
           "n": 62,
@@ -1674,14 +1674,14 @@
           "acc": 0.9375
         },
         "laning": {
-          "n": 26,
-          "ok": 18,
-          "acc": 0.6923
+          "n": 30,
+          "ok": 22,
+          "acc": 0.7333
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 6,
-          "acc": 0.4286
+          "acc": 0.6
         },
         "teamfight": {
           "n": 40,
@@ -1731,19 +1731,19 @@
       "max_ms": 5348,
       "cost_total_usd": 0.034883,
       "cost_per_1k": 0.2341,
-      "cost_per_correct": 0.00013264,
+      "cost_per_correct": 0.00013065,
       "avg_in_tokens": 1093.3,
       "avg_out_tokens": 15.5,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 143,
-      "both_correct": 129,
+      "both_correct": 131,
       "one_correct": 5,
-      "none_correct": 15,
+      "none_correct": 13,
       "conf_mean": 0.981,
-      "wrong_conf_mean": 0.957,
-      "ece5": 0.0987,
-      "conf89_error": 33,
+      "wrong_conf_mean": 0.955,
+      "ece5": 0.0853,
+      "conf89_error": 29,
       "confusion": [
         {
           "gold": "carousel",
@@ -1761,11 +1761,6 @@
           "n": 6
         },
         {
-          "gold": "jungle",
-          "pred": "laning",
-          "n": 5
-        },
-        {
           "gold": "preparation",
           "pred": "combat",
           "n": 4
@@ -1779,6 +1774,11 @@
           "gold": "laning",
           "pred": "dead",
           "n": 2
+        },
+        {
+          "gold": "jungle",
+          "pred": "laning",
+          "n": 1
         },
         {
           "gold": "loading",
@@ -1801,9 +1801,9 @@
     },
     "gpt-5.6-luna": {
       "n": 298,
-      "ok": 247,
-      "acc": 0.8289,
-      "macro_endpoint_acc": 0.8176,
+      "ok": 251,
+      "acc": 0.8423,
+      "macro_endpoint_acc": 0.8267,
       "per_game": {
         "lol": {
           "n": 66,
@@ -1812,8 +1812,8 @@
         },
         "lolm": {
           "n": 88,
-          "ok": 76,
-          "acc": 0.8636
+          "ok": 80,
+          "acc": 0.9091
         },
         "wzry": {
           "n": 62,
@@ -1853,14 +1853,14 @@
           "acc": 0.875
         },
         "laning": {
-          "n": 26,
-          "ok": 19,
-          "acc": 0.7308
+          "n": 30,
+          "ok": 23,
+          "acc": 0.7667
         },
         "jungle": {
-          "n": 14,
+          "n": 10,
           "ok": 6,
-          "acc": 0.4286
+          "acc": 0.6
         },
         "teamfight": {
           "n": 40,
@@ -1910,19 +1910,19 @@
       "max_ms": 5552,
       "cost_total_usd": 0.07069,
       "cost_per_1k": 0.4744,
-      "cost_per_correct": 0.00028619,
+      "cost_per_correct": 0.00028163,
       "avg_in_tokens": 1093.3,
       "avg_out_tokens": 15.5,
       "invalid_json": 0,
       "http_errors": 0,
       "pass_agree": 142,
-      "both_correct": 120,
+      "both_correct": 122,
       "one_correct": 7,
-      "none_correct": 22,
+      "none_correct": 20,
       "conf_mean": 0.983,
       "wrong_conf_mean": 0.967,
-      "ece5": 0.1544,
-      "conf89_error": 48,
+      "ece5": 0.1409,
+      "conf89_error": 44,
       "confusion": [
         {
           "gold": "preparation",
@@ -1947,11 +1947,6 @@
         {
           "gold": "jungle",
           "pred": "teamfight",
-          "n": 4
-        },
-        {
-          "gold": "jungle",
-          "pred": "laning",
           "n": 4
         },
         {
@@ -1994,8 +1989,8 @@
     "gpt-6-luna",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-fast",
-    "minimax-m3.1-flash",
     "glm-5.3-flash",
+    "minimax-m3.1-flash",
     "qwen3.8-flash",
     "mimo-v2.6-flash",
     "gpt-5.6-luna",
@@ -2255,77 +2250,77 @@
       ],
       [
         "kimi-k3.2-flash",
-        0.8846
+        0.9
       ],
       [
         "glm-5.3-flash",
-        0.8462
+        0.8667
       ],
       [
         "minimax-m3.1-flash",
-        0.8077
+        0.8
       ],
       [
         "gpt-5.6-luna",
-        0.7308
+        0.7667
       ],
       [
         "mimo-v2.6-flash",
-        0.7308
+        0.7667
       ],
       [
         "gpt-6-luna",
-        0.6923
+        0.7333
       ],
       [
         "hy4-flash",
-        0.6923
+        0.7333
       ],
       [
         "qwen3.8-flash",
-        0.6154
+        0.6667
       ]
     ],
     "jungle": [
       [
         "qwen3.8-flash",
-        0.7143
+        1.0
       ],
       [
         "minimax-m3.1-flash",
-        0.6429
+        0.9
       ],
       [
         "deepseek-v4.1-flash-fast",
-        0.5714
+        0.8
       ],
       [
         "hy4-flash",
-        0.5714
+        0.8
       ],
       [
         "deepseek-v4.1-flash",
-        0.4286
+        0.6
       ],
       [
         "glm-5.3-flash",
-        0.4286
+        0.6
       ],
       [
         "gpt-5.6-luna",
-        0.4286
+        0.6
       ],
       [
         "gpt-6-luna",
-        0.4286
+        0.6
       ],
       [
         "kimi-k3.2-flash",
-        0.3571
+        0.5
       ],
       [
         "mimo-v2.6-flash",
-        0.2857
+        0.4
       ]
     ],
     "teamfight": [
@@ -2687,29 +2682,6 @@
       "pred_counts": {
         "combat": 19,
         "preparation": 1
-      }
-    },
-    {
-      "id": "lolm_e315",
-      "label": "jungle",
-      "game": "lolm",
-      "n": 20,
-      "ok": 0,
-      "acc": 0.0,
-      "pred_counts": {
-        "laning": 19,
-        "teamfight": 1
-      }
-    },
-    {
-      "id": "lolm_e434",
-      "label": "jungle",
-      "game": "lolm",
-      "n": 20,
-      "ok": 0,
-      "acc": 0.0,
-      "pred_counts": {
-        "laning": 20
       }
     },
     {
@@ -3171,6 +3143,30 @@
         "preparation": 18,
         "combat": 2
       }
+    },
+    {
+      "id": "jcc_s32",
+      "label": "preparation",
+      "game": "jcc",
+      "n": 20,
+      "ok": 18,
+      "acc": 0.9,
+      "pred_counts": {
+        "preparation": 18,
+        "combat": 2
+      }
+    },
+    {
+      "id": "jcc_s41",
+      "label": "preparation",
+      "game": "jcc",
+      "n": 20,
+      "ok": 18,
+      "acc": 0.9,
+      "pred_counts": {
+        "preparation": 18,
+        "combat": 2
+      }
     }
   ],
   "common_excl_relabel_with_r4": {
@@ -3248,53 +3244,53 @@
     "by_model": {
       "deepseek-v4.1-flash": {
         "n": 8,
-        "ok": 4,
-        "acc": 0.5
+        "ok": 8,
+        "acc": 1.0
       },
       "deepseek-v4.1-flash-fast": {
         "n": 8,
-        "ok": 4,
-        "acc": 0.5
+        "ok": 8,
+        "acc": 1.0
       },
       "glm-5.3-flash": {
         "n": 8,
-        "ok": 2,
-        "acc": 0.25
+        "ok": 6,
+        "acc": 0.75
       },
       "hy4-flash": {
         "n": 8,
-        "ok": 4,
-        "acc": 0.5
+        "ok": 8,
+        "acc": 1.0
       },
       "kimi-k3.2-flash": {
         "n": 8,
-        "ok": 0,
-        "acc": 0.0
+        "ok": 4,
+        "acc": 0.5
       },
       "mimo-v2.6-flash": {
-        "n": 8,
-        "ok": 0,
-        "acc": 0.0
-      },
-      "minimax-m3.1-flash": {
-        "n": 8,
-        "ok": 3,
-        "acc": 0.375
-      },
-      "qwen3.8-flash": {
         "n": 8,
         "ok": 4,
         "acc": 0.5
       },
+      "minimax-m3.1-flash": {
+        "n": 8,
+        "ok": 6,
+        "acc": 0.75
+      },
+      "qwen3.8-flash": {
+        "n": 8,
+        "ok": 8,
+        "acc": 1.0
+      },
       "gpt-6-luna": {
         "n": 8,
-        "ok": 0,
-        "acc": 0.0
+        "ok": 4,
+        "acc": 0.5
       },
       "gpt-5.6-luna": {
         "n": 8,
-        "ok": 0,
-        "acc": 0.0
+        "ok": 4,
+        "acc": 0.5
       }
     }
   },
@@ -3304,66 +3300,64 @@
       "lolm_e610",
       "wz_f124",
       "wz_f148",
-      "wz_f116",
-      "lolm_e315",
-      "lolm_e434"
+      "wz_f116"
     ],
     "by_model": {
       "deepseek-v4.1-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 6,
-        "acc": 0.4286
+        "acc": 0.6
       },
       "deepseek-v4.1-flash-fast": {
-        "n": 14,
+        "n": 10,
         "ok": 8,
-        "acc": 0.5714
+        "acc": 0.8
       },
       "glm-5.3-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 6,
-        "acc": 0.4286
+        "acc": 0.6
       },
       "hy4-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 8,
-        "acc": 0.5714
+        "acc": 0.8
       },
       "kimi-k3.2-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 5,
-        "acc": 0.3571
+        "acc": 0.5
       },
       "mimo-v2.6-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 4,
-        "acc": 0.2857
+        "acc": 0.4
       },
       "minimax-m3.1-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 9,
-        "acc": 0.6429
+        "acc": 0.9
       },
       "qwen3.8-flash": {
-        "n": 14,
+        "n": 10,
         "ok": 10,
-        "acc": 0.7143
+        "acc": 1.0
       },
       "gpt-6-luna": {
-        "n": 14,
+        "n": 10,
         "ok": 6,
-        "acc": 0.4286
+        "acc": 0.6
       },
       "gpt-5.6-luna": {
-        "n": 14,
+        "n": 10,
         "ok": 6,
-        "acc": 0.4286
+        "acc": 0.6
       }
     },
     "pooled": {
-      "n": 140,
+      "n": 100,
       "ok": 68,
-      "acc": 0.4857
+      "acc": 0.68
     }
   },
   "model_configs": {

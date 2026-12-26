@@ -1,6 +1,6 @@
 # Round 7 · 多场景提示词
 
-> 状态识别提示词见 [Round 6 PROMPTS](../round6-state-v2-2026-12-26/PROMPTS.md)；本文件列出 Round 7 新增任务的 system/user prompt 与评分口径。
+> 状态识别提示词见 [Round 6 PROMPTS](../round6-state-v2-2026-12-26/PROMPTS.md)（含 2026-12-26 刷野/打野口径更正说明）；本文件列出 Round 7 新增任务的 system/user prompt 与评分口径。
 
 > **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文机器键；本报告正文、看板与 Case Study 的可见状态名统一用中文。
 

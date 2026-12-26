@@ -308,7 +308,7 @@ JUNGLE = S["jungle_results"]
 
 def logo(k, cls="model-logo"):
     m = MODEL_META.get(k, {})
-    return f'<span class="{cls}" style="background:{m.get("color", "#334155")}"><img src="../logos/{m.get("logo", "openai")}.svg" alt=""></span>'
+    return f'<span class="{cls}" style="background:{m.get("color", "#334155")}"><img src="../logos/{m.get("logo", "openai")}.svg?v=2" alt=""></span>'
 
 
 def model_chips():
@@ -323,7 +323,7 @@ def hero_html():
 <section class="hero" id="top"><div class="wrap">
   <div class="eyebrow">Jinbao Game Intelligence · Round 06 · 2026.12.26</div>
   <h1>游戏理解，<br><em>谁更懂这一局？</em></h1>
-  <p class="lede">8 个 Flash 模型 × GPT-Luna 两档，四游戏五端状态理解 <b>v2</b>：<b>149 帧、14 种状态、2 轮、2,980 次计分调用</b>。从 512px 重度马赛克升级为 <b>1024px 高分辨率 + 轻量模糊脱敏</b>，新增 <b>jungle 刷野/打野</b>、模型 Logo、完整提示词与多场景路线图。</p>
+    <p class="lede">8 个 Flash 模型 × GPT-Luna 两档，四游戏五端状态理解 <b>v2</b>：<b>149 帧、14 种状态、2 轮、2,980 次计分调用</b>。从 512px 重度马赛克升级为 <b>1024px 高分辨率 + 轻量模糊脱敏</b>，新增 <b>刷野/打野</b>、模型 Logo、完整提示词与多场景路线图。</p>
   <div class="hero-meta">
     <span class="chip gold">ROUND 06 · 状态理解 v2</span>
     <span class="chip">149 帧 / 5 端 / 14 状态</span>
@@ -335,7 +335,7 @@ def hero_html():
     <div class="hstat"><div class="k">Top model · accuracy</div><div class="v">{pct(top["acc"])}<small>{esc(MODEL_META[RANK[0]]["short"])}</small></div><div class="d">总准确率 {pct(top["acc"])} · 五端宏平均 {pct(top["macro_endpoint_acc"])}<br>LOLM {pct(top["per_game"]["lolm"]["acc"])} · 王者 {pct(top["per_game"]["wzry"]["acc"])} · JCC {pct(top["per_game"]["jcc"]["acc"])}</div></div>
     <div class="hstat"><div class="k">GPT-6 Luna · rank</div><div class="v">#{g6["rank_acc"]}<small>{esc(MODEL_META["gpt-6-luna"]["short"])}</small></div><div class="d">总准确率 {pct(g6["acc"])} · 宏平均 {pct(g6["macro_endpoint_acc"])}<br>与 DeepSeek V4.1 Flash 并列第 2；dead 100%</div></div>
     <div class="hstat"><div class="k">Scored calls</div><div class="v">2,980</div><div class="d">149 帧 × 2 轮 × 10 模型<br>另有 10 次 warmup（不计分）</div></div>
-    <div class="hstat"><div class="k">Jungle · new state</div><div class="v">48.6%<small>pooled</small></div><div class="d">7 帧 / 140 次调用；Qwen3.8 最高 71.4%<br>LoL PC 当前为 ARAM 样本，无经典野区</div></div>
+    <div class="hstat"><div class="k">Jungle · new state</div><div class="v">68.0%<small>pooled</small></div><div class="d">5 帧 / 100 次调用；Qwen3.8 最高 100%<br>2026-12-26 标签更正后重算；LoL PC 为 ARAM 样本，无经典野区</div></div>
   </div>
   <div class="hero-cta">
     <a class="btn btn-gold" href="#leaderboard">查看总榜 →</a>
@@ -360,7 +360,7 @@ def findings_html():
   <div class="findings">
     <div class="finding"><div class="n">01 / QUALITY</div><div class="big">{pct(top["acc"])}</div><div class="t">Kimi K3.2 Flash 第一</div><div class="d">宏平均 {pct(top["macro_endpoint_acc"])}；LOLM {pct(top["per_game"]["lolm"]["acc"])}、JCC {pct(top["per_game"]["jcc"]["acc"])}。GPT-6 Luna 与 DeepSeek V4.1 Flash 同为 {pct(g6["acc"])}，并列第 2。</div></div>
     <div class="finding warn"><div class="n">02 / GPT-LUNA</div><div class="big">{pct(g6["acc"])}</div><div class="t">GPT-6 Luna 升到并列第 2</div><div class="d">GPT-5.6 Luna {pct(g56["acc"])} 第 {g56["rank_acc"]}；GPT-6 dead 100%、JCC {pct(g6["per_game"]["jcc"]["acc"])}，但 GPT-5.6 的 ECE {g56["ece5"]}、高置信错答 {g56["conf89_error"]} 次，校准仍差。</div></div>
-    <div class="finding red"><div class="n">03 / JUNGLE · NEW</div><div class="big">48.6%</div><div class="t">刷野识别，刚过半数</div><div class="d">{esc(MODEL_META[best_j[0]]["short"])} 最高 {pct(best_j[1])}，{esc(MODEL_META[worst_j[0]]["short"])} 最低 {pct(worst_j[1])}；LOLM 的蓝 buff 帧 0/20 被多数模型判成 laning。LoL PC 当前 ARAM 样本无经典野区。</div></div>
+    <div class="finding red"><div class="n">03 / JUNGLE · NEW</div><div class="big">68.0%</div><div class="t">刷野识别，小样本 5 帧</div><div class="d">{esc(MODEL_META[best_j[0]]["short"])} 最高 {pct(best_j[1])}，{esc(MODEL_META[worst_j[0]]["short"])} 最低 {pct(worst_j[1])}；最难的 jungle 帧是 LOLM 红 buff e544 与王者 f148（各 9/20）；LOLM 蓝 buff e610 为 20/20。样本仅 5 帧，不作稳定排名；LoL PC 为 ARAM 无经典野区。</div></div>
     <div class="finding"><div class="n">04 / VISUAL UPGRADE</div><div class="big">+{COMMON_AVG*100:.1f}pt</div><div class="t">轻量脱敏 + 1024px：共同帧平均提升</div><div class="d">排除 4 张重新标注的帧后，R4→R6 共同 {COMMON["n_frames"]} 帧：{COMMON_IMPROVED}/10 模型提升；GPT-6 +{COMMON_DELTA["gpt-6-luna"]*100:.1f}pt、MiniMax +{COMMON_DELTA["minimax-m3.1-flash"]*100:.1f}pt；Qwen 持平。提示词同时新增刷野/打野，属合并效果。</div></div>
   </div>
 </div></section>
@@ -448,11 +448,11 @@ def heatmap_html():
     return f"""
 <section class="section" id="states"><div class="wrap">
   <div class="section-head"><div><div class="kicker">02 — State heatmap</div><h2>状态 × 模型 <small>14 状态 · 10 模型</small></h2>
-  <p class="section-sub">颜色越深越准；金框 = 该行最高。每格为该状态 2 轮合并准确率。样本量：jungle 7 帧、carousel 4 帧、dead 7 帧、shop 5 帧；小格请勿过度解读。</p></div>
+  <p class="section-sub">颜色越深越准；金框 = 该行最高。每格为该状态 2 轮合并准确率。样本量：jungle 5 帧、carousel 4 帧、dead 7 帧、shop 5 帧；小格请勿过度解读。</p></div>
   <div class="side">★ 该状态第一<br>jungle 最高 {pct(S["best_by_state"]["jungle"][0][1])}</div></div>
   <div class="panel"><div class="heat-wrap"><table class="hm"><thead><tr><th>状态 / 样本</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
   <div class="hm-legend"><span>低</span><span class="hm-scale"><i style="background:#efb3aa"></i><i style="background:#f0d7a8"></i><i style="background:#b8d8ca"></i><i style="background:#4a9a86"></i><i style="background:#0d6e64"></i></span><span>高</span><span style="margin-left:10px">金框 = 行内最佳</span></div>
-  <div class="hm-note"><b>读表：</b>lobby / ready / shop / augment 全对；dead 从 R4 最高 57.1% 提升到 GPT-6 100%；<b>jungle</b> 最高 Qwen3.8 71.4%、最低 MiMo 28.6%；<b>carousel</b> 最高 Kimi 50%；preparation 从 Hy4 22.2% 到 DS-base 88.9%；JCC App 仍是最弱端之一。</div>
+  <div class="hm-note"><b>读表：</b>lobby / ready / shop / augment 全对；dead 从 R4 最高 57.1% 提升到 GPT-6 100%；<b>jungle</b>（2026-12-26 标签更正后 5 帧）最高 Qwen3.8 100%、最低 MiMo 40%；<b>carousel</b> 最高 Kimi 50%；preparation 从 Hy4 22.2% 到 DS-base 88.9%；JCC App 仍是最弱端之一。</div>
   </div>
 </div></section>
 """
@@ -515,9 +515,9 @@ def whatsnew_html():
   <p class="section-sub">不是把 R4 的图换一批就重发：从数据、标注、视觉到任务边界都做了升级，并把未完成的部分明确写出来。</p></div>
   <div class="side">1024px · 149 帧 · 14 状态<br>0 块状马赛克 · 10 个模型 Logo</div></div>
   <div class="audit-grid">
-    <div class="audit-card"><div class="tagline">01 / LOGOS</div><h4>每个模型都有品牌 Logo</h4><p>排行榜、Case Study 逐图模型列、难样本、海报与 README 统一使用模型品牌标识；GLM / Hy4 使用自绘字标，其余使用公开品牌 SVG。10 个模型不再只靠颜色区分。</p>{model_chips()}</div>
+    <div class="audit-card"><div class="tagline">01 / LOGOS</div><h4>每个模型都有品牌 Logo</h4><p>排行榜、Case Study 逐图模型列、难样本、海报与 README 统一使用模型品牌标识。<b>2026-12-26 图标校正</b>：Qwen / DeepSeek / MiniMax 改白色填充（原品牌色贴同色底看不清）；GLM 用 Z.ai 的 Z 标；Hy4.1 用腾讯混元标；MiMo 用 MiMo 字标，不再用小米 mi 代用。来源见 <code>logos/README.md</code>。</p>{model_chips()}</div>
     <div class="audit-card"><div class="tagline">02 / VISUAL</div><h4>1024px + 轻量模糊，不再重马赛克</h4><p>145 张原图从 1920×1080 / 3200×1440 重新导出为 1024px 宽；旧的重块马赛克改为只在昵称/聊天等 PII 区域做轻量高斯模糊，保留 HUD、图标、英雄与战场细节。替换了 2 张只剩 512px 重马赛克的旧选人帧。</p></div>
-    <div class="audit-card"><div class="tagline">03 / JUNGLE</div><h4>新增刷野/打野并做了标签审计</h4><p>MOBA 标签加入 <code>jungle</code>；首轮 8 个候选帧经复核后，4 个明确野区营地帧保留/重标，3 个 LoL 团战/阵亡帧与 2 个河道帧剔除。最终 7 帧 jungle：王者 3、LOLM 4。LoL PC 当前是 ARAM 样本，无经典野区。</p></div>
+    <div class="audit-card"><div class="tagline">03 / JUNGLE</div><h4>新增刷野/打野，并做了两轮标签审计</h4><p>MOBA 标签加入 <code>jungle</code>（口径：英雄在普通峡谷模式野区攻击野怪）。首轮 8 个候选帧经复核后，剔除 3 个 LoL 团战/阵亡帧与 2 个王者河道帧，4 张原标 laning 的野区营地帧复核改为 jungle。<b>2026-12-26 追加复核</b>：<code>lolm_e315</code> / <code>lolm_e434</code> 实为复活出门，并非攻击野怪，由 jungle 改回 laning。最终 <b>5 帧 jungle</b>：王者 3、LOLM 2；预测不变、correct 重算。LoL PC 当前是 ARAM 样本，无经典野区。</p></div>
     <div class="audit-card"><div class="tagline">04 / TRANSPARENCY</div><h4>提示词、场景矩阵与未完成项</h4><p>完整 system / MOBA / JCC / JCCA 提示词与 R5 清单都在看板与 <a href="../PROMPTS.md">PROMPTS.md</a>；新增 10 类场景可行性矩阵，并跑通 <b>强化符文识别</b> 118 例 × 5 模型 pilot。其余场景按数据可得性排期，不拿“计划”冒充结果。</p></div>
   </div>
 </div></section>
@@ -549,7 +549,7 @@ def coverage_html():
   <div class="panel"><div style="overflow:auto"><table class="coverage-table"><thead><tr><th>状态 / 端</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
   <div class="legend-inline"><span><b>N/A</b> = 当前样本模式不适用（LoL PC 为 ARAM 类，无经典野区）</span><span><b>—</b> = 本轮未收录</span><span>数字 = 帧数（每帧 2 轮）</span></div></div>
   <div class="audit-grid" style="margin-top:14px">
-    <div class="audit-card"><div class="tagline">本轮已补</div><h4>jungle：7 帧（王者 3 / LOLM 4）</h4><p>新增 LOLM 蓝 buff 2 帧、王者蓝 buff 1 帧；复核后将 4 张原本标成 laning 的野区营地帧（王者红/蓝 buff、LOLM 红/蓝 buff）改为 jungle。<b>LoL PC 当前为 ARAM 样本，无经典野区</b>，因此不强行造 LoL jungle 标签。</p></div>
+    <div class="audit-card"><div class="tagline">本轮已补</div><h4>jungle：5 帧（王者 3 / LOLM 2）</h4><p>最终保留：王者 <code>wz_f116</code>（蓝区）、<code>wz_f124</code>、<code>wz_f148</code>；LOLM <code>lolm_e610</code>（蓝 buff）、<code>lolm_e544</code>（红 buff）。其中 4 张原标 laning 的野区营地帧（f124/f148/e610/e544）复核改为 jungle；首轮 3 帧新候选中仅 <code>wz_f116</code> 保留为 jungle，<code>lolm_e315</code> / <code>lolm_e434</code> 为复活出门，2026-12-26 改回 laning。<b>LoL PC 当前为 ARAM 样本，无经典野区</b>，因此不强行造 LoL jungle 标签。</p></div>
     <div class="audit-card"><div class="tagline">下一批优先补</div><h4>recall / objective / shop / loading</h4><p><b>MOBA</b>：recall（回城读条）、objective（小龙/大龙/暴君/主宰/先锋）、WZ &amp; LOLM 的 shop。<b>LoL PC</b>：lobby / ready / ended。<b>JCC PC</b>：loading。都是清晰可标注、且有产品价值的下一批。</p></div>
     <div class="audit-card"><div class="tagline">不建议硬塞</div><h4>JCC 的 jungle / shop、赛季/版本</h4><p>JCC 的商店已并入 preparation，强行拆 shop 会与备战重叠；赛季/版本通常不在单帧游戏画面里，建议做“带元数据的上下文问答”，不要伪装成纯截图识别。低优先：spectate / reconnect / pause。</p></div>
   </div>
@@ -656,7 +656,7 @@ def case_section_html():
     </div>
     <div class="case-detail" id="case-detail"><div class="empty">正在加载案例…</div></div>
   </div>
-  <div class="note" style="margin-top:10px">数据说明：每张图 10 个模型 × 2 轮，共 20 次预测；颜色按 R6 审计后标签。图片为 1024px 宽、轻量高斯模糊脱敏版（不是块状马赛克）；旧版 512px 重马赛克图不再用于 R6 展示。首轮 154 帧经标签审计后为 149 帧（剔除 5 张、重标 4 张），详见方法。原始逐条记录见 <a href="../raw/round6_results.json">raw/round6_results.json</a>。</div>
+<div class="note" style="margin-top:10px">数据说明：每张图 10 个模型 × 2 轮，共 20 次预测；颜色按 R6 审计后标签。图片为 1024px 宽、轻量高斯模糊脱敏版（不是块状马赛克）；旧版 512px 重马赛克图不再用于 R6 展示。首轮 154 帧经标签审计后为 149 帧（剔除 5 张、重标 4 张）；2026-12-26 再复核：2 帧复活出门（lolm_e315 / lolm_e434）由 jungle 改回 laning，最终 jungle 5 帧，预测未重跑、分数重算。原始逐条记录见 <a href="../raw/round6_results.json">raw/round6_results.json</a>。</div>
 </div></section>
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大查看"><img id="zoom-img" alt=""><div class="cap" id="zoom-cap"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -668,7 +668,7 @@ def method_html():
     return f"""
 <section class="section" id="method"><div class="wrap">
   <div class="section-head"><div><div class="kicker">10 — Method & prior work</div><h2>怎么测的，哪些地方还不足</h2>
-  <p class="section-sub">这一轮不是“拍脑袋打分”，而是把 R4 的 145 张原图重制、补 1 张高清选人帧、加 7 帧 jungle，再按审计后的标签重算 2,980 次调用。下面把口径、标签审计、前序工作和没做的事写清楚。</p></div></div>
+  <p class="section-sub">这一轮不是“拍脑袋打分”，而是把 R4 的 145 张原图重制、补 1 张高清选人帧、加 5 帧 jungle（经 2026-12-26 复核更正），再按审计后的标签重算 2,980 次调用。下面把口径、标签审计、前序工作和没做的事写清楚。</p></div></div>
   <div class="method-grid">
     <div class="panel method-card"><h3>指标口径（p50 / p90 / p95 是什么）</h3>
       <div class="metric-defs">
@@ -679,12 +679,12 @@ def method_html():
         <div class="mdef"><b>ECE5 / ≥0.9 错答</b><span>ECE 越低，置信度越“说到做到”；≥0.9 且错 = 高置信错误，是线上最危险的放行信号。</span></div>
         <div class="mdef"><b>成本 · 每千张</b><span>按列表价 × token 用量；每千张 = 2 轮调用。不含缓存/折扣/重试；价格为 2026-12-26 评估配置。</span></div>
       </div>
-      <p class="note" style="margin-top:10px">延迟口径：10 个模型并发、模型内串行、每模型 149 帧 × 2 轮；p50/p90/p95 基于 HTTP 200 调用，反映并发负载下的墙钟，不是单请求隔离延迟。小样本格（jungle 7 帧、carousel 4 帧、dead 7 帧、shop 5 帧）波动大，不作稳定排名。</p></div>
+      <p class="note" style="margin-top:10px">延迟口径：10 个模型并发、模型内串行、每模型 149 帧 × 2 轮；p50/p90/p95 基于 HTTP 200 调用，反映并发负载下的墙钟，不是单请求隔离延迟。小样本格（jungle 5 帧、carousel 4 帧、dead 7 帧、shop 5 帧）波动大，不作稳定排名。</p></div>
     <div class="panel method-card"><h3>R6 数据与标签审计：我们改了什么</h3>
       <div class="prior">
         <div class="pcard"><div class="tag">Image · 重制</div><b>从原图重出 1024px，轻量模糊替代重马赛克</b><p>145 张原图来自 1920×1080 / 3200×1440 源文件，统一导出 1024px 宽；旧 PII 区域改用 Gaussian blur（半径 11），保留 HUD/英雄/战场细节。替换了 2 张只剩 512px 重马赛克的旧选人帧（cs03/cs04 → 高清 cs05）。</p></div>
-        <div class="pcard"><div class="tag">Label · 审计</div><b>首轮 154 帧 → 149 帧；4 张 laning 重标为 jungle</b><p>首轮尝试的 3 张 LoL jungle 实为团战/阵亡，2 张王者河道帧不明确，已剔除；<code>wz_f124</code> / <code>wz_f148</code> / <code>lolm_e610</code> / <code>lolm_e544</code> 明确是红/蓝 buff 营地，从 laning 改为 jungle。模型预测未变，仅按审计后标签重算正确性；原始首轮日志保留在 <code>raw/round6-eval.log</code>（本地保留）。</p></div>
-        <div class="pcard"><div class="tag">Mode · 限制</div><b>LoL PC 当前是 ARAM 样本，没有经典野区</b><p>R3/R4 的 LoL PC 帧来自 ARAM/海克斯大乱斗（notes 明确为 ARAM），没有 Summoner's Rift 野区营地。因此本轮 jungle 只覆盖 LOLM（4 帧）与王者荣耀（3 帧）；LoL PC 的 jungle 标 N/A，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。</p></div>
+        <div class="pcard"><div class="tag">Label · 审计</div><b>首轮 154 → 149 帧；4 张 laning 重标 jungle；2 帧 jungle 改回 laning</b><p>首轮尝试的 3 张 LoL jungle 实为团战/阵亡，2 张王者河道帧不明确，已剔除；<code>wz_f124</code> / <code>wz_f148</code> / <code>lolm_e610</code> / <code>lolm_e544</code> 明确是红/蓝 buff 营地，从 laning 改为 jungle。<b>2026-12-26 复核更正</b>：<code>lolm_e315</code> / <code>lolm_e434</code> 是复活出门，不是在野区攻击野怪，由 jungle 改回 laning（最终 jungle 5 帧、laning 15 帧）。模型预测未变，仅按更正后的标签重算正确性；原始首轮日志保留在 <code>raw/round6-eval.log</code>（本地保留）。</p></div>
+        <div class="pcard"><div class="tag">Mode · 限制</div><b>LoL PC 当前是 ARAM 样本，没有经典野区</b><p>R3/R4 的 LoL PC 帧来自 ARAM/海克斯大乱斗（notes 明确为 ARAM），没有 Summoner's Rift 野区营地。因此本轮 jungle 只覆盖 LOLM（2 帧）与王者荣耀（3 帧）；LoL PC 的 jungle 标 N/A，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。</p></div>
         <div class="pcard"><div class="tag">Prompt · 变更</div><b>MOBA prompt 新增刷野/打野 与优先级</b><p>把“打野”从 laning 描述中拆出，新增 <code>jungle</code> 定义；优先级变为 augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning。R5 checklist 未启用，完整提示词见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
       </div></div>
   </div>
@@ -712,7 +712,7 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>游戏理解，谁更懂这一局？· Round 06 · 状态理解 v2</title>
-<meta name="description" content="8 个 Flash 模型 + GPT-Luna 的游戏理解评测 Round 6：149 帧、5 端、14 状态（新增刷野/打野）、1024px 轻量脱敏、模型 Logo、完整提示词、强化符文 pilot。Kimi 89.9% 第一。">
+<meta name="description" content="8 个 Flash 模型 + GPT-Luna 的游戏理解评测 Round 6：149 帧、5 端、14 状态（新增刷野/打野，2026-12-26 标签更正后 5 帧）、1024px 轻量脱敏、模型 Logo、完整提示词、强化符文 pilot。Kimi 91.3% 第一。">
 <meta property="og:title" content="游戏理解，谁更懂这一局？· Round 06">
 <meta property="og:description" content="149 帧 · 5 端 · 14 状态 · 1024px 轻量脱敏 · 模型 Logo · 完整提示词 · 强化符文 pilot">
 <style>{CSS}</style>

@@ -40,6 +40,7 @@ def sz(s):
 def note_zh(n):
     if not n: return ""
     out = re.sub(r"R6 label audit:\s*relabeled from ([a-z_]+) to ([a-z_]+)", lambda m: f"R6 标签审计：重标{sz(m.group(1))} → {sz(m.group(2))}", n)
+    out = out.replace("respawn walk-out from base", "基地复活出门（非野区刷野）")
     out = out.replace("blue-side jungle camp", "蓝色方野区营地").replace("jungle camp", "野区营地")
     out = re.sub(r"\bcarousel (\d+-\d+)", r"共享选秀 \1", out)
     out = re.sub(r"\baugment 3 cards\b", "强化选择三选一", out)
@@ -57,7 +58,7 @@ def esc(v): return html.escape(str(v), quote=True)
 def logo(k, size=18):
     if k not in META: return ""
     _, _, slug, color = META[k]
-    return f'<span class="model-logo" style="width:{size}px;height:{size}px;background:{color}"><img src="{R9}/logos/{slug}.svg" alt=""></span>'
+    return f'<span class="model-logo" style="width:{size}px;height:{size}px;background:{color}"><img src="{R9}/logos/{slug}.svg?v=2" alt=""></span>'
 def mname(k): return META.get(k, (k, k, "glm", "#888"))[1]
 def pct(x, d=0): return f"{x*100:.{d}f}%"
 def L(p): return os.path.join(B, p)
@@ -186,7 +187,7 @@ def state_section():
 <section class="section" id="state"><div class="wrap">
   <div class="section-head"><div><div class="kicker">01 — 状态识别 · R7 修正版 · 148 帧</div><h2>状态 148：把重复帧删掉之后</h2>
   <p class="section-sub">这里才是 <b>R7 修正版 148 帧</b>的逐图 Case Study：10 模型 × 2 轮 = 2,960 次。R6 首版的 149 帧 Case Study 仍作为历史页保留（含重复帧 <code>lol_cs05</code>）。按难度排序，最易错在前；点开看原图、真值与 10 个模型两轮预测（状态名统一用中文）。</p></div>
-  <div class="side">148 帧 / 2,960 次<br>Kimi 90.5% · GPT-6 88.8%<br>刷野/打野 48.6% 仍是短板</div></div>
+  <div class="side">148 帧 / 2,960 次<br>Kimi 91.9% · GPT-6 90.2%<br>刷野/打野 68.0%（5 帧）</div></div>
   <div class="notice mini"><b>R6 → R7 更正：</b><code>lol_cs05</code> 与 <code>lol_cs02</code> 同源（shot-215504）；R6 首版 149 帧作废，R7 移除后重算 148 帧 / 2,960 次。本页是修正版逐图；<a href="{R6}/site/index.html#cases">R6 首版 149 帧 Case Study</a> 只作归档。</div>
   <div class="filterbar"><select id="stateFilter"><option value="">全部状态（{len(states)}）</option>{sopts}</select><select id="gameFilter"><option value="">全部游戏/端</option>{opts}</select><select id="stateOutcome"><option value="">全部结果</option><option value="1">只有非满分图</option><option value="0">只有 20/20 图</option></select><input id="stateSearch" placeholder="搜 id / 状态 / 游戏…"><span class="filter-count" id="stateCount"></span></div>
   <div class="cs-grid" id="stateGrid">{"".join(c for _, c in sorted(cards, key=lambda x: (x[0], x[1])))}</div>
@@ -487,7 +488,7 @@ def page():
 <header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · Case Study<small>CASE STUDY HUB / 328 CASES</small></a><nav class="nav"><a href="#state">状态 148</a><a href="#augment">强化 118</a><a href="#hud">HUD 20</a><a href="#hero">英雄 7</a><a href="#decision">决策</a><a href="#sr">SR 20</a><a href="#legacy">R4/R6</a><a href="{LB}">分榜总览</a><a class="nav-cta" href="{OV}">总览 ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
-  <div class="notice"><b>这是逐例案例库，不是新榜单。</b>这里把 328 个案例的图、真值、两轮模型输出摊开；分数仍以各轮报告为准。R7 状态为 <b>148 帧修正版</b>（R6 首版 149 帧含重复帧，只作归档）；R7 强化 118 张原图是本次补进公开仓库；R8 决策未人工校准；R9 作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标。LoL SR <b>纯刷野 0</b>，2 帧野区团战标<b>团战</b>。<b>状态名统一用中文</b>；代码键、raw 数据与 prompt 原文保留英文状态键。</div>
+  <div class="notice"><b>这是逐例案例库，不是新榜单。</b>这里把 328 个案例的图、真值、两轮模型输出摊开；分数仍以各轮报告为准。R7 状态为 <b>148 帧修正版</b>（R6 首版 149 帧含重复帧，只作归档）；<b>2026-12-26 21:35 标签更正</b>：<code>lolm_e315</code>、<code>lolm_e434</code> 是复活出门，不是刷野，由 <code>jungle</code> 改回 <code>laning</code>（修正后 jungle 5 帧 / 100 次、pooled 68.0%；预测未重跑、分数重算）。R7 强化 118 张原图是本次补进公开仓库；R8 决策未人工校准；R9 作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标。LoL SR <b>纯刷野 0</b>，2 帧野区团战标<b>团战</b>。<b>状态名统一用中文</b>；代码键、raw 数据与 prompt 原文保留英文状态键。</div>
   <div class="warnbox"><b>怎么用：</b>每个区先看筛选条 → 点卡片展开原图与 10 模型 × 2 轮预测；红色 = 错/未命中，绿色 = 对。按难度排序的地方，最易错的在最前。看统计结论回到 <a href="{OV}">总览「现在什么还有效」</a>；看方法/边界点进各轮 REPORT。</div>
 </div></section>
 {state_section()}

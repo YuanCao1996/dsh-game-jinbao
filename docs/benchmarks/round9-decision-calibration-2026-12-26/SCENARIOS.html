@@ -140,7 +140,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <td>状态识别（含刷野/打野）</td>
 <td><strong>已跑 · 148 帧 / 2,960 次</strong>（R7）+ <strong>LoL SR 20 帧 / 400 次</strong>（R9 附）</td>
 <td><strong>新增 LoL SR 状态补充</strong></td>
-<td>R7 Kimi 90.5%；R9 SR：4 模型 90%，对线/发育 50%，野区团战 62.5%，<strong>纯刷野 0</strong>；不并入 148 帧</td>
+<td>R7 Kimi 91.9%（2026-12-26 标签更正后：jungle 5 帧 / 68.0%）；R9 SR：4 模型 90%，对线/发育 50%，野区团战 62.5%，<strong>纯刷野 0</strong>；不并入 148 帧</td>
 </tr>
 <tr>
 <td style="text-align: right;">2</td>
@@ -233,8 +233,8 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <h2 id="2-沿用结果未重跑">2. 沿用结果（未重跑）</h2>
 <ul>
 <li><strong>R8</strong>：HUD 20（GPT-6 98.8%；Kimi 91.9%；9/10 schema 40/40）；决策 10 情境（GPT-6 3.97；裁判 unsafe 一致 62%）；英雄 7 例 / 49 称号（Kimi 100%；MiniMax 28.6%）。</li>
-<li><strong>R7</strong>：状态 148 帧 / 2,960 次（Kimi 90.5%；R6 重复帧修正）；强化 10×2（DS-fast 98.9%）；装备 5 例（4 模型 100%；hover 60/60）。</li>
-<li><strong>R6/R7 更正</strong>：R6 首版重复帧 <code>lol_cs05</code> 已移除（148 帧）；R7 <code>dec-dead-01</code> level 10 已更正（阵亡等级不可见）。</li>
+<li><strong>R7</strong>：状态 148 帧 / 2,960 次（2026-12-26 标签更正后 Kimi 91.9%；jungle 5 帧 / 68.0%；R6 重复帧修正）；强化 10×2（DS-fast 98.9%）；装备 5 例（4 模型 100%；hover 60/60）。</li>
+<li><strong>R6/R7 更正</strong>：R6 首版重复帧 <code>lol_cs05</code> 已移除（148 帧）；2026-12-26 将 <code>lolm_e315</code> / <code>lolm_e434</code> 由 jungle 改回 laning（复活出门，非刷野）并重算；R7 <code>dec-dead-01</code> level 10 已更正（阵亡等级不可见）。</li>
 </ul>
 <h2 id="25-lol-sr-20-帧状态补充r9-附">2.5 LoL SR 20 帧状态补充（R9 附）</h2>
 <ul>

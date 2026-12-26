@@ -135,7 +135,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <h2 id="0-对-r7-的一处更正事实错误">0. 对 R7 的一处更正（事实错误）</h2>
 <p>R7 决策 pilot 的 <code>dec-dead-01</code> 情境把画面右上角的 <strong>“10”误当成英雄等级</strong>，写成“等级 10”。复核 HUD：阵亡时技能栏左侧的等级圆圈被<strong>复活倒计时 12</strong>占据，等级不可见；右上角 <code>10</code> 是补刀/CS 数，不是等级（<code>dd01</code> 的 06:05、24:12、11/5/9、金币 1617 均正确）。R8 的 <code>dec-dead-01</code> 已改为<strong>不提供等级</strong>；<code>dec-dead-02</code> 同样不提供等级。R7 归档保留原文（作为 pilot），本更正与 R8 结果为准。</p>
 <p>R7 的 3-seed HUD 结果也不是错误，只是样本太小：Kimi 100% 在 20 例上变为 91.9%；见 §1。</p>
-<p>R7 主结果未受影响：状态基线 148 帧 / 2,960 次、强化符文 10×2、装备 5 例、英雄 5 例、HUD 3 seed、决策 4 情境 pilot。R8 <strong>没有重跑</strong>状态 / 强化 / 装备；这些继续以 R7 为准。</p>
+<p>R7 主结果未受影响：状态基线 148 帧 / 2,960 次、强化符文 10×2、装备 5 例、英雄 5 例、HUD 3 seed、决策 4 情境 pilot。R8 <strong>没有重跑</strong>状态 / 强化 / 装备；这些继续以 R7 为准。<strong>2026-12-26 21:35 对 R7 状态做了 2 帧标签更正并重算</strong>（<code>lolm_e315</code> / <code>lolm_e434</code> 复活出门由 <code>jungle</code> 改回 <code>laning</code>；R7 现行：Kimi 91.9%、刷野/打野 5 帧 / 68.0%）；R8 未重跑状态，引用 R7 现行汇总。</p>
 <hr />
 <h2 id="1-hud-读数3-seed-20-例固定-schema">1. HUD 读数：3 seed → 20 例（固定 schema）</h2>
 <p><strong>任务</strong>：读《英雄联盟》对局画面中的 HUD：<code>clock / score.left / score.right / kda.k / kda.d / kda.a / level / gold</code>。<br />
@@ -650,7 +650,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 <tr>
 <td>状态识别（含刷野/打野）</td>
 <td><strong>已跑 · 148 帧 / 2,960 次</strong>（R7）</td>
-<td>未重跑；Kimi 90.5%；R6 首版重复帧已修正</td>
+<td>未重跑；Kimi 91.9%；2026-12-26 2 帧标签更正后重算；R6 首版重复帧已修正</td>
 </tr>
 <tr>
 <td>强化符文识别</td>
