@@ -2,7 +2,7 @@
 
 金宝对「游戏理解」的可复现评测档案。所有评测都公开数据集、标签、prompt、原始输出与脚本；结论只适用于对应版本与数据集，不把“画面状态理解”冒充成完整的策略建议能力。
 
-> 🌐 **全部轮次总览（R6→R9）**：<https://yuancao1996.github.io/dsh-game-jinbao/> · **最新 Round 9 看板**：<https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html>  
+> 🌐 **全部轮次总览（R6→R9）**：<https://yuancao1996.github.io/dsh-game-jinbao/> · 🧩 **Case Study 案例库（328 个逐例）**：<https://yuancao1996.github.io/dsh-game-jinbao/case-study/> · **最新 Round 9 看板**：<https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html>  
 > 根域名现在是总览入口；R6–R9 每轮看板保留独立 URL，下面表格的“在线看板”均为各轮直达链接，不再指向根域名。
 
 | 轮次 | 日期 | 主题 | 模型 | 入口 |

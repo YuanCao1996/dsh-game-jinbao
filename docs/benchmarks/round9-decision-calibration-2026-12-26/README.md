@@ -8,6 +8,8 @@
 
 ![Round 9 海报](poster/poster.png)
 
+> **Case Study（2026-12-26 更新）：** R9 的 20 条作者参考 + 校准前后裁判票叠加在 R8 的 4 个校准情境里；LoL SR 20 帧逐例，见 [Case Study 案例库](../case-study/index.html#decision)（决策）与 [#sr](../case-study/index.html#sr)。
+
 ## 一眼看结果
 
 ### 1. 作者参考标注（20 条 = 4 情境 × 5 候选）
