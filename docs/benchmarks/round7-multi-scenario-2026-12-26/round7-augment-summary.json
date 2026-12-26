@@ -1,0 +1,1110 @@
+{
+  "task": "augment-recognition",
+  "round": "round7_augment_full",
+  "cases": 118,
+  "passes": 2,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 236,
+      "exact_order": 225,
+      "exact_order_rate": 0.9534,
+      "exact_set": 225,
+      "partial": 0.9845,
+      "all3": 225,
+      "hits": 697,
+      "valid_json": 236,
+      "invalid_json": 0,
+      "p50_ms": 2498,
+      "cost": 0.01641,
+      "cost_per_1k": 0.0695
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 236,
+      "exact_order": 230,
+      "exact_order_rate": 0.9746,
+      "exact_set": 230,
+      "partial": 0.9887,
+      "all3": 230,
+      "hits": 700,
+      "valid_json": 235,
+      "invalid_json": 1,
+      "p50_ms": 1756,
+      "cost": 0.03266,
+      "cost_per_1k": 0.1384
+    },
+    "glm-5.3-flash": {
+      "n": 236,
+      "exact_order": 130,
+      "exact_order_rate": 0.5508,
+      "exact_set": 130,
+      "partial": 0.791,
+      "all3": 130,
+      "hits": 560,
+      "valid_json": 232,
+      "invalid_json": 4,
+      "p50_ms": 1974,
+      "cost": 0.03095,
+      "cost_per_1k": 0.1312
+    },
+    "hy4-flash": {
+      "n": 236,
+      "exact_order": 148,
+      "exact_order_rate": 0.6271,
+      "exact_set": 148,
+      "partial": 0.7952,
+      "all3": 148,
+      "hits": 563,
+      "valid_json": 236,
+      "invalid_json": 0,
+      "p50_ms": 3176,
+      "cost": 0.01191,
+      "cost_per_1k": 0.0505
+    },
+    "kimi-k3.2-flash": {
+      "n": 236,
+      "exact_order": 205,
+      "exact_order_rate": 0.8686,
+      "exact_set": 205,
+      "partial": 0.8997,
+      "all3": 205,
+      "hits": 637,
+      "valid_json": 216,
+      "invalid_json": 20,
+      "p50_ms": 3414,
+      "cost": 0.04523,
+      "cost_per_1k": 0.1917
+    },
+    "mimo-v2.6-flash": {
+      "n": 236,
+      "exact_order": 193,
+      "exact_order_rate": 0.8178,
+      "exact_set": 193,
+      "partial": 0.928,
+      "all3": 193,
+      "hits": 657,
+      "valid_json": 236,
+      "invalid_json": 0,
+      "p50_ms": 3501,
+      "cost": 0.02205,
+      "cost_per_1k": 0.0934
+    },
+    "minimax-m3.1-flash": {
+      "n": 236,
+      "exact_order": 77,
+      "exact_order_rate": 0.3263,
+      "exact_set": 77,
+      "partial": 0.637,
+      "all3": 77,
+      "hits": 451,
+      "valid_json": 230,
+      "invalid_json": 6,
+      "p50_ms": 3594,
+      "cost": 0.05711,
+      "cost_per_1k": 0.242
+    },
+    "qwen3.8-flash": {
+      "n": 236,
+      "exact_order": 215,
+      "exact_order_rate": 0.911,
+      "exact_set": 215,
+      "partial": 0.9675,
+      "all3": 215,
+      "hits": 685,
+      "valid_json": 236,
+      "invalid_json": 0,
+      "p50_ms": 3356,
+      "cost": 0.02371,
+      "cost_per_1k": 0.1005
+    },
+    "gpt-6-luna": {
+      "n": 236,
+      "exact_order": 156,
+      "exact_order_rate": 0.661,
+      "exact_set": 156,
+      "partial": 0.8461,
+      "all3": 156,
+      "hits": 599,
+      "valid_json": 232,
+      "invalid_json": 4,
+      "p50_ms": 2274,
+      "cost": 0.01975,
+      "cost_per_1k": 0.0837
+    },
+    "gpt-5.6-luna": {
+      "n": 236,
+      "exact_order": 126,
+      "exact_order_rate": 0.5339,
+      "exact_set": 126,
+      "partial": 0.8065,
+      "all3": 126,
+      "hits": 571,
+      "valid_json": 236,
+      "invalid_json": 0,
+      "p50_ms": 2210,
+      "cost": 0.04043,
+      "cost_per_1k": 0.1713
+    }
+  },
+  "ranking": [
+    "deepseek-v4.1-flash-fast",
+    "deepseek-v4.1-flash",
+    "qwen3.8-flash",
+    "mimo-v2.6-flash",
+    "kimi-k3.2-flash",
+    "gpt-6-luna",
+    "gpt-5.6-luna",
+    "hy4-flash",
+    "glm-5.3-flash",
+    "minimax-m3.1-flash"
+  ],
+  "cases_stats": [
+    {
+      "id": "augment-rebuild-20261128-221258-491",
+      "n": 20,
+      "mean_partial": 0.5667,
+      "exact_rate": 0.3,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-221253-568",
+      "n": 20,
+      "mean_partial": 0.6,
+      "exact_rate": 0.4,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-221312-111",
+      "n": 20,
+      "mean_partial": 0.6,
+      "exact_rate": 0.4,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261129-225159-166",
+      "n": 20,
+      "mean_partial": 0.6167,
+      "exact_rate": 0.45,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261127-230105-424",
+      "n": 20,
+      "mean_partial": 0.6333,
+      "exact_rate": 0.2,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-214230-748",
+      "n": 20,
+      "mean_partial": 0.6333,
+      "exact_rate": 0.5,
+      "valid_rate": 0.8
+    },
+    {
+      "id": "augment-rebuild-20261128-221307-678",
+      "n": 20,
+      "mean_partial": 0.65,
+      "exact_rate": 0.3,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-220736-492",
+      "n": 20,
+      "mean_partial": 0.6833,
+      "exact_rate": 0.4,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-232550-706",
+      "n": 20,
+      "mean_partial": 0.6833,
+      "exact_rate": 0.55,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-231725-527",
+      "n": 20,
+      "mean_partial": 0.7,
+      "exact_rate": 0.3,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-221213-777",
+      "n": 20,
+      "mean_partial": 0.7,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-221209-580",
+      "n": 20,
+      "mean_partial": 0.7167,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223336-523",
+      "n": 20,
+      "mean_partial": 0.7167,
+      "exact_rate": 0.35,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261127-230100-685",
+      "n": 20,
+      "mean_partial": 0.7333,
+      "exact_rate": 0.4,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261128-213401-209",
+      "n": 20,
+      "mean_partial": 0.7333,
+      "exact_rate": 0.7,
+      "valid_rate": 0.85
+    },
+    {
+      "id": "augment-rebuild-20261129-225203-254",
+      "n": 20,
+      "mean_partial": 0.7333,
+      "exact_rate": 0.55,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261128-231733-889",
+      "n": 20,
+      "mean_partial": 0.75,
+      "exact_rate": 0.35,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215445-016",
+      "n": 20,
+      "mean_partial": 0.75,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223332-299",
+      "n": 20,
+      "mean_partial": 0.75,
+      "exact_rate": 0.4,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-230959-977",
+      "n": 20,
+      "mean_partial": 0.7667,
+      "exact_rate": 0.55,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-232556-149",
+      "n": 20,
+      "mean_partial": 0.7667,
+      "exact_rate": 0.6,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-20260930_220018_188",
+      "n": 20,
+      "mean_partial": 0.7833,
+      "exact_rate": 0.5,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261128-222044-667",
+      "n": 20,
+      "mean_partial": 0.7833,
+      "exact_rate": 0.65,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-231025-430",
+      "n": 20,
+      "mean_partial": 0.7833,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-214226-513",
+      "n": 20,
+      "mean_partial": 0.8,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-232048-406",
+      "n": 20,
+      "mean_partial": 0.8,
+      "exact_rate": 0.7,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261129-215453-537",
+      "n": 20,
+      "mean_partial": 0.8,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-220740-976",
+      "n": 20,
+      "mean_partial": 0.8,
+      "exact_rate": 0.5,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261128-215817-660",
+      "n": 20,
+      "mean_partial": 0.8167,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-221846-962",
+      "n": 20,
+      "mean_partial": 0.8167,
+      "exact_rate": 0.6,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215102-628",
+      "n": 20,
+      "mean_partial": 0.8167,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215449-173",
+      "n": 20,
+      "mean_partial": 0.8167,
+      "exact_rate": 0.55,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-224854-171",
+      "n": 20,
+      "mean_partial": 0.8167,
+      "exact_rate": 0.65,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261128-222540-179",
+      "n": 20,
+      "mean_partial": 0.8333,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-223342-236",
+      "n": 20,
+      "mean_partial": 0.8333,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215440-539",
+      "n": 20,
+      "mean_partial": 0.8333,
+      "exact_rate": 0.5,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-225208-356",
+      "n": 20,
+      "mean_partial": 0.8333,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-230955-749",
+      "n": 20,
+      "mean_partial": 0.8333,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-20260930_220013_689",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-215822-030",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.55,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224117-935",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.85,
+      "valid_rate": 0.9
+    },
+    {
+      "id": "augment-rebuild-20261128-224134-549",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.75,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261128-231241-031",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.6,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215921-629",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.75,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-220745-336",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.65,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-231012-633",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.7,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-232600-442",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-20260930_215631_943",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.7,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-20260930_220012_122",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261127-230051-484",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.6,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-215807-702",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-221851-779",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.6,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-222544-329",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-223333-739",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-223347-064",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-225009-307",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-232459-107",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-214501-754",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-232247-449",
+      "n": 20,
+      "mean_partial": 0.8667,
+      "exact_rate": 0.6,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-213357-157",
+      "n": 20,
+      "mean_partial": 0.8833,
+      "exact_rate": 0.8,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261128-223802-925",
+      "n": 20,
+      "mean_partial": 0.8833,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-225659-236",
+      "n": 20,
+      "mean_partial": 0.8833,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231333-304",
+      "n": 20,
+      "mean_partial": 0.8833,
+      "exact_rate": 0.65,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-213000-095",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224126-373",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-221205-572",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222049-818",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.8,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-223012-249",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.8,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-224428-065",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231016-817",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231755-955",
+      "n": 20,
+      "mean_partial": 0.9,
+      "exact_rate": 0.7,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-223808-608",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224102-052",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215053-776",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222958-497",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.85,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-224849-877",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-225654-725",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231804-921",
+      "n": 20,
+      "mean_partial": 0.9167,
+      "exact_rate": 0.75,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-213409-734",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-215328-658",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-222050-813",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-222059-404",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-232507-813",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-220355-598",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223003-196",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.9,
+      "valid_rate": 0.95
+    },
+    {
+      "id": "augment-rebuild-20261129-223900-333",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223909-464",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223918-078",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231345-762",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact_rate": 0.8,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-213405-304",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-213828-484",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-215347-569",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224332-617",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-231245-048",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-221608-470",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-223007-716",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-224845-149",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231008-388",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231341-590",
+      "n": 20,
+      "mean_partial": 0.95,
+      "exact_rate": 0.85,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-215342-640",
+      "n": 20,
+      "mean_partial": 0.9667,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-232503-684",
+      "n": 20,
+      "mean_partial": 0.9667,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-214453-351",
+      "n": 20,
+      "mean_partial": 0.9667,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-220749-756",
+      "n": 20,
+      "mean_partial": 0.9667,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222545-807",
+      "n": 20,
+      "mean_partial": 0.9667,
+      "exact_rate": 0.9,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-212955-932",
+      "n": 20,
+      "mean_partial": 0.9833,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-222535-892",
+      "n": 20,
+      "mean_partial": 0.9833,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224130-420",
+      "n": 20,
+      "mean_partial": 0.9833,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-225005-277",
+      "n": 20,
+      "mean_partial": 0.9833,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231351-729",
+      "n": 20,
+      "mean_partial": 0.9833,
+      "exact_rate": 0.95,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-20260930_214655_390",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-223813-031",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261128-224056-057",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-215930-639",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-221604-073",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222550-255",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222555-597",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-222600-369",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    },
+    {
+      "id": "augment-rebuild-20261129-231809-095",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact_rate": 1.0,
+      "valid_rate": 1.0
+    }
+  ],
+  "invalid_examples": [
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "augment-20260930_215631_943",
+      "pass": 1,
+      "content": "[\"易损\",\""
+    },
+    {
+      "key": "glm-5.3-flash",
+      "id": "augment-rebuild-20261128-213401-209",
+      "pass": 1,
+      "content": "[“侵蚀”, “暗影疾奔”, “渴血”]"
+    },
+    {
+      "key": "gpt-6-luna",
+      "id": "augment-rebuild-20261128-214230-748",
+      "pass": 1,
+      "content": "捐赠、珠光手镯、鼓声晕起 低音轰鸣"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261128-213401-209",
+      "pass": 1,
+      "content": "The user wants me to read the augment names from the image.\nLooking at the image, there are three cards in the center:\n1. Left card: 侵蚀\n2. Middle card: 暗影疾奔\n3. "
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261128-214230-748",
+      "pass": 1,
+      "content": "The user wants me to read the augment names from the image.\nThe system prompt says: \"你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。\" (You are a game screen recognize"
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "augment-rebuild-20261128-214230-748",
+      "pass": 1,
+      "content": ""
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261128-222044-667",
+      "pass": 1,
+      "content": "I should respond to the user \"read augment names\". Should understand context: instructions say Chinese \"你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。\" Means you are"
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "augment-rebuild-20261128-221312-111",
+      "pass": 1,
+      "content": ""
+    },
+    {
+      "key": "glm-5.3-flash",
+      "id": "augment-rebuild-20261129-223012-249",
+      "pass": 1,
+      "content": "[“急速之追求”, “牙仙子”, “火上浇油”]"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261128-224134-549",
+      "pass": 1,
+      "content": "### 质变：棱彩阶\n### 神圣干预\n### 小小的额外帮助"
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "augment-rebuild-20261128-224117-935",
+      "pass": 1,
+      "content": ""
+    },
+    {
+      "key": "deepseek-v4.1-flash-fast",
+      "id": "augment-20260930_220018_188",
+      "pass": 2,
+      "content": "None"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261128-232048-406",
+      "pass": 1,
+      "content": "### 快中求稳\n- **品质**：白银\n- **描述**：在冲刺或闪烁后，获得护盾值。\n\n### 属性！\n- **品质**：白银\n- **描述**：获得2个【属性锻造器】。\n\n### 下雪天\n- **品质**：白银\n- **描述**：你的【雪球】获得100技能急速，在命中一名敌人时造成额外魔法伤害。如果你没有【雪球】"
+    },
+    {
+      "key": "gpt-6-luna",
+      "id": "augment-rebuild-20261129-224854-171",
+      "pass": 1,
+      "content": "科学狂人；咒语裂变；死之舞"
+    },
+    {
+      "key": "glm-5.3-flash",
+      "id": "augment-rebuild-20261128-213401-209",
+      "pass": 2,
+      "content": "[“侵蚀”, “暗影疾奔”, “渴血”]"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261129-215921-629",
+      "pass": 1,
+      "content": "The user wants me to read augment names from the image.\nThe system prompt says: \"你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。\" (You are a game screen recognizer. O"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261129-220740-976",
+      "pass": 1,
+      "content": "I should respond to user asks read augment names. Should follow instructions Chinese: 你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。 So output JSON array of augment "
+    },
+    {
+      "key": "gpt-6-luna",
+      "id": "augment-rebuild-20261128-214230-748",
+      "pass": 2,
+      "content": "捐赠、珠光手镯、鼓声犀起 低音奏鸣"
+    },
+    {
+      "key": "kimi-k3.2-flash",
+      "id": "augment-rebuild-20261129-225159-166",
+      "pass": 1,
+      "content": "The user wants me to read the augment names from the image.\nThe system prompt says: \"你是游戏画面识别器。只输出一个 JSON 数组，不要解释、不要 Markdown。\" (You are a game screen recognize"
+    },
+    {
+      "key": "glm-5.3-flash",
+      "id": "augment-rebuild-20261129-222958-497",
+      "pass": 2,
+      "content": "[“威能之追求”, “缩小射线”, “小小的额外帮助”]"
+    }
+  ]
+}

@@ -14,44 +14,48 @@
 [![Release](https://img.shields.io/badge/release-v0.2.17-c9863f?style=flat-square)](https://api.jinbaoai.top/downloads/jinbao/v0.2.17/jinbao-desktop-windows.zip)
 [![Stars](https://img.shields.io/github/stars/YuanCao1996/dsh-game-jinbao?style=flat-square&color=e3b341)](https://github.com/YuanCao1996/dsh-game-jinbao/stargazers)
 
-[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-6状态理解-v2) · [**在线看板**](https://yuancao1996.github.io/dsh-game-jinbao/) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
+[下载](#-快速开始) · [**评测报告**](#-游戏理解评测-round-7多场景扩展) · [**在线看板**](https://yuancao1996.github.io/dsh-game-jinbao/) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
 
 <sub>中文 | <a href="#english">English</a></sub>
 
-<a href="docs/benchmarks/round6-state-v2-2026-12-26/README.md">
-<img src="docs/benchmarks/round6-state-v2-2026-12-26/poster/banner.png" alt="游戏理解能力评测 Round 6：Kimi K3.2 Flash 89.9% 第一，新增 jungle、1024px 轻量脱敏与模型 Logo" width="100%">
+<a href="docs/benchmarks/round7-multi-scenario-2026-12-26/README.md">
+<img src="docs/benchmarks/round7-multi-scenario-2026-12-26/poster/banner.png" alt="游戏理解评测 Round 7：多场景扩展——强化符文 10 模型 × 2 轮、装备与 HUD pilot、决策 rubric" width="100%">
 </a>
 
 </div>
 
 ---
 
-## 🧪 游戏理解评测 · Round 6（状态理解 v2）
+## 🧪 游戏理解评测 · Round 7（多场景扩展）
 
-<a href="docs/benchmarks/round6-state-v2-2026-12-26/README.md"><img src="docs/benchmarks/round6-state-v2-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解能力评测 Round 6 海报"></a>
+<a href="docs/benchmarks/round7-multi-scenario-2026-12-26/README.md"><img src="docs/benchmarks/round7-multi-scenario-2026-12-26/poster/poster.png" width="330" align="right" alt="游戏理解评测 Round 7 海报"></a>
 
-**8 个 Flash 模型 + GPT-Luna 两档，在 149 帧 / 5 端 / 14 状态上重跑一轮：新增 `jungle` 刷野/打野、1024px 轻量模糊脱敏（不再重马赛克）、每个模型品牌 Logo、完整提示词、10 类多场景矩阵与强化符文 118 例 pilot。** 每模型 298 次、共 **2,980 次计分调用**；2 轮 × 10 模型；标签审计后 149 帧（首轮 154 → 剔除 5 / 重标 4）。
+**状态识别之后，把“读画面”拆成可验证的多场景任务。** 本轮把 **强化符文识别** 从 5 模型 × 1 轮扩到 **10 模型 × 2 轮（2,360 次）**；新增 **装备识别 5 例 pilot** 与 **HUD 读数 3 例 seed pilot**；交付 **决策建议 4 维 rubric + 10 个情境**；同时修正 R6 首版发现的 1 张重复选人帧，状态基线收敛为 **148 帧 / 2,960 次**。
 
-| # | 模型 | 总准确率 | 五端宏平均 | 备注 |
-|---:|---|---:|---:|---|
-| 1 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/kimi.svg" width="16"> **Kimi K3.2 Flash** | **89.9%** | **89.6%** | LOLM 94.3%、JCC App 87.5%；jungle 35.7% |
-| 2 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/openai.svg" width="16"> **GPT-6 Luna** | 88.3% | 88.1% | 并列第 2；JCC PC 95.2%、dead 100% |
-| 3 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/deepseek.svg" width="16"> DeepSeek V4.1 Flash | 88.3% | 87.3% | LoL 93.9%、王者 95.2% |
-| 4 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/deepseek.svg" width="16"> DeepSeek V4.1 Flash Fast | 87.9% | 86.4% | p50 2214ms 最快 |
-| 5 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/minimax.svg" width="16"> MiniMax M3.1 Flash | 87.2% | 85.8% | jungle 64.3% |
-| 6 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/glm.svg" width="16"> GLM-5.3 Flash | 86.9% | 86.2% | 选人 100%；0 高置信错答 |
-| 7 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/qwen.svg" width="16"> Qwen3.8 Flash | 86.2% | 85.5% | **jungle 71.4% 第一** |
-| 8 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/xiaomi.svg" width="16"> MiMo V2.6 Flash | 86.2% | 85.4% | loading 100%；jungle 28.6% |
-| 9 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/openai.svg" width="16"> GPT-5.6 Luna | 82.9% | 81.8% | ECE 0.154、48 次高置信错答 |
-| 10 | <img src="docs/benchmarks/round6-state-v2-2026-12-26/logos/hy4.svg" width="16"> Hy4.1 Flash | 80.2% | 79.2% | 最便宜 $0.1414/千张 |
+**强化符文 · 10 模型 × 2 轮（118 例）**
 
-**一句话结论**：Kimi 89.9% 仍第一，但 jungle 仅 35.7%；GPT-6 Luna 升到并列第 2（88.3%），GPT-5.6 第 9；**视觉升级让共同 141 帧 9/10 模型提升、平均 +4.8pt**（GPT-6 +5.7、MiniMax +9.2、Hy4 +8.5）；**jungle pooled 48.6%**（Qwen 71.4% 最高）、carousel 最高 50%，仍是硬伤。**LoL PC 当前为 ARAM 样本，无经典野区**；LoL jungle 需另采 SR 对局。
+| # | 模型 | 部分分 | 3/3 全对 | 合法 JSON |
+|---:|---|---:|---:|---:|
+| 1 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/deepseek.svg" width="16"> **DeepSeek V4.1 Flash Fast** | **98.9%** | 230/236 | 235/236 |
+| 2 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/deepseek.svg" width="16"> DeepSeek V4.1 Flash | 98.5% | 225/236 | 236/236 |
+| 3 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/qwen.svg" width="16"> Qwen3.8 Flash | 96.8% | 215/236 | 236/236 |
+| 4 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/xiaomi.svg" width="16"> MiMo V2.6 Flash | 92.8% | 193/236 | 236/236 |
+| 5 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/kimi.svg" width="16"> Kimi K3.2 Flash | 90.0% | 205/236 | **216/236** |
+| 6 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/openai.svg" width="16"> GPT-6 Luna | 84.6% | 156/236 | 232/236 |
+| 7 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/openai.svg" width="16"> GPT-5.6 Luna | 80.7% | 126/236 | 236/236 |
+| 8 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/hy4.svg" width="16"> Hy4.1 Flash | 79.5% | 148/236 | 236/236 |
+| 9 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/glm.svg" width="16"> GLM-5.3 Flash | 79.1% | 130/236 | 232/236 |
+| 10 | <img src="docs/benchmarks/round7-multi-scenario-2026-12-26/logos/minimax.svg" width="16"> MiniMax M3.1 Flash | 63.7% | 77/236 | 230/236 |
 
-[🌐 在线交互看板（149 张逐图 Case Study · 模型 Logo · 提示词 · 多场景）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round6-state-v2-2026-12-26/SCENARIOS.md) · [💬 完整提示词](docs/benchmarks/round6-state-v2-2026-12-26/PROMPTS.md) · [🖼 海报](docs/benchmarks/round6-state-v2-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round6-state-v2-2026-12-26/site/Round6-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round6-state-v2-2026-12-26/site/index.html)
+**一句话结论**：强化符文上 **DS-fast 98.9% / DS-base 98.5% 断层领先**，状态榜第一的 Kimi 只排第 5，且有 **20/236 非法 JSON**（全轮 35/2,360）；装备 pilot **4 个模型 100%**、hover 60/60，但 5 例只作 pilot；HUD seed **Kimi 100%**，并暴露 prompt 未规定 schema 的缺陷；**决策 rubric 已写好但未跑**。状态修正基线：**Kimi 90.5% → GPT-6 88.8% → DS-base 88.2%**。
 
-**前序**：Round 5（Prompt checklist × ROI 裁剪）→ [报告](docs/benchmarks/round5-roi-prompt-2026-12-25/README.md) · Round 4（147 帧 / 13 状态）→ [归档](docs/benchmarks/round4-flash-luna-2026-12-25/README.md)。R6 主表未启用 R5 checklist；R5 的 +0.95pt / ended −4.5pt 与 ROI v1 −3.7pt 结论见报告 §8。
+**更正**：R6 首版 149 帧含 1 张重复选人帧（`lol_cs05` = `lol_cs02`）；R7 已移除并重算为 **148 帧 / 2,960 次**。R6 首版图表保留为历史归档（[R6 归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md)）；主口径以 Round 7 为准。
 
-<sub>范围：单帧状态理解 + 强化符文 pilot；LoL PC 为 ARAM（jungle N/A）；不含决策建议/多帧的正式结论。数据、标签、提示词、逐图结果与脚本均可复现。</sub>
+[🌐 在线交互看板（多场景 · 模型 Logo · 提示词 · rubric）](https://yuancao1996.github.io/dsh-game-jinbao/) · [📄 完整报告](docs/benchmarks/round7-multi-scenario-2026-12-26/REPORT.md) · [🧭 场景矩阵](docs/benchmarks/round7-multi-scenario-2026-12-26/SCENARIOS.md) · [💬 提示词](docs/benchmarks/round7-multi-scenario-2026-12-26/PROMPTS.md) · [🧪 决策 rubric](docs/benchmarks/round7-multi-scenario-2026-12-26/DECISION_RUBRIC.md) · [🖼 海报](docs/benchmarks/round7-multi-scenario-2026-12-26/poster/poster.png) · [📕 PDF](docs/benchmarks/round7-multi-scenario-2026-12-26/site/Round7-Report.pdf) · [全部评测档案](docs/benchmarks/README.md) · [仓库内看板](docs/benchmarks/round7-multi-scenario-2026-12-26/site/index.html)
+
+**前序**：Round 6（状态理解 v2，首版 149 帧；已由 R7 修正）→ [归档](docs/benchmarks/round6-state-v2-2026-12-26/README.md) · Round 5（Prompt checklist × ROI）→ [报告](docs/benchmarks/round5-roi-prompt-2026-12-25/README.md) · Round 4（147 帧 / 13 状态）→ [归档](docs/benchmarks/round4-flash-luna-2026-12-25/README.md)。
+
+<sub>范围：状态识别（148 帧修正基线）+ 强化符文全量 + 装备/HUD pilot + 决策 rubric；英雄/模式/赛季/多帧仍待补样；装备与 HUD 为小样本 pilot，决策未跑模型分，均不构成完整能力结论。</sub>
 
 ---
 
@@ -199,7 +203,7 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - 想看开发细节：[DEVELOPMENT.md](docs/DEVELOPMENT.md)
 - 想看设计与踩坑（英文技术报告）：[TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 - 想看系统全景（8 张 Mermaid 图 + 22 张表）：[ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- 想看游戏理解评测（Round 6：149 帧 / 14 状态 / 10 模型 / 149 张逐图 Case Study）：[评测报告](docs/benchmarks/round6-state-v2-2026-12-26/README.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [仓库内看板](docs/benchmarks/round6-state-v2-2026-12-26/site/index.html)
+- 想看游戏理解评测（Round 7：强化符文 10×2、装备/HUD pilot、决策 rubric；状态 148 帧修正基线）：[评测报告](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · [在线看板](https://yuancao1996.github.io/dsh-game-jinbao/) · [仓库内看板](docs/benchmarks/round7-multi-scenario-2026-12-26/site/index.html)
 - 想系统学习 Agent 开发：[DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) · [在线课程](https://yuancao1996.github.io/dsh-agent-course/)（22 章，中英双语，含面试题与科研论文）
 - 想要一份能发的论文式 PDF（10 页双栏、10 图 7 表）：[jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf)
 - 安全策略：[SECURITY.md](SECURITY.md)
@@ -224,6 +228,6 @@ node tools/cloud-desktop/main.mjs --state "$HOME/.jinbao-cloud-preview" --collec
 - **Architecture map**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 8 diagrams (system context, advice turn, augment state machine, update integrity) + 22 tables
 - **Agent course**: [DSH Agent Course](https://github.com/YuanCao1996/dsh-agent-course) — 22-chapter reading course on Agent development and DSH plugins, with interview questions and a research paper map
 - **PDF paper**: [docs/jinbao-paper-v0.2.17.pdf](docs/jinbao-paper-v0.2.17.pdf) — 10 pages, two-column conference layout, 10 figures, 7 tables
-- **Game-understanding benchmark (Round 6)**: [report](docs/benchmarks/round6-state-v2-2026-12-26/README.md) · [live dashboard](https://yuancao1996.github.io/dsh-game-jinbao/) · [in-repo dashboard](docs/benchmarks/round6-state-v2-2026-12-26/site/index.html) — 8 Flash models + GPT-Luna on 149 frames / 5 titles / 14 states (1024px light redaction, logos, prompts, augment pilot)
+- **Game-understanding benchmark (Round 7)**: [report](docs/benchmarks/round7-multi-scenario-2026-12-26/README.md) · [live dashboard](https://yuancao1996.github.io/dsh-game-jinbao/) · [in-repo dashboard](docs/benchmarks/round7-multi-scenario-2026-12-26/site/index.html) — augment 10 models × 2 rounds, equipment/HUD pilots, decision rubric; state baseline corrected to 148 frames / 2,960 calls
 
 <sub>Built on the DSH agent runtime. Documentation is in Chinese for now — issues in English are welcome.</sub>

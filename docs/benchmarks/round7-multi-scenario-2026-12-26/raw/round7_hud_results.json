@@ -1,0 +1,5048 @@
+{
+ "created_utc": "2026-12-26T01:44:19.682080Z",
+ "round": "round7_hud_seed_pilot",
+ "task": "scene-understanding",
+ "cases": [
+  {
+   "id": "scene-20260913_215244_255",
+   "task": "scene-understanding",
+   "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_215244_255.jpg",
+    "local": "images/scene-20260913_215244_255.jpg"
+   },
+   "ground_truth": {
+    "clock": "12:07",
+    "score": {
+     "left": 44,
+     "right": 43
+    },
+    "kda": {
+     "k": 0,
+     "d": 6,
+     "a": 22
+    },
+    "level": 14,
+    "gold": 577
+   },
+   "meta": {
+    "source": "lol-shots",
+    "screen": "in-game",
+    "labeled_by": "agent",
+    "labeled_at": "2026-11-17",
+    "confidence": "high",
+    "note": "数值字段清晰；英雄头像未标（不确定，避免臆断）。"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "clock",
+     "score",
+     "kda",
+     "level",
+     "gold"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "scene-20260913_220010_055",
+   "task": "scene-understanding",
+   "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_220010_055.jpg",
+    "local": "images/scene-20260913_220010_055.jpg"
+   },
+   "ground_truth": {
+    "clock": "19:33",
+    "score": {
+     "left": 65,
+     "right": 64
+    },
+    "kda": {
+     "k": 0,
+     "d": 9,
+     "a": 34
+    },
+    "level": 18,
+    "gold": 2335
+   },
+   "meta": {
+    "source": "lol-shots",
+    "screen": "in-game",
+    "labeled_by": "agent",
+    "labeled_at": "2026-11-17",
+    "confidence": "high",
+    "note": "左侧聊天栏可见装备购买记录，可作为场景理解附加题。"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "clock",
+     "score",
+     "kda",
+     "level",
+     "gold"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "scene-20260913_221802_532",
+   "task": "scene-understanding",
+   "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+   "image": {
+    "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_221802_532.jpg",
+    "local": "images/scene-20260913_221802_532.jpg"
+   },
+   "ground_truth": {
+    "clock": "05:12",
+    "score": {
+     "left": 12,
+     "right": 12
+    },
+    "kda": {
+     "k": 4,
+     "d": 2,
+     "a": 6
+    },
+    "level": 7,
+    "gold": 715
+   },
+   "meta": {
+    "source": "lol-shots",
+    "screen": "in-game",
+    "labeled_by": "agent",
+    "labeled_at": "2026-11-17",
+    "confidence": "high",
+    "note": "早期对局；右下强化图标与计数可作后续子任务。"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "clock",
+     "score",
+     "kda",
+     "level",
+     "gold"
+    ],
+    "partial_credit": true
+   }
+  }
+ ],
+ "passes": 2,
+ "models": {
+  "deepseek-v4.1-flash": {
+   "model": "deepseek-v4.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "deepseek-v4.1-flash-fast": {
+   "model": "deepseek-v4.1-flash-fast",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "glm-5.3-flash": {
+   "model": "glm-5.3-flash",
+   "in_price": 0.15,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "hy4-flash": {
+   "model": "hy4-flash",
+   "in_price": 0.07,
+   "out_price": 0.281,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)",
+   "family": "flash"
+  },
+  "kimi-k3.2-flash": {
+   "model": "kimi-k3.2-flash",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.6,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)",
+   "family": "flash"
+  },
+  "mimo-v2.6-flash": {
+   "model": "mimo-v2.6-flash",
+   "in_price": 0.14,
+   "out_price": 0.28,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    },
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)",
+   "family": "flash"
+  },
+  "minimax-m3.1-flash": {
+   "model": "minimax-m3.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)",
+   "family": "flash"
+  },
+  "qwen3.8-flash": {
+   "model": "qwen3.8-flash",
+   "in_price": 0.15,
+   "out_price": 0.47,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "gpt-6-luna": {
+   "model": "gpt-6-luna",
+   "in_price": 0.1,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  },
+  "gpt-5.6-luna": {
+   "model": "gpt-5.6-luna",
+   "in_price": 0.2,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  }
+ },
+ "system": "你是游戏画面读数器。只输出一个 JSON 对象，不要解释、不要 Markdown。看不清的字段给 null。",
+ "records": [
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 4618.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/8/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000171,
+    "allowance": 0.000513
+   },
+   "computed_list_cost_usd": 0.000171,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/8/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 4790.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":{\"ally\":44,\"enemy\":43},\"kda\":{\"kills\":8,\"deaths\":19,\"assists\":43},\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 44,
+   "total_tokens": 909,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00015175,
+    "allowance": 0.00015175
+   },
+   "computed_list_cost_usd": 0.00015175,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": {
+     "ally": 44,
+     "enemy": 43
+    },
+    "kda": {
+     "kills": 8,
+     "deaths": 19,
+     "assists": 43
+    },
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 5538.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44-43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 34,
+   "total_tokens": 813,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.49e-05,
+    "allowance": 0.0003796
+   },
+   "computed_list_cost_usd": 9.49e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44-43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 5901.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001978,
+    "allowance": 0.0007912
+   },
+   "computed_list_cost_usd": 0.0001978,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 6375.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"34:43\",\"kda\":\"6/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 274,
+   "prompt_tokens": 1039,
+   "completion_tokens": 124,
+   "total_tokens": 1163,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00021297,
+    "allowance": 0.00063891
+   },
+   "computed_list_cost_usd": 0.00023025,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "34:43",
+    "kda": "6/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 7192.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/8/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.55e-05,
+    "allowance": 5.13e-05
+   },
+   "computed_list_cost_usd": 8.55e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/8/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 7496.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44:43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 40,
+   "total_tokens": 496,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001848,
+    "allowance": 0.0007392
+   },
+   "computed_list_cost_usd": 0.0001848,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44:43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:31Z",
+   "http_status": 200,
+   "ms": 3183.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":{\"blue\":65,\"red\":64},\"kda\":{\"kills\":0,\"deaths\":9,\"assists\":34},\"level\":15,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 45,
+   "total_tokens": 910,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00015225,
+    "allowance": 0.00015225
+   },
+   "computed_list_cost_usd": 0.00015225,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": {
+     "blue": 65,
+     "red": 64
+    },
+    "kda": {
+     "kills": 0,
+     "deaths": 9,
+     "assists": 34
+    },
+    "level": 15,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 2,
+   "fields_n": 8,
+   "partial": 0.25,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": 15
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:31Z",
+   "http_status": 200,
+   "ms": 3559.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 33,
+   "total_tokens": 475,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001722,
+    "allowance": 0.0005166
+   },
+   "computed_list_cost_usd": 0.0001722,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:32Z",
+   "http_status": 200,
+   "ms": 3037.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65-64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.54e-05,
+    "allowance": 0.0003816
+   },
+   "computed_list_cost_usd": 9.54e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65-64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 8703.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"43 vs 43\",\"kda\":\"8/10/48\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 32,
+   "total_tokens": 722,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.729e-05,
+    "allowance": 3.438e-05
+   },
+   "computed_list_cost_usd": 5.7292e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "43 vs 43",
+    "kda": "8/10/48",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 10473.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"12:07\", \"score\": \"44-43\", \"kda\": \"0/6/22\", \"level\": 14, \"gold\": 577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 48,
+   "total_tokens": 710,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00012186,
+    "allowance": 0.00024372
+   },
+   "computed_list_cost_usd": 0.00012186,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44-43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:33Z",
+   "http_status": 200,
+   "ms": 5457.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/3\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 36,
+   "total_tokens": 815,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000199,
+    "allowance": 0.000796
+   },
+   "computed_list_cost_usd": 0.000199,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/3",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:35Z",
+   "http_status": 200,
+   "ms": 4032.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000171,
+    "allowance": 0.000513
+   },
+   "computed_list_cost_usd": 0.000171,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:35Z",
+   "http_status": 200,
+   "ms": 5319.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12-12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 34,
+   "total_tokens": 813,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.49e-05,
+    "allowance": 0.0003796
+   },
+   "computed_list_cost_usd": 9.49e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12-12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:27Z",
+   "http_status": 200,
+   "ms": 14778.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"12:07\", \"score\": \"44 vs 43\", \"kda\": \"0/6/22\", \"level\": 14, \"gold\": 577}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 53,
+   "total_tokens": 716,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010766,
+    "allowance": 0.00010766
+   },
+   "computed_list_cost_usd": 0.00010766,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:35Z",
+   "http_status": 200,
+   "ms": 7202.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 33,
+   "total_tokens": 898,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00014625,
+    "allowance": 0.00014625
+   },
+   "computed_list_cost_usd": 0.00014625,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:35Z",
+   "http_status": 200,
+   "ms": 6570.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"05 - 64\",\"kda\":\"0/1/4\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 33,
+   "total_tokens": 723,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.757e-05,
+    "allowance": 3.454e-05
+   },
+   "computed_list_cost_usd": 5.7573e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "05 - 64",
+    "kda": "0/1/4",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:33Z",
+   "http_status": 200,
+   "ms": 9522.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"55-64\",\"kda\":\"0/9/34\",\"level\":13,\"gold\":2335}",
+   "reasoning_chars": 901,
+   "prompt_tokens": 1039,
+   "completion_tokens": 321,
+   "total_tokens": 1360,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00033117,
+    "allowance": 0.00099351
+   },
+   "computed_list_cost_usd": 0.00034845,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "55-64",
+    "kda": "0/9/34",
+    "level": 13,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 2,
+   "fields_n": 8,
+   "partial": 0.25,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": 13
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:34Z",
+   "http_status": 200,
+   "ms": 8647.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65:64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 41,
+   "total_tokens": 497,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000186,
+    "allowance": 0.000744
+   },
+   "computed_list_cost_usd": 0.000186,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65:64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:34Z",
+   "http_status": 200,
+   "ms": 9851.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 33,
+   "total_tokens": 475,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.61e-05,
+    "allowance": 5.166e-05
+   },
+   "computed_list_cost_usd": 8.61e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:37Z",
+   "http_status": 200,
+   "ms": 7472.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"19:33\", \"score\": \"65-64\", \"kda\": \"0/9/34\", \"level\": 18, \"gold\": 2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 49,
+   "total_tokens": 711,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00012233,
+    "allowance": 0.00024466
+   },
+   "computed_list_cost_usd": 0.00012233,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65-64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:39Z",
+   "http_status": 200,
+   "ms": 5768.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/8/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.81e-05,
+    "allowance": 0.00017431
+   },
+   "computed_list_cost_usd": 0.000171,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/8/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:38Z",
+   "http_status": 200,
+   "ms": 7305.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001978,
+    "allowance": 0.0007912
+   },
+   "computed_list_cost_usd": 0.0001978,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:40Z",
+   "http_status": 200,
+   "ms": 7338.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44:43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 34,
+   "total_tokens": 813,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.49e-05,
+    "allowance": 0.0003796
+   },
+   "computed_list_cost_usd": 9.49e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44:43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:42Z",
+   "http_status": 200,
+   "ms": 5979.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 32,
+   "total_tokens": 722,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.729e-05,
+    "allowance": 3.438e-05
+   },
+   "computed_list_cost_usd": 5.7292e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:43Z",
+   "http_status": 200,
+   "ms": 6797.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12/12\",\"kda\":\"4/2/6\",\"level\":\"7\",\"gold\":\"715\"}",
+   "reasoning_chars": 323,
+   "prompt_tokens": 1039,
+   "completion_tokens": 118,
+   "total_tokens": 1157,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00020937,
+    "allowance": 0.00062811
+   },
+   "computed_list_cost_usd": 0.00022665,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12/12",
+    "kda": "4/2/6",
+    "level": "7",
+    "gold": "715"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "7"
+    },
+    "gold": {
+     "ok": false,
+     "got": "715"
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:42Z",
+   "http_status": 200,
+   "ms": 8242.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":{\"blue\":44,\"red\":43},\"kda\":{\"kills\":8,\"deaths\":19,\"assists\":43},\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 44,
+   "total_tokens": 909,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00015175,
+    "allowance": 0.00015175
+   },
+   "computed_list_cost_usd": 0.00015175,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": {
+     "blue": 44,
+     "red": 43
+    },
+    "kda": {
+     "kills": 8,
+     "deaths": 19,
+     "assists": 43
+    },
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:45Z",
+   "http_status": 200,
+   "ms": 5821.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001978,
+    "allowance": 0.0007912
+   },
+   "computed_list_cost_usd": 0.0001978,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:41Z",
+   "http_status": 200,
+   "ms": 10315.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"19:33\", \"score\": \"65:64\", \"kda\": \"0/9/34\", \"level\": \"18\", \"gold\": \"2335\"}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 53,
+   "total_tokens": 716,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010766,
+    "allowance": 0.00010766
+   },
+   "computed_list_cost_usd": 0.00010766,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65:64",
+    "kda": "0/9/34",
+    "level": "18",
+    "gold": "2335"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "18"
+    },
+    "gold": {
+     "ok": false,
+     "got": "2335"
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:45Z",
+   "http_status": 200,
+   "ms": 7734.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 33,
+   "total_tokens": 475,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.93e-05,
+    "allowance": 0.00017791
+   },
+   "computed_list_cost_usd": 0.0001722,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:44Z",
+   "http_status": 200,
+   "ms": 8756.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.55e-05,
+    "allowance": 5.13e-05
+   },
+   "computed_list_cost_usd": 8.55e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:43Z",
+   "http_status": 200,
+   "ms": 10000.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12:12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 40,
+   "total_tokens": 496,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001848,
+    "allowance": 0.0007392
+   },
+   "computed_list_cost_usd": 0.0001848,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12:12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:48Z",
+   "http_status": 200,
+   "ms": 5122.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65-64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.54e-05,
+    "allowance": 0.0003816
+   },
+   "computed_list_cost_usd": 9.54e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65-64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:45Z",
+   "http_status": 200,
+   "ms": 9764.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"05:12\", \"score\": \"12 vs 12\", \"kda\": \"4/2/6\", \"level\": 7, \"gold\": 715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 47,
+   "total_tokens": 709,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00012139,
+    "allowance": 0.00024278
+   },
+   "computed_list_cost_usd": 0.00012139,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:49Z",
+   "http_status": 200,
+   "ms": 6196.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44:43\",\"kda\":\"0/6/22\",\"level\":13,\"gold\":577}",
+   "reasoning_chars": 201,
+   "prompt_tokens": 1039,
+   "completion_tokens": 104,
+   "total_tokens": 1143,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.001e-05,
+    "allowance": 0.00024003
+   },
+   "computed_list_cost_usd": 0.00021825,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44:43",
+    "kda": "0/6/22",
+    "level": 13,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 2,
+   "fields_n": 8,
+   "partial": 0.25,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": 13
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:50Z",
+   "http_status": 200,
+   "ms": 6047.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":{\"blue\":65,\"red\":64},\"kda\":{\"kills\":0,\"deaths\":9,\"assists\":34},\"level\":15,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 45,
+   "total_tokens": 910,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00015225,
+    "allowance": 0.00015225
+   },
+   "computed_list_cost_usd": 0.00015225,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": {
+     "blue": 65,
+     "red": 64
+    },
+    "kda": {
+     "kills": 0,
+     "deaths": 9,
+     "assists": 34
+    },
+    "level": 15,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 2,
+   "fields_n": 8,
+   "partial": 0.25,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": 15
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:48Z",
+   "http_status": 200,
+   "ms": 8550.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"43 vs 43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 32,
+   "total_tokens": 722,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 2.299e-05,
+    "allowance": 1.379e-05
+   },
+   "computed_list_cost_usd": 5.7292e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "43 vs 43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:51Z",
+   "http_status": 200,
+   "ms": 5573.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/3\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 36,
+   "total_tokens": 815,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000199,
+    "allowance": 0.000796
+   },
+   "computed_list_cost_usd": 0.000199,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/3",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:52Z",
+   "http_status": 200,
+   "ms": 6310.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44 vs 43\",\"kda\":\"0/8/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 4.787e-05,
+    "allowance": 2.872e-05
+   },
+   "computed_list_cost_usd": 8.55e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44 vs 43",
+    "kda": "0/8/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:52Z",
+   "http_status": 200,
+   "ms": 6599.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.81e-05,
+    "allowance": 0.00017431
+   },
+   "computed_list_cost_usd": 0.000171,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:53Z",
+   "http_status": 200,
+   "ms": 7893.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12-12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 34,
+   "total_tokens": 813,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.49e-05,
+    "allowance": 0.0003796
+   },
+   "computed_list_cost_usd": 9.49e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12-12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:52Z",
+   "http_status": 200,
+   "ms": 9285.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"05:12\", \"score\": \"12:12\", \"kda\": \"4/2/6\", \"level\": \"7\", \"gold\": \"715\"}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 50,
+   "total_tokens": 713,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010682,
+    "allowance": 0.00010682
+   },
+   "computed_list_cost_usd": 0.00010682,
+   "kind": "call",
+   "pass": 1,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12:12",
+    "kda": "4/2/6",
+    "level": "7",
+    "gold": "715"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "7"
+    },
+    "gold": {
+     "ok": false,
+     "got": "715"
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:54Z",
+   "http_status": 200,
+   "ms": 6842.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"12:07\", \"score\": \"44/43\", \"kda\": \"0/6/22\", \"level\": 14, \"gold\": 577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 48,
+   "total_tokens": 710,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.325e-05,
+    "allowance": 0.0001065
+   },
+   "computed_list_cost_usd": 0.00012186,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44/43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:56Z",
+   "http_status": 200,
+   "ms": 5640.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 865,
+   "completion_tokens": 33,
+   "total_tokens": 898,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00014625,
+    "allowance": 0.00014625
+   },
+   "computed_list_cost_usd": 0.00014625,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:57Z",
+   "http_status": 200,
+   "ms": 5363.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 779,
+   "completion_tokens": 35,
+   "total_tokens": 814,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001978,
+    "allowance": 0.0007912
+   },
+   "computed_list_cost_usd": 0.0001978,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:53Z",
+   "http_status": 200,
+   "ms": 9802.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"12:07\",\"score\":\"44:43\",\"kda\":\"0/6/22\",\"level\":14,\"gold\":577}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 40,
+   "total_tokens": 496,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010954,
+    "allowance": 0.00043814
+   },
+   "computed_list_cost_usd": 0.0001848,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44:43",
+    "kda": "0/6/22",
+    "level": 14,
+    "gold": 577
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 14
+    },
+    "gold": {
+     "ok": true,
+     "got": 577
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:56Z",
+   "http_status": 200,
+   "ms": 7092.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"05 - 64\",\"kda\":\"0/1/4\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 33,
+   "total_tokens": 723,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 2.327e-05,
+    "allowance": 1.396e-05
+   },
+   "computed_list_cost_usd": 5.7573e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "05 - 64",
+    "kda": "0/1/4",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:56Z",
+   "http_status": 200,
+   "ms": 8639.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"55-64\",\"kda\":\"0/9/34\",\"level\":\"13\",\"gold\":\"2335\"}",
+   "reasoning_chars": 727,
+   "prompt_tokens": 1039,
+   "completion_tokens": 261,
+   "total_tokens": 1300,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00017421,
+    "allowance": 0.00052263
+   },
+   "computed_list_cost_usd": 0.00031245,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "55-64",
+    "kda": "0/9/34",
+    "level": "13",
+    "gold": "2335"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "13"
+    },
+    "gold": {
+     "ok": false,
+     "got": "2335"
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:43:59Z",
+   "http_status": 200,
+   "ms": 6443.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65 vs 64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 33,
+   "total_tokens": 475,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 4.847e-05,
+    "allowance": 2.908e-05
+   },
+   "computed_list_cost_usd": 8.61e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65 vs 64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:01Z",
+   "http_status": 200,
+   "ms": 5206.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"12:07\", \"score\": \"44:43\", \"kda\": \"0/6/22\", \"level\": \"14\", \"gold\": \"577\"}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 52,
+   "total_tokens": 715,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010738,
+    "allowance": 0.00010738
+   },
+   "computed_list_cost_usd": 0.00010738,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_215244_255",
+   "pred_obj": {
+    "clock": "12:07",
+    "score": "44:43",
+    "kda": "0/6/22",
+    "level": "14",
+    "gold": "577"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "12:07"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "14"
+    },
+    "gold": {
+     "ok": false,
+     "got": "577"
+    }
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:03Z",
+   "http_status": 200,
+   "ms": 4364.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 690,
+   "completion_tokens": 32,
+   "total_tokens": 722,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 2.299e-05,
+    "allowance": 1.379e-05
+   },
+   "computed_list_cost_usd": 5.7292e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:04Z",
+   "http_status": 200,
+   "ms": 4885.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12-12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 222,
+   "prompt_tokens": 1039,
+   "completion_tokens": 103,
+   "total_tokens": 1142,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.941e-05,
+    "allowance": 0.00023823
+   },
+   "computed_list_cost_usd": 0.00021765,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12-12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:05Z",
+   "http_status": 200,
+   "ms": 3989.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12 vs 12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 442,
+   "completion_tokens": 32,
+   "total_tokens": 474,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 4.787e-05,
+    "allowance": 2.872e-05
+   },
+   "computed_list_cost_usd": 8.55e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12 vs 12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:03Z",
+   "http_status": 200,
+   "ms": 7073.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"19:33\",\"score\":\"65:64\",\"kda\":\"0/9/34\",\"level\":18,\"gold\":2335}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 41,
+   "total_tokens": 497,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00011074,
+    "allowance": 0.00044294
+   },
+   "computed_list_cost_usd": 0.000186,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65:64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": 2335
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": true,
+     "got": 2335
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:01Z",
+   "http_status": 200,
+   "ms": 8810.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"19:33\", \"score\": \"65-64\", \"kda\": \"0/9/34\", \"level\": 18, \"gold\": \"2335\"}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 49,
+   "total_tokens": 711,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.372e-05,
+    "allowance": 0.00010744
+   },
+   "computed_list_cost_usd": 0.00012233,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65-64",
+    "kda": "0/9/34",
+    "level": 18,
+    "gold": "2335"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 2,
+   "fields_n": 8,
+   "partial": 0.25,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 18
+    },
+    "gold": {
+     "ok": false,
+     "got": "2335"
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:06Z",
+   "http_status": 200,
+   "ms": 6327.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"19:33\", \"score\": \"65:64\", \"kda\": \"0/9/34\", \"level\": \"18\", \"gold\": \"2335\"}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 53,
+   "total_tokens": 716,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010766,
+    "allowance": 0.00010766
+   },
+   "computed_list_cost_usd": 0.00010766,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_220010_055",
+   "pred_obj": {
+    "clock": "19:33",
+    "score": "65:64",
+    "kda": "0/9/34",
+    "level": "18",
+    "gold": "2335"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "19:33"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "18"
+    },
+    "gold": {
+     "ok": false,
+     "got": "2335"
+    }
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:10Z",
+   "http_status": 200,
+   "ms": 4550.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\":\"05:12\",\"score\":\"12:12\",\"kda\":\"4/2/6\",\"level\":7,\"gold\":715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 456,
+   "completion_tokens": 40,
+   "total_tokens": 496,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010954,
+    "allowance": 0.00043814
+   },
+   "computed_list_cost_usd": 0.0001848,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12:12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:10Z",
+   "http_status": 200,
+   "ms": 5721.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"clock\": \"05:12\", \"score\": \"12-12\", \"kda\": \"4/2/6\", \"level\": 7, \"gold\": 715}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 662,
+   "completion_tokens": 46,
+   "total_tokens": 708,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.231e-05,
+    "allowance": 0.00010462
+   },
+   "computed_list_cost_usd": 0.00012092,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12-12",
+    "kda": "4/2/6",
+    "level": 7,
+    "gold": 715
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 3,
+   "fields_n": 8,
+   "partial": 0.375,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": true,
+     "got": 7
+    },
+    "gold": {
+     "ok": true,
+     "got": 715
+    }
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:44:13Z",
+   "http_status": 200,
+   "ms": 6662.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"clock\": \"05:12\", \"score\": \"12:12\", \"kda\": \"4/2/6\", \"level\": \"7\", \"gold\": \"715\"}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 663,
+   "completion_tokens": 50,
+   "total_tokens": 713,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010682,
+    "allowance": 0.00010682
+   },
+   "computed_list_cost_usd": 0.00010682,
+   "kind": "call",
+   "pass": 2,
+   "id": "scene-20260913_221802_532",
+   "pred_obj": {
+    "clock": "05:12",
+    "score": "12:12",
+    "kda": "4/2/6",
+    "level": "7",
+    "gold": "715"
+   },
+   "parsed": true,
+   "valid_json": true,
+   "fields_ok": 1,
+   "fields_n": 8,
+   "partial": 0.125,
+   "exact": false,
+   "details": {
+    "clock": {
+     "ok": true,
+     "got": "05:12"
+    },
+    "score.left": {
+     "ok": false,
+     "got": null
+    },
+    "score.right": {
+     "ok": false,
+     "got": null
+    },
+    "kda.k": {
+     "ok": false,
+     "got": null
+    },
+    "kda.d": {
+     "ok": false,
+     "got": null
+    },
+    "kda.a": {
+     "ok": false,
+     "got": null
+    },
+    "level": {
+     "ok": false,
+     "got": "7"
+    },
+    "gold": {
+     "ok": false,
+     "got": "715"
+    }
+   }
+  }
+ ]
+}

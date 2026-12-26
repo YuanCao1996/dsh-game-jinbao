@@ -1,0 +1,342 @@
+{
+  "task": "equipment-recognition",
+  "round": "round7_equipment_pilot",
+  "cases": [
+    {
+      "id": "equip-lol-sh01-rec3",
+      "task": "equipment-recognition",
+      "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round6/images/r6_lol_sh01.jpg",
+        "local": "images/r6_lol_sh01.jpg"
+      },
+      "ground_truth": {
+        "kind": "recommend3",
+        "names": [
+          "振奋盔甲",
+          "死亡之舞",
+          "裂隙制造者"
+        ],
+        "prices": [
+          2450,
+          3050,
+          2850
+        ]
+      },
+      "meta": {
+        "game": "lol",
+        "frame": "lol_sh01",
+        "note": "推荐页三张装备卡；人工读图标注"
+      },
+      "scoring": {
+        "type": "positional-set",
+        "fields": [
+          "names"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "equip-lol-sh03-rec3",
+      "task": "equipment-recognition",
+      "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round6/images/r6_lol_sh03.jpg",
+        "local": "images/r6_lol_sh03.jpg"
+      },
+      "ground_truth": {
+        "kind": "recommend3",
+        "names": [
+          "影焰",
+          "灭世者的死亡之帽",
+          "卢登的回声"
+        ],
+        "prices": [
+          2000,
+          2300,
+          2750
+        ]
+      },
+      "meta": {
+        "game": "lol",
+        "frame": "lol_sh03",
+        "note": "推荐页三张装备卡；人工读图标注"
+      },
+      "scoring": {
+        "type": "positional-set",
+        "fields": [
+          "names"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "equip-lol-sh02-hover",
+      "task": "equipment-recognition",
+      "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round6/images/r6_lol_sh02.jpg",
+        "local": "images/r6_lol_sh02.jpg"
+      },
+      "ground_truth": {
+        "kind": "hover",
+        "name": "幽梦之灵",
+        "price": 2800
+      },
+      "meta": {
+        "game": "lol",
+        "frame": "lol_sh02",
+        "note": "悬停提示：幽梦之灵 / 2800；人工读图标注"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "name",
+          "price"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "equip-lol-sh04-hover",
+      "task": "equipment-recognition",
+      "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round6/images/r6_lol_sh04.jpg",
+        "local": "images/r6_lol_sh04.jpg"
+      },
+      "ground_truth": {
+        "kind": "hover",
+        "name": "十字镐",
+        "price": 875
+      },
+      "meta": {
+        "game": "lol",
+        "frame": "lol_sh04",
+        "note": "悬停提示：十字镐 / 875；人工读图标注"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "name",
+          "price"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "equip-lol-sh05-hover",
+      "task": "equipment-recognition",
+      "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+      "image": {
+        "path": "/tmp/jev-eval/round6/images/r6_lol_sh05.jpg",
+        "local": "images/r6_lol_sh05.jpg"
+      },
+      "ground_truth": {
+        "kind": "hover",
+        "name": "纳什之牙",
+        "price": 2900
+      },
+      "meta": {
+        "game": "lol",
+        "frame": "lol_sh05",
+        "note": "悬停提示：纳什之牙 / 2900；人工读图标注"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "name",
+          "price"
+        ],
+        "partial_credit": true
+      }
+    }
+  ],
+  "passes": 2,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 10,
+      "mean_partial": 0.9333,
+      "exact_all": 8,
+      "rec3_exact": 2,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2762,
+      "cost": 0.00074
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 10,
+      "mean_partial": 1.0,
+      "exact_all": 10,
+      "rec3_exact": 4,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2091,
+      "cost": 0.00148
+    },
+    "glm-5.3-flash": {
+      "n": 10,
+      "mean_partial": 0.9333,
+      "exact_all": 8,
+      "rec3_exact": 2,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3406,
+      "cost": 0.00135
+    },
+    "hy4-flash": {
+      "n": 10,
+      "mean_partial": 0.9333,
+      "exact_all": 8,
+      "rec3_exact": 2,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2632,
+      "cost": 0.00052
+    },
+    "kimi-k3.2-flash": {
+      "n": 10,
+      "mean_partial": 1.0,
+      "exact_all": 10,
+      "rec3_exact": 4,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3810,
+      "cost": 0.00161
+    },
+    "mimo-v2.6-flash": {
+      "n": 10,
+      "mean_partial": 1.0,
+      "exact_all": 10,
+      "rec3_exact": 4,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 4104,
+      "cost": 0.00097
+    },
+    "minimax-m3.1-flash": {
+      "n": 10,
+      "mean_partial": 0.9,
+      "exact_all": 7,
+      "rec3_exact": 1,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3011,
+      "cost": 0.00215
+    },
+    "qwen3.8-flash": {
+      "n": 10,
+      "mean_partial": 1.0,
+      "exact_all": 10,
+      "rec3_exact": 4,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 4051,
+      "cost": 0.00106
+    },
+    "gpt-6-luna": {
+      "n": 10,
+      "mean_partial": 0.9333,
+      "exact_all": 8,
+      "rec3_exact": 2,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3160,
+      "cost": 0.00087
+    },
+    "gpt-5.6-luna": {
+      "n": 10,
+      "mean_partial": 0.9333,
+      "exact_all": 8,
+      "rec3_exact": 2,
+      "rec3_n": 4,
+      "hover_exact": 6,
+      "hover_n": 6,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2843,
+      "cost": 0.00177
+    }
+  },
+  "ranking": [
+    "deepseek-v4.1-flash-fast",
+    "kimi-k3.2-flash",
+    "mimo-v2.6-flash",
+    "qwen3.8-flash",
+    "deepseek-v4.1-flash",
+    "glm-5.3-flash",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "hy4-flash",
+    "minimax-m3.1-flash"
+  ],
+  "cases_stats": [
+    {
+      "id": "equip-lol-sh01-rec3",
+      "kind": "recommend3",
+      "n": 20,
+      "mean_partial": 0.85,
+      "exact": 11,
+      "valid": 20
+    },
+    {
+      "id": "equip-lol-sh03-rec3",
+      "kind": "recommend3",
+      "n": 20,
+      "mean_partial": 0.9333,
+      "exact": 16,
+      "valid": 20
+    },
+    {
+      "id": "equip-lol-sh02-hover",
+      "kind": "hover",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact": 20,
+      "valid": 20
+    },
+    {
+      "id": "equip-lol-sh04-hover",
+      "kind": "hover",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact": 20,
+      "valid": 20
+    },
+    {
+      "id": "equip-lol-sh05-hover",
+      "kind": "hover",
+      "n": 20,
+      "mean_partial": 1.0,
+      "exact": 20,
+      "valid": 20
+    }
+  ]
+}

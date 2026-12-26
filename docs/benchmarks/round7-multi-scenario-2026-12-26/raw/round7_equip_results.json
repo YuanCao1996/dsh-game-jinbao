@@ -1,0 +1,4955 @@
+{
+ "created_utc": "2026-12-26T01:42:37.211505Z",
+ "round": "round7_equipment_pilot",
+ "task": "equipment-recognition",
+ "cases": [
+  {
+   "id": "equip-lol-sh01-rec3",
+   "task": "equipment-recognition",
+   "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+   "image": {
+    "path": "/tmp/jev-eval/round6/images/r6_lol_sh01.jpg",
+    "local": "images/r6_lol_sh01.jpg"
+   },
+   "ground_truth": {
+    "kind": "recommend3",
+    "names": [
+     "振奋盔甲",
+     "死亡之舞",
+     "裂隙制造者"
+    ],
+    "prices": [
+     2450,
+     3050,
+     2850
+    ]
+   },
+   "meta": {
+    "game": "lol",
+    "frame": "lol_sh01",
+    "note": "推荐页三张装备卡；人工读图标注"
+   },
+   "scoring": {
+    "type": "positional-set",
+    "fields": [
+     "names"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "equip-lol-sh03-rec3",
+   "task": "equipment-recognition",
+   "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+   "image": {
+    "path": "/tmp/jev-eval/round6/images/r6_lol_sh03.jpg",
+    "local": "images/r6_lol_sh03.jpg"
+   },
+   "ground_truth": {
+    "kind": "recommend3",
+    "names": [
+     "影焰",
+     "灭世者的死亡之帽",
+     "卢登的回声"
+    ],
+    "prices": [
+     2000,
+     2300,
+     2750
+    ]
+   },
+   "meta": {
+    "game": "lol",
+    "frame": "lol_sh03",
+    "note": "推荐页三张装备卡；人工读图标注"
+   },
+   "scoring": {
+    "type": "positional-set",
+    "fields": [
+     "names"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "equip-lol-sh02-hover",
+   "task": "equipment-recognition",
+   "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+   "image": {
+    "path": "/tmp/jev-eval/round6/images/r6_lol_sh02.jpg",
+    "local": "images/r6_lol_sh02.jpg"
+   },
+   "ground_truth": {
+    "kind": "hover",
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "meta": {
+    "game": "lol",
+    "frame": "lol_sh02",
+    "note": "悬停提示：幽梦之灵 / 2800；人工读图标注"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "name",
+     "price"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "equip-lol-sh04-hover",
+   "task": "equipment-recognition",
+   "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+   "image": {
+    "path": "/tmp/jev-eval/round6/images/r6_lol_sh04.jpg",
+    "local": "images/r6_lol_sh04.jpg"
+   },
+   "ground_truth": {
+    "kind": "hover",
+    "name": "十字镐",
+    "price": 875
+   },
+   "meta": {
+    "game": "lol",
+    "frame": "lol_sh04",
+    "note": "悬停提示：十字镐 / 875；人工读图标注"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "name",
+     "price"
+    ],
+    "partial_credit": true
+   }
+  },
+  {
+   "id": "equip-lol-sh05-hover",
+   "task": "equipment-recognition",
+   "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+   "image": {
+    "path": "/tmp/jev-eval/round6/images/r6_lol_sh05.jpg",
+    "local": "images/r6_lol_sh05.jpg"
+   },
+   "ground_truth": {
+    "kind": "hover",
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "meta": {
+    "game": "lol",
+    "frame": "lol_sh05",
+    "note": "悬停提示：纳什之牙 / 2900；人工读图标注"
+   },
+   "scoring": {
+    "type": "field-match",
+    "fields": [
+     "name",
+     "price"
+    ],
+    "partial_credit": true
+   }
+  }
+ ],
+ "passes": 2,
+ "models": {
+  "deepseek-v4.1-flash": {
+   "model": "deepseek-v4.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "deepseek-v4.1-flash-fast": {
+   "model": "deepseek-v4.1-flash-fast",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "glm-5.3-flash": {
+   "model": "glm-5.3-flash",
+   "in_price": 0.15,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "hy4-flash": {
+   "model": "hy4-flash",
+   "in_price": 0.07,
+   "out_price": 0.281,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)",
+   "family": "flash"
+  },
+  "kimi-k3.2-flash": {
+   "model": "kimi-k3.2-flash",
+   "in_price": 0.3,
+   "out_price": 1.2,
+   "temperature": 0.6,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)",
+   "family": "flash"
+  },
+  "mimo-v2.6-flash": {
+   "model": "mimo-v2.6-flash",
+   "in_price": 0.14,
+   "out_price": 0.28,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    },
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)",
+   "family": "flash"
+  },
+  "minimax-m3.1-flash": {
+   "model": "minimax-m3.1-flash",
+   "in_price": 0.15,
+   "out_price": 0.6,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)",
+   "family": "flash"
+  },
+  "qwen3.8-flash": {
+   "model": "qwen3.8-flash",
+   "in_price": 0.15,
+   "out_price": 0.47,
+   "temperature": 0.0,
+   "extra": {
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reasoning_mode": "thinking disabled",
+   "family": "flash"
+  },
+  "gpt-6-luna": {
+   "model": "gpt-6-luna",
+   "in_price": 0.1,
+   "out_price": 0.5,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  },
+  "gpt-5.6-luna": {
+   "model": "gpt-5.6-luna",
+   "in_price": 0.2,
+   "out_price": 1.2,
+   "temperature": 0.0,
+   "extra": {
+    "reasoning_effort": "none"
+   },
+   "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)",
+   "family": "gpt-luna"
+  }
+ },
+ "system": "你是游戏画面识别器。只输出请求的 JSON，不要解释、不要 Markdown。",
+ "records": [
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 3529.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 16,
+   "total_tokens": 450,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001494,
+    "allowance": 0.0004482
+   },
+   "computed_list_cost_usd": 0.0001494,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 3546.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 656,
+   "completion_tokens": 21,
+   "total_tokens": 677,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.772e-05,
+    "allowance": 9.772e-05
+   },
+   "computed_list_cost_usd": 9.772e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 3634.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"割喉制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 854,
+   "completion_tokens": 15,
+   "total_tokens": 869,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001356,
+    "allowance": 0.0001356
+   },
+   "computed_list_cost_usd": 0.0001356,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "割喉制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "割喉制造者"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 3762.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂腹割战者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 676,
+   "completion_tokens": 18,
+   "total_tokens": 694,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.238e-05,
+    "allowance": 3.143e-05
+   },
+   "computed_list_cost_usd": 5.2378e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂腹割战者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂腹割战者"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 4116.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 16,
+   "total_tokens": 450,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.47e-05,
+    "allowance": 4.482e-05
+   },
+   "computed_list_cost_usd": 7.47e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 4208.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"囚徒的誓言\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 23,
+   "total_tokens": 795,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.87e-05,
+    "allowance": 0.0003548
+   },
+   "computed_list_cost_usd": 8.87e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "囚徒的誓言"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "囚徒的誓言"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 4325.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"荆棘之甲\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 22,
+   "total_tokens": 794,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001808,
+    "allowance": 0.0007232
+   },
+   "computed_list_cost_usd": 0.0001808,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "荆棘之甲"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "荆棘之甲"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:00Z",
+   "http_status": 200,
+   "ms": 1536.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 19,
+   "total_tokens": 453,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000153,
+    "allowance": 0.000459
+   },
+   "computed_list_cost_usd": 0.000153,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 5334.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 655,
+   "completion_tokens": 15,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001053,
+    "allowance": 0.0002106
+   },
+   "computed_list_cost_usd": 0.0001053,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 5462.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 25,
+   "total_tokens": 470,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001635,
+    "allowance": 0.000654
+   },
+   "computed_list_cost_usd": 0.0001635,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:00Z",
+   "http_status": 200,
+   "ms": 1970.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 854,
+   "completion_tokens": 18,
+   "total_tokens": 872,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001371,
+    "allowance": 0.0001371
+   },
+   "computed_list_cost_usd": 0.0001371,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:00Z",
+   "http_status": 200,
+   "ms": 2099.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 676,
+   "completion_tokens": 19,
+   "total_tokens": 695,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.266e-05,
+    "allowance": 3.16e-05
+   },
+   "computed_list_cost_usd": 5.2659e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:00Z",
+   "http_status": 200,
+   "ms": 1851.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回升\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 19,
+   "total_tokens": 453,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.65e-05,
+    "allowance": 4.59e-05
+   },
+   "computed_list_cost_usd": 7.65e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回升"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回升"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:01Z",
+   "http_status": 200,
+   "ms": 1101.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001467,
+    "allowance": 0.0004401
+   },
+   "computed_list_cost_usd": 0.0001467,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:00Z",
+   "http_status": 200,
+   "ms": 3015.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 656,
+   "completion_tokens": 24,
+   "total_tokens": 680,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.856e-05,
+    "allowance": 9.856e-05
+   },
+   "computed_list_cost_usd": 9.856e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:01Z",
+   "http_status": 200,
+   "ms": 2537.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 23,
+   "total_tokens": 795,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.87e-05,
+    "allowance": 0.0003548
+   },
+   "computed_list_cost_usd": 8.87e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:41:56Z",
+   "http_status": 200,
+   "ms": 6774.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"黎明制造者\"]",
+   "reasoning_chars": 729,
+   "prompt_tokens": 1031,
+   "completion_tokens": 217,
+   "total_tokens": 1248,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00026757,
+    "allowance": 0.00080271
+   },
+   "computed_list_cost_usd": 0.00028485,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "黎明制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "黎明制造者"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:03Z",
+   "http_status": 200,
+   "ms": 2298.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 12,
+   "total_tokens": 445,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001443,
+    "allowance": 0.0004329
+   },
+   "computed_list_cost_usd": 0.0001443,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:02Z",
+   "http_status": 200,
+   "ms": 3409.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 14,
+   "total_tokens": 693,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.146e-05,
+    "allowance": 3.088e-05
+   },
+   "computed_list_cost_usd": 5.1464e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:02Z",
+   "http_status": 200,
+   "ms": 3832.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 14,
+   "total_tokens": 866,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001348,
+    "allowance": 0.0001348
+   },
+   "computed_list_cost_usd": 0.0001348,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:02Z",
+   "http_status": 200,
+   "ms": 3552.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.335e-05,
+    "allowance": 4.401e-05
+   },
+   "computed_list_cost_usd": 7.335e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:03Z",
+   "http_status": 200,
+   "ms": 3272.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.54e-05,
+    "allowance": 0.0003416
+   },
+   "computed_list_cost_usd": 8.54e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:05Z",
+   "http_status": 200,
+   "ms": 1538.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001467,
+    "allowance": 0.0004401
+   },
+   "computed_list_cost_usd": 0.0001467,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:02Z",
+   "http_status": 200,
+   "ms": 5017.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 655,
+   "completion_tokens": 19,
+   "total_tokens": 674,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010718,
+    "allowance": 0.00021436
+   },
+   "computed_list_cost_usd": 0.00010718,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:03Z",
+   "http_status": 200,
+   "ms": 4233.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 16,
+   "total_tokens": 669,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.59e-05,
+    "allowance": 9.59e-05
+   },
+   "computed_list_cost_usd": 9.59e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:02Z",
+   "http_status": 200,
+   "ms": 5507.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 28,
+   "total_tokens": 473,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001671,
+    "allowance": 0.0006684
+   },
+   "computed_list_cost_usd": 0.0001671,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:06Z",
+   "http_status": 200,
+   "ms": 1993.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 12,
+   "total_tokens": 691,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.09e-05,
+    "allowance": 3.054e-05
+   },
+   "computed_list_cost_usd": 5.0902e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:06Z",
+   "http_status": 200,
+   "ms": 2401.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 12,
+   "total_tokens": 445,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.215e-05,
+    "allowance": 4.329e-05
+   },
+   "computed_list_cost_usd": 7.215e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:06Z",
+   "http_status": 200,
+   "ms": 2187.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 16,
+   "total_tokens": 450,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.65e-05,
+    "allowance": 0.00010951
+   },
+   "computed_list_cost_usd": 0.0001494,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:03Z",
+   "http_status": 200,
+   "ms": 5578.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 244,
+   "prompt_tokens": 1031,
+   "completion_tokens": 88,
+   "total_tokens": 1119,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00019017,
+    "allowance": 0.00057051
+   },
+   "computed_list_cost_usd": 0.00020745,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:01Z",
+   "http_status": 200,
+   "ms": 8039.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"憋焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 24,
+   "total_tokens": 796,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001832,
+    "allowance": 0.0007328
+   },
+   "computed_list_cost_usd": 0.0001832,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "憋焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "憋焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:06Z",
+   "http_status": 200,
+   "ms": 3177.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 13,
+   "total_tokens": 865,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001343,
+    "allowance": 0.0001343
+   },
+   "computed_list_cost_usd": 0.0001343,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:08Z",
+   "http_status": 200,
+   "ms": 2554.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 14,
+   "total_tokens": 693,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.146e-05,
+    "allowance": 3.088e-05
+   },
+   "computed_list_cost_usd": 5.1464e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:06Z",
+   "http_status": 200,
+   "ms": 4039.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 16,
+   "total_tokens": 785,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.49e-05,
+    "allowance": 0.0003396
+   },
+   "computed_list_cost_usd": 8.49e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:09Z",
+   "http_status": 200,
+   "ms": 1851.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 19,
+   "total_tokens": 453,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 4.01e-05,
+    "allowance": 0.00012031
+   },
+   "computed_list_cost_usd": 0.000153,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:08Z",
+   "http_status": 200,
+   "ms": 2274.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 7.335e-05,
+    "allowance": 4.401e-05
+   },
+   "computed_list_cost_usd": 7.335e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:07Z",
+   "http_status": 200,
+   "ms": 4032.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 16,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010562,
+    "allowance": 0.00021124
+   },
+   "computed_list_cost_usd": 0.00010562,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:07Z",
+   "http_status": 200,
+   "ms": 4123.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 13,
+   "total_tokens": 666,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.506e-05,
+    "allowance": 9.506e-05
+   },
+   "computed_list_cost_usd": 9.506e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:09Z",
+   "http_status": 200,
+   "ms": 3442.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 1029,
+   "completion_tokens": 15,
+   "total_tokens": 1044,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00014607,
+    "allowance": 0.00043821
+   },
+   "computed_list_cost_usd": 0.00016335,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:10Z",
+   "http_status": 200,
+   "ms": 1995.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.38e-05,
+    "allowance": 0.00010141
+   },
+   "computed_list_cost_usd": 0.0001467,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:09Z",
+   "http_status": 200,
+   "ms": 3765.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001742,
+    "allowance": 0.0006968
+   },
+   "computed_list_cost_usd": 0.0001742,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:10Z",
+   "http_status": 200,
+   "ms": 2297.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂魔制战者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 676,
+   "completion_tokens": 18,
+   "total_tokens": 694,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.807e-05,
+    "allowance": 1.084e-05
+   },
+   "computed_list_cost_usd": 5.2378e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂魔制战者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂魔制战者"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:07Z",
+   "http_status": 200,
+   "ms": 5332.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 22,
+   "total_tokens": 467,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001599,
+    "allowance": 0.0006396
+   },
+   "computed_list_cost_usd": 0.0001599,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:09Z",
+   "http_status": 200,
+   "ms": 3885.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 14,
+   "total_tokens": 866,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001348,
+    "allowance": 0.0001348
+   },
+   "computed_list_cost_usd": 0.0001348,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:11Z",
+   "http_status": 200,
+   "ms": 2703.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 14,
+   "total_tokens": 448,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.587e-05,
+    "allowance": 2.152e-05
+   },
+   "computed_list_cost_usd": 7.35e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:12Z",
+   "http_status": 200,
+   "ms": 2211.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 12,
+   "total_tokens": 445,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.14e-05,
+    "allowance": 9.421e-05
+   },
+   "computed_list_cost_usd": 0.0001443,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:10Z",
+   "http_status": 200,
+   "ms": 4310.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.54e-05,
+    "allowance": 0.0003416
+   },
+   "computed_list_cost_usd": 8.54e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:12Z",
+   "http_status": 200,
+   "ms": 2579.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 85,
+   "prompt_tokens": 1029,
+   "completion_tokens": 36,
+   "total_tokens": 1065,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00015867,
+    "allowance": 0.00047601
+   },
+   "computed_list_cost_usd": 0.00017595,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:11Z",
+   "http_status": 200,
+   "ms": 4069.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 13,
+   "total_tokens": 667,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010421,
+    "allowance": 0.00020842
+   },
+   "computed_list_cost_usd": 0.00010421,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:13Z",
+   "http_status": 200,
+   "ms": 2873.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 676,
+   "completion_tokens": 19,
+   "total_tokens": 695,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.836e-05,
+    "allowance": 1.101e-05
+   },
+   "computed_list_cost_usd": 5.2659e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:11Z",
+   "http_status": 200,
+   "ms": 4085.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n{\"name\":\"纳什之牙\",\"price\":2900}\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 20,
+   "total_tokens": 673,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.702e-05,
+    "allowance": 9.702e-05
+   },
+   "computed_list_cost_usd": 9.702e-05,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:13Z",
+   "http_status": 200,
+   "ms": 3721.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 16,
+   "total_tokens": 785,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000173,
+    "allowance": 0.000692
+   },
+   "computed_list_cost_usd": 0.000173,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:13Z",
+   "http_status": 200,
+   "ms": 3140.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回升\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 434,
+   "completion_tokens": 19,
+   "total_tokens": 453,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.887e-05,
+    "allowance": 2.332e-05
+   },
+   "computed_list_cost_usd": 7.65e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回升"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回升"
+   ]
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:13Z",
+   "http_status": 200,
+   "ms": 4334.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 20,
+   "total_tokens": 465,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001575,
+    "allowance": 0.00063
+   },
+   "computed_list_cost_usd": 0.0001575,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 2252.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 1042,
+   "completion_tokens": 15,
+   "total_tokens": 1057,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00014802,
+    "allowance": 0.00044406
+   },
+   "computed_list_cost_usd": 0.0001653,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash-fast",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 2443.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.38e-05,
+    "allowance": 0.00010141
+   },
+   "computed_list_cost_usd": 0.0001467,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:13Z",
+   "http_status": 200,
+   "ms": 4332.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"割喉制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 854,
+   "completion_tokens": 15,
+   "total_tokens": 869,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001356,
+    "allowance": 0.0001356
+   },
+   "computed_list_cost_usd": 0.0001356,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "割喉制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "割喉制造者"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 3046.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"深渊面具\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 21,
+   "total_tokens": 793,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.77e-05,
+    "allowance": 0.0003508
+   },
+   "computed_list_cost_usd": 8.77e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "深渊面具"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "深渊面具"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 3736.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 16,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010562,
+    "allowance": 0.00021124
+   },
+   "computed_list_cost_usd": 0.00010562,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:16Z",
+   "http_status": 200,
+   "ms": 2964.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001742,
+    "allowance": 0.0006968
+   },
+   "computed_list_cost_usd": 0.0001742,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 3852.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 14,
+   "total_tokens": 693,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.716e-05,
+    "allowance": 1.03e-05
+   },
+   "computed_list_cost_usd": 5.1464e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:16Z",
+   "http_status": 200,
+   "ms": 3117.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.572e-05,
+    "allowance": 2.143e-05
+   },
+   "computed_list_cost_usd": 7.335e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:15Z",
+   "http_status": 200,
+   "ms": 4236.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 656,
+   "completion_tokens": 21,
+   "total_tokens": 677,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.91e-06,
+    "allowance": 9.91e-06
+   },
+   "computed_list_cost_usd": 9.772e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:18Z",
+   "http_status": 200,
+   "ms": 2321.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 23,
+   "total_tokens": 795,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.87e-05,
+    "allowance": 0.0003548
+   },
+   "computed_list_cost_usd": 8.87e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:17Z",
+   "http_status": 200,
+   "ms": 3709.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 854,
+   "completion_tokens": 20,
+   "total_tokens": 874,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001381,
+    "allowance": 0.0001381
+   },
+   "computed_list_cost_usd": 0.0001381,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:19Z",
+   "http_status": 200,
+   "ms": 3353.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 655,
+   "completion_tokens": 15,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.669e-05,
+    "allowance": 7.338e-05
+   },
+   "computed_list_cost_usd": 0.0001053,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:19Z",
+   "http_status": 200,
+   "ms": 2721.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 21,
+   "total_tokens": 793,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001796,
+    "allowance": 0.0007184
+   },
+   "computed_list_cost_usd": 0.0001796,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:19Z",
+   "http_status": 200,
+   "ms": 2709.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 12,
+   "total_tokens": 691,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.66e-05,
+    "allowance": 9.96e-06
+   },
+   "computed_list_cost_usd": 5.0902e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:17Z",
+   "http_status": 200,
+   "ms": 5038.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 22,
+   "total_tokens": 467,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001599,
+    "allowance": 0.0006396
+   },
+   "computed_list_cost_usd": 0.0001599,
+   "kind": "call",
+   "pass": 1,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:20Z",
+   "http_status": 200,
+   "ms": 2559.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 12,
+   "total_tokens": 445,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.452e-05,
+    "allowance": 2.071e-05
+   },
+   "computed_list_cost_usd": 7.215e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:20Z",
+   "http_status": 200,
+   "ms": 2193.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.54e-05,
+    "allowance": 0.0003416
+   },
+   "computed_list_cost_usd": 8.54e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:21Z",
+   "http_status": 200,
+   "ms": 2411.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 14,
+   "total_tokens": 866,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001348,
+    "allowance": 0.0001348
+   },
+   "computed_list_cost_usd": 0.0001348,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:17Z",
+   "http_status": 200,
+   "ms": 6666.8,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\",\"死亡之舞\",\"聚散制造者\"]",
+   "reasoning_chars": 955,
+   "prompt_tokens": 1031,
+   "completion_tokens": 337,
+   "total_tokens": 1368,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00021861,
+    "allowance": 0.00065583
+   },
+   "computed_list_cost_usd": 0.00035685,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "聚散制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "聚散制造者"
+   ]
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:20Z",
+   "http_status": 200,
+   "ms": 4475.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "```json\n[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]\n```",
+   "reasoning_chars": 0,
+   "prompt_tokens": 656,
+   "completion_tokens": 24,
+   "total_tokens": 680,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.075e-05,
+    "allowance": 1.075e-05
+   },
+   "computed_list_cost_usd": 9.856e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "hy4-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 2437.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field empty/length with max 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 679,
+   "completion_tokens": 14,
+   "total_tokens": 693,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 1.716e-05,
+    "allowance": 1.03e-05
+   },
+   "computed_list_cost_usd": 5.1464e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 2677.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 772,
+   "completion_tokens": 23,
+   "total_tokens": 795,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000182,
+    "allowance": 0.000728
+   },
+   "computed_list_cost_usd": 0.000182,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "deepseek-v4.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 2820.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 433,
+   "completion_tokens": 14,
+   "total_tokens": 447,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.572e-05,
+    "allowance": 2.143e-05
+   },
+   "computed_list_cost_usd": 7.335e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:23Z",
+   "http_status": 200,
+   "ms": 1832.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 13,
+   "total_tokens": 865,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001343,
+    "allowance": 0.0001343
+   },
+   "computed_list_cost_usd": 0.0001343,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 3285.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"振奋盔甲\", \"死亡之舞\", \"裂隙制造者\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 25,
+   "total_tokens": 470,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.824e-05,
+    "allowance": 0.00035294
+   },
+   "computed_list_cost_usd": 0.0001635,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh01-rec3",
+   "pred_obj": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "振奋盔甲",
+    "死亡之舞",
+    "裂隙制造者"
+   ]
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 3639.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 16,
+   "total_tokens": 785,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.49e-05,
+    "allowance": 0.0003396
+   },
+   "computed_list_cost_usd": 8.49e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:22Z",
+   "http_status": 200,
+   "ms": 4091.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\", \"灭世者的死亡之帽\", \"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 655,
+   "completion_tokens": 19,
+   "total_tokens": 674,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.857e-05,
+    "allowance": 7.714e-05
+   },
+   "computed_list_cost_usd": 0.00010718,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:25Z",
+   "http_status": 200,
+   "ms": 2073.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001742,
+    "allowance": 0.0006968
+   },
+   "computed_list_cost_usd": 0.0001742,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "glm-5.3-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:25Z",
+   "http_status": 200,
+   "ms": 1567.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 852,
+   "completion_tokens": 14,
+   "total_tokens": 866,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001348,
+    "allowance": 0.0001348
+   },
+   "computed_list_cost_usd": 0.0001348,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:24Z",
+   "http_status": 200,
+   "ms": 3309.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 16,
+   "total_tokens": 669,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.59e-05,
+    "allowance": 9.59e-05
+   },
+   "computed_list_cost_usd": 9.59e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "gpt-6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:26Z",
+   "http_status": 200,
+   "ms": 2005.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.54e-05,
+    "allowance": 0.0003416
+   },
+   "computed_list_cost_usd": 8.54e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:25Z",
+   "http_status": 200,
+   "ms": 2799.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢登的回声\"]",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 26,
+   "total_tokens": 471,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.944e-05,
+    "allowance": 0.00035774
+   },
+   "computed_list_cost_usd": 0.0001647,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "hits": 3,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢登的回声"
+   ]
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:24Z",
+   "http_status": 200,
+   "ms": 4550.9,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "[\"影焰\",\"灭世者的死亡之帽\",\"卢安的回声\"]",
+   "reasoning_chars": 410,
+   "prompt_tokens": 1031,
+   "completion_tokens": 153,
+   "total_tokens": 1184,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.00010821,
+    "allowance": 0.00032463
+   },
+   "computed_list_cost_usd": 0.00024645,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh03-rec3",
+   "pred_obj": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢安的回声"
+   ],
+   "parsed": true,
+   "valid_json": true,
+   "partial": 0.6666666666666666,
+   "exact": false,
+   "hits": 2,
+   "pred_names": [
+    "影焰",
+    "灭世者的死亡之帽",
+    "卢安的回声"
+   ]
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:27Z",
+   "http_status": 200,
+   "ms": 2059.3,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 16,
+   "total_tokens": 785,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.000173,
+    "allowance": 0.000692
+   },
+   "computed_list_cost_usd": 0.000173,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:26Z",
+   "http_status": 200,
+   "ms": 4088.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 16,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.701e-05,
+    "allowance": 7.402e-05
+   },
+   "computed_list_cost_usd": 0.00010562,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:27Z",
+   "http_status": 200,
+   "ms": 3196.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 13,
+   "total_tokens": 666,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 9.506e-05,
+    "allowance": 9.506e-05
+   },
+   "computed_list_cost_usd": 9.506e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:28Z",
+   "http_status": 200,
+   "ms": 2394.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 63,
+   "prompt_tokens": 1029,
+   "completion_tokens": 37,
+   "total_tokens": 1066,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.831e-05,
+    "allowance": 0.00011493
+   },
+   "computed_list_cost_usd": 0.00017655,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:28Z",
+   "http_status": 200,
+   "ms": 2699.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"幽梦之灵\",\"price\":2800}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 22,
+   "total_tokens": 467,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.464e-05,
+    "allowance": 0.00033854
+   },
+   "computed_list_cost_usd": 0.0001599,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh02-hover",
+   "pred_obj": {
+    "name": "幽梦之灵",
+    "price": 2800
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "幽梦之灵",
+    "price": 2800
+   }
+  },
+  {
+   "key": "gpt-5.6-luna",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:29Z",
+   "http_status": 200,
+   "ms": 2097.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none (thinking field rejected by openai-responses)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 769,
+   "completion_tokens": 17,
+   "total_tokens": 786,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 0.0001742,
+    "allowance": 0.0006968
+   },
+   "computed_list_cost_usd": 0.0001742,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:30Z",
+   "http_status": 200,
+   "ms": 3057.0,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 13,
+   "total_tokens": 667,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.56e-05,
+    "allowance": 7.12e-05
+   },
+   "computed_list_cost_usd": 0.00010421,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:31Z",
+   "http_status": 200,
+   "ms": 2535.6,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 162,
+   "prompt_tokens": 1029,
+   "completion_tokens": 68,
+   "total_tokens": 1097,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 5.691e-05,
+    "allowance": 0.00017073
+   },
+   "computed_list_cost_usd": 0.00019515,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:31Z",
+   "http_status": 200,
+   "ms": 2582.2,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"十字镐\",\"price\":875}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 20,
+   "total_tokens": 465,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.224e-05,
+    "allowance": 0.00032894
+   },
+   "computed_list_cost_usd": 0.0001575,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh04-hover",
+   "pred_obj": {
+    "name": "十字镐",
+    "price": 875
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "十字镐",
+    "price": 875
+   }
+  },
+  {
+   "key": "minimax-m3.1-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:33Z",
+   "http_status": 200,
+   "ms": 1890.7,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled (provider still emits some reasoning_content; max_tokens 512)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 41,
+   "prompt_tokens": 1042,
+   "completion_tokens": 31,
+   "total_tokens": 1073,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.666e-05,
+    "allowance": 0.00010998
+   },
+   "computed_list_cost_usd": 0.0001749,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "mimo-v2.6-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:31Z",
+   "http_status": 200,
+   "ms": 4747.4,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     },
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "thinking disabled + reasoning_effort none (otherwise hidden reasoning can take 8-15s)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 653,
+   "completion_tokens": 16,
+   "total_tokens": 669,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.09e-06,
+    "allowance": 8.09e-06
+   },
+   "computed_list_cost_usd": 9.59e-05,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:33Z",
+   "http_status": 200,
+   "ms": 2343.1,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "extra": {
+     "reasoning_effort": "none"
+    },
+    "reasoning_mode": "reasoning_effort none; temperature fixed 0.6 (provider rejects 0)"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 445,
+   "completion_tokens": 22,
+   "total_tokens": 467,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 8.464e-05,
+    "allowance": 0.00033854
+   },
+   "computed_list_cost_usd": 0.0001599,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  },
+  {
+   "key": "qwen3.8-flash",
+   "provider": "gateway",
+   "utc": "2026-12-26T01:42:33Z",
+   "http_status": 200,
+   "ms": 3514.5,
+   "error": null,
+   "request_config": {
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "extra": {
+     "thinking": {
+      "type": "disabled"
+     }
+    },
+    "reasoning_mode": "thinking disabled"
+   },
+   "finish_reason": "stop",
+   "content": "{\"name\":\"纳什之牙\",\"price\":2900}",
+   "reasoning_chars": 0,
+   "prompt_tokens": 654,
+   "completion_tokens": 16,
+   "total_tokens": 670,
+   "usage_meta": {
+    "billing_source": "gateway",
+    "list_cost": 3.701e-05,
+    "allowance": 7.402e-05
+   },
+   "computed_list_cost_usd": 0.00010562,
+   "kind": "call",
+   "pass": 2,
+   "id": "equip-lol-sh05-hover",
+   "pred_obj": {
+    "name": "纳什之牙",
+    "price": 2900
+   },
+   "parsed": true,
+   "valid_json": true,
+   "partial": 1.0,
+   "exact": true,
+   "name_ok": true,
+   "price_ok": true,
+   "pred": {
+    "name": "纳什之牙",
+    "price": 2900
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "scene-20260913_215244_255",
+  "task": "scene-understanding",
+  "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+  "image": {
+   "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_215244_255.jpg",
+   "local": "images/scene-20260913_215244_255.jpg"
+  },
+  "ground_truth": {
+   "clock": "12:07",
+   "score": {
+    "left": 44,
+    "right": 43
+   },
+   "kda": {
+    "k": 0,
+    "d": 6,
+    "a": 22
+   },
+   "level": 14,
+   "gold": 577
+  },
+  "meta": {
+   "source": "lol-shots",
+   "screen": "in-game",
+   "labeled_by": "agent",
+   "labeled_at": "2026-11-17",
+   "confidence": "high",
+   "note": "数值字段清晰；英雄头像未标（不确定，避免臆断）。"
+  },
+  "scoring": {
+   "type": "field-match",
+   "fields": [
+    "clock",
+    "score",
+    "kda",
+    "level",
+    "gold"
+   ],
+   "partial_credit": true
+  }
+ },
+ {
+  "id": "scene-20260913_220010_055",
+  "task": "scene-understanding",
+  "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+  "image": {
+   "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_220010_055.jpg",
+   "local": "images/scene-20260913_220010_055.jpg"
+  },
+  "ground_truth": {
+   "clock": "19:33",
+   "score": {
+    "left": 65,
+    "right": 64
+   },
+   "kda": {
+    "k": 0,
+    "d": 9,
+    "a": 34
+   },
+   "level": 18,
+   "gold": 2335
+  },
+  "meta": {
+   "source": "lol-shots",
+   "screen": "in-game",
+   "labeled_by": "agent",
+   "labeled_at": "2026-11-17",
+   "confidence": "high",
+   "note": "左侧聊天栏可见装备购买记录，可作为场景理解附加题。"
+  },
+  "scoring": {
+   "type": "field-match",
+   "fields": [
+    "clock",
+    "score",
+    "kda",
+    "level",
+    "gold"
+   ],
+   "partial_credit": true
+  }
+ },
+ {
+  "id": "scene-20260913_221802_532",
+  "task": "scene-understanding",
+  "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+  "image": {
+   "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_221802_532.jpg",
+   "local": "images/scene-20260913_221802_532.jpg"
+  },
+  "ground_truth": {
+   "clock": "05:12",
+   "score": {
+    "left": 12,
+    "right": 12
+   },
+   "kda": {
+    "k": 4,
+    "d": 2,
+    "a": 6
+   },
+   "level": 7,
+   "gold": 715
+  },
+  "meta": {
+   "source": "lol-shots",
+   "screen": "in-game",
+   "labeled_by": "agent",
+   "labeled_at": "2026-11-17",
+   "confidence": "high",
+   "note": "早期对局；右下强化图标与计数可作后续子任务。"
+  },
+  "scoring": {
+   "type": "field-match",
+   "fields": [
+    "clock",
+    "score",
+    "kda",
+    "level",
+    "gold"
+   ],
+   "partial_credit": true
+  }
+ }
+]
