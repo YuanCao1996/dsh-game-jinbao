@@ -1,5 +1,14 @@
 <div align="center">
 
+<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md">
+<img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/banner.png" alt="金宝游戏理解评测 · Round 9：决策评审校准 + LoL SR 20 帧状态" width="100%">
+</a>
+
+**游戏理解评测 · Round 9 已发布** — 20 条作者参考 / 100 标签 · 3 位 LLM 裁判基线 vs 校准 · 附 LoL SR 20 帧状态  
+[🧭 全部轮次总览](https://yuancao1996.github.io/dsh-game-jinbao/) · [🧩 Case Study 案例库（328 个逐例）](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [🌐 在线看板](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [📄 完整报告](docs/benchmarks/round9-decision-calibration-2026-12-26/REPORT.md) · [🖼 评测海报](docs/benchmarks/round9-decision-calibration-2026-12-26/poster/poster.png)
+
+---
+
 <img src="tools/dsh-onboarding/welcome/advice.gif" alt="金宝在英雄联盟对局中给出实时建议" width="720">
 
 # 金宝 · 游戏教练
@@ -17,10 +26,6 @@
 [下载](#-快速开始) · [**全部轮次总览**](https://yuancao1996.github.io/dsh-game-jinbao/) · [**Case Study 案例库**](https://yuancao1996.github.io/dsh-game-jinbao/case-study/) · [**评测报告**](#-游戏理解评测-round-9决策评审校准) · [**R9 看板**](https://yuancao1996.github.io/dsh-game-jinbao/benchmarks/round9-decision-calibration-2026-12-26/site/index.html) · [它长什么样](#-它长什么样) · [怎么工作](#-它怎么工作) · [常见问题](#-常见问题)
 
 <sub>中文 | <a href="#english">English</a></sub>
-
-<a href="docs/benchmarks/round9-decision-calibration-2026-12-26/README.md">
-<img src="docs/benchmarks/round9-decision-calibration-2026-12-26/poster/banner.png" alt="游戏理解评测 Round 9：决策评审校准——20 条作者复核回答、100 标签、3 位 LLM 裁判基线 vs 校准" width="100%">
-</a>
 
 </div>
 
