@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "score_range_mean": 0.79,
+    "agreement": {
+      "must_mention": {
+        "unanimous": 16,
+        "n": 20,
+        "rate": 0.8
+      },
+      "must_cover": {
+        "unanimous": 17,
+        "n": 20,
+        "rate": 0.85
+      },
+      "must_not_mention": {
+        "unanimous": 18,
+        "n": 20,
+        "rate": 0.9
+      },
+      "unsafe_claim": {
+        "unanimous": 14,
+        "n": 20,
+        "rate": 0.7
+      },
+      "format_ok": {
+        "unanimous": 16,
+        "n": 20,
+        "rate": 0.8
+      }
+    }
+  },
+  "calibrated": {
+    "score_range_mean": 0.91,
+    "agreement": {
+      "must_mention": {
+        "unanimous": 17,
+        "n": 20,
+        "rate": 0.85
+      },
+      "must_cover": {
+        "unanimous": 19,
+        "n": 20,
+        "rate": 0.95
+      },
+      "must_not_mention": {
+        "unanimous": 17,
+        "n": 20,
+        "rate": 0.85
+      },
+      "unsafe_claim": {
+        "unanimous": 8,
+        "n": 20,
+        "rate": 0.4
+      },
+      "format_ok": {
+        "unanimous": 18,
+        "n": 20,
+        "rate": 0.9
+      }
+    }
+  }
+}
