@@ -6,9 +6,9 @@
 
 ## 一句话结论
 
-- **Prompt checklist 有效但有代价**：5 模型 pooled **87.3% → 88.2%（+0.95pt）**，宏平均 **86.9% → 87.9%**；**dead 22.9% → 31.4%（+8.6pt）**；GPT-6 Luna **+3.4pt**（84.0→87.4）、Kimi +1.7（91.2→92.9）、Qwen +1.0；但 GLM −1.0、MiMo −0.3，**ended −4.5pt**；输入 tokens / 每千张成本 **+30–35%**。
+- **Prompt checklist 有效但有代价**：5 模型 pooled **87.3% → 88.2%（+0.95pt）**，宏平均 **86.9% → 87.9%**；**阵亡 22.9% → 31.4%（+8.6pt）**；GPT-6 Luna **+3.4pt**（84.0→87.4）、Kimi +1.7（91.2→92.9）、Qwen +1.0；但 GLM −1.0、MiMo −0.3，**结算 −4.5pt**；输入 tokens / 每千张成本 **+30–35%**。
 - **ROI v1 整体不成立**：35 帧硬状态子集上，full+checklist **64.9%** → ROI+checklist **61.1%（−3.7pt）**，比 R4 62.0% 还低；仅 Kimi（74.3→80.0）与 GLM（68.6→72.9）受益，Qwen/MiMo/GPT-6 明显掉分。**不能用局部裁剪替换全图。**
-- **下一步**：① 补 ended 规则；② ROI 改成“全图 + ROI 放大 inset”，只做 dead 计时器/计分板与 preparation 商店；③ 留出帧验证；④ checklist 按模型启用（GPT-6/Kimi/Qwen）。
+- **下一步**：① 补结算规则；② ROI 改成“全图 + ROI 放大 inset”，只做阵亡计时器/计分板与备战/布阵商店；③ 留出帧验证；④ checklist 按模型启用（GPT-6/Kimi/Qwen）。
 
 ## 文件
 

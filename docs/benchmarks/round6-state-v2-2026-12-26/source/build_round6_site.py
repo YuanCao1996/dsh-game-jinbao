@@ -361,7 +361,7 @@ def findings_html():
     <div class="finding"><div class="n">01 / QUALITY</div><div class="big">{pct(top["acc"])}</div><div class="t">Kimi K3.2 Flash 第一</div><div class="d">宏平均 {pct(top["macro_endpoint_acc"])}；LOLM {pct(top["per_game"]["lolm"]["acc"])}、JCC {pct(top["per_game"]["jcc"]["acc"])}。GPT-6 Luna 与 DeepSeek V4.1 Flash 同为 {pct(g6["acc"])}，并列第 2。</div></div>
     <div class="finding warn"><div class="n">02 / GPT-LUNA</div><div class="big">{pct(g6["acc"])}</div><div class="t">GPT-6 Luna 升到并列第 2</div><div class="d">GPT-5.6 Luna {pct(g56["acc"])} 第 {g56["rank_acc"]}；GPT-6 dead 100%、JCC {pct(g6["per_game"]["jcc"]["acc"])}，但 GPT-5.6 的 ECE {g56["ece5"]}、高置信错答 {g56["conf89_error"]} 次，校准仍差。</div></div>
     <div class="finding red"><div class="n">03 / JUNGLE · NEW</div><div class="big">48.6%</div><div class="t">刷野识别，刚过半数</div><div class="d">{esc(MODEL_META[best_j[0]]["short"])} 最高 {pct(best_j[1])}，{esc(MODEL_META[worst_j[0]]["short"])} 最低 {pct(worst_j[1])}；LOLM 的蓝 buff 帧 0/20 被多数模型判成 laning。LoL PC 当前 ARAM 样本无经典野区。</div></div>
-    <div class="finding"><div class="n">04 / VISUAL UPGRADE</div><div class="big">+{COMMON_AVG*100:.1f}pt</div><div class="t">轻量脱敏 + 1024px：共同帧平均提升</div><div class="d">排除 4 张重新标注的帧后，R4→R6 共同 {COMMON["n_frames"]} 帧：{COMMON_IMPROVED}/10 模型提升；GPT-6 +{COMMON_DELTA["gpt-6-luna"]*100:.1f}pt、MiniMax +{COMMON_DELTA["minimax-m3.1-flash"]*100:.1f}pt；Qwen 持平。提示词同时新增 jungle，属合并效果。</div></div>
+    <div class="finding"><div class="n">04 / VISUAL UPGRADE</div><div class="big">+{COMMON_AVG*100:.1f}pt</div><div class="t">轻量脱敏 + 1024px：共同帧平均提升</div><div class="d">排除 4 张重新标注的帧后，R4→R6 共同 {COMMON["n_frames"]} 帧：{COMMON_IMPROVED}/10 模型提升；GPT-6 +{COMMON_DELTA["gpt-6-luna"]*100:.1f}pt、MiniMax +{COMMON_DELTA["minimax-m3.1-flash"]*100:.1f}pt；Qwen 持平。提示词同时新增刷野/打野，属合并效果。</div></div>
   </div>
 </div></section>
 """
@@ -444,7 +444,7 @@ def heatmap_html():
             cls = "best" if (best is not None and abs(v - best) < 1e-9) else ""
             cells.append('<td class="%s" style="background:%s;color:%s" title="%s · %s: %s (%d/%d)">%s</td>' % (
                 cls, bg, fg, esc(MODEL_META[k]["display"]), esc(st), pct(v), MODELS[k]["per_state"][st]["ok"], n, pct(v)))
-        rows.append('<tr><td class="state">%s<small>%s</small></td>%s</tr>' % (esc(STATE_ZH[st]), esc(st), "".join(cells)))
+        rows.append('<tr><td class="state">%s</td>%s</tr>' % (esc(STATE_ZH[st]), "".join(cells)))
     return f"""
 <section class="section" id="states"><div class="wrap">
   <div class="section-head"><div><div class="kicker">02 — State heatmap</div><h2>状态 × 模型 <small>14 状态 · 10 模型</small></h2>
@@ -517,7 +517,7 @@ def whatsnew_html():
   <div class="audit-grid">
     <div class="audit-card"><div class="tagline">01 / LOGOS</div><h4>每个模型都有品牌 Logo</h4><p>排行榜、Case Study 逐图模型列、难样本、海报与 README 统一使用模型品牌标识；GLM / Hy4 使用自绘字标，其余使用公开品牌 SVG。10 个模型不再只靠颜色区分。</p>{model_chips()}</div>
     <div class="audit-card"><div class="tagline">02 / VISUAL</div><h4>1024px + 轻量模糊，不再重马赛克</h4><p>145 张原图从 1920×1080 / 3200×1440 重新导出为 1024px 宽；旧的重块马赛克改为只在昵称/聊天等 PII 区域做轻量高斯模糊，保留 HUD、图标、英雄与战场细节。替换了 2 张只剩 512px 重马赛克的旧选人帧。</p></div>
-    <div class="audit-card"><div class="tagline">03 / JUNGLE</div><h4>新增刷野/打野，并做了标签审计</h4><p>MOBA 标签加入 <code>jungle</code>；首轮 8 个候选帧经复核后，4 个明确野区营地帧保留/重标，3 个 LoL 团战/阵亡帧与 2 个河道帧剔除。最终 7 帧 jungle：王者 3、LOLM 4。LoL PC 当前是 ARAM 样本，无经典野区。</p></div>
+    <div class="audit-card"><div class="tagline">03 / JUNGLE</div><h4>新增刷野/打野并做了标签审计</h4><p>MOBA 标签加入 <code>jungle</code>；首轮 8 个候选帧经复核后，4 个明确野区营地帧保留/重标，3 个 LoL 团战/阵亡帧与 2 个河道帧剔除。最终 7 帧 jungle：王者 3、LOLM 4。LoL PC 当前是 ARAM 样本，无经典野区。</p></div>
     <div class="audit-card"><div class="tagline">04 / TRANSPARENCY</div><h4>提示词、场景矩阵与未完成项</h4><p>完整 system / MOBA / JCC / JCCA 提示词与 R5 清单都在看板与 <a href="../PROMPTS.md">PROMPTS.md</a>；新增 10 类场景可行性矩阵，并跑通 <b>强化符文识别</b> 118 例 × 5 模型 pilot。其余场景按数据可得性排期，不拿“计划”冒充结果。</p></div>
   </div>
 </div></section>
@@ -565,6 +565,7 @@ def prompts_html():
   <div class="section-head"><div><div class="kicker">06 — Prompt transparency</div><h2>把提示词摊开给你看 <small>模型到底被问了什么</small></h2>
   <p class="section-sub">R6 的 MOBA prompt 在 R3 基础上把「打野」从 laning 中拆出，新增 <code>jungle</code> 定义与优先级；JCC / JCCA 与 R3 相同。完整文件见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
   <div class="side">system + 3 个 user prompt<br>+ R5 checklist 参考</div></div>
+  <p class="prompt-note"><b>状态键说明：</b>以下提示词代码块是模型实际收到的原文，状态键保留英文（如 lobby / ready / …）；报告正文、看板筛选与 Case Study 的可见状态名统一用中文。</p>
   <div class="prompt-grid">
     {card("SYSTEM", "系统提示词（所有模型相同）", "system")}
     {card("MOBA", "MOBA 状态判定提示词 · 含 jungle（LoL / LOLM / 王者）", "moba", True)}
@@ -684,7 +685,7 @@ def method_html():
         <div class="pcard"><div class="tag">Image · 重制</div><b>从原图重出 1024px，轻量模糊替代重马赛克</b><p>145 张原图来自 1920×1080 / 3200×1440 源文件，统一导出 1024px 宽；旧 PII 区域改用 Gaussian blur（半径 11），保留 HUD/英雄/战场细节。替换了 2 张只剩 512px 重马赛克的旧选人帧（cs03/cs04 → 高清 cs05）。</p></div>
         <div class="pcard"><div class="tag">Label · 审计</div><b>首轮 154 帧 → 149 帧；4 张 laning 重标为 jungle</b><p>首轮尝试的 3 张 LoL jungle 实为团战/阵亡，2 张王者河道帧不明确，已剔除；<code>wz_f124</code> / <code>wz_f148</code> / <code>lolm_e610</code> / <code>lolm_e544</code> 明确是红/蓝 buff 营地，从 laning 改为 jungle。模型预测未变，仅按审计后标签重算正确性；原始首轮日志保留在 <a href="../raw/round6-eval.log">raw/round6-eval.log</a>。</p></div>
         <div class="pcard"><div class="tag">Mode · 限制</div><b>LoL PC 当前是 ARAM 样本，没有经典野区</b><p>R3/R4 的 LoL PC 帧来自 ARAM/海克斯大乱斗（notes 明确为 ARAM），没有 Summoner's Rift 野区营地。因此本轮 jungle 只覆盖 LOLM（4 帧）与王者荣耀（3 帧）；LoL PC 的 jungle 标 N/A，不硬造标签。要测 LoL SR 野区，需要另采 SR 对局。</p></div>
-        <div class="pcard"><div class="tag">Prompt · 变更</div><b>MOBA prompt 新增 jungle 与优先级</b><p>把“打野”从 laning 描述中拆出，新增 <code>jungle</code> 定义；优先级变为 augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning。R5 checklist 未启用，完整提示词见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
+        <div class="pcard"><div class="tag">Prompt · 变更</div><b>MOBA prompt 新增刷野/打野 与优先级</b><p>把“打野”从 laning 描述中拆出，新增 <code>jungle</code> 定义；优先级变为 augment &gt; shop &gt; dead &gt; ready &gt; champ_select &gt; loading &gt; teamfight &gt; jungle &gt; laning。R5 checklist 未启用，完整提示词见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
       </div></div>
   </div>
   <div class="panel method-card" style="margin-top:14px"><h3>和 R4 比，视觉升级带来什么</h3>
@@ -711,7 +712,7 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>游戏理解，谁更懂这一局？· Round 06 · 状态理解 v2</title>
-<meta name="description" content="8 个 Flash 模型 + GPT-Luna 的游戏理解评测 Round 6：149 帧、5 端、14 状态（新增 jungle）、1024px 轻量脱敏、模型 Logo、完整提示词、强化符文 pilot。Kimi 89.9% 第一。">
+<meta name="description" content="8 个 Flash 模型 + GPT-Luna 的游戏理解评测 Round 6：149 帧、5 端、14 状态（新增刷野/打野）、1024px 轻量脱敏、模型 Logo、完整提示词、强化符文 pilot。Kimi 89.9% 第一。">
 <meta property="og:title" content="游戏理解，谁更懂这一局？· Round 06">
 <meta property="og:description" content="149 帧 · 5 端 · 14 状态 · 1024px 轻量脱敏 · 模型 Logo · 完整提示词 · 强化符文 pilot">
 <style>{CSS}</style>

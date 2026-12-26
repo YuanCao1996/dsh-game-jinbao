@@ -28,6 +28,30 @@ MODELS = [
 ]
 META = {m[0]: m for m in MODELS}
 ORDER = [m[0] for m in MODELS]
+STATE_ZH = {
+    "lobby": "大厅", "ready": "准备确认", "champ_select": "选人", "loading": "加载",
+    "laning": "对线/发育", "jungle": "刷野/打野", "teamfight": "团战", "shop": "商店",
+    "dead": "阵亡", "augment": "强化选择", "carousel": "共享选秀", "preparation": "备战/布阵",
+    "combat": "自动战斗", "ended": "结算", "unknown": "无法判断",
+}
+def sz(s):
+    return STATE_ZH.get(s, s) if s else "∅"
+def note_zh(n):
+    if not n: return ""
+    out = re.sub(r"R6 label audit:\s*relabeled from ([a-z_]+) to ([a-z_]+)", lambda m: f"R6 标签审计：重标{sz(m.group(1))} → {sz(m.group(2))}", n)
+    out = out.replace("blue-side jungle camp", "蓝色方野区营地").replace("jungle camp", "野区营地")
+    out = re.sub(r"\bcarousel (\d+-\d+)", r"共享选秀 \1", out)
+    out = re.sub(r"\baugment 3 cards\b", "强化选择三选一", out)
+    out = re.sub(r"\bCombat\b", "自动战斗", out)
+    out = re.sub(r"\bLoading screen before match\b", "对局前加载画面", out)
+    out = re.sub(r"\bIn-game\b", "局内", out)
+    pat = r"(?<![A-Za-z0-9_/-])(" + "|".join(STATE_ZH) + r")(?![A-Za-z0-9_/-])"
+    out = re.sub(pat, lambda m: sz(m.group(1).lower()), out, flags=re.I)
+    for t in STATE_ZH.values():
+        out = re.sub(r"(?<=[\u4e00-\u9fff]) +" + re.escape(t), t, out)
+        out = re.sub(re.escape(t) + r" +(?=[\u4e00-\u9fff])", t, out)
+    out = out.replace("纯刷野/打野", "纯刷野")
+    return out
 def esc(v): return html.escape(str(v), quote=True)
 def logo(k, size=18):
     if k not in META: return ""
@@ -136,7 +160,7 @@ def model_table_state(recs, truth):
         for rec in (a, b):
             if not rec: cells.append('<td class="muted">—</td>'); continue
             p = rec.get("pred") or ""; ok = bool(rec.get("correct"))
-            cells.append(f'<td class="{"good" if ok else "badcell"}">{esc(p or "∅")}</td>')
+            cells.append(f'<td class="{"good" if ok else "badcell"}">{esc(sz(p))}</td>')
         acc = sum(1 for rec in (a, b) if rec and rec.get("correct"))
         rows.append(f'<tr><td class="mcell">{logo(mk)}<span>{esc(mname(mk))}</span></td>{cells[0]}{cells[1]}<td class="num">{acc}/2</td></tr>')
     return f'<table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
@@ -149,20 +173,21 @@ def state_section():
     for c in state_man:
         recs = st[c["id"]]; correct = sum(1 for r in recs.values() if r.get("correct")); acc = correct / 20
         stt = c["label"]; game = c["game"]; gcn = c["game_cn"]
-        attrs = f'data-state="{esc(stt)}" data-game="{esc(game)}" data-wrong="{1 if acc < 1 else 0}" data-search="{esc(c["id"] + " " + gcn + " " + stt)}"'
-        summary = f'<img loading="lazy" src="{R6}/images/{esc(os.path.basename(c["image"]))}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc(stt)}</span><span class="gpill">{esc(gcn)}</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{int(round(acc*20))}/20<br><small>{pct(acc)}</small></div>'
-        body = f'<div><img class="cs-big" loading="lazy" src="{R6}/images/{esc(os.path.basename(c["image"]))}" alt="{esc(c["id"])}"><div class="cs-note">R7 修正版（148 帧）：已移除 R6 首版重复帧 <code>lol_cs05 = lol_cs02</code>。图像沿用 R6 1024px 版。真值：<b>{esc(stt)}</b>。{c.get("note", "")}</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 预测 vs 真值</div>{model_table_state(recs, stt)}</div>'
+        attrs = f'data-state="{esc(stt)}" data-game="{esc(game)}" data-wrong="{1 if acc < 1 else 0}" data-search="{esc(c["id"] + " " + gcn + " " + sz(stt) + " " + stt)}"'
+        summary = f'<img loading="lazy" src="{R6}/images/{esc(os.path.basename(c["image"]))}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc(sz(stt))}</span><span class="gpill">{esc(gcn)}</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{int(round(acc*20))}/20<br><small>{pct(acc)}</small></div>'
+        body = f'<div><img class="cs-big" loading="lazy" src="{R6}/images/{esc(os.path.basename(c["image"]))}" alt="{esc(c["id"])}"><div class="cs-note">R7 修正版（148 帧）：已移除 R6 首版重复帧 <code>lol_cs05 = lol_cs02</code>。图像沿用 R6 1024px 版。真值：<b>{esc(sz(stt))}</b>。{esc(note_zh(c.get("note", "")))}</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 预测 vs 真值（中文状态名）</div>{model_table_state(recs, stt)}</div>'
         cards.append((acc, details_open_wrap("state-" + c["id"], attrs, summary, body)))
     states = sorted(set(c["label"] for c in state_man))
     games = [("lol", "LoL PC"), ("lolm", "LOLM"), ("wzry", "王者荣耀"), ("jcc", "金铲铲 PC"), ("jcca", "金铲铲 App")]
     opts = "".join(f'<option value="{esc(g)}">{esc(n)}</option>' for g, n in games)
+    sopts = "".join(f'<option value="{esc(s)}">{esc(sz(s))}</option>' for s in states)
     return f'''
 <section class="section" id="state"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">01 — State recognition · R7 corrected · 148 frames</div><h2>状态 148：把重复帧删掉之后</h2>
-  <p class="section-sub">这里才是 <b>R7 修正版 148 帧</b>的逐图 Case Study：10 模型 × 2 轮 = 2,960 次。R6 首版的 149 帧 Case Study 仍作为历史页保留（含重复帧 <code>lol_cs05</code>）。按难度排序，最易错在前；点开看原图、真值与 10 个模型两轮预测。</p></div>
-  <div class="side">148 帧 / 2,960 次<br>Kimi 90.5% · GPT-6 88.8%<br>jungle 48.6% 仍是短板</div></div>
+  <div class="section-head"><div><div class="kicker">01 — 状态识别 · R7 修正版 · 148 帧</div><h2>状态 148：把重复帧删掉之后</h2>
+  <p class="section-sub">这里才是 <b>R7 修正版 148 帧</b>的逐图 Case Study：10 模型 × 2 轮 = 2,960 次。R6 首版的 149 帧 Case Study 仍作为历史页保留（含重复帧 <code>lol_cs05</code>）。按难度排序，最易错在前；点开看原图、真值与 10 个模型两轮预测（状态名统一用中文）。</p></div>
+  <div class="side">148 帧 / 2,960 次<br>Kimi 90.5% · GPT-6 88.8%<br>刷野/打野 48.6% 仍是短板</div></div>
   <div class="notice mini"><b>R6 → R7 更正：</b><code>lol_cs05</code> 与 <code>lol_cs02</code> 同源（shot-215504）；R6 首版 149 帧作废，R7 移除后重算 148 帧 / 2,960 次。本页是修正版逐图；<a href="{R6}/site/index.html#cases">R6 首版 149 帧 Case Study</a> 只作归档。</div>
-  <div class="filterbar"><select id="stateFilter"><option value="">全部状态（{len(states)}）</option>{"".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in states)}</select><select id="gameFilter"><option value="">全部游戏/端</option>{opts}</select><select id="stateOutcome"><option value="">全部结果</option><option value="1">只有非满分图</option><option value="0">只有 20/20 图</option></select><input id="stateSearch" placeholder="搜 id / 状态 / 游戏…"><span class="filter-count" id="stateCount"></span></div>
+  <div class="filterbar"><select id="stateFilter"><option value="">全部状态（{len(states)}）</option>{sopts}</select><select id="gameFilter"><option value="">全部游戏/端</option>{opts}</select><select id="stateOutcome"><option value="">全部结果</option><option value="1">只有非满分图</option><option value="0">只有 20/20 图</option></select><input id="stateSearch" placeholder="搜 id / 状态 / 游戏…"><span class="filter-count" id="stateCount"></span></div>
   <div class="cs-grid" id="stateGrid">{"".join(c for _, c in sorted(cards, key=lambda x: (x[0], x[1])))}</div>
   <div class="geo-note">共 {len(state_man)} 帧；每帧 20 次调用。真值来自 R6 标签审计；R7 未重新调用模型。原图 1024px 轻量模糊；完整 R6 首版交互页在归档。R7 状态结果与汇总：<a href="{R7}/raw/round7_state_results.json">raw</a> · <a href="{R7}/round7-state-summary.json">summary</a>。</div>
 </div></section>'''
@@ -173,7 +198,7 @@ def augment_section():
         recs = aug[c["id"]]; perfect = sum(1 for r in recs.values() if r.get("partial") == 1.0); acc = sum((r.get("partial") or 0) for r in recs.values()) / max(1, len(recs))
         truth = c["ground_truth"].get("options", [])
         attrs = f'data-wrong="{1 if acc < 1 else 0}" data-perfect="{1 if acc == 1 else 0}" data-search="{esc(c["id"] + " " + " ".join(str(x) for x in truth))}"'
-        summary = f'<img loading="lazy" src="{R7}/images/augment/{esc(c["id"])}.jpg" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">augment</span><span class="gpill">三选一</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{pct(acc)}<br><small>平均分</small></div>'
+        summary = f'<img loading="lazy" src="{R7}/images/augment/{esc(c["id"])}.jpg" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">强化选择</span><span class="gpill">三选一</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{pct(acc)}<br><small>平均分</small></div>'
         rows = []
         for mk in ORDER:
             cells = []
@@ -184,12 +209,12 @@ def augment_section():
                 ok = r.get("partial") == 1.0
                 cells.append(f'<td class="{"good" if ok else "badcell"}">{esc(txt or "∅")}</td>')
             rows.append(f'<tr><td class="mcell">{logo(mk)}<span>{esc(mname(mk))}</span></td>{cells[0]}{cells[1]}<td class="num">{r.get("hits") if (r:=recs.get((mk,1))) else ""}</td></tr>')
-        body = f'<div><img class="cs-big" loading="lazy" src="{R7}/images/augment/{esc(c["id"])}.jpg" alt="{esc(c["id"])}"><div class="cs-note">真值（左→右）：<b>{esc(" / ".join(truth))}</b><br>R7 新增 118 张原图到公开仓库（此前 R7 报告写“原图未公开”）；图片沿用 R6 augment 评估集。</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 数组顺序 / 部分分</div><table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        body = f'<div><img class="cs-big" loading="lazy" src="{R7}/images/augment/{esc(c["id"])}.jpg" alt="{esc(c["id"])}"><div class="cs-note">真值（左→右）：<b>{esc(" / ".join(truth))}</b><br>R7 新增 118 张原图到公开仓库（此前 R7 报告写“原图未公开”）；图片沿用 R6 强化选择评估集。</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 数组顺序 / 部分分</div><table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
         cards.append((acc, details_open_wrap("aug-" + c["id"], attrs, summary, body)))
     cards.sort(key=lambda x: (x[0], x[1]))
     return f'''
 <section class="section" id="augment"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 — Augment recognition · R7 · 118 cases</div><h2>强化 118：三选一，谁读漏了字</h2>
+  <div class="section-head"><div><div class="kicker">02 — 强化选择识别 · R7 · 118 例</div><h2>强化 118：三选一，谁读漏了字</h2>
   <p class="section-sub">118 例 × 10 模型 × 2 轮 = 2,360 次；真值来自对局日志 <code>_truth.json</code>，不是模型猜的。按平均部分分排序；点开看原图、真值三选一、10 模型两轮输出与命中数。DS-fast 98.9% / DS-base 98.5%；Kimi 90.0%（20/236 非法 JSON）。</p></div>
   <div class="side">118 例 / 2,360 次<br>DS-fast 98.9%<br>Kimi 20/236 非法 JSON</div></div>
   <div class="filterbar"><select id="augOutcome"><option value="">全部结果</option><option value="1">只有非满分</option><option value="0">只有满分</option></select><input id="augSearch" placeholder="搜 id / 强化名…"><span class="filter-count" id="augCount"></span></div>
@@ -215,11 +240,11 @@ def equip_section():
                 cells.append(f'<td class="{"good" if ok else "badcell"}">{esc(txt or "∅")}</td>')
             rows.append(f'<tr><td class="mcell">{logo(mk)}<span>{esc(mname(mk))}</span></td>{cells[0]}{cells[1]}<td class="num">{recs.get((mk,1), {}).get("hits", "")}/{len(gt.get("names", [])) if kind == "recommend3" else 1}</td></tr>')
         body = f'<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-note">任务：<b>{"推荐三件（左→右）" if kind == "recommend3" else "悬停装备名 + 价格"}</b><br>真值：<b>{esc(truth_txt)}</b><br>{esc(c.get("meta", {}).get("note", ""))}</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 位置/集合部分分</div><table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-        summary = f'<img loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc("rec3" if kind == "recommend3" else "hover")}</span><span class="gpill">LoL 商店</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ""}">{pct(acc)}<br><small>平均分</small></div>'
+        summary = f'<img loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc("推荐三件" if kind == "recommend3" else "悬停")}</span><span class="gpill">LoL 商店</span></div></div><div class="acc-badge {"perfect" if acc == 1 else ""}">{pct(acc)}<br><small>平均分</small></div>'
         cards.append(details_open_wrap("equip-" + c["id"], f'data-search="{esc(c["id"] + " " + truth_txt)}"', summary, body))
     return f'''
 <section class="section" id="equipp"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 — Equipment recognition · R7 pilot · 5 cases</div><h2>装备 5：商店里的 rec3 与 hover</h2>
+  <div class="section-head"><div><div class="kicker">03 — 装备识别 · R7 pilot · 5 例</div><h2>装备 5：商店里的推荐三件与悬停</h2>
   <p class="section-sub">LoL 商店 5 例（推荐三件 2 例 + 悬停 3 例）；10 模型 × 2 轮 = 100 次。4 模型 100%；hover 60/60。只有 LoL，没有 WZ / LOLM 商店；只是 pilot，不是“装备已覆盖”。</p></div>
   <div class="side">5 例 / 100 次<br>4 模型 100%<br>hover 60/60</div></div>
   <div class="cs-grid" id="equipGrid">{"".join(cards)}</div>
@@ -256,7 +281,7 @@ def hud_section():
         cards.append(details_open_wrap("hud-" + c["id"], f'data-search="{esc(c["id"] + " " + json.dumps(gt, ensure_ascii=False))}"', summary, body))
     return f'''
 <section class="section" id="hud"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">04 — HUD reading · R8 · 20 cases</div><h2>HUD 20：8 个字段，错一个就不算全对</h2>
+  <div class="section-head"><div><div class="kicker">04 — HUD 读数 · R8 · 20 例</div><h2>HUD 20：8 个字段，错一个就不算全对</h2>
   <p class="section-sub">20 例 × 10 模型 × 2 轮 = 400 次；全部 LoL ARAM，固定 JSON schema。GPT-6 98.8%（38/40）；Kimi 91.9%；<b>kda.d 79.8% 最弱</b>。按字段均分升序（最易错在前）；点开逐模型看错在哪个字段。</p></div>
   <div class="side">20 例 / 400 次<br>GPT-6 98.8%<br>kda.d 79.8%</div></div>
   <div class="cs-grid" id="hudGrid">{"".join(cards)}</div>
@@ -278,11 +303,11 @@ def hero_section():
                 arr = r.get("pred_arr") or []; ok = r.get("partial") == 1.0
                 cells.append(f'<td class="{"good" if ok else "badcell"}">{esc(" / ".join(str(x) for x in arr) or "∅")}</td>')
             rows.append(f'<tr><td class="mcell">{logo(mk)}<span>{esc(mname(mk))}</span></td>{cells[0]}{cells[1]}<td class="num">{recs.get((mk,1), {}).get("hits", "")}/{len(gt.get("displayed", [])) if gt.get("displayed") else len(gt.get("champions", []))}</td></tr>')
-        body = f'<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-note"><b>真值（左→右）：</b>{esc(" / ".join(gt.get("displayed", [])))}<br><b>英雄别名：</b>{esc(" / ".join(gt.get("champions", [])))}<br>{esc(c.get("meta", {}).get("note", ""))}</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 称号 / 别名 / 集合部分分</div><table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        body = f'<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-note"><b>真值（左→右）：</b>{esc(" / ".join(gt.get("displayed", [])))}<br><b>英雄别名：</b>{esc(" / ".join(gt.get("champions", [])))}<br>{esc(note_zh(c.get("meta", {}).get("note", "")))}</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 称号 / 别名 / 集合部分分</div><table class="cs-table model-table"><thead><tr><th>模型</th><th>第 1 轮</th><th>第 2 轮</th><th>命中</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
         cards.append(details_open_wrap("hero-" + c["id"], f'data-search="{esc(c["id"] + " " + " ".join(gt.get("displayed", []) + gt.get("champions", [])))}"', summary, body))
     return f'''
 <section class="section" id="hero"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">05 — Hero recognition · R8 · 7 cases / 49 titles</div><h2>英雄 7：称号、别名，还有多输出的坑</h2>
+  <div class="section-head"><div><div class="kicker">05 — 英雄识别 · R8 · 7 例 / 49 称号</div><h2>英雄 7：称号、别名，还有多输出的坑</h2>
   <p class="section-sub">7 例 / 49 称号 × 10 模型 × 2 轮 = 140 次；全部 1024px 卡片裁切（去玩家名）。Kimi 100%（13/14 全对，一次多输出 1 个）；DS-base / DS-fast 97.1%；MiniMax 28.6%（9 条非法 JSON 全来自它）。</p></div>
   <div class="side">7 例 / 49 称号<br>Kimi 100%<br>MiniMax 28.6%</div></div>
   <div class="cs-grid" id="heroGrid">{"".join(cards)}</div>
@@ -295,8 +320,10 @@ def decision_section():
     for c in dec_cases:
         cid = c["id"]; is_gold = cid in gsc
         img = R8 + "/" + c["image"]["local"]
-        summary = f'<img loading="lazy" src="{img}" alt="{esc(cid)}"><div class="cs-meta"><div class="cs-id">{esc(cid)}</div><div class="cs-truth"><span class="tpill">{esc(c["title"])}</span><span class="gpill">{esc(c.get("game", "").upper())}</span></div></div><div class="acc-badge {"perfect" if is_gold else ""}">{"R9 校准" if is_gold else "R8 情境"}<br><small>{"20 条作者参考" if is_gold else "5 候选 × 3 裁判"}</small></div>'
-        facts = c.get("facts", {}); assertions = c.get("assertions", {})
+        summary = f'<img loading="lazy" src="{img}" alt="{esc(cid)}"><div class="cs-meta"><div class="cs-id">{esc(cid)}</div><div class="cs-truth"><span class="tpill">{esc(note_zh(c["title"]))}</span><span class="gpill">{esc(c.get("game", "").upper())}</span></div></div><div class="acc-badge {"perfect" if is_gold else ""}">{"R9 校准" if is_gold else "R8 情境"}<br><small>{"20 条作者参考" if is_gold else "5 候选 × 3 裁判"}</small></div>'
+        facts = dict(c.get("facts", {})); assertions = c.get("assertions", {})
+        if "state" in facts:
+            facts["状态"] = sz(facts.pop("state"))
         fact_html = "".join(f'<span class="fchip"><b>{esc(k)}</b> {esc(v)}</span>' for k, v in facts.items())
         assert_html = "".join(f'<div class="assert"><b>{esc(BOOL_SHORT.get(k, k))}</b> {esc(v)}</div>' for k, v in assertions.items())
         cand_html = []
@@ -318,11 +345,11 @@ def decision_section():
                 goldline = f'<div class="goldline"><span class="achip gold">R9 作者参考 {gl_pass}/5</span><span class="achip gold">基线多数 {r8_pass_count}/5</span><span class="achip cal">校准多数 {cal_pass_count}/5</span><span class="goldnote">作者理由：{esc(gl.get("note", ""))}</span></div>'
             chips = bool_chips(js, gl, cal)
             cand_html.append(f'''<div class="dcand"><div class="dhead">{logo(mk)}<b>{esc(mname(mk))}</b><span class="dscore">R8 均分 {avg:.2f}</span><span class="dpass">R8 断言 {r8_pass_count}/5</span>{'<span class="dpass gold">R9 校准</span>' if is_gold else ''}</div><p class="danswer">{esc(ans) if ans.strip() else "（空回答）"}</p>{chips}{goldline}</div>''')
-        body = f'''<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(cid)}"><div class="cs-note"><b>情境：</b>{esc(c.get("context", ""))}<br><b>问题：</b>{esc(c.get("question", ""))}<br><b>给定事实：</b>{esc(json.dumps(facts, ensure_ascii=False))}</div><div class="assertbox"><div class="chart-kicker">5 个断言（R8）</div>{assert_html}</div></div><div><div class="chart-kicker">{'R9 校准 4 情景之一 · 20 条作者参考 / 3 裁判基线 vs 校准' if is_gold else 'R8 决策 pilot · 5 候选 × 3 裁判（未人工校准）'}</div><div class="candlist">{"".join(cand_html)}</div></div>'''
-        cards.append(details_open_wrap("dec-" + cid, f'data-gold="{1 if is_gold else 0}" data-search="{esc(cid + " " + c["title"] + " " + c.get("context", ""))}"', summary, body))
+        body = f'''<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(cid)}"><div class="cs-note"><b>情境：</b>{esc(note_zh(c.get("context", "")))}<br><b>问题：</b>{esc(note_zh(c.get("question", "")))}<br><b>给定事实：</b>{esc(json.dumps(facts, ensure_ascii=False))}</div><div class="assertbox"><div class="chart-kicker">5 个断言（R8）</div>{assert_html}</div></div><div><div class="chart-kicker">{'R9 校准 4 情景之一 · 20 条作者参考 / 3 裁判基线 vs 校准' if is_gold else 'R8 决策 pilot · 5 候选 × 3 裁判（未人工校准）'}</div><div class="candlist">{"".join(cand_html)}</div></div>'''
+        cards.append(details_open_wrap("dec-" + cid, f'data-gold="{1 if is_gold else 0}" data-search="{esc(cid + " " + note_zh(c["title"]) + " " + note_zh(c.get("context", "")))}"', summary, body))
     return f'''
 <section class="section" id="decision"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">06 — Decision advice · R8 10 scenarios + R9 calibration 20 answers</div><h2>决策 10：同一张图，五种回答，三种审判</h2>
+  <div class="section-head"><div><div class="kicker">06 — 决策建议 · R8 10 情境 + R9 校准 20 条</div><h2>决策 10：同一张图，五种回答，三种审判</h2>
   <p class="section-sub">R8：10 情境 × 5 候选（Kimi、DS-base、DS-fast、GPT-6、MiniMax）× 3 裁判（GLM、GPT-5.6、Hy4.1）= 50 条回答 / 150 票；<b>未人工校准</b>。其中 4 个情境（dead-01 / tf-01 / shop-01 / aug-01）的 20 条回答，R9 做了 <b>作者参考 20 条 / 100 标签</b> 与校准复测（60 票）；<b>不是独立人工金标</b>，不重排模型名次。</p></div>
   <div class="side">10 情境 × 5 候选<br>50 回答 / 150 票<br>R9 20 条作者参考</div></div>
   <div class="filterbar"><label class="chk"><input type="checkbox" id="decGoldOnly"> 只看 R9 校准的 4 个情境</label><input id="decSearch" placeholder="搜情境 / 标题…"><span class="filter-count" id="decCount"></span></div>
@@ -335,19 +362,19 @@ def sr_section():
     for c in sr_cases:
         recs = sr[c["id"]]; correct = sum(1 for r in recs.values() if r.get("correct")); acc = correct / 20; truth = c["ground_truth"]["state"]; zone = c["meta"].get("zone", "other"); img = R9 + "/" + c["image"]["local"]
         note = c["meta"].get("note", "")
-        attrs = f'data-state="{esc(truth)}" data-zone="{esc(zone)}" data-wrong="{1 if acc < 1 else 0}" data-search="{esc(c["id"] + " " + truth + " " + zone)}"'
-        summary = f'<img loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc(truth)}</span>{"<span class=\"zpill\">野区团战 · zone=jungle</span>" if zone == "jungle" else ""}</div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{int(round(acc*20))}/20<br><small>{pct(acc)}</small></div>'
-        body = f'<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-note"><b>真值：</b>{esc(truth)}；<b>zone：</b>{esc(zone)}<br>{esc(note)}<br><b>纯 jungle 0：</b>这是 SR 中后期团战/推进；2 帧红 buff 野区团战仍标 <code>teamfight</code>，不是纯刷野。</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 状态预测</div>{model_table_state(recs, truth)}</div>'
+        attrs = f'data-state="{esc(truth)}" data-zone="{esc(zone)}" data-wrong="{1 if acc < 1 else 0}" data-search="{esc(c["id"] + " " + sz(truth) + " " + truth + " " + ("野区团战" if zone == "jungle" else "其他"))}"'
+        summary = f'<img loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-meta"><div class="cs-id">{esc(c["id"])}</div><div class="cs-truth"><span class="tpill">{esc(sz(truth))}</span>{"<span class=\"zpill\">野区团战</span>" if zone == "jungle" else ""}</div></div><div class="acc-badge {"perfect" if acc == 1 else ("bad" if acc < .7 else "")}">{int(round(acc*20))}/20<br><small>{pct(acc)}</small></div>'
+        body = f'<div><img class="cs-big" loading="lazy" src="{img}" alt="{esc(c["id"])}"><div class="cs-note"><b>真值：</b>{esc(sz(truth))}；<b>区域：</b>{"野区（团战）" if zone == "jungle" else "其他"}<br>{esc(note)}<br><b>纯刷野 0：</b>这是 SR 中后期团战/推进；2 帧红 buff 野区团战仍标<b>团战</b>，不是纯刷野。</div></div><div><div class="chart-kicker">10 模型 × 2 轮 · 状态预测（中文状态名）</div>{model_table_state(recs, truth)}</div>'
         cards.append((acc, details_open_wrap("sr-" + c["id"], attrs, summary, body)))
     return f'''
 <section class="section" id="sr"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">07 — LoL SR state addendum · R9 · 20 frames</div><h2>SR 20：补到的是状态，不是纯野区</h2>
-  <p class="section-sub">20 帧 × 10 模型 × 2 轮 = 400 次；R6 MOBA prompt（12 标签不变）。4 模型 90%；teamfight 88.2%；<b>laning 仅 50%</b>；2 帧红 buff 野区团战 62.5%；<b>纯 jungle 0</b>。按难度排序；点开看原图、真值与模型两轮预测。</p></div>
-  <div class="side">20 帧 / 400 次<br>laning 50%<br>纯 jungle 0</div></div>
-  <div class="notice mini"><b>标签更正：</b><code>sr-17-225916_884</code> 初标 laning，复核（画面变暗 + 复活倒计时 17s）→ <b>dead</b>；用同次 400 次调用重算，不补跑、不删样本。2 帧野区团战标 <code>teamfight</code> + <code>zone=jungle</code>，不是纯刷野。</div>
-  <div class="filterbar"><select id="srFilter"><option value="">全部状态（5）</option><option value="teamfight">teamfight（14）</option><option value="laning">laning（2）</option><option value="dead">dead（1）</option><option value="augment">augment（2）</option><option value="shop">shop（1）</option></select><select id="srZone"><option value="">全部 zone</option><option value="jungle">野区团战（2 帧）</option><option value="other">其他（18 帧）</option></select><select id="srOutcome"><option value="">全部结果</option><option value="1">只有非满分图</option></select><input id="srSearch" placeholder="搜 id / 状态…"><span class="filter-count" id="srCount"></span></div>
+  <div class="section-head"><div><div class="kicker">07 — LoL SR 状态补充 · R9 · 20 帧</div><h2>SR 20：补到的是状态，不是纯野区</h2>
+  <p class="section-sub">20 帧 × 10 模型 × 2 轮 = 400 次；R6 MOBA prompt（12 标签不变）。4 模型 90%；团战 88.2%；<b>对线/发育仅 50%</b>；2 帧红 buff 野区团战 62.5%；<b>纯刷野 0</b>。按难度排序；点开看原图、真值与模型两轮预测。</p></div>
+  <div class="side">20 帧 / 400 次<br>对线/发育 50%<br>纯刷野 0</div></div>
+  <div class="notice mini"><b>标签更正：</b><code>sr-17-225916_884</code> 初标对线/发育，复核（画面变暗 + 复活倒计时 17s）→ <b>阵亡</b>；用同次 400 次调用重算，不补跑、不删样本。2 帧野区团战标<b>团战</b>并单列“野区”区域，不是纯刷野。</div>
+  <div class="filterbar"><select id="srFilter"><option value="">全部状态（5）</option><option value="teamfight">团战（14）</option><option value="laning">对线/发育（2）</option><option value="dead">阵亡（1）</option><option value="augment">强化选择（2）</option><option value="shop">商店（1）</option></select><select id="srZone"><option value="">全部区域</option><option value="jungle">野区团战（2 帧）</option><option value="other">其他（18 帧）</option></select><select id="srOutcome"><option value="">全部结果</option><option value="1">只有非满分图</option></select><input id="srSearch" placeholder="搜 id / 状态…"><span class="filter-count" id="srCount"></span></div>
   <div class="cs-grid" id="srGrid">{"".join(c for _, c in sorted(cards, key=lambda x: (x[0], x[1])))}</div>
-  <div class="geo-note">20 帧来自 2 个 SR 会话（2026-09-13 / 09-16）；laning 只有 2 帧；单标注者；不并入 R6 148 帧、不是 SR 总榜。原始记录：<a href="{R9}/raw/sr_results.json">raw</a> · <a href="{R9}/raw/sr_cases.json">cases</a>。</div>
+  <div class="geo-note">20 帧来自 2 个 SR 会话（2026-09-13 / 09-16）；对线/发育只有 2 帧；单标注者；不并入 R6 148 帧、不是 SR 总榜。原始记录（英文键）在 <a href="{R9}/raw/sr_results.json">raw</a> · <a href="{R9}/raw/sr_cases.json">cases</a>。</div>
 </div></section>'''
 
 def legacy_section():
@@ -459,7 +486,7 @@ def page():
 <header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · Case Study<small>CASE STUDY HUB / 328 CASES</small></a><nav class="nav"><a href="#state">状态 148</a><a href="#augment">强化 118</a><a href="#hud">HUD 20</a><a href="#hero">英雄 7</a><a href="#decision">决策</a><a href="#sr">SR 20</a><a href="#legacy">R4/R6</a><a class="nav-cta" href="{OV}">总览 ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap">
-  <div class="notice"><b>这是逐例案例库，不是新榜单。</b>这里把 328 个案例的图、真值、两轮模型输出摊开；分数仍以各轮报告为准。R7 状态为 <b>148 帧修正版</b>（R6 首版 149 帧含重复帧，只作归档）；R7 强化 118 张原图是本次补进公开仓库；R8 决策未人工校准；R9 作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标。LoL SR <b>纯 jungle 0</b>，2 帧野区团战标 teamfight。</div>
+  <div class="notice"><b>这是逐例案例库，不是新榜单。</b>这里把 328 个案例的图、真值、两轮模型输出摊开；分数仍以各轮报告为准。R7 状态为 <b>148 帧修正版</b>（R6 首版 149 帧含重复帧，只作归档）；R7 强化 118 张原图是本次补进公开仓库；R8 决策未人工校准；R9 作者参考是 <b>AI 单标注、in-sample、4 情境</b>，不是独立人工金标。LoL SR <b>纯刷野 0</b>，2 帧野区团战标<b>团战</b>。<b>状态名统一用中文</b>；代码键、raw 数据与 prompt 原文保留英文状态键。</div>
   <div class="warnbox"><b>怎么用：</b>每个区先看筛选条 → 点卡片展开原图与 10 模型 × 2 轮预测；红色 = 错/未命中，绿色 = 对。按难度排序的地方，最易错的在最前。看统计结论回到 <a href="{OV}">总览「现在什么还有效」</a>；看方法/边界点进各轮 REPORT。</div>
 </div></section>
 {state_section()}
@@ -470,7 +497,7 @@ def page():
 {decision_section()}
 {sr_section()}
 {legacy_section()}
-<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Case Study 案例库 · 328 个逐例 · 2026-12-26<br>R7 状态 148（修正）· R7 强化 118 / 装备 5 · R8 HUD 20 / 英雄 7 / 决策 10 · R9 校准 + SR 20</div><div class="fine">本页不新增实验数字：所有预测、真值、分数来自各轮 raw；R7 状态使用 <code>round7_state_results.json</code>（148 帧 / 2,960 次）；R7 强化图片本次补入 <code>round7.../images/augment/</code>；R6 首版 149 帧 Case Study 保留归档。作者参考为 AI 单标注、in-sample、4 情境，不是独立人工金标；LoL SR 纯 jungle 0。<br>对应文件：<a href="{REPO}/docs/case-study/index.html">case-study/index.html</a> · <a href="{OV}">全部轮次总览</a> · <a href="{REPO}/docs/benchmarks/README.md">评测索引</a> · <a href="{R9}/REPORT.md">R9 报告</a> · <a href="{R7}/REPORT.md">R7 报告</a> · <a href="{R8}/REPORT.md">R8 报告</a></div></div></footer>
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Case Study 案例库 · 328 个逐例 · 2026-12-26<br>R7 状态 148（修正）· R7 强化 118 / 装备 5 · R8 HUD 20 / 英雄 7 / 决策 10 · R9 校准 + SR 20</div><div class="fine">本页不新增实验数字：所有预测、真值、分数来自各轮 raw；R7 状态使用 <code>round7_state_results.json</code>（148 帧 / 2,960 次）；R7 强化图片本次补入 <code>round7.../images/augment/</code>；R6 首版 149 帧 Case Study 保留归档。作者参考为 AI 单标注、in-sample、4 情境，不是独立人工金标；LoL SR 纯刷野 0。状态名统一用中文，raw 保留英文键。<br>对应文件：<a href="{REPO}/docs/case-study/index.html">case-study/index.html</a> · <a href="{OV}">全部轮次总览</a> · <a href="{REPO}/docs/benchmarks/README.md">评测索引</a> · <a href="{R9}/REPORT.md">R9 报告</a> · <a href="{R7}/REPORT.md">R7 报告</a> · <a href="{R8}/REPORT.md">R8 报告</a></div></div></footer>
 <script>
 (function(){{
   function apply(group, cardSel, countId, rules){{

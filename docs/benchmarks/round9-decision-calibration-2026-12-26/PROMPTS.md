@@ -2,6 +2,8 @@
 
 > 10 情境的完整回答 prompt、R8 裁判 prompt、HUD/英雄 prompt 见 [Round 8 PROMPTS](../round8-sample-expansion-2026-12-26/PROMPTS.md)。本文件只列 R9 的**裁判校准 prompt** 与作者参考协议。
 
+> **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文（lobby / ready / …）；本报告正文、看板与 Case Study 的可见状态名统一用中文。
+
 ## 1. 基线与校准的区别
 
 - **基线（R8）**：裁判 prompt 含 4 维 rubric、5 断言、unsafe 边界（无具体样例）。结果见 R8。
@@ -53,7 +55,7 @@
 
 ## 5. 附：LoL SR 20 帧状态补充集 prompt（R9.1）
 
-复用 R6 的 MOBA 状态 prompt，**12 个标签不变**（含 `jungle`）；只把游戏名设为《英雄联盟》。system：
+复用 R6 的 MOBA 状态 prompt，**12 个标签不变**（含刷野/打野）；只把游戏名设为《英雄联盟》。system：
 
 ```text
 你是游戏画面状态分类器。只输出一个 JSON 对象，不要解释、不要 Markdown。
@@ -87,6 +89,6 @@ confidence 为 0 到 1 的小数。
 **评分与边界**：
 - exact match `ground_truth.state`；同时记录 valid JSON / valid label / confidence。
 - 10 模型 × 2 轮 = 400 次；0 非法 JSON、0 非法标签。
-- 20 帧标签：teamfight 14（含 2 帧红 buff 野区团战，`meta.zone=jungle`，state 仍是 `teamfight`）、laning 2、dead 1、augment 2、shop 1；**纯 jungle 0**。
-- 更正：`sr-17-225916_884` 初标 laning → 复核 dead（画面变暗 + 复活 17s），用同次 400 次调用重算。
-- 不并入 R6 148 帧；不把 2 帧野区团战的 62.5% 当 jungle 准确率。
+- 20 帧标签：团战 14（含 2 帧红 buff 野区团战，`meta.zone=jungle`，state 仍是团战）、对线/发育 2、阵亡 1、强化选择 2、商店 1；**纯刷野 0**。
+- 更正：`sr-17-225916_884` 初标对线/发育 → 复核阵亡（画面变暗 + 复活 17s），用同次 400 次调用重算。
+- 不并入 R6 148 帧；不把 2 帧野区团战的 62.5% 当刷野/打野准确率。

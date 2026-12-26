@@ -67,7 +67,7 @@ body = f"""
 
   <div class="hero">
     <div class="hero-main">
-      <div class="k">AUGMENT RECOGNITION · TOP PARTIAL</div>
+      <div class="k">强化选择识别 · TOP PARTIAL</div>
       <div class="big">98.9<small>%</small></div>
       <div class="who">DeepSeek V4.1 Flash Fast <span>强化符文 第 1</span></div>
       <div class="d">DS-base <b>98.5%</b> · Qwen <b>96.8%</b> · MiMo 92.8%<br>2,360 次调用；Kimi 20/236 非法 JSON，格式稳定性是独立风险。</div>
@@ -103,7 +103,7 @@ body = f"""
 
   <div class="newband">
     <div class="nb"><div class="t">CORRECTION</div><div class="h">R6 149 → R7 148 帧</div><div class="d">移除重复选人帧 lol_cs05；2,960 次重算</div></div>
-    <div class="nb"><div class="t">AUGMENT</div><div class="h">10 模型 × 2 轮</div><div class="d">2,360 次；DS-fast 98.9% / DS-base 98.5%</div></div>
+    <div class="nb"><div class="t">强化选择</div><div class="h">10 模型 × 2 轮</div><div class="d">2,360 次；DS-fast 98.9% / DS-base 98.5%</div></div>
     <div class="nb"><div class="t">EQUIPMENT · HUD · HERO</div><div class="h">3 个 pilot</div><div class="d">装备 4 模型 100%；HUD/英雄 Kimi 100%</div></div>
     <div class="nb"><div class="t">DECISION · PILOT</div><div class="h">4 情境 · 2 LLM 裁判</div><div class="d">Kimi 4.08 / 断言 4/8；未人工校准</div></div>
   </div>
@@ -159,7 +159,7 @@ banner_body = f"""
       <p><b>强化符文 10 模型 × 2 轮</b> · 2,360 次 · 装备 5 例 · HUD 3 例 · 英雄 5 例 / 39 称号 · 决策 4 情境 pilot<br>状态修正基线 148 帧 / 2,960 次；R6 首版 1 张重复帧已移除。</p>
     </div>
     <div class="right">
-      <div class="k">AUGMENT · TOP PARTIAL</div>
+      <div class="k">强化选择 · 最高部分分</div>
       <div class="big">98.9<small>%</small></div>
       <div class="who">DeepSeek V4.1 Flash Fast <span>强化符文 第 1 · DS-base 98.5%</span></div>
       <div class="d">Kimi 90.0% 但 20/236 非法 JSON；装备/HUD/英雄 Kimi 100%；决策 Kimi 4.08 但断言 4/8</div>

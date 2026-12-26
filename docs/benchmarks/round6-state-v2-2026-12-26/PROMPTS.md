@@ -1,8 +1,10 @@
 # Round 6 · 完整提示词
 
-> 公开报告里显示评测实际使用的 system / user prompt；R6 的 MOBA prompt 在 R3 基础上新增 `jungle` 状态，JCC / JCCA 与 R3 相同。
+> 公开报告里显示评测实际使用的 system / user prompt；R6 的 MOBA prompt 在 R3 基础上新增刷野/打野状态，JCC / JCCA 与 R3 相同。
 >
 > 注：MOBA prompt 中“部分文字/头像/聊天可能被马赛克遮挡”是沿用 R3 的措辞；R6 图像实际使用轻量高斯模糊（不再有块状马赛克）。为保持与 R4 的可比性，本轮未改这句话。
+
+> **状态键说明**：提示词代码块是模型实际收到的原文，状态键保留英文（lobby / ready / …）；本报告正文、看板与 Case Study 的可见状态名统一用中文。
 
 ## System prompt
 
@@ -80,7 +82,7 @@ confidence 为 0 到 1 的小数。
 
 ## R5 补充清单（未用于 R6 主表）
 
-R5 曾验证状态判定清单；R6 为保持与 R4/R3 可比，未启用清单，只加入 `jungle` 状态。清单全文如下，供后续 A/B 参考。
+R5 曾验证状态判定清单；R6 为保持与 R4/R3 可比，未启用清单，只加入刷野/打野状态。清单全文如下，供后续 A/B 参考。
 
 ### MOBA checklist
 
