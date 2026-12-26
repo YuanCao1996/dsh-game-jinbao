@@ -48,3 +48,45 @@
 - 多数准确率 90%→92%；GLM 89→94（unsafe 75→95）；unsafe 多数 60→65%；三裁判 unsafe 一致率 70→40%。
 - 7 条 unsafe 假阳性（主要 GPT-5.6/Hy4 对画面可读信息、装备知识过判）+ 1 条 must_not 漏判；0 假阴性。
 - 下一步：独立人工双评 → κ → held-out → 再扩样；详见 `DECISION_RUBRIC.md` §6。
+
+---
+
+## 5. 附：LoL SR 20 帧状态补充集 prompt（R9.1）
+
+复用 R6 的 MOBA 状态 prompt，**12 个标签不变**（含 `jungle`）；只把游戏名设为《英雄联盟》。system：
+
+```text
+你是游戏画面状态分类器。只输出一个 JSON 对象，不要解释、不要 Markdown。
+```
+
+user：
+
+```text
+这是《英雄联盟》的一张真实截图。请判断当前最主要、可交互或可感知的游戏状态。只输出 JSON：
+{"state":"<label>","confidence":0.0}
+
+可选 state：
+- lobby：游戏大厅/主界面/组队房间/匹配排队等待（尚未匹配成功或进入选人）
+- ready：已匹配到对局，等待点击确认/接受/准备就绪倒计时
+- champ_select：英雄选择/禁用/备战选人界面（英雄卡、候选栏、禁用栏等）
+- loading：对局加载画面或 VS 加载展示页，尚无完整对局 HUD
+- laning：对局内非团战阶段（对线、清线、补刀、走位、游走、推塔等）
+- jungle：打野/刷野：玩家在野区清理野怪或拿 buff（非对线补刀、非多人团战、非大型资源团）
+- teamfight：对局内多人交战/团战/技能与伤害数字密集/连续击杀播报
+- shop：游戏内装备商店或购买/装备面板打开（即使同时阵亡）
+- dead：玩家已阵亡：画面变灰/阵亡提示/等待复活倒计时/查看死亡回放等
+- augment：强化符文/海克斯/技能强化等选择面板打开（三选一或多选一）
+- ended：对局结束/结算/赛后展示（胜利/失败、数据面板、第X名、3D英雄展示等）
+- unknown：无法判断
+
+判定优先级（同时出现时）：augment > shop > dead > ready > champ_select > loading > teamfight > jungle > laning；lobby/ended 只在明确出现时选。
+注意：截图是脱敏缩略图，部分文字/头像/聊天可能被马赛克遮挡；请按可见 UI 结构判断，不要仅因遮挡或分辨率选择 unknown。
+confidence 为 0 到 1 的小数。
+```
+
+**评分与边界**：
+- exact match `ground_truth.state`；同时记录 valid JSON / valid label / confidence。
+- 10 模型 × 2 轮 = 400 次；0 非法 JSON、0 非法标签。
+- 20 帧标签：teamfight 14（含 2 帧红 buff 野区团战，`meta.zone=jungle`，state 仍是 `teamfight`）、laning 2、dead 1、augment 2、shop 1；**纯 jungle 0**。
+- 更正：`sr-17-225916_884` 初标 laning → 复核 dead（画面变暗 + 复活 17s），用同次 400 次调用重算。
+- 不并入 R6 148 帧；不把 2 帧野区团战的 62.5% 当 jungle 准确率。
