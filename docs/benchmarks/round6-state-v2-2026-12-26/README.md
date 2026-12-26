@@ -14,16 +14,16 @@
 
 | # | 模型 | 总准确率 | 宏平均 | 一句话 |
 |---:|---|---:|---:|---|
-| 1 | <img src="logos/kimi.svg" width="18" alt=""> Kimi K3.2 Flash | **89.9%** | **89.6%** | LOLM 94.3%、JCC App 87.5%；刷野/打野仅 35.7% |
-| 2 | <img src="logos/openai.svg" width="18" alt=""> GPT-6 Luna | 88.3% | 88.1% | 并列第 2；JCC PC 95.2%、阵亡 100% |
-| 3 | <img src="logos/deepseek.svg" width="18" alt=""> DeepSeek V4.1 Flash | 88.3% | 87.3% | LoL 93.9%、王者 95.2%；JCC PC 76.2% |
-| 4 | <img src="logos/deepseek.svg" width="18" alt=""> DeepSeek V4.1 Flash Fast | 87.9% | 86.4% | p50 2214ms 最快；价格偏高 |
-| 5 | <img src="logos/minimax.svg" width="18" alt=""> MiniMax M3.1 Flash | 87.2% | 85.8% | 刷野/打野 64.3% 第二；JCC App 75% |
-| 6 | <img src="logos/glm.svg" width="18" alt=""> GLM-5.3 Flash | 86.9% | 86.2% | 选人 100%；GLM 校准最好（0 高置信错答） |
-| 7 | <img src="logos/qwen.svg" width="18" alt=""> Qwen3.8 Flash | 86.2% | 85.5% | **刷野/打野 71.4% 第一**；对线/发育 61.5% 最低 |
-| 8 | <img src="logos/xiaomi.svg" width="18" alt=""> MiMo V2.6 Flash | 86.2% | 85.4% | 加载 100%；刷野/打野 28.6% 最低 |
-| 9 | <img src="logos/openai.svg" width="18" alt=""> GPT-5.6 Luna | 82.9% | 81.8% | ECE 0.154、48 次高置信错答 |
-| 10 | <img src="logos/hy4.svg" width="18" alt=""> Hy4.1 Flash | 80.2% | 79.2% | 最便宜 $0.1414/千张；校准最差 |
+| 1 | <img src="logos/kimi.svg?v=2" width="18" alt=""> Kimi K3.2 Flash | **89.9%** | **89.6%** | LOLM 94.3%、JCC App 87.5%；刷野/打野仅 35.7% |
+| 2 | <img src="logos/openai.svg?v=2" width="18" alt=""> GPT-6 Luna | 88.3% | 88.1% | 并列第 2；JCC PC 95.2%、阵亡 100% |
+| 3 | <img src="logos/deepseek.svg?v=2" width="18" alt=""> DeepSeek V4.1 Flash | 88.3% | 87.3% | LoL 93.9%、王者 95.2%；JCC PC 76.2% |
+| 4 | <img src="logos/deepseek.svg?v=2" width="18" alt=""> DeepSeek V4.1 Flash Fast | 87.9% | 86.4% | p50 2214ms 最快；价格偏高 |
+| 5 | <img src="logos/minimax.svg?v=2" width="18" alt=""> MiniMax M3.1 Flash | 87.2% | 85.8% | 刷野/打野 64.3% 第二；JCC App 75% |
+| 6 | <img src="logos/glm.svg?v=2" width="18" alt=""> GLM-5.3 Flash | 86.9% | 86.2% | 选人 100%；GLM 校准最好（0 高置信错答） |
+| 7 | <img src="logos/qwen.svg?v=2" width="18" alt=""> Qwen3.8 Flash | 86.2% | 85.5% | **刷野/打野 71.4% 第一**；对线/发育 61.5% 最低 |
+| 8 | <img src="logos/xiaomi.svg?v=2" width="18" alt=""> MiMo V2.6 Flash | 86.2% | 85.4% | 加载 100%；刷野/打野 28.6% 最低 |
+| 9 | <img src="logos/openai.svg?v=2" width="18" alt=""> GPT-5.6 Luna | 82.9% | 81.8% | ECE 0.154、48 次高置信错答 |
+| 10 | <img src="logos/hy4.svg?v=2" width="18" alt=""> Hy4.1 Flash | 80.2% | 79.2% | 最便宜 $0.1414/千张；校准最差 |
 
 完整数字、分状态、延迟/成本、置信度见 [REPORT.md](REPORT.md) 与交互看板 [site/index.html](site/index.html)。
 

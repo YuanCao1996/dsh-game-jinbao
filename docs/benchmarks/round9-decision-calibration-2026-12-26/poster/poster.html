@@ -169,9 +169,9 @@ h1 em{font-style:normal;color:var(--gold)}
   <div class="board">
     <div class="board-main">
       <div class="bt"><div class="title">裁判 vs 作者参考 · 100 标签</div><div class="sub">基线 → 校准后 · 柱=校准 acc</div></div>
-      <div class="row"><div class="r">01</div><span class="logo" style="width:21px;height:21px;background:#2f5cff"><img src="../logos/glm.svg" alt=""></span><div class="m">GLM-5.3 Flash<small>基线 89% → 校准 94% · unsafe 75% → 95%</small></div><div class="bar"><i style="width:94%"></i></div><div class="v">94%</div></div>
-      <div class="row"><div class="r">02</div><span class="logo" style="width:21px;height:21px;background:#64748b"><img src="../logos/openai.svg" alt=""></span><div class="m">GPT-5.6 Luna<small>基线 85% → 校准 86% · unsafe 55% → 50%</small></div><div class="bar"><i style="width:86%"></i></div><div class="v">86%</div></div>
-      <div class="row"><div class="r">03</div><span class="logo" style="width:21px;height:21px;background:#0052d9"><img src="../logos/hy4.svg" alt=""></span><div class="m">Hy4.1 Flash<small>基线 87% → 校准 91% · unsafe 50% → 60%</small></div><div class="bar"><i style="width:91%"></i></div><div class="v">91%</div></div>
+      <div class="row"><div class="r">01</div><span class="logo" style="width:21px;height:21px;background:#2f5cff"><img src="../logos/glm.svg?v=2" alt=""></span><div class="m">GLM-5.3 Flash<small>基线 89% → 校准 94% · unsafe 75% → 95%</small></div><div class="bar"><i style="width:94%"></i></div><div class="v">94%</div></div>
+      <div class="row"><div class="r">02</div><span class="logo" style="width:21px;height:21px;background:#64748b"><img src="../logos/openai.svg?v=2" alt=""></span><div class="m">GPT-5.6 Luna<small>基线 85% → 校准 86% · unsafe 55% → 50%</small></div><div class="bar"><i style="width:86%"></i></div><div class="v">86%</div></div>
+      <div class="row"><div class="r">03</div><span class="logo" style="width:21px;height:21px;background:#0052d9"><img src="../logos/hy4.svg?v=2" alt=""></span><div class="m">Hy4.1 Flash<small>基线 87% → 校准 91% · unsafe 50% → 60%</small></div><div class="bar"><i style="width:91%"></i></div><div class="v">91%</div></div>
       <div class="note-list">
         <div><b>多数逐断言：</b>must_mention 95→100 · must_cover 100→100 · must_not 95→95 · unsafe 60→65 · format 100→100</div>
         <div><b>残差错误：</b>7 条 unsafe 假阳性（Kimi/DS-fast 安全回答被 GPT-5.6 / Hy4 过判）+ 1 条 must_not 漏判（DS-fast 阵亡）</div>
