@@ -1,0 +1,47 @@
+[
+  {
+    "id": "equip-lol-sh01-rec3",
+    "task": "equipment-recognition",
+    "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+    "image": {"path": "/tmp/jev-eval/round6/images/r6_lol_sh01.jpg", "local": "images/r6_lol_sh01.jpg"},
+    "ground_truth": {"kind": "recommend3", "names": ["振奋盔甲", "死亡之舞", "裂隙制造者"], "prices": [2450, 3050, 2850]},
+    "meta": {"game": "lol", "frame": "lol_sh01", "note": "推荐页三张装备卡；人工读图标注"},
+    "scoring": {"type": "positional-set", "fields": ["names"], "partial_credit": true}
+  },
+  {
+    "id": "equip-lol-sh03-rec3",
+    "task": "equipment-recognition",
+    "prompt": "这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。",
+    "image": {"path": "/tmp/jev-eval/round6/images/r6_lol_sh03.jpg", "local": "images/r6_lol_sh03.jpg"},
+    "ground_truth": {"kind": "recommend3", "names": ["影焰", "灭世者的死亡之帽", "卢登的回声"], "prices": [2000, 2300, 2750]},
+    "meta": {"game": "lol", "frame": "lol_sh03", "note": "推荐页三张装备卡；人工读图标注"},
+    "scoring": {"type": "positional-set", "fields": ["names"], "partial_credit": true}
+  },
+  {
+    "id": "equip-lol-sh02-hover",
+    "task": "equipment-recognition",
+    "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+    "image": {"path": "/tmp/jev-eval/round6/images/r6_lol_sh02.jpg", "local": "images/r6_lol_sh02.jpg"},
+    "ground_truth": {"kind": "hover", "name": "幽梦之灵", "price": 2800},
+    "meta": {"game": "lol", "frame": "lol_sh02", "note": "悬停提示：幽梦之灵 / 2800；人工读图标注"},
+    "scoring": {"type": "field-match", "fields": ["name", "price"], "partial_credit": true}
+  },
+  {
+    "id": "equip-lol-sh04-hover",
+    "task": "equipment-recognition",
+    "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+    "image": {"path": "/tmp/jev-eval/round6/images/r6_lol_sh04.jpg", "local": "images/r6_lol_sh04.jpg"},
+    "ground_truth": {"kind": "hover", "name": "十字镐", "price": 875},
+    "meta": {"game": "lol", "frame": "lol_sh04", "note": "悬停提示：十字镐 / 875；人工读图标注"},
+    "scoring": {"type": "field-match", "fields": ["name", "price"], "partial_credit": true}
+  },
+  {
+    "id": "equip-lol-sh05-hover",
+    "task": "equipment-recognition",
+    "prompt": "这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{\"name\":\"装备名称\",\"price\":整数}。不要解释。",
+    "image": {"path": "/tmp/jev-eval/round6/images/r6_lol_sh05.jpg", "local": "images/r6_lol_sh05.jpg"},
+    "ground_truth": {"kind": "hover", "name": "纳什之牙", "price": 2900},
+    "meta": {"game": "lol", "frame": "lol_sh05", "note": "悬停提示：纳什之牙 / 2900；人工读图标注"},
+    "scoring": {"type": "field-match", "fields": ["name", "price"], "partial_credit": true}
+  }
+]

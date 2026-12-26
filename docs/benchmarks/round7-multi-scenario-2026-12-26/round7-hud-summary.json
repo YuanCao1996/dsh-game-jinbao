@@ -1,0 +1,300 @@
+{
+  "task": "scene-understanding",
+  "round": "round7_hud_seed_pilot",
+  "cases": [
+    {
+      "id": "scene-20260913_215244_255",
+      "task": "scene-understanding",
+      "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_215244_255.jpg",
+        "local": "images/scene-20260913_215244_255.jpg"
+      },
+      "ground_truth": {
+        "clock": "12:07",
+        "score": {
+          "left": 44,
+          "right": 43
+        },
+        "kda": {
+          "k": 0,
+          "d": 6,
+          "a": 22
+        },
+        "level": 14,
+        "gold": 577
+      },
+      "meta": {
+        "source": "lol-shots",
+        "screen": "in-game",
+        "labeled_by": "agent",
+        "labeled_at": "2026-11-17",
+        "confidence": "high",
+        "note": "数值字段清晰；英雄头像未标（不确定，避免臆断）。"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "clock",
+          "score",
+          "kda",
+          "level",
+          "gold"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "scene-20260913_220010_055",
+      "task": "scene-understanding",
+      "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_220010_055.jpg",
+        "local": "images/scene-20260913_220010_055.jpg"
+      },
+      "ground_truth": {
+        "clock": "19:33",
+        "score": {
+          "left": 65,
+          "right": 64
+        },
+        "kda": {
+          "k": 0,
+          "d": 9,
+          "a": 34
+        },
+        "level": 18,
+        "gold": 2335
+      },
+      "meta": {
+        "source": "lol-shots",
+        "screen": "in-game",
+        "labeled_by": "agent",
+        "labeled_at": "2026-11-17",
+        "confidence": "high",
+        "note": "左侧聊天栏可见装备购买记录，可作为场景理解附加题。"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "clock",
+          "score",
+          "kda",
+          "level",
+          "gold"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "scene-20260913_221802_532",
+      "task": "scene-understanding",
+      "prompt": "读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold。看不清的字段给 null。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hud/images/scene-20260913_221802_532.jpg",
+        "local": "images/scene-20260913_221802_532.jpg"
+      },
+      "ground_truth": {
+        "clock": "05:12",
+        "score": {
+          "left": 12,
+          "right": 12
+        },
+        "kda": {
+          "k": 4,
+          "d": 2,
+          "a": 6
+        },
+        "level": 7,
+        "gold": 715
+      },
+      "meta": {
+        "source": "lol-shots",
+        "screen": "in-game",
+        "labeled_by": "agent",
+        "labeled_at": "2026-11-17",
+        "confidence": "high",
+        "note": "早期对局；右下强化图标与计数可作后续子任务。"
+      },
+      "scoring": {
+        "type": "field-match",
+        "fields": [
+          "clock",
+          "score",
+          "kda",
+          "level",
+          "gold"
+        ],
+        "partial_credit": true
+      }
+    }
+  ],
+  "passes": 2,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 6,
+      "mean_partial": 0.9583,
+      "exact_all": 4,
+      "fields_ok": 46,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 6,
+      "mean_partial": 0.9583,
+      "exact_all": 4,
+      "fields_ok": 46,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "glm-5.3-flash": {
+      "n": 6,
+      "mean_partial": 0.8333,
+      "exact_all": 2,
+      "fields_ok": 40,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "hy4-flash": {
+      "n": 6,
+      "mean_partial": 0.7708,
+      "exact_all": 2,
+      "fields_ok": 37,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "kimi-k3.2-flash": {
+      "n": 6,
+      "mean_partial": 1.0,
+      "exact_all": 6,
+      "fields_ok": 48,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "mimo-v2.6-flash": {
+      "n": 6,
+      "mean_partial": 0.7917,
+      "exact_all": 1,
+      "fields_ok": 38,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "minimax-m3.1-flash": {
+      "n": 6,
+      "mean_partial": 0.7292,
+      "exact_all": 0,
+      "fields_ok": 35,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "qwen3.8-flash": {
+      "n": 6,
+      "mean_partial": 0.8958,
+      "exact_all": 2,
+      "fields_ok": 43,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "gpt-6-luna": {
+      "n": 6,
+      "mean_partial": 0.8958,
+      "exact_all": 1,
+      "fields_ok": 43,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    },
+    "gpt-5.6-luna": {
+      "n": 6,
+      "mean_partial": 0.9583,
+      "exact_all": 4,
+      "fields_ok": 46,
+      "fields_n": 48,
+      "valid_json": 6,
+      "invalid_json": 0
+    }
+  },
+  "ranking": [
+    "kimi-k3.2-flash",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
+    "gpt-5.6-luna",
+    "qwen3.8-flash",
+    "gpt-6-luna",
+    "glm-5.3-flash",
+    "mimo-v2.6-flash",
+    "hy4-flash",
+    "minimax-m3.1-flash"
+  ],
+  "normalization": "score and kda accept string or dict forms; clock exact; level/gold int",
+  "field_breakdown": {
+    "clock": {
+      "ok": 60,
+      "n": 60,
+      "acc": 1.0
+    },
+    "score.left": {
+      "ok": 53,
+      "n": 60,
+      "acc": 0.8833
+    },
+    "score.right": {
+      "ok": 48,
+      "n": 60,
+      "acc": 0.8
+    },
+    "kda.k": {
+      "ok": 56,
+      "n": 60,
+      "acc": 0.9333
+    },
+    "kda.d": {
+      "ok": 51,
+      "n": 60,
+      "acc": 0.85
+    },
+    "kda.a": {
+      "ok": 53,
+      "n": 60,
+      "acc": 0.8833
+    },
+    "level": {
+      "ok": 49,
+      "n": 60,
+      "acc": 0.8167
+    },
+    "gold": {
+      "ok": 52,
+      "n": 60,
+      "acc": 0.8667
+    }
+  },
+  "cases_stats": [
+    {
+      "id": "scene-20260913_215244_255",
+      "n": 20,
+      "mean_partial": 0.8625,
+      "exact": 7
+    },
+    {
+      "id": "scene-20260913_220010_055",
+      "n": 20,
+      "mean_partial": 0.8375,
+      "exact": 6
+    },
+    {
+      "id": "scene-20260913_221802_532",
+      "n": 20,
+      "mean_partial": 0.9375,
+      "exact": 13
+    }
+  ]
+}
