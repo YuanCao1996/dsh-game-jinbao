@@ -1,0 +1,362 @@
+[
+ {
+  "id": "sr-01-225701_480",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_01_225701_480.jpg",
+   "local": "images/sr/sr_01_225701_480.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225701_480_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-02-225710_516",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_02_225710_516.jpg",
+   "local": "images/sr/sr_02_225710_516.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225710_516_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-03-225719_532",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_03_225719_532.jpg",
+   "local": "images/sr/sr_03_225719_532.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225719_532_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-04-225755_642",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_04_225755_642.jpg",
+   "local": "images/sr/sr_04_225755_642.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225755_642_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-05-225801_660",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_05_225801_660.jpg",
+   "local": "images/sr/sr_05_225801_660.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225801_660_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-06-225837_775",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_06_225837_775.jpg",
+   "local": "images/sr/sr_06_225837_775.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225837_775_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-07-225843_789",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_07_225843_789.jpg",
+   "local": "images/sr/sr_07_225843_789.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225843_789_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-08-225901_836",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_08_225901_836.jpg",
+   "local": "images/sr/sr_08_225901_836.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225901_836_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-09-230023_096",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_09_230023_096.jpg",
+   "local": "images/sr/sr_09_230023_096.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_230023_096_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-10-230032_114",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_10_230032_114.jpg",
+   "local": "images/sr/sr_10_230032_114.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_230032_114_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-11-225627_401",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_11_225627_401.jpg",
+   "local": "images/sr/sr_11_225627_401.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260916_225627_401_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-12-225636_683",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_12_225636_683.jpg",
+   "local": "images/sr/sr_12_225636_683.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260916_225636_683_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-13-230005_029",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_13_230005_029.jpg",
+   "local": "images/sr/sr_13_230005_029.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_230005_029_1920x1080.png",
+   "zone": "jungle",
+   "note": "red buff skirmish; jungle zone"
+  }
+ },
+ {
+  "id": "sr-14-230014_063",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_14_230014_063.jpg",
+   "local": "images/sr/sr_14_230014_063.jpg"
+  },
+  "ground_truth": {
+   "state": "teamfight"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_230014_063_1920x1080.png",
+   "zone": "jungle",
+   "note": "red buff skirmish; jungle zone"
+  }
+ },
+ {
+  "id": "sr-15-225749_627",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_15_225749_627.jpg",
+   "local": "images/sr/sr_15_225749_627.jpg"
+  },
+  "ground_truth": {
+   "state": "laning"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225749_627_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-16-225804_661",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_16_225804_661.jpg",
+   "local": "images/sr/sr_16_225804_661.jpg"
+  },
+  "ground_truth": {
+   "state": "laning"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225804_661_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-17-225916_884",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_17_225916_884.jpg",
+   "local": "images/sr/sr_17_225916_884.jpg"
+  },
+  "ground_truth": {
+   "state": "dead"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225916_884_1920x1080.png",
+   "zone": "other",
+   "note": "R9 复核更正：原标 laning；画面变暗/复活倒计时 17s，应为 dead"
+  }
+ },
+ {
+  "id": "sr-18-230041_145",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_18_230041_145.jpg",
+   "local": "images/sr/sr_18_230041_145.jpg"
+  },
+  "ground_truth": {
+   "state": "augment"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_230041_145_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-19-225827_007",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_19_225827_007.jpg",
+   "local": "images/sr/sr_19_225827_007.jpg"
+  },
+  "ground_truth": {
+   "state": "augment"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260916_225827_007_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ },
+ {
+  "id": "sr-20-225722_549",
+  "task": "state-recognition-sr",
+  "image": {
+   "path": "/tmp/jev-eval/round9/sr/images/sr_20_225722_549.jpg",
+   "local": "images/sr/sr_20_225722_549.jpg"
+  },
+  "ground_truth": {
+   "state": "shop"
+  },
+  "meta": {
+   "game": "lol",
+   "map": "summoner_rift",
+   "source": "shot_20260913_225722_549_1920x1080.png",
+   "zone": "other",
+   "note": "R9 LoL SR 状态补充；人工标签"
+  }
+ }
+]

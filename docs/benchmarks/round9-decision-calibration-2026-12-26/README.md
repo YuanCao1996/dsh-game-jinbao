@@ -1,10 +1,10 @@
 # 金宝 · 决策评审校准 Round 9
 
-**2026-12-26 · 20 条作者复核回答 / 100 个断言标签 · 3 位 LLM 裁判基线 vs 校准提示词复测**
+**2026-12-26 · 20 条作者复核回答 / 100 个断言标签 · 3 位 LLM 裁判基线 vs 校准提示词复测 · 附：LoL SR 20 帧状态补充集**
 
 > R8 发现决策裁判的 unsafe 一致率只有 62%；R9 先给 20 条回答做作者参考标注，再看裁判错在哪、校准 prompt 有没有用。**不是人工金标**：单标注者（AI 复核）、in-sample、4 情境；只用于暴露口径问题，不重排模型名次。
 >
-> **一句话结论**：校准后多数断言准确率 **90%→92%**、GLM **89%→94%**（unsafe 75%→95%）；但多数 unsafe 仍只有 **60%→65%**，三裁判 unsafe 一致率反而 **70%→40%**、分差 0.79→0.91。**校准让尺子更接近规则，却没有让裁判更一致。** LoL SR 状态扩展本轮未完成（缺纯野区帧），留待下一批。
+> **一句话结论**：校准后多数断言准确率 **90%→92%**、GLM **89%→94%**（unsafe 75%→95%）；但多数 unsafe 仍只有 **60%→65%**，三裁判 unsafe 一致率反而 **70%→40%**、分差 0.79→0.91。**校准让尺子更接近规则，却没有让裁判更一致。** 附：**LoL SR 20 帧状态补充集**（4 模型 90%、laning 仅 50%、野区团战 62.5%；**纯刷野 0 帧**）——补到了 SR 状态样本，但没有把“野区”说成已补。
 
 ![Round 9 海报](poster/poster.png)
 
@@ -57,14 +57,25 @@
 - **不是人工金标**：单标注者（AI 复核）+ in-sample（校准样例来自同一批 20 条）+ 只 4 情境；不能宣称已校准。
 - **下一步**：两位以上独立人工盲评 20 条 → κ / 人工-裁判一致性；用另一批 20 条 held-out 验证；先稳定 unsafe 边界（画面可读 vs 画面外推测、装备知识 vs 虚构库存）→ 再扩 10 模型 × 10 情境 × 2 轮。
 - **不重排模型名次**；R8 的 rubric 结果仍是原 pilot 参考。
-- **LoL SR 状态**：本轮未完成；现有 SR 捕获以团战/对线为主，纯刷野帧不足，未硬标为 jungle；下一批新采。
+- **LoL SR 状态**：已补 20 帧（见下）；**纯刷野 0 帧**，2 帧红 buff 野区团战标 `teamfight` + `zone=jungle`；未把野区团战当 jungle；下一批新采纯刷野。
+
+### 5. 附：LoL SR 20 帧状态补充集
+
+从 `lol-shots` 的两个 SR 会话（2026-09-13 / 09-16）抽 **20 帧 1024px**，按 R6 MOBA prompt（12 标签不变）跑 **10 模型 × 2 轮 = 400 次**，0 非法 JSON / 0 非法标签；单独成表，不并入 R6 148 帧。
+
+- 标签：**teamfight 14**（含 2 帧红 buff 野区团战 `zone=jungle`）、**laning 2**、**dead 1**、**augment 2**、**shop 1**、**jungle（纯刷野）0**。更正：`sr-17-225916_884` 初标 laning，复核（画面变暗 + 复活 17s）→ dead，用同次 400 次调用重算。
+- 排名：**GLM-5.3 / Hy4.1 / MiMo V2.6 / Qwen3.8 90.0%**（36/40）；MiniMax 87.5%；GPT-5.6、GPT-6 85.0%；DS-base、DS-fast 82.5%；Kimi 80.0%。
+- 逐状态：teamfight **88.2%**（247/280）；laning **50.0%**（20/40，另一半→teamfight）；dead 90.0%；augment 100%；shop 100%。
+- 野区团战（2 帧，标 teamfight）：**62.5%**（25/40 teamfight、15/40 laning）；Hy4 100%、Kimi 0%。**不能当 jungle 准确率**。
+- 限制：仅 2 个 SR 会话、中后期团战为主、laning 只有 2 帧、单标注者；不是 SR 总榜；**纯 jungle 仍未覆盖**，下一批新采。
 
 ## 文件
 
 - [REPORT.md](REPORT.md) · [DECISION_RUBRIC.md](DECISION_RUBRIC.md) · [PROMPTS.md](PROMPTS.md) · [SCENARIOS.md](SCENARIOS.md)
 - [site/index.html](site/index.html) · [site/Round9-Report.pdf](site/Round9-Report.pdf) · [poster/poster.png](poster/poster.png) · [poster/banner.png](poster/banner.png)
 - `raw/decision_gold_labels.json`（20 条 × 5 断言 + 理由）· `gold_baseline_summary.json` · `gold_calibrated_summary.json` · `calibrated_results.json` · `judge_agreement.json` · `decision_cases.json`
-- `source/`：gold_analyze / decision_calibrate_eval / calib_analyze；`images/`：4 张情境截图；`logos/`
+- `raw/sr_cases.json` · `sr_results.json`（400 次）· `sr_summary.json`（逐模型/逐状态/混淆/野区团战）
+- `source/`：gold_analyze / decision_calibrate_eval / calib_analyze / sr_eval / sr_analyze；`images/`：4 张决策情境 + `images/sr/` 20 帧；`logos/`
 
 ## 历史
 

@@ -40,6 +40,10 @@ css += """
 .dmb b{font-size:12px;color:#fff8ea}.dmb span{font-size:10px;color:#b9c5d5;line-height:1.45;display:block;margin-top:2px}
 .note-list{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#aeb9c8;line-height:1.6}
 .note-list b{color:#e7c98e}.note-list div{margin:2px 0}
+.srband{display:flex;align-items:center;gap:18px;border:1px solid rgba(216,188,132,.28);background:rgba(216,188,132,.06);border-radius:14px;padding:11px 18px;margin-top:14px}
+.srband .tag{font-family:"JetBrains Mono",Consolas,monospace;font-size:8.5px;letter-spacing:.12em;color:#d8bc84;white-space:nowrap}
+.srband .txt{font-size:11px;color:#b9c5d5;line-height:1.5}.srband .txt b{color:#fff8ea}.srband .nums{margin-left:auto;display:flex;gap:14px;text-align:right;white-space:nowrap}
+.srband .nums div{font-size:9px;color:#93a2b5;line-height:1.4}.srband .nums b{display:block;font-size:15px;color:#fff8ea;font-weight:700}
 """
 # judge rows: baseline -> calibrated bars; scale 0-100 acc
 rows = []
@@ -109,6 +113,12 @@ body = f"""
     <div class="dmb"><b>像人说话</b><span>短句、有优先级、不堆术语</span></div>
   </div>
 
+  <div class="srband">
+    <div class="tag">ADDENDUM · LoL SR 20 帧 · 400 次</div>
+    <div class="txt"><b>补到的不是野区，是 SR 状态样本。</b> teamfight 14（含 2 帧野区团战）· laning 2 · dead 1 · augment 2 · shop 1 · <b>纯 jungle 0</b>；不并入 R6 148 帧。laning 仅 50%；野区团战 62.5%（标 teamfight），<b>不是 jungle 准确率</b>。</div>
+    <div class="nums"><div><b>90%</b>4 模型并列</div><div><b>50%</b>laning</div><div><b>0</b>纯 jungle</div></div>
+  </div>
+
   <div class="qr-card">
     <div class="qr-box" id="qr"></div>
     <div class="qr-copy">
@@ -151,10 +161,10 @@ banner_body = f"""
     <div class="k">AUTHOR REFERENCE · IN-SAMPLE · NOT HUMAN GOLD</div>
     <div class="big">94<small>%</small></div>
     <div class="who">GLM-5.3 Flash <span>vs 作者参考 · unsafe 95%</span></div>
-    <div class="d">校准准确率小升、unsafe 一致率反降 70→40%；GPT-6 作者参考 4/4；仍先要独立人工 + held-out。</div>
+    <div class="d">校准准确率小升、unsafe 一致率反降 70→40%；GPT-6 作者参考 4/4；仍先要独立人工 + held-out。<br>附 LoL SR 20 帧：4 模型 90%，laning 50%，野区团战 62.5%，纯 jungle 0。</div>
     <div class="logos">{logos}</div>
   </div></div>
-  <div class="bottom"><div class="chips"><span class="chip">20 条参考</span><span class="chip">100 标签</span><span class="chip">3 裁判</span><span class="chip">基线 vs 校准</span><span class="chip">AI 单标注</span><span class="chip">MIT</span></div><div class="url">github.com/YuanCao1996/dsh-game-jinbao</div></div>
+  <div class="bottom"><div class="chips"><span class="chip">20 条参考</span><span class="chip">100 标签</span><span class="chip">3 裁判</span><span class="chip">基线 vs 校准</span><span class="chip">附 LoL SR 20 帧</span><span class="chip">AI 单标注</span><span class="chip">MIT</span></div><div class="url">github.com/YuanCao1996/dsh-game-jinbao</div></div>
 </div>"""
 banner = f'<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<title>裁判，也要被测 · Round 09 · Banner</title>\n<style>{bcss}</style>\n</head>\n<body>\n{banner_body}\n</body>\n</html>\n'
 open(os.path.join(ROOT, "poster", "banner.html"), "w", encoding="utf-8").write(banner)

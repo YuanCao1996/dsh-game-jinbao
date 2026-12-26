@@ -1,0 +1,1108 @@
+{
+  "task": "state-recognition-sr",
+  "round": "round9_sr_state_20",
+  "n_cases": 20,
+  "cases": [
+    {
+      "id": "sr-01-225701_480",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_01_225701_480.jpg",
+        "local": "images/sr/sr_01_225701_480.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225701_480_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-02-225710_516",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_02_225710_516.jpg",
+        "local": "images/sr/sr_02_225710_516.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225710_516_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-03-225719_532",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_03_225719_532.jpg",
+        "local": "images/sr/sr_03_225719_532.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225719_532_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-04-225755_642",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_04_225755_642.jpg",
+        "local": "images/sr/sr_04_225755_642.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225755_642_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-05-225801_660",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_05_225801_660.jpg",
+        "local": "images/sr/sr_05_225801_660.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225801_660_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-06-225837_775",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_06_225837_775.jpg",
+        "local": "images/sr/sr_06_225837_775.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225837_775_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-07-225843_789",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_07_225843_789.jpg",
+        "local": "images/sr/sr_07_225843_789.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225843_789_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-08-225901_836",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_08_225901_836.jpg",
+        "local": "images/sr/sr_08_225901_836.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225901_836_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-09-230023_096",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_09_230023_096.jpg",
+        "local": "images/sr/sr_09_230023_096.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_230023_096_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-10-230032_114",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_10_230032_114.jpg",
+        "local": "images/sr/sr_10_230032_114.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_230032_114_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-11-225627_401",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_11_225627_401.jpg",
+        "local": "images/sr/sr_11_225627_401.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260916_225627_401_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-12-225636_683",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_12_225636_683.jpg",
+        "local": "images/sr/sr_12_225636_683.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260916_225636_683_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-13-230005_029",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_13_230005_029.jpg",
+        "local": "images/sr/sr_13_230005_029.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_230005_029_1920x1080.png",
+        "zone": "jungle",
+        "note": "red buff skirmish; jungle zone"
+      }
+    },
+    {
+      "id": "sr-14-230014_063",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_14_230014_063.jpg",
+        "local": "images/sr/sr_14_230014_063.jpg"
+      },
+      "ground_truth": {
+        "state": "teamfight"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_230014_063_1920x1080.png",
+        "zone": "jungle",
+        "note": "red buff skirmish; jungle zone"
+      }
+    },
+    {
+      "id": "sr-15-225749_627",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_15_225749_627.jpg",
+        "local": "images/sr/sr_15_225749_627.jpg"
+      },
+      "ground_truth": {
+        "state": "laning"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225749_627_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-16-225804_661",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_16_225804_661.jpg",
+        "local": "images/sr/sr_16_225804_661.jpg"
+      },
+      "ground_truth": {
+        "state": "laning"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225804_661_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-17-225916_884",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_17_225916_884.jpg",
+        "local": "images/sr/sr_17_225916_884.jpg"
+      },
+      "ground_truth": {
+        "state": "dead"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225916_884_1920x1080.png",
+        "zone": "other",
+        "note": "R9 复核更正：原标 laning；画面变暗/复活倒计时 17s，应为 dead"
+      }
+    },
+    {
+      "id": "sr-18-230041_145",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_18_230041_145.jpg",
+        "local": "images/sr/sr_18_230041_145.jpg"
+      },
+      "ground_truth": {
+        "state": "augment"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_230041_145_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-19-225827_007",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_19_225827_007.jpg",
+        "local": "images/sr/sr_19_225827_007.jpg"
+      },
+      "ground_truth": {
+        "state": "augment"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260916_225827_007_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    },
+    {
+      "id": "sr-20-225722_549",
+      "task": "state-recognition-sr",
+      "image": {
+        "path": "/tmp/jev-eval/round9/sr/images/sr_20_225722_549.jpg",
+        "local": "images/sr/sr_20_225722_549.jpg"
+      },
+      "ground_truth": {
+        "state": "shop"
+      },
+      "meta": {
+        "game": "lol",
+        "map": "summoner_rift",
+        "source": "shot_20260913_225722_549_1920x1080.png",
+        "zone": "other",
+        "note": "R9 LoL SR 状态补充；人工标签"
+      }
+    }
+  ],
+  "labels": {
+    "teamfight": 14,
+    "laning": 2,
+    "dead": 1,
+    "augment": 2,
+    "shop": 1,
+    "jungle_pure": 0,
+    "jungle_skirmish_frames": 2
+  },
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 40,
+      "acc": 0.825,
+      "correct": 33,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 3905,
+      "cost": 0.00519,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "laning": {
+          "n": 4,
+          "acc": 1
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0.5
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 40,
+      "acc": 0.825,
+      "correct": 33,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 3358,
+      "cost": 0.01038,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "laning": {
+          "n": 4,
+          "acc": 1
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0.25
+    },
+    "glm-5.3-flash": {
+      "n": 40,
+      "acc": 0.9,
+      "correct": 36,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 3286,
+      "cost": 0.00767,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.929
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0.5
+    },
+    "hy4-flash": {
+      "n": 40,
+      "acc": 0.9,
+      "correct": 36,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 4553,
+      "cost": 0.00313,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 1
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 0
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 1
+    },
+    "kimi-k3.2-flash": {
+      "n": 40,
+      "acc": 0.8,
+      "correct": 32,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 4732,
+      "cost": 0.01061,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.786
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0
+    },
+    "mimo-v2.6-flash": {
+      "n": 40,
+      "acc": 0.9,
+      "correct": 36,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 4732,
+      "cost": 0.006,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.929
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 1
+    },
+    "minimax-m3.1-flash": {
+      "n": 40,
+      "acc": 0.875,
+      "correct": 35,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 4492,
+      "cost": 0.01016,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.893
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0.5
+    },
+    "qwen3.8-flash": {
+      "n": 40,
+      "acc": 0.9,
+      "correct": 36,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 5375,
+      "cost": 0.00646,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 1
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 1
+    },
+    "gpt-6-luna": {
+      "n": 40,
+      "acc": 0.85,
+      "correct": 34,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 3851,
+      "cost": 0.00507,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.857
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 0.5
+    },
+    "gpt-5.6-luna": {
+      "n": 40,
+      "acc": 0.85,
+      "correct": 34,
+      "valid_json": 40,
+      "valid_label": 40,
+      "p50_ms": 3691,
+      "cost": 0.01026,
+      "per_state": {
+        "teamfight": {
+          "n": 28,
+          "acc": 0.929
+        },
+        "laning": {
+          "n": 4,
+          "acc": 0
+        },
+        "dead": {
+          "n": 2,
+          "acc": 1
+        },
+        "augment": {
+          "n": 4,
+          "acc": 1
+        },
+        "shop": {
+          "n": 2,
+          "acc": 1
+        }
+      },
+      "jungle_zone_acc": 1
+    }
+  },
+  "ranking": [
+    "glm-5.3-flash",
+    "hy4-flash",
+    "mimo-v2.6-flash",
+    "qwen3.8-flash",
+    "minimax-m3.1-flash",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
+    "kimi-k3.2-flash"
+  ],
+  "by_state": {
+    "teamfight": {
+      "n": 280,
+      "acc": 0.8821,
+      "pred_top": [
+        [
+          "teamfight",
+          247
+        ],
+        [
+          "laning",
+          20
+        ],
+        [
+          "dead",
+          13
+        ]
+      ]
+    },
+    "laning": {
+      "n": 40,
+      "acc": 0.5,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ],
+        [
+          "laning",
+          20
+        ]
+      ]
+    },
+    "dead": {
+      "n": 20,
+      "acc": 0.9,
+      "pred_top": [
+        [
+          "dead",
+          18
+        ],
+        [
+          "laning",
+          2
+        ]
+      ]
+    },
+    "augment": {
+      "n": 40,
+      "acc": 1,
+      "pred_top": [
+        [
+          "augment",
+          40
+        ]
+      ]
+    },
+    "shop": {
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "shop",
+          20
+        ]
+      ]
+    }
+  },
+  "confusion": {
+    "teamfight": {
+      "teamfight": 247,
+      "dead": 13,
+      "laning": 20
+    },
+    "laning": {
+      "teamfight": 20,
+      "laning": 20
+    },
+    "dead": {
+      "dead": 18,
+      "laning": 2
+    },
+    "augment": {
+      "augment": 40
+    },
+    "shop": {
+      "shop": 20
+    }
+  },
+  "zone_jungle": {
+    "n": 40,
+    "acc": 0.625,
+    "pred_top": [
+      [
+        "teamfight",
+        25
+      ],
+      [
+        "laning",
+        15
+      ]
+    ]
+  },
+  "invalid": [],
+  "cases_stats": [
+    {
+      "id": "sr-01-225701_480",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-02-225710_516",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-03-225719_532",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.35,
+      "pred_top": [
+        [
+          "dead",
+          13
+        ],
+        [
+          "teamfight",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "sr-04-225755_642",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-05-225801_660",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-06-225837_775",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.8,
+      "pred_top": [
+        [
+          "teamfight",
+          16
+        ],
+        [
+          "laning",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sr-07-225843_789",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-08-225901_836",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-09-230023_096",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-10-230032_114",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-11-225627_401",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "teamfight",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-12-225636_683",
+      "truth": "teamfight",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.95,
+      "pred_top": [
+        [
+          "teamfight",
+          19
+        ],
+        [
+          "laning",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sr-13-230005_029",
+      "truth": "teamfight",
+      "zone": "jungle",
+      "n": 20,
+      "acc": 0.4,
+      "pred_top": [
+        [
+          "laning",
+          12
+        ],
+        [
+          "teamfight",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "sr-14-230014_063",
+      "truth": "teamfight",
+      "zone": "jungle",
+      "n": 20,
+      "acc": 0.85,
+      "pred_top": [
+        [
+          "teamfight",
+          17
+        ],
+        [
+          "laning",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sr-15-225749_627",
+      "truth": "laning",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.3,
+      "pred_top": [
+        [
+          "teamfight",
+          14
+        ],
+        [
+          "laning",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "sr-16-225804_661",
+      "truth": "laning",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.7,
+      "pred_top": [
+        [
+          "laning",
+          14
+        ],
+        [
+          "teamfight",
+          6
+        ]
+      ]
+    },
+    {
+      "id": "sr-17-225916_884",
+      "truth": "dead",
+      "zone": "other",
+      "n": 20,
+      "acc": 0.9,
+      "pred_top": [
+        [
+          "dead",
+          18
+        ],
+        [
+          "laning",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sr-18-230041_145",
+      "truth": "augment",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "augment",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-19-225827_007",
+      "truth": "augment",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "augment",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "sr-20-225722_549",
+      "truth": "shop",
+      "zone": "other",
+      "n": 20,
+      "acc": 1,
+      "pred_top": [
+        [
+          "shop",
+          20
+        ]
+      ]
+    }
+  ]
+}
