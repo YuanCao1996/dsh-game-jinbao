@@ -1,0 +1,428 @@
+{
+  "task": "hero-recognition",
+  "round": "round7_hero_pilot",
+  "cases": [
+    {
+      "id": "hero-lol-cs02-top",
+      "task": "hero-recognition",
+      "prompt": "列出图中从左到右的五个英雄称号，输出 JSON 数组。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hero/images/hero_lol_cs02_top.jpg",
+        "local": "images/hero_lol_cs02_top.jpg"
+      },
+      "ground_truth": {
+        "displayed": [
+          "丧尸 布兰德",
+          "玉剑传说 苍鸾 黄栌",
+          "丛林猎豹 奈德丽",
+          "逆转裁判 崔斯特",
+          "冠军之矛 卡莉丝塔"
+        ],
+        "champions": [
+          "布兰德",
+          "黄栌",
+          "奈德丽",
+          "崔斯特",
+          "卡莉丝塔"
+        ]
+      },
+      "meta": {
+        "game": "lol",
+        "note": "LoL ARAM 选人卡片裁切（上排 5 张；不含玩家名）；原 1024 全屏版字号过小，未作为读数 case"
+      },
+      "scoring": {
+        "type": "set-with-aliases",
+        "fields": [
+          "displayed",
+          "champions"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "hero-lol-cs02-bottom",
+      "task": "hero-recognition",
+      "prompt": "列出图中从左到右的五个英雄称号，输出 JSON 数组。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hero/images/hero_lol_cs02_bottom.jpg",
+        "local": "images/hero_lol_cs02_bottom.jpg"
+      },
+      "ground_truth": {
+        "displayed": [
+          "光执事 伊泽瑞尔",
+          "寒冰射手",
+          "小蜜蜂 提莫",
+          "德邦总管",
+          "黑潮 黛安娜"
+        ],
+        "champions": [
+          "伊泽瑞尔",
+          "艾希",
+          "提莫",
+          "赵信",
+          "黛安娜"
+        ]
+      },
+      "meta": {
+        "game": "lol",
+        "note": "LoL ARAM 选人卡片裁切（下排 5 张；不含玩家名）"
+      },
+      "scoring": {
+        "type": "set-with-aliases",
+        "fields": [
+          "displayed",
+          "champions"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "hero-lol-seed",
+      "task": "hero-recognition",
+      "prompt": "列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hero/images/hero_lol_seed.jpg",
+        "local": "images/hero_lol_seed.jpg"
+      },
+      "ground_truth": {
+        "displayed": [
+          "不祥之刃",
+          "暴走萝莉",
+          "深海泰坦",
+          "封魔剑魂",
+          "侏罗纪化石 科加斯",
+          "山隐之焰",
+          "狂野女猎手",
+          "残月之肃",
+          "扭曲树精",
+          "星之守护者 洛"
+        ],
+        "champions": [
+          "不祥之刃",
+          "暴走萝莉",
+          "深海泰坦",
+          "封魔剑魂",
+          "科加斯",
+          "山隐之焰",
+          "奈德丽",
+          "厄斐琉斯",
+          "茂凯",
+          "洛"
+        ]
+      },
+      "meta": {
+        "game": "lol",
+        "note": "既有 hero-recognition seed；loading 页 10 称号；人工读图"
+      },
+      "scoring": {
+        "type": "set-with-aliases",
+        "fields": [
+          "displayed",
+          "champions"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "hero-lolm-e295",
+      "task": "hero-recognition",
+      "prompt": "列出画面上十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hero/images/hero_lolm_e295.jpg",
+        "local": "images/hero_lolm_e295.jpg"
+      },
+      "ground_truth": {
+        "displayed": [
+          "德邦总管 赵信",
+          "疾风剑豪 亚索",
+          "诺克萨斯统领 斯维因",
+          "雪原双子 努努和威朗普",
+          "复仇焰魂 布兰德",
+          "唤潮鲛姬 娜美",
+          "大发明家 黑默丁格",
+          "至尊魔女 莫甘娜",
+          "不羁之悦 尼菈",
+          "诺克萨斯之手 德莱厄斯"
+        ],
+        "champions": [
+          "赵信",
+          "亚索",
+          "斯维因",
+          "努努和威朗普",
+          "布兰德",
+          "娜美",
+          "黑默丁格",
+          "莫甘娜",
+          "尼菈",
+          "德莱厄斯"
+        ]
+      },
+      "meta": {
+        "game": "lolm",
+        "note": "LOLM loading 10 称号；人工读图"
+      },
+      "scoring": {
+        "type": "set-with-aliases",
+        "fields": [
+          "displayed",
+          "champions"
+        ],
+        "partial_credit": true
+      }
+    },
+    {
+      "id": "hero-lolm-e532",
+      "task": "hero-recognition",
+      "prompt": "列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。",
+      "image": {
+        "path": "/tmp/jev-eval/round7/hero/images/hero_lolm_e532.jpg",
+        "local": "images/hero_lolm_e532.jpg"
+      },
+      "ground_truth": {
+        "displayed": [
+          "诺克萨斯之手 德莱厄斯",
+          "铁拳执事 蔚",
+          "戏命师 烬",
+          "涤魂圣枪 赛娜",
+          "迅捷斥候 提莫",
+          "泳池派对 李青",
+          "诺克萨斯统领 斯维因",
+          "未来战士 卢锡安",
+          "邪恶女巫 璐璐"
+        ],
+        "champions": [
+          "德莱厄斯",
+          "蔚",
+          "烬",
+          "赛娜",
+          "提莫",
+          "李青",
+          "斯维因",
+          "卢锡安",
+          "璐璐"
+        ]
+      },
+      "meta": {
+        "game": "lolm",
+        "note": "LOLM loading 9 英雄（中间为玩家等级卡，不计）；人工读图"
+      },
+      "scoring": {
+        "type": "set-with-aliases",
+        "fields": [
+          "displayed",
+          "champions"
+        ],
+        "partial_credit": true
+      }
+    }
+  ],
+  "passes": 2,
+  "models": {
+    "deepseek-v4.1-flash": {
+      "n": 10,
+      "mean_partial": 0.96,
+      "exact_order": 8,
+      "exact_set": 8,
+      "hits": 76,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3049,
+      "cost": 0.00084
+    },
+    "deepseek-v4.1-flash-fast": {
+      "n": 10,
+      "mean_partial": 0.96,
+      "exact_order": 8,
+      "exact_set": 8,
+      "hits": 76,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2688,
+      "cost": 0.00168
+    },
+    "glm-5.3-flash": {
+      "n": 10,
+      "mean_partial": 0.86,
+      "exact_order": 4,
+      "exact_set": 4,
+      "hits": 70,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3000,
+      "cost": 0.00126
+    },
+    "hy4-flash": {
+      "n": 10,
+      "mean_partial": 0.96,
+      "exact_order": 8,
+      "exact_set": 8,
+      "hits": 76,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 4606,
+      "cost": 0.00054
+    },
+    "kimi-k3.2-flash": {
+      "n": 10,
+      "mean_partial": 1.0,
+      "exact_order": 10,
+      "exact_set": 10,
+      "hits": 78,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2892,
+      "cost": 0.00171
+    },
+    "mimo-v2.6-flash": {
+      "n": 10,
+      "mean_partial": 0.7956,
+      "exact_order": 2,
+      "exact_set": 2,
+      "hits": 64,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 4301,
+      "cost": 0.00083
+    },
+    "minimax-m3.1-flash": {
+      "n": 10,
+      "mean_partial": 0.33,
+      "exact_order": 1,
+      "exact_set": 1,
+      "hits": 19,
+      "truth_total": 30,
+      "valid_json": 5,
+      "invalid_json": 5,
+      "p50_ms": 8840,
+      "cost": 0.00373
+    },
+    "qwen3.8-flash": {
+      "n": 10,
+      "mean_partial": 0.96,
+      "exact_order": 8,
+      "exact_set": 8,
+      "hits": 76,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 4164,
+      "cost": 0.00099
+    },
+    "gpt-6-luna": {
+      "n": 10,
+      "mean_partial": 0.9356,
+      "exact_order": 6,
+      "exact_set": 6,
+      "hits": 72,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 3866,
+      "cost": 0.00089
+    },
+    "gpt-5.6-luna": {
+      "n": 10,
+      "mean_partial": 0.7744,
+      "exact_order": 0,
+      "exact_set": 0,
+      "hits": 60,
+      "truth_total": 78,
+      "valid_json": 10,
+      "invalid_json": 0,
+      "p50_ms": 2531,
+      "cost": 0.00183
+    }
+  },
+  "ranking": [
+    "kimi-k3.2-flash",
+    "deepseek-v4.1-flash",
+    "deepseek-v4.1-flash-fast",
+    "hy4-flash",
+    "qwen3.8-flash",
+    "gpt-6-luna",
+    "glm-5.3-flash",
+    "mimo-v2.6-flash",
+    "gpt-5.6-luna",
+    "minimax-m3.1-flash"
+  ],
+  "cases_stats": [
+    {
+      "id": "hero-lol-cs02-top",
+      "n_truth": 5,
+      "n": 20,
+      "mean_partial": 0.78,
+      "exact_order": 4,
+      "exact_set": 4,
+      "valid": 20
+    },
+    {
+      "id": "hero-lol-cs02-bottom",
+      "n_truth": 5,
+      "n": 20,
+      "mean_partial": 0.92,
+      "exact_order": 15,
+      "exact_set": 15,
+      "valid": 20
+    },
+    {
+      "id": "hero-lol-seed",
+      "n_truth": 10,
+      "n": 20,
+      "mean_partial": 0.885,
+      "exact_order": 10,
+      "exact_set": 10,
+      "valid": 19
+    },
+    {
+      "id": "hero-lolm-e295",
+      "n_truth": 10,
+      "n": 20,
+      "mean_partial": 0.855,
+      "exact_order": 14,
+      "exact_set": 14,
+      "valid": 18
+    },
+    {
+      "id": "hero-lolm-e532",
+      "n_truth": 9,
+      "n": 20,
+      "mean_partial": 0.8278,
+      "exact_order": 12,
+      "exact_set": 12,
+      "valid": 18
+    }
+  ],
+  "invalid_examples": [
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "hero-lolm-e295",
+      "content": ""
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "hero-lolm-e532",
+      "content": ""
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "hero-lol-seed",
+      "content": ""
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "hero-lolm-e295",
+      "content": ""
+    },
+    {
+      "key": "minimax-m3.1-flash",
+      "id": "hero-lolm-e532",
+      "content": ""
+    }
+  ]
+}

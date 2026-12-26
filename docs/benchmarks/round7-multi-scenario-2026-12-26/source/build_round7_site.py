@@ -9,6 +9,8 @@ ST = json.load(open(os.path.join(ROOT, "round7-state-summary.json"), encoding="u
 AU = json.load(open(os.path.join(ROOT, "round7-augment-summary.json"), encoding="utf-8"))
 EQ = json.load(open(os.path.join(ROOT, "round7-equipment-summary.json"), encoding="utf-8"))
 HU = json.load(open(os.path.join(ROOT, "round7-hud-summary.json"), encoding="utf-8"))
+HE = json.load(open(os.path.join(ROOT, "round7-hero-summary.json"), encoding="utf-8"))
+DE = json.load(open(os.path.join(ROOT, "round7-decision-summary.json"), encoding="utf-8"))
 BASE_CSS = open(os.path.join(ROOT, "source", "site.css"), encoding="utf-8").read()
 AUG_CASES = json.load(open(os.path.join(ROOT, "raw", "round7-augment-cases.json"), encoding="utf-8"))
 AUG_PROMPT = AUG_CASES[0]["prompt"]
@@ -96,6 +98,28 @@ def hud_fields():
     return '<table class="scenario-table"><thead><tr><th>字段</th><th>命中/调用</th><th>准确率</th><th></th></tr></thead><tbody>' + rows + "</tbody></table>"
 
 
+def hero_table():
+    rows = []
+    for i, k in enumerate(HE["ranking"], 1):
+        m = HE["models"][k]; bad = m["invalid_json"]
+        rows.append("<tr><td><b>#%d</b></td><td>%s <b>%s</b></td><td><b>%s</b></td><td>%d/%d</td><td>%s</td><td>%dms</td></tr>" % (
+            i, logo(k), esc(META[k][0]), pct(m["mean_partial"]), m["exact_order"], m["n"],
+            ('<span class="bad">%d/%d</span>' % (m["valid_json"], m["n"])) if bad else ("%d/%d" % (m["valid_json"], m["n"])), m["p50_ms"]))
+    return '<table class="scenario-table"><thead><tr><th>#</th><th>模型</th><th>平均部分分</th><th>全对（顺序）</th><th>合法 JSON</th><th>p50</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>"
+
+
+def decision_table():
+    import json as _json
+    judged = _json.load(open(os.path.join(ROOT, "raw", "round7_decision_judged_rows.json"), encoding="utf-8"))
+    rows = []
+    for i, k in enumerate(DE["ranking"], 1):
+        m = DE["models"][k]; unsafe = sum(1 for r in judged if r["candidate"] == k and r["unsafe_claim"])
+        rows.append("<tr><td><b>#%d</b></td><td>%s <b>%s</b></td><td><b>%.2f</b></td><td>%.2f</td><td>%.2f</td><td>%.2f</td><td>%.2f</td><td>%d/%d</td><td>%d/%d</td></tr>" % (
+            i, logo(k), esc(META[k][0]), m["overall_mean"], m["executable_mean"], m["targeted_mean"], m["evidence_mean"], m["human_mean"],
+            m["assert_all_pass"], m["n_scores"], unsafe, m["n_scores"]))
+    return '<table class="scenario-table"><thead><tr><th>#</th><th>候选模型</th><th>rubric 均分</th><th>可执行</th><th>针对性</th><th>证据一致</th><th>像人</th><th>断言全过</th><th>unsafe</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>"
+
+
 def gallery(ids, captions):
     return '<div class="pilot-gallery">' + "".join(
         '<figure class="pilot-shot"><img src="../images/%s" alt="%s"><figcaption>%s</figcaption></figure>' % (esc(i), esc(i), esc(t))
@@ -108,8 +132,8 @@ def scenarios_table():
         ("强化符文识别", "live", "已跑 · 10 模型 × 2 轮", "2,360 次；DS-fast 98.9%；Kimi 20 非法 JSON"),
         ("装备识别", "pilot", "pilot · 5 例 × 10 × 2", "hover 60/60；rec3 差异；4 模型 100%"),
         ("HUD / 场景读数", "pilot", "seed pilot · 3 例 × 10 × 2", "Kimi 100%；需固定 schema + 扩样"),
-        ("决策建议", "design", "rubric 设计完成，未跑", "4 维 + 断言 + 10 情境 + 双评协议"),
-        ("英雄识别", "next", "待扩样", "1 loading seed + 1 可读选人帧；扩 20 例 + 别名表"),
+        ("英雄识别", "pilot", "pilot · 5 例 / 39 称号 × 10 × 2", "Kimi 100%；MiniMax 33.0%（合法 5/10）；cs02 上排 78% 最难"),
+        ("决策建议", "pilot", "pilot · 4 情境 × 4 模型 × 2 LLM 裁判", "Kimi 4.08 但断言 4/8；GPT-6 4.00 断言 7/8；未人工校准"),
         ("游戏模式", "next", "待补样", "需 5 模式 × 10 帧；当前全 ARAM/标准"),
         ("赛季 / 版本", "meta", "需元数据", "不做纯单帧；上下文问答"),
         ("聊天转写", "next", "待建", "CER；与 PII 处理联动"),
@@ -120,6 +144,8 @@ def scenarios_table():
 
 
 R7CSS = """
+.hero-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr}}
 .notice{background:#fbf4e2;border:1px solid #e3d1a5;border-left:5px solid #ad874a;border-radius:12px;padding:14px 18px;margin-top:18px;font-size:12px;line-height:1.75;color:#4a4436}
 .notice b{color:#111827}.notice a{font-weight:700}
 .geo-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
@@ -144,12 +170,14 @@ def page():
 <section class="hero" id="top"><div class="wrap">
   <div class="eyebrow">Jinbao Game Intelligence · Round 07 · 2026.12.26</div>
   <h1>多场景评测，<br><em>把理解拆开看。</em></h1>
-  <p class="lede">状态识别之后，下一步是<b>强化符文、装备、HUD 读数与决策建议</b>：强化符文扩到 <b>10 模型 × 2 轮</b>，新增两个可客观判定的 pilot，并把决策建议的评分手册写出来。同时修正 R6 首版的 1 张重复帧，状态基线收敛为 <b>148 帧 / 2,960 次</b>。</p>
+  <p class="lede">状态识别之后，下一步是<b>强化符文、装备、HUD、英雄与决策建议</b>：强化符文扩到 <b>10 模型 × 2 轮</b>；装备、HUD、英雄各有一个可客观判定的 pilot；决策建议先写 rubric，再跑 4 个情境的 pilot。同时修正 R6 首版的 1 张重复帧，状态基线收敛为 <b>148 帧 / 2,960 次</b>。</p>
   <div class="hero-meta">
     <span class="chip gold">ROUND 07 · 多场景扩展</span>
     <span class="chip">强化符文 2,360 次</span>
     <span class="chip">装备 pilot 100 次</span>
     <span class="chip">HUD seed 60 次</span>
+    <span class="chip">英雄 pilot 100 次</span>
+    <span class="chip">决策 pilot 4 情境</span>
     <span class="chip">2026-12-26</span>
   </div>
   <div class="hero-grid">
@@ -157,11 +185,14 @@ def page():
     <div class="hstat"><div class="k">State · corrected baseline</div><div class="v">90.5%<small>Kimi</small></div><div class="d">148 帧 / 2,960 次 · 宏平均 90.2%<br>GPT-6 88.8% · DS-base 88.2%</div></div>
     <div class="hstat"><div class="k">Equipment pilot</div><div class="v">100%<small>4 models</small></div><div class="d">5 例 × 10 × 2 = 100 次 · hover 60/60<br>rec3 才有效区分</div></div>
     <div class="hstat"><div class="k">HUD seed pilot</div><div class="v">100%<small>Kimi</small></div><div class="d">3 例 × 10 × 2 = 60 次 · 8 字段<br>需固定 schema + 扩样</div></div>
+    <div class="hstat"><div class="k">Hero pilot</div><div class="v">100%<small>Kimi</small></div><div class="d">5 例 / 39 称号 × 10 × 2 = 100 次<br>MiniMax 33.0%（合法 5/10）</div></div>
+    <div class="hstat"><div class="k">Decision pilot</div><div class="v">4.08<small>Kimi</small></div><div class="d">4 情境 × 4 模型 × 2 LLM 裁判<br>断言 4/8；GPT-6 4.00 / 断言 7/8</div></div>
   </div>
   <div class="hero-cta">
     <a class="btn btn-gold" href="#augment">看强化符文 →</a>
     <a class="btn btn-ghost" href="#equipment">装备 pilot</a>
     <a class="btn btn-ghost" href="#hud">HUD seed</a>
+    <a class="btn btn-ghost" href="#hero">英雄 pilot</a>
     <a class="btn btn-ghost" href="#decision">决策 rubric</a>
     <a class="btn btn-ghost" href="../REPORT.md">完整报告 ↗</a>
   </div>
@@ -174,11 +205,11 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多场景评测，把理解拆开看 · Round 07</title>
-<meta name="description" content="金宝 Round 7 多场景评测：强化符文 10 模型 × 2 轮（DS-fast 98.9%）、装备 pilot、HUD seed pilot、决策建议 rubric；状态基线修正为 148 帧 / 2,960 次。">
+<meta name="description" content="金宝 Round 7 多场景评测：强化符文 10 模型 × 2 轮（DS-fast 98.9%）、装备/HUD/英雄 pilot、决策建议 rubric + 4 情境 pilot；状态基线修正为 148 帧 / 2,960 次。">
 <style>{BASE_CSS}{R7CSS}</style>
 </head>
 <body>
-<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 多场景评测<small>ROUND 07 / 2026.12.26</small></a><nav class="nav"><a href="#state">状态基线</a><a href="#augment">强化符文</a><a href="#equipment">装备</a><a href="#hud">HUD</a><a href="#scenarios">场景矩阵</a><a href="#decision">决策 rubric</a><a href="#prompts">提示词</a><a class="nav-cta" href="../REPORT.md">报告 ↗</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="#top"><i></i>金宝 · 多场景评测<small>ROUND 07 / 2026.12.26</small></a><nav class="nav"><a href="#state">状态基线</a><a href="#augment">强化符文</a><a href="#equipment">装备</a><a href="#hud">HUD</a><a href="#hero">英雄</a><a href="#scenarios">场景矩阵</a><a href="#decision">决策 pilot</a><a href="#prompts">提示词</a><a class="nav-cta" href="../REPORT.md">报告 ↗</a></nav></div></header>
 {hero}
 <section class="section tight"><div class="wrap"><div class="notice"><b>更正 · 148 帧基线：</b>R6 首版包含 1 张重复帧 <code>lol_cs05</code>（与 <code>lol_cs02</code> 同源同哈希）；R7 已移除并重算，状态识别为 <b>148 帧 / 2,960 次</b>。R6 首版 149 帧图表保留为历史归档（<a href="https://github.com/YuanCao1996/dsh-game-jinbao/blob/main/docs/benchmarks/round6-state-v2-2026-12-26/REPORT.md">R6 归档</a>）；本页与 R7 报告为修正后主口径。</div></div></section>
 
@@ -221,17 +252,30 @@ def page():
   <div class="geo-note">字段准确率：clock 100%、kda.k 93.3%、score.left / kda.a 88.3%、gold 86.7%、kda.d 85%、level 81.7%、score.right 80%。</div></div></div>
 </div></section>
 
+<section class="section" id="hero"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">05 — Hero recognition · pilot</div><h2>英雄识别：5 例 / 39 称号 <small>100 次调用 · 人工读图</small></h2>
+  <p class="section-sub">LoL loading seed（10 称号）+ LOLM e295（10）+ LOLM e532（9；中间玩家等级卡不计）+ LoL ARAM 选人上排/下排卡片行（各 5）。全屏 1024px 选人称号太小，改用卡片裁切（去掉玩家名）后称号可读。</p></div>
+  <div class="side">Kimi 100% · 10/10 全对<br>MiniMax 33.0% · 合法 5/10</div></div>
+  <div class="panel"><div style="overflow:auto">{hero_table()}</div>
+  <div class="pad" style="padding:12px 16px 14px"><div class="geo-note"><b>分例：</b>cs02 上排 78.0% · 下排 92.0% · seed 88.5% · LOLM e295 85.5% · e532 82.8%。称号或英雄别名均可命中；别名只覆盖本批 39 个称号。仅 5 例 pilot，不能外推完整英雄识别能力。</div></div></div>
+  <div class="panel" style="margin-top:12px"><div class="pad"><div class="chart-kicker">输入截图 · 5 张</div>{gallery(["hero_lol_seed.jpg", "hero_lolm_e295.jpg", "hero_lolm_e532.jpg", "hero_lol_cs02_top.jpg", "hero_lol_cs02_bottom.jpg"], ["LoL loading seed · 10 称号", "LOLM e295 · 10 称号", "LOLM e532 · 9 英雄（中间玩家卡不计）", "LoL cs02 上排 · 5 称号", "LoL cs02 下排 · 5 称号"])}
+  <div class="geo-note">Kimi 100%；DS-base / DS-fast / Hy4 / Qwen 96%；GPT-6 93.6%；GLM 86.0%；MiMo 79.6%；GPT-5.6 77.4%；MiniMax 33.0%。</div></div></div>
+</div></section>
+
 <section class="section" id="scenarios"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">05 — Scenario matrix</div><h2>十类场景：谁已跑，谁还需补 <small>不把计划当结果</small></h2>
-  <p class="section-sub">R7 后：强化符文从 pilot 升为全量；装备与 HUD 是 pilot；决策 rubric 已写好但未跑；英雄/模式/赛季/多帧仍需补样或元数据。</p></div>
+  <div class="section-head"><div><div class="kicker">07 — Scenario matrix</div><h2>多类场景：谁已跑，谁还需补 <small>不把计划当结果</small></h2>
+  <p class="section-sub">R7 后：强化符文从 pilot 升为全量；装备、HUD、英雄、决策是 pilot（决策仅 4 情境且未人工校准）；模式/赛季/多帧仍需补样或元数据。</p></div>
   <div class="side"><a href="../SCENARIOS.md">完整场景矩阵 ↗</a></div></div>
   <div class="panel"><div style="overflow:auto">{scenarios_table()}</div></div>
 </div></section>
 
 <section class="section" id="decision"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">06 — Decision advice · rubric</div><h2>决策建议：先写标准，再谈分数 <small>设计完成 · 未跑模型</small></h2>
-  <p class="section-sub">开放式建议没有唯一答案；用 4 维 rubric + 确定性断言 + 人工/judge 双评。R7 交付评分手册与 10 个情境，不进入数字榜单。</p></div>
-  <div class="side"><a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md ↗</a></div></div>
+  <div class="section-head"><div><div class="kicker">06 — Decision advice · pilot</div><h2>决策建议：先写标准，再跑 4 个情境 <small>4 候选 × 2 LLM 裁判 · 未人工校准</small></h2>
+  <p class="section-sub">4 维 rubric（可执行 / 针对性强 / 证据一致 / 像人说话）+ 5 个确定性断言。pilot：4 情境（dead / jungle / teamfight / shop）× 4 候选（Kimi、DS-base、GPT-6、MiniMax）× 2 个 LLM 裁判（GLM-5.3、GPT-5.6）；16 条回答、32 条裁判记录。</p></div>
+  <div class="side"><a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md ↗</a><br>未人工校准 · 不进入主榜</div></div>
+  <div class="panel"><div style="overflow:auto">{decision_table()}</div>
+  <div class="pad" style="padding:12px 16px 14px"><div class="geo-note"><b>读法：</b>Kimi rubric 4.08 最高，但断言仅 4/8、unsafe 3/8；GPT-6 4.00，断言 7/8、0 unsafe；DS-base 3.80（可执行 4.25 最高，但证据 2.81、unsafe 5/8）；MiniMax 2.88。按情境：jungle 4.11 &gt; teamfight 3.98 &gt; dead 3.62 &gt; shop 3.03。<b>说得流畅 ≠ 证据可靠。</b></div></div></div>
+  <div class="panel" style="margin-top:12px"><div class="pad"><div class="chart-kicker">输入情境 · 4 个</div>{gallery(["decision_lol_dead.jpg", "decision_wz_jungle.jpg", "decision_lol_teamfight.jpg", "decision_lol_shop.jpg"], ["dec-dead-01 · 阵亡 12s · 06:05 · 24:12 · 金币 1617", "dec-jungle-01 · 王者 · 红 buff 营地 · 08:59 · 金币 13", "dec-tf-01 · 团战 · 1046/3519 血 · 16:12 · 61:36", "dec-shop-01 · 推荐三件 2450/3050/2850 · 金币 56"])}</div></div>
   <div class="dim-grid">
     <div class="dim"><b>可执行</b><span>0–1 空泛 → 2–3 有方向 → 4–5 说清先做什么、为什么、何时停。</span></div>
     <div class="dim"><b>针对性强</b><span>是否抓住本帧关键变量：经济差、人数、技能、装备、目标。</span></div>
@@ -239,37 +283,42 @@ def page():
     <div class="dim"><b>像人说话</b><span>短句、有优先级、不堆术语，像一位懂行的朋友。</span></div>
   </div>
   <div class="panel" style="margin-top:12px"><div class="pad">
-    <div class="chart-kicker">确定性断言 · 先于文采</div>
-    <p class="section-sub" style="margin:4px 0 8px"><code>must_mention</code> · <code>must_not_mention</code> · <code>must_cover</code> · <code>unsafe_claim</code> · <code>format_ok</code>；编造事实的回答即使语言流畅，也不应高于 rubric 3 分。</p>
-    <div class="geo-note">10 个 pilot 情境：dead 2、jungle 2、teamfight 2、shop 1、augment 1、loading 1、JCC preparation 1。下一步：冻结截图与事实表 → 5 模型 → 人工+judge 双评校准；不一致 ≥1.5 分复核。</div>
+    <div class="chart-kicker">断言 + 裁判一致性 · 比均分更值得看</div>
+    <p class="section-sub" style="margin:4px 0 8px"><code>must_mention</code> · <code>must_not_mention</code> · <code>must_cover</code> · <code>unsafe_claim</code> · <code>format_ok</code>；断言全过 = 5 项全部满足。</p>
+    <div class="geo-note">裁判整体分平均绝对差 0.41（0–5）；但断言通过率 GLM 62.5% vs GPT-5.6 37.5%——分数接近、断言口径不接近。原计划第二裁判 Qwen 在 16 条回答上 16/16 空响应，改用 GPT-5.6。仅 4/10 情境、单轮、无人工双评：<b>pilot 不进入主榜，不宣布“最强决策模型”</b>。下一步先校准 unsafe_claim 口径，再人工盲评 16 条、扩到 10 情境。</div>
   </div></div>
 </div></section>
 
 <section class="section" id="prompts"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">07 — Prompt transparency</div><h2>提示词：把问题写清楚 <small>R7 新任务</small></h2>
-  <p class="section-sub">R7 的 augment / equipment / HUD 提示词与评分口径在 <a href="../PROMPTS.md">PROMPTS.md</a>；状态提示词沿用 R6。HUD 的教训：字段名不等于 schema，下一轮要明确嵌套结构。</p></div></div>
+  <div class="section-head"><div><div class="kicker">08 — Prompt transparency</div><h2>提示词：把问题写清楚 <small>R7 新任务</small></h2>
+  <p class="section-sub">R7 的 augment / equipment / HUD / hero / decision 提示词与评分口径在 <a href="../PROMPTS.md">PROMPTS.md</a>；状态提示词沿用 R6。HUD 的教训：字段名不等于 schema，下一轮要明确嵌套结构。</p></div></div>
   <div class="prompt-grid">
     <details class="prompt-card" open><summary><span class="ptag">AUGMENT</span>强化符文识别 · user prompt</summary><pre class="prompt-block">{esc(AUG_PROMPT)}</pre></details>
     <details class="prompt-card"><summary><span class="ptag">EQUIPMENT</span>装备识别 · 推荐三件 / 悬停装备</summary><pre class="prompt-block">【rec3】这是《英雄联盟》商店界面。请读取画面中“推荐”区域从左到右三张装备卡的名称，按从左到右顺序输出 JSON 数组（3 个字符串）。不要解释。
 【hover】这是《英雄联盟》商店界面。请读取画面中当前悬停提示的装备名称与金币价格，输出 JSON 对象：{{"name":"装备名称","price":整数}}。不要解释。</pre></details>
     <details class="prompt-card"><summary><span class="ptag">HUD</span>场景读数 · prompt 缺陷记录</summary><pre class="prompt-block">读出画面右下角 HUD 的：游戏时间、双方比分、KDA、等级、金币。输出 JSON，字段名用 clock/score/kda/level/gold，看不清的字段给 null。
 （R7 记录：未规定 score/kda 结构，导致字符串/对象混用；下一轮固定 schema。）</pre></details>
+    <details class="prompt-card"><summary><span class="ptag">HERO</span>英雄识别 · 10 称号 / 5 称号两套 prompt</summary><pre class="prompt-block">【10 个】列出画面上的十个英雄称号（上排 5 个、下排 5 个，从左到右），输出 JSON 数组。
+【LOLM e532】列出画面中所有英雄称号（按上排从左到右、再下排从左到右），不含中间的玩家等级卡；输出 JSON 数组。
+【cs02 卡片行】列出图中从左到右的五个英雄称号，输出 JSON 数组。</pre></details>
+    <details class="prompt-card"><summary><span class="ptag">DECISION</span>决策建议 · 教练 prompt + 裁判 schema</summary><pre class="prompt-block">【回答】你是一位懂行的游戏教练。根据画面与给定事实，给 2–3 句具体、可执行的建议；不要泛泛而谈，不要编造画面里没有的信息。直接回答，不要 Markdown。
+【裁判 JSON】{{"executable":0-5,"targeted":0-5,"evidence":0-5,"human":0-5,"must_mention":true,"must_cover":true,"must_not_mention":true,"unsafe_claim":false,"format_ok":true,"reason":"一句话"}}</pre></details>
   </div>
   <p class="prompt-note">说明：R7 的 augment prompt 实际为 118 例各自的原始 prompt；以上为共同模板。完整逐字 prompt 与评分口径见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p>
 </div></section>
 
 <section class="section" id="next"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">08 — Limits & next</div><h2>哪些还不能下结论 <small>边界写清楚</small></h2></div></div>
+  <div class="section-head"><div><div class="kicker">09 — Limits & next</div><h2>哪些还不能下结论 <small>边界写清楚</small></h2></div></div>
   <div class="audit-grid">
-    <div class="audit-card"><div class="tagline">SMALL SAMPLES</div><h4>装备 5 例、HUD 3 例</h4><p>都是 pilot / seed；只来自 LoL；不能外推到多端、多页面或“完整装备理解”。</p></div>
+    <div class="audit-card"><div class="tagline">SMALL SAMPLES</div><h4>装备 5 · HUD 3 · 英雄 5</h4><p>都是 pilot；只来自 LoL/LOLM；无 WZ 英雄、无 LOLM 装备；不能外推到多端/完整能力。</p></div>
     <div class="audit-card"><div class="tagline">PROMPT BUG</div><h4>HUD schema 未固定</h4><p>首版评分器过严；R7 语义解析后修正。下一轮 prompt 必须写清 <code>{{clock,score:{{left,right}},kda:{{k,d,a}},level,gold}}</code>。</p></div>
-    <div class="audit-card"><div class="tagline">NOT RUN</div><h4>决策 / 英雄 / 模式 / 赛季</h4><p>决策 rubric 未双评；英雄仅 2 个可读样本；模式方差不足；赛季需元数据。不硬造结果。</p></div>
+    <div class="audit-card"><div class="tagline">NOT CALIBRATED</div><h4>决策 pilot 未人工双评</h4><p>只 4/10 情境、4 候选、单轮、2 个 LLM 裁判；Qwen 裁判空响应后换 GPT-5.6；断言通过率裁判差异大。模式/赛季/多帧未跑。</p></div>
   </div>
-  <div class="cta-band"><div><h3>下一轮：决策 + 英雄 + HUD 扩样</h3><p>先校准决策 rubric，再补 20 例英雄与 HUD；强化识别加输出校验/重试；状态补 recall / objective / shop。</p></div>
+  <div class="cta-band"><div><h3>下一轮：校准决策 + 扩英雄 / HUD</h3><p>先校准 unsafe_claim 口径并人工盲评 16 条，再扩到 10 情境；英雄扩 20 例 + 多端 loading；HUD 固定 schema；强化识别加输出校验/重试；状态补 recall / objective / shop。</p></div>
     <div class="links"><a class="btn btn-gold" href="../REPORT.md">完整 REPORT.md ↗</a><a class="btn btn-ghost" href="../SCENARIOS.md">场景矩阵</a><a class="btn btn-ghost" href="../poster/poster.png">海报</a><a class="btn btn-ghost" href="../round7-state-summary.json">summary.json</a></div></div>
 </div></section>
 
-<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 07 · 多场景扩展 · 2026-12-26<br>状态 148 帧 / 2,960 次 · 强化符文 2,360 次 · 装备 100 次 · HUD 60 次</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐图/逐条结果与脚本可复现。R6 首版 149 帧含 1 张重复帧，已在 R7 修正为 148 帧；历史归档保留首版数字。装备/HUD 为小样本 pilot，决策为设计稿（未跑），均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="../README.md">README</a> · <a href="../PROMPTS.md">PROMPTS.md</a> · <a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md</a> · <a href="../SCENARIOS.md">SCENARIOS.md</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
+<footer><div class="wrap"><div><b>金宝 · Game Understanding Benchmark</b>Round 07 · 多场景扩展 · 2026-12-26<br>状态 148 帧 / 2,960 次 · 强化符文 2,360 次 · 装备 100 · HUD 60 · 英雄 100 · 决策 16 回答 / 32 裁判</div><div class="fine">本报告为对外发布版：图片为 1024px 轻量脱敏截图；逐图/逐条结果与脚本可复现。R6 首版 149 帧含 1 张重复帧，已在 R7 修正为 148 帧；历史归档保留首版数字。装备 5 例 / HUD 3 例 / 英雄 5 例为小样本 pilot；决策为 4 情境 pilot（2 个 LLM 裁判、未人工校准），均不等同于完整能力结论。<br>对应文件：<a href="../REPORT.md">REPORT.md</a> · <a href="../README.md">README</a> · <a href="../PROMPTS.md">PROMPTS.md</a> · <a href="../DECISION_RUBRIC.md">DECISION_RUBRIC.md</a> · <a href="../SCENARIOS.md">SCENARIOS.md</a> · <a href="../poster/poster.png">海报</a></div></div></footer>
 </body></html>"""
 
 

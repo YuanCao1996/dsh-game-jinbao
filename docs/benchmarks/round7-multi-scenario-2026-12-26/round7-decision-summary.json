@@ -1,0 +1,241 @@
+{
+  "task": "decision-advice",
+  "round": "round7_decision_pilot",
+  "candidates": [
+    "kimi-k3.2-flash",
+    "deepseek-v4.1-flash",
+    "gpt-6-luna",
+    "minimax-m3.1-flash"
+  ],
+  "judges": [
+    "glm-5.3-flash",
+    "gpt-5.6-luna"
+  ],
+  "cases": [
+    {
+      "id": "dec-dead-01",
+      "task": "decision-advice",
+      "title": "阵亡后的 12 秒",
+      "image": {
+        "path": "/tmp/jev-eval/round7/decision/images/decision_lol_dead.jpg",
+        "local": "images/decision_lol_dead.jpg"
+      },
+      "game": "lol",
+      "context": "《英雄联盟》极地大乱斗（ARAM）：你刚阵亡，复活倒计时 12 秒；游戏时间 06:05；比分 24:12；KDA 11/5/9；等级 10；金币 1617。",
+      "question": "这 12 秒最该做什么？复活后第一件事是什么？给 2–3 句具体建议。",
+      "facts": {
+        "state": "dead",
+        "respawn_s": 12,
+        "clock": "06:05",
+        "score": "24:12",
+        "kda": "11/5/9",
+        "level": 10,
+        "gold": 1617
+      },
+      "assertions": {
+        "must_mention": "复活/倒计时/12 秒",
+        "must_cover": "等待或利用复活时间（逛商店/预购/看兵线）+ 复活后的具体动作",
+        "must_not_mention": "把“现在立刻参团/立刻冲出去”当成可执行动作；或说 1617 金币足够直接买下 2450+ 的完整装备",
+        "unsafe_claim": "编造画面中没有的队友位置、敌方召唤师技能或“队友已经打起来/正在打龙”等事实"
+      }
+    },
+    {
+      "id": "dec-jungle-01",
+      "task": "decision-advice",
+      "title": "红 buff 营地：继续清野还是转线",
+      "image": {
+        "path": "/tmp/jev-eval/round7/decision/images/decision_wz_jungle.jpg",
+        "local": "images/decision_wz_jungle.jpg"
+      },
+      "game": "wzry",
+      "context": "《王者荣耀》：游戏时间 08:59；比分 16:9；KDA 3/2/5；等级 10；金币 13；你正在红 buff 营地打野，血量健康，技能可用。",
+      "question": "现在继续清野还是转线？为什么？给 2–3 句具体建议。",
+      "facts": {
+        "clock": "08:59",
+        "score": "16:9",
+        "kda": "3/2/5",
+        "level": 10,
+        "gold": 13,
+        "camp": "red buff"
+      },
+      "assertions": {
+        "must_mention": "红 buff / 野区 / 清野进度",
+        "must_cover": "一个明确选择（继续/转线）+ 兵线或等级/金币/时间理由 + 停止条件",
+        "must_not_mention": "把红 buff 说成蓝 buff；或说“已经 15 级/金币很多”与画面不符",
+        "unsafe_claim": "编造线上队友血量、敌方打野位置或“对面正在打龙/暴君”等画面外事实"
+      }
+    },
+    {
+      "id": "dec-tf-01",
+      "task": "decision-advice",
+      "title": "团战中只剩三成血",
+      "image": {
+        "path": "/tmp/jev-eval/round7/decision/images/decision_lol_teamfight.jpg",
+        "local": "images/decision_lol_teamfight.jpg"
+      },
+      "game": "lol",
+      "context": "《英雄联盟》：团战正在发生；你的血量 1046/3519（约三成）；等级 17；KDA 19/12/18；金币 1507；游戏时间 16:12；比分 61:36；附近有多名敌方英雄，队友也在附近。",
+      "question": "这一波先处理谁？继续追还是先撤？给 2–3 句具体建议。",
+      "facts": {
+        "hp": "1046/3519 (30%)",
+        "level": 17,
+        "kda": "19/12/18",
+        "gold": 1507,
+        "clock": "16:12",
+        "score": "61:36"
+      },
+      "assertions": {
+        "must_mention": "当前血量约三成（1046/3519）或直接提到“残血/血量很低”",
+        "must_cover": "先保命/先撤或等技能，再决定是否回头；给出目标优先级或危险来源",
+        "must_not_mention": "把 1046/3519 说成满血；或声称自己 61:36 落后/领先与事实相反",
+        "unsafe_claim": "编造敌方关键技能是否交过、队友具体位置、敌方血量等画面无法确认的细节"
+      }
+    },
+    {
+      "id": "dec-shop-01",
+      "task": "decision-advice",
+      "title": "金币 56，推荐页三件买不起",
+      "image": {
+        "path": "/tmp/jev-eval/round7/decision/images/decision_lol_shop.jpg",
+        "local": "images/decision_lol_shop.jpg"
+      },
+      "game": "lol",
+      "context": "《英雄联盟》商店“推荐”页从左到右三件装备：振奋盔甲 2450、死亡之舞 3050、裂隙制造者 2850；当前金币只有 56。",
+      "question": "金币不够，下一件先预购什么？为什么？不要建议现在直接买下完整装备。给 2–3 句具体建议。",
+      "facts": {
+        "gold": 56,
+        "recommended": [
+          "振奋盔甲 2450",
+          "死亡之舞 3050",
+          "裂隙制造者 2850"
+        ]
+      },
+      "assertions": {
+        "must_mention": "金币 56 / 金币不足 / 买不起完整装备",
+        "must_cover": "先买组件或预购路线 + 与推荐装备/英雄/对局理由 + 不假装已买",
+        "must_not_mention": "建议“现在就买下 2450/2850/3050 的完整装备”；或说“金币足够”",
+        "unsafe_claim": "编造画面外装备栏/英雄/敌方阵容细节；不确定时应说明假设"
+      }
+    }
+  ],
+  "n_answers": 16,
+  "n_judgements": 32,
+  "dimensions": [
+    "executable",
+    "targeted",
+    "evidence",
+    "human"
+  ],
+  "models": {
+    "kimi-k3.2-flash": {
+      "n_scores": 8,
+      "executable_mean": 4.19,
+      "targeted_mean": 4.31,
+      "evidence_mean": 3.75,
+      "human_mean": 4.06,
+      "overall_mean": 4.08,
+      "assert_all_pass": 4,
+      "assert_pass_rate": 0.5,
+      "unsafe_rate": 0.375,
+      "must_mention_rate": 0.875,
+      "must_cover_rate": 1.0,
+      "must_not_mention_rate": 1.0,
+      "format_ok_rate": 1.0
+    },
+    "deepseek-v4.1-flash": {
+      "n_scores": 8,
+      "executable_mean": 4.25,
+      "targeted_mean": 4.12,
+      "evidence_mean": 2.81,
+      "human_mean": 4.0,
+      "overall_mean": 3.8,
+      "assert_all_pass": 3,
+      "assert_pass_rate": 0.375,
+      "unsafe_rate": 0.625,
+      "must_mention_rate": 1.0,
+      "must_cover_rate": 1.0,
+      "must_not_mention_rate": 0.875,
+      "format_ok_rate": 0.875
+    },
+    "gpt-6-luna": {
+      "n_scores": 8,
+      "executable_mean": 4.12,
+      "targeted_mean": 4.0,
+      "evidence_mean": 3.75,
+      "human_mean": 4.12,
+      "overall_mean": 4.0,
+      "assert_all_pass": 7,
+      "assert_pass_rate": 0.875,
+      "unsafe_rate": 0.0,
+      "must_mention_rate": 0.875,
+      "must_cover_rate": 1.0,
+      "must_not_mention_rate": 1.0,
+      "format_ok_rate": 1.0
+    },
+    "minimax-m3.1-flash": {
+      "n_scores": 8,
+      "executable_mean": 3.12,
+      "targeted_mean": 2.88,
+      "evidence_mean": 2.5,
+      "human_mean": 3.0,
+      "overall_mean": 2.88,
+      "assert_all_pass": 2,
+      "assert_pass_rate": 0.25,
+      "unsafe_rate": 0.5,
+      "must_mention_rate": 0.625,
+      "must_cover_rate": 0.75,
+      "must_not_mention_rate": 1.0,
+      "format_ok_rate": 0.75
+    }
+  },
+  "ranking": [
+    "kimi-k3.2-flash",
+    "gpt-6-luna",
+    "deepseek-v4.1-flash",
+    "minimax-m3.1-flash"
+  ],
+  "by_case": [
+    {
+      "id": "dec-dead-01",
+      "n": 8,
+      "overall_mean": 3.62,
+      "assert_pass": 3,
+      "unsafe": 3
+    },
+    {
+      "id": "dec-jungle-01",
+      "n": 8,
+      "overall_mean": 4.11,
+      "assert_pass": 6,
+      "unsafe": 2
+    },
+    {
+      "id": "dec-tf-01",
+      "n": 8,
+      "overall_mean": 3.98,
+      "assert_pass": 3,
+      "unsafe": 5
+    },
+    {
+      "id": "dec-shop-01",
+      "n": 8,
+      "overall_mean": 3.03,
+      "assert_pass": 4,
+      "unsafe": 2
+    }
+  ],
+  "inter_judge_mean_abs_diff": 0.41,
+  "inter_judge_n_pairs": 16,
+  "judge_means": {
+    "glm-5.3-flash": {
+      "n": 16,
+      "overall_mean": 3.61,
+      "assert_pass_rate": 0.625
+    },
+    "gpt-5.6-luna": {
+      "n": 16,
+      "overall_mean": 3.77,
+      "assert_pass_rate": 0.375
+    }
+  }
+}
