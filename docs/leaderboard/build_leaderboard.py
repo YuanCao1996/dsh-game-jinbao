@@ -29,6 +29,19 @@ NAME = {
     "hy4-flash": "Hy4.1 Flash",
 }
 SHORT = {"deepseek-v4.1-flash": "DS-base", "deepseek-v4.1-flash-fast": "DS-fast"}
+LOGO = {
+    "kimi-k3.2-flash": ("kimi", "#111827"),
+    "qwen3.8-flash": ("qwen", "#6757e8"),
+    "mimo-v2.6-flash": ("xiaomi", "#ff6900"),
+    "glm-5.3-flash": ("glm", "#2f5cff"),
+    "gpt-6-luna": ("openai", "#10a37f"),
+    "deepseek-v4.1-flash": ("deepseek", "#4d6bfe"),
+    "deepseek-v4.1-flash-fast": ("deepseek", "#4d6bfe"),
+    "minimax-m3.1-flash": ("minimax", "#e84a5f"),
+    "gpt-5.6-luna": ("openai", "#64748b"),
+    "hy4-flash": ("hy4", "#0052d9"),
+}
+LOGOS = "../benchmarks/round6-state-v2-2026-12-26/logos/"
 R7 = "../benchmarks/round7-multi-scenario-2026-12-26"
 R8 = "../benchmarks/round8-sample-expansion-2026-12-26"
 R9 = "../benchmarks/round9-decision-calibration-2026-12-26"
@@ -46,6 +59,22 @@ def pct(x, n=1):
 
 def name(k):
     return NAME.get(k, k)
+
+
+def lg(k, size="sm"):
+    slug, color = LOGO[k]
+    return (f'<span class="mlogo mlogo-{size}" style="background:{color}" title="{html.escape(name(k))}">'
+            f'<img src="{LOGOS}{slug}.svg?v=2" alt="{html.escape(name(k))} 标识"></span>')
+
+
+def mlabel(k, bold=False, size="sm"):
+    txt = f'<b>{html.escape(name(k))}</b>' if bold else html.escape(name(k))
+    return f'{lg(k, size)}{txt}'
+
+
+def tiecell(keys, title, sub):
+    return (f'<div class="tie-models">{"".join(lg(k) for k in keys)}</div>'
+            f'<b>{title}</b><span class="why">{sub}</span>')
 
 
 CSS = r"""
@@ -90,7 +119,7 @@ a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
 .law span{font-size:12px;padding:5px 10px;border-radius:6px;background:#f3eee3;border:1px solid #e5dccb;color:#465268}
 .law span b{color:#0b5a51}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
-table.board{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min-width:880px}
+table.board{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;min-width:960px}
 table.board th{background:#f1ebdf;text-align:left;padding:10px 11px;border-bottom:1.5px solid #cdbfa7;color:#233147;white-space:nowrap;font-size:12px}
 table.board td{padding:10px 11px;border-bottom:1px solid #eee7d9;vertical-align:middle}
 table.board tr:last-child td{border-bottom:0}
@@ -107,8 +136,17 @@ table.board td.links a{margin-right:7px;font-size:12px}
 table.board .why{display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
 .leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
 .lead{background:#f8f4ea;border:1px solid #e6dcc8;border-radius:9px;padding:10px 12px;font-size:12px;line-height:1.55}
-.lead b{display:block;font-size:13px;color:#162033;margin-bottom:2px}
+.lead-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:3px}
+.lead b{display:inline;font-size:13px;color:#162033;margin-bottom:2px}
 .lead span{color:#5c687a}
+.mlogo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;vertical-align:middle;border-radius:6px;box-shadow:0 1px 3px rgba(16,24,40,.14);margin-right:5px;overflow:hidden}
+.mlogo img{display:block;object-fit:contain}
+.mlogo-sm{width:24px;height:24px;border-radius:7px}.mlogo-sm img{width:14px;height:14px}
+.mlogo-card{width:26px;height:26px;border-radius:7px;margin-right:0}.mlogo-card img{width:15px;height:15px}
+.mlogo-lead{width:24px;height:24px;border-radius:7px;margin-right:0}.mlogo-lead img{width:14px;height:14px}
+.tie-models{display:flex;align-items:center;gap:3px;margin-bottom:3px;flex-wrap:wrap}
+.tie-models .mlogo{margin-right:0}
+.nowrap{white-space:nowrap}
 .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 4px}
 .domain{background:#fffdf9;border:1px solid #e2d9c8;border-radius:11px;padding:17px 18px 14px;position:relative;overflow:hidden}
 .domain:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#d1af72,#0b6e64)}
@@ -124,7 +162,8 @@ table.board .why{display:block;font-weight:400;font-size:11px;color:var(--muted)
 .tag.pilot{background:#f7f1e7;color:#7b6241;border-color:#e7dac5}
 .dmetric{font-size:11.5px;color:var(--muted);margin:5px 0 8px}
 .podium{display:grid;gap:4px;margin:2px 0 8px}
-.prow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;background:#fbf8f2;border:1px solid transparent}
+.prow{display:grid;grid-template-columns:26px 28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;background:#fbf8f2;border:1px solid transparent}
+.prow .mlogo{margin-right:0}
 .prow.first{background:#fbf6e9;border-color:#eedfbe}
 .medal{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",Consolas,monospace;font-size:10px;font-weight:700;color:#172033;background:#e9dfc8}
 .prow.first .medal{background:#c9a45c;color:#172033}.prow.second .medal{background:#cfd6de}.prow.third .medal{background:#d9b596}
@@ -171,6 +210,7 @@ def top3_rows(kind, entries):
     for lab, cls, key, score, sub in entries:
         out.append(
             f'<div class="prow {cls}"><span class="medal">{lab}</span>'
+            f'{lg(key, "card")}'
             f'<span class="pname">{html.escape(name(key))}'
             + (f'<small>{html.escape(sub)}</small>' if sub else "")
             + f'</span><span class="pscore">{score}</span></div>'
@@ -244,33 +284,33 @@ def build():
         return entries if entries else "—"
     table_rows = [
         ("状态识别", "R7 · 148 帧 / 2,960 次", "10 模型 × 2 轮 · 14 状态",
-         f'<b>{html.escape(name(state["ranking_acc"][0]))}</b> <span class="score">{pct(state["models"][state["ranking_acc"][0]]["acc"])}</span>',
-         f'{html.escape(name(state["ranking_acc"][1]))} <span class="score">{pct(state["models"][state["ranking_acc"][1]]["acc"])}</span>',
-         f'{html.escape(name(state["ranking_acc"][2]))} <span class="score">{pct(state["models"][state["ranking_acc"][2]]["acc"])}</span>',
+         f'{mlabel(state["ranking_acc"][0], True)} <span class="score">{pct(state["models"][state["ranking_acc"][0]]["acc"])}</span>',
+         f'{mlabel(state["ranking_acc"][1])} <span class="score">{pct(state["models"][state["ranking_acc"][1]]["acc"])}</span>',
+         f'{mlabel(state["ranking_acc"][2])} <span class="score">{pct(state["models"][state["ranking_acc"][2]]["acc"])}</span>',
          f'{R7}/site/index.html', f'{R7}/REPORT.html'),
         ("强化选择", "R7 · 118 例 / 2,360 次", "10 模型 × 2 轮 · 部分分",
-         f'<b>{html.escape(name(aug["ranking"][0]))}</b> <span class="score">{pct(aug["models"][aug["ranking"][0]]["partial"])}</span>',
-         f'{html.escape(name(aug["ranking"][1]))} <span class="score">{pct(aug["models"][aug["ranking"][1]]["partial"])}</span>',
-         f'{html.escape(name(aug["ranking"][2]))} <span class="score">{pct(aug["models"][aug["ranking"][2]]["partial"])}</span>',
+         f'{mlabel(aug["ranking"][0], True)} <span class="score">{pct(aug["models"][aug["ranking"][0]]["partial"])}</span>',
+         f'{mlabel(aug["ranking"][1])} <span class="score">{pct(aug["models"][aug["ranking"][1]]["partial"])}</span>',
+         f'{mlabel(aug["ranking"][2])} <span class="score">{pct(aug["models"][aug["ranking"][2]]["partial"])}</span>',
          f'{R7}/site/index.html', f'{R7}/REPORT.html'),
         ("装备识别", "R7 · 5 例 pilot / 100 次", "10 模型 × 2 轮 · 平均分（pilot）",
-         "4 个模型 <b>100% 并列</b><span class=\"why\">DS-fast、Kimi、MiMo、Qwen</span>", "—", "—",
+         tiecell(eq_top, "4 个模型 100% 并列", "DS-fast、Kimi、MiMo、Qwen"), "—", "—",
          f'{R7}/site/index.html', f'{R7}/REPORT.html'),
         ("HUD 读数", "R8 · 20 例 / 400 次", "10 模型 × 2 轮 · 8 字段平均分",
-         f'<b>{html.escape(name(hud["ranking"][0]))}</b> <span class="score">{pct(hud["models"][hud["ranking"][0]]["mean_partial"])}</span>',
-         f'DS-base <span class="score">{pct(hud["models"]["deepseek-v4.1-flash"]["mean_partial"])}</span><span class="why">与 DS-fast 并列第 2</span>',
+         f'{mlabel(hud["ranking"][0], True)} <span class="score">{pct(hud["models"][hud["ranking"][0]]["mean_partial"])}</span>',
+         f'{lg("deepseek-v4.1-flash")}{lg("deepseek-v4.1-flash-fast")}<b class="nowrap">DS-base / DS-fast</b> <span class="score">{pct(hud["models"]["deepseek-v4.1-flash"]["mean_partial"])}</span><span class="why">并列第 2</span>',
          "—", f'{R8}/site/index.html', f'{R8}/REPORT.html'),
         ("英雄识别", "R8 · 7 例 / 49 称号 / 140 次", "10 模型 × 2 轮 · 称号+别名部分分",
-         f'<b>{html.escape(name(hero["ranking"][0]))}</b> <span class="score">{pct(hero["models"][hero["ranking"][0]]["mean_partial"])}</span>',
-         f'DS-base <span class="score">{pct(hero["models"]["deepseek-v4.1-flash"]["mean_partial"])}</span><span class="why">与 DS-fast 并列第 2</span>',
+         f'{mlabel(hero["ranking"][0], True)} <span class="score">{pct(hero["models"][hero["ranking"][0]]["mean_partial"])}</span>',
+         f'{lg("deepseek-v4.1-flash")}{lg("deepseek-v4.1-flash-fast")}<b class="nowrap">DS-base / DS-fast</b> <span class="score">{pct(hero["models"]["deepseek-v4.1-flash"]["mean_partial"])}</span><span class="why">并列第 2</span>',
          "—", f'{R8}/site/index.html', f'{R8}/REPORT.html'),
         ("决策建议", "R8 · 10 情境 / 150 票", "5 候选 × 3 裁判 · 4 维 rubric 均分",
-         f'<b>{html.escape(name(dec["ranking"][0]))}</b> <span class="score">{dec["models"][dec["ranking"][0]]["overall_mean"]:.2f}</span>',
-         f'{html.escape(name(dec["ranking"][1]))} <span class="score">{dec["models"][dec["ranking"][1]]["overall_mean"]:.2f}</span>',
-         f'{html.escape(name(dec["ranking"][2]))} <span class="score">{dec["models"][dec["ranking"][2]]["overall_mean"]:.2f}</span>',
+         f'{mlabel(dec["ranking"][0], True)} <span class="score">{dec["models"][dec["ranking"][0]]["overall_mean"]:.2f}</span>',
+         f'{mlabel(dec["ranking"][1])} <span class="score">{dec["models"][dec["ranking"][1]]["overall_mean"]:.2f}</span>',
+         f'{mlabel(dec["ranking"][2])} <span class="score">{dec["models"][dec["ranking"][2]]["overall_mean"]:.2f}</span>',
          f'{R8}/site/index.html', f'{R8}/REPORT.html'),
         ("LoL SR 状态", "R9 附 · 20 帧 / 400 次", "10 模型 × 2 轮 · 状态准确率",
-         "4 个模型 <b>90.0% 并列</b><span class=\"why\">GLM-5.3、Hy4.1、MiMo V2.6、Qwen3.8</span>", "—", "—",
+         tiecell(sr_top, "4 个模型 90.0% 并列", "GLM-5.3、Hy4.1、MiMo V2.6、Qwen3.8"), "—", "—",
          f'{R9}/site/index.html#sr', f'{R9}/REPORT.html'),
     ]
     tr = []
@@ -310,7 +350,7 @@ def build():
     # equipment card
     card("03", "equipment", "装备识别", "R7 · pilot", [("r7", "pilot · 5 例"), ("pilot", "样本很小")],
          "指标：平均部分分（rec3 推荐三件 + hover 悬停装备/价格）。只有 LoL 商店，无 WZ / LOLM。",
-         "".join([f'<div class="prow first"><span class="medal">1</span><span class="pname">{html.escape(name(k))}<small>并列第 1 · {eq["models"][k]["exact_all"]}/{eq["models"][k]["n"]} 次全对</small></span><span class="pscore">100%</span></div>' for k in eq_top]),
+         "".join([f'<div class="prow first"><span class="medal">1</span>{lg(k, "card")}<span class="pname">{html.escape(name(k))}<small>并列第 1 · {eq["models"][k]["exact_all"]}/{eq["models"][k]["n"]} 次全对</small></span><span class="pscore">100%</span></div>' for k in eq_top]),
          [("<b>只是 pilot：</b>5 例（rec3 2 + hover 3）× 10 模型 × 2 轮；4 个模型全对。hover 全模型合计 60/60，不能外推到完整装备能力。", True),
           ("完整 10 模型分见 R7 报告；DS-base 93.3% 排第 5，其余模型更低。", False)],
          [("装备 5 逐例 ↗", f"{CS}#equipp", ""), ("R7 报告 ↗", f"{R7}/REPORT.html", "ghost")])
@@ -342,19 +382,22 @@ def build():
     # SR card
     card("07", "sr", "LoL SR 状态", "R9 状态补充集", [("r9", "R9 附"), ("", "20 帧 / 400 次")],
          "指标：状态准确率（10 模型 × 2 轮）。样本是 SR 中后期团战/推进，不是完整 SR 覆盖。",
-         "".join([f'<div class="prow first"><span class="medal">1</span><span class="pname">{html.escape(name(k))}<small>并列第 1 · {sr["models"][k]["correct"]}/{sr["models"][k]["n"]} 次对</small></span><span class="pscore">90.0%</span></div>' for k in sr_top]),
+         "".join([f'<div class="prow first"><span class="medal">1</span>{lg(k, "card")}<span class="pname">{html.escape(name(k))}<small>并列第 1 · {sr["models"][k]["correct"]}/{sr["models"][k]["n"]} 次对</small></span><span class="pscore">90.0%</span></div>' for k in sr_top]),
          [("<b>并列第一，不是唯一冠军：</b>GLM-5.3、Hy4.1、MiMo V2.6、Qwen3.8 都是 90.0%（36/40）；第 5 是 MiniMax 87.5%。", False),
           ("分状态：团战 88.2%、对线/发育 50.0%、野区团战 62.5%、<b>纯刷野 0</b>；不并入 R6 148 帧，不是 SR 总榜；单标注者、仅 20 帧。", True)],
          [("SR 20 逐例 ↗", f"{CS}#sr", ""), ("R9 看板 ↗", f"{R9}/site/index.html#sr", ""), ("R9 报告 ↗", f"{R9}/REPORT.html", "ghost")])
 
     table = "".join(tr)
     leaders = [
-        ("Kimi K3.2 Flash", "状态 #1 · 英雄 #1", "装备并列 100%；强化部分分 90.0% 但有 20 次非法 JSON。"),
-        ("GPT-6 Luna", "HUD #1 · 决策 #1", "状态 #2；英雄第 7；强化第 6。"),
-        ("DeepSeek V4.1 Flash Fast", "强化 #1 · 装备并列 100%", "HUD、英雄并列 #2；决策 #2；状态 #4。"),
-        ("GLM / Hy4 / MiMo / Qwen", "LoL SR 四模型并列 90.0%", "只是 20 帧 SR 状态补充集，不是 SR 总榜，也没有纯野区样本。"),
+        (["kimi-k3.2-flash"], "Kimi K3.2 Flash", "状态 #1 · 英雄 #1", "装备并列 100%；强化部分分 90.0% 但有 20 次非法 JSON。"),
+        (["gpt-6-luna"], "GPT-6 Luna", "HUD #1 · 决策 #1", "状态 #2；英雄第 7；强化第 6。"),
+        (["deepseek-v4.1-flash-fast"], "DeepSeek V4.1 Flash Fast", "强化 #1 · 装备并列 100%", "HUD、英雄并列 #2；决策 #2；状态 #4。"),
+        (["glm-5.3-flash", "hy4-flash", "mimo-v2.6-flash", "qwen3.8-flash"], "GLM / Hy4 / MiMo / Qwen", "LoL SR 四模型并列 90.0%", "只是 20 帧 SR 状态补充集，不是 SR 总榜，也没有纯野区样本。"),
     ]
-    leader_html = "".join(f'<div class="lead"><b>{a}</b><span>{b} · {c}</span></div>' for a, b, c in leaders)
+    leader_html = "".join(
+        f'<div class="lead"><div class="lead-top">{"".join(lg(k, "lead") for k in keys)}<b>{a}</b></div><span>{b} · {c}</span></div>'
+        for keys, a, b, c in leaders
+    )
 
     body = f'''
 <main class="shell">
