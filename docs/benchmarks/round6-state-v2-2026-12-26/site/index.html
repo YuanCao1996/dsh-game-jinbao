@@ -598,7 +598,7 @@ footer .fine{max-width:720px;line-height:1.8}
   <div class="section-head"><div><div class="kicker">06 — Prompt transparency</div><h2>把提示词摊开给你看 <small>模型到底被问了什么</small></h2>
   <p class="section-sub">R6 的 MOBA prompt 在 R3 基础上把「打野」从对线/发育中拆出，新增 <code>刷野/打野</code> 定义与优先级；JCC / JCCA 与 R3 相同。完整文件见 <a href="../PROMPTS.md">PROMPTS.md</a>。</p></div>
   <div class="side">system + 3 个 user prompt<br>+ R5 checklist 参考</div></div>
-  <p class="prompt-note"><b>状态键说明：</b>以下提示词代码块是模型实际收到的原文，状态键保留英文（如 lobby / ready / …）；报告正文、看板筛选与 Case Study 的可见状态名统一用中文。</p>
+  <p class="prompt-note"><b>状态键说明：</b>以下提示词代码块是模型实际收到的原文，状态键保留英文机器键；报告正文、看板筛选与 Case Study 的可见状态名统一用中文。</p>
   <div class="prompt-grid">
     <details class="prompt-card" ><summary><span class="ptag">SYSTEM</span>系统提示词（所有模型相同）</summary><pre class="prompt-block">你是游戏画面状态分类器。只输出一个 JSON 对象，不要解释、不要 Markdown。</pre></details>
     <details class="prompt-card" open><summary><span class="ptag">MOBA</span>MOBA 状态判定提示词 · 含刷野/打野（LoL / LOLM / 王者）</summary><pre class="prompt-block">这是《{game_cn}》的一张真实截图。请判断当前最主要、可交互或可感知的游戏状态。只输出 JSON：
